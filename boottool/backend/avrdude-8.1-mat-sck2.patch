@@ -1,0 +1,145 @@
+--- a/src/usbasp.c
++++ b/src/usbasp.c
+@@ -37,6 +37,8 @@
+ #include "libavrdude.h"
+ 
+ #include "usbasp.h"
++#include "mat_usbasp_sck.h"
++#include "mat_usbasp_port.h" /* MAT 8.1-mat-sck1 extension */
+ #include "usbdevs.h"
+ 
+ #if defined(HAVE_LIBUSB) || defined(HAVE_LIBUSB_1_0)
+@@ -79,6 +81,7 @@
+   int use_tpi;
+   int section_e;
+   int sck_3mhz;
++  int mat_sck_custom, mat_sck_mode, mat_sck_resolved, mat_last_usb_error;
+ 
+ #ifdef USE_LIBUSB_1_0
+   libusb_context *ctx;
+@@ -286,6 +289,12 @@
+   for(LNODEID ln = lfirst(extparms); ln; ln = lnext(ln)) {
+     const char *extended_param = ldata(ln);
+ 
++    if(!strncmp(extended_param, "mat_sck=", 8)) {
++      int mode = mat_sck_parse(extended_param + 8);
++      if(mode < 0) { pmsg_error("mat_sck requires auto, software, or legacy\n"); return -1; }
++      my.mat_sck_custom = 1; my.mat_sck_mode = mode;
++      continue;
++    }
+     if(str_eq(extended_param, "section_config")) {
+       pmsg_notice2("%s(): set section_e to 1 (config section)\n", __func__);
+       my.section_e = 1;
+@@ -303,6 +312,7 @@
+     }
+     msg_error("%s -c %s extended options:\n", progname, pgmid);
+     msg_error("  -x section_config  Erase configuration section only with -e (TPI only)\n");
++    msg_error("  -x mat_sck=MODE    MAT SPI SCK policy: auto, software, legacy\n");
+     msg_error("  -x help            Show this help menu and exit\n");
+     return rv;
+   }
+@@ -392,8 +402,11 @@
+     (LIBUSB_REQUEST_TYPE_VENDOR | LIBUSB_RECIPIENT_DEVICE | (receive << 7)) & 0xff,
+     functionid & 0xff,
+     ((send[1] << 8) | send[0]) & 0xffff, ((send[3] << 8) | send[2]) & 0xffff, buffer, buffersize & 0xffff, 5000);
++  my.mat_last_usb_error = nbytes;
+   if(nbytes < 0) {
+-    pmsg_ext_error("%s\n", errstr(pgm, nbytes));
++    if(!(my.mat_sck_custom && my.mat_sck_mode == MAT_SCK_AUTO &&
++         functionid == USBASP_FUNC_SETISPSCK && nbytes == LIBUSB_ERROR_PIPE))
++      pmsg_ext_error("%s\n", errstr(pgm, nbytes));
+     return -1;
+   }
+ #else
+@@ -428,11 +441,8 @@
+     char *colon_pointer = strchr(port, ':');
+ 
+     if(colon_pointer) {
+-      // Value contains ':' character. Compare with bus/device.
+-      if(strncmp(port, bus, colon_pointer - port))
+-        return 0;
+-      port = colon_pointer + 1;
+-      return str_eq(port, device);
++      // MAT: compare numeric bus/device values, including padded GUI selectors.
++      return mat_usbasp_bus_device_match(port, bus, device);
+     }
+     // Serial number case
+     return *port && str_ends(serial_num, port);
+@@ -715,9 +725,13 @@
+ 
+   pmsg_debug("usbasp_initialize()\n");
+ 
++  // MAT is scoped to SPI, <= 1.5 MHz: no optional capability request is needed.
++  if(pdata->mat_sck_custom && is_tpi(p)) {
++    pmsg_error("MAT SCK extension supports SPI targets only\n"); return -1;
++  }
+   // Get capabilities
+   memset(temp, 0, sizeof(temp));
+-  pdata->capabilities = usbasp_transmit(pgm, 1, USBASP_FUNC_GETCAPABILITIES, temp, res, sizeof(res)) == 4?
++  pdata->capabilities = !pdata->mat_sck_custom && usbasp_transmit(pgm, 1, USBASP_FUNC_GETCAPABILITIES, temp, res, sizeof(res)) == 4?
+     res[0] | ((unsigned int) res[1] << 8) | ((unsigned int) res[2] << 16) | ((unsigned int) res[3] << 24): 0;
+ 
+   pdata->use_tpi = (pdata->capabilities & USBASP_CAP_TPI) && is_tpi(p);
+@@ -739,7 +753,7 @@
+     usbasp_transmit(pgm, 1, USBASP_FUNC_TPI_CONNECT, temp, res, sizeof(res));
+   } else {
+     // Set sck period
+-    pgm->set_sck_period(pgm, pgm->bitclock);
++    if(pgm->set_sck_period(pgm, pgm->bitclock) < 0 && pdata->mat_sck_custom) return -1;
+ 
+     // Connect to target device
+     usbasp_transmit(pgm, 1, USBASP_FUNC_CONNECT, temp, res, sizeof(res));
+@@ -967,12 +981,24 @@
+  * Set sck period (in seconds)
+  * Find next possible sck period and write it to the programmer
+  */
++static int mat_sck_send(void *context, unsigned char option, unsigned char *status) {
++  const PROGRAMMER *pgm = context;
++  unsigned char cmd[4] = {option, 0, 0, 0}, res[4] = {255, 0, 0, 0};
++  int count = usbasp_transmit(pgm, 1, USBASP_FUNC_SETISPSCK, cmd, res, sizeof(res));
++  *status = res[0];
++  return count < 0? my.mat_last_usb_error: count;
++}
+ static int usbasp_spi_set_sck_period(const PROGRAMMER *pgm, double sckperiod) {
+   char clockoption = USBASP_ISP_SCK_AUTO;
+   unsigned char res[4];
+   unsigned char cmd[4];
+ 
+   pmsg_debug("usbasp_spi_set_sck_period(%g)\n", sckperiod);
++  if(my.mat_sck_custom && mat_sck_skip(my.mat_sck_mode, my.mat_sck_resolved)) {
++    my.mat_sck_resolved = MAT_SCK_FIXED; my.sckfreq_hz = 0;
++    pmsg_info("MAT_USBASP_SCK=legacy; fixed/jumper clock; actual Hz unknown; no SETISPSCK sent\n");
++    return 0;
++  }
+ 
+   memset(cmd, 0, sizeof(cmd));
+   memset(res, 0, sizeof(res));
+@@ -1020,11 +1046,27 @@
+     // Save used sck frequency
+     my.sckfreq_hz = usefreq;
+ 
+-    pmsg_info("set SCK frequency to %i Hz\n", usefreq);
++    if(my.mat_sck_custom) pmsg_info("request SCK frequency %i Hz\n", usefreq);
++    else pmsg_info("set SCK frequency to %i Hz\n", usefreq);
+   }
+ 
+   cmd[0] = clockoption;
+ 
++  if(my.mat_sck_custom) {
++    int outcome = mat_sck_apply(my.mat_sck_mode, &my.mat_sck_resolved,
++                               (unsigned char)clockoption, mat_sck_send, (void *)pgm);
++    if(outcome == MAT_SCK_FIXED) {
++      my.sckfreq_hz = 0;
++      pmsg_info("MAT_USBASP_SCK=legacy; unsupported SETISPSCK; fixed/jumper clock; actual Hz unknown\n");
++      return 0;
++    }
++    if(outcome == MAT_SCK_CONFIGURED) {
++      pmsg_info("MAT_USBASP_SCK=software; selected_hz=%d\n", my.sckfreq_hz);
++      return 0;
++    }
++    pmsg_error("MAT_USBASP_SCK=failed; setting rejected or USB transport failed\n");
++    return -1;
++  }
+   int nbytes = usbasp_transmit(pgm, 1, USBASP_FUNC_SETISPSCK, cmd, res, sizeof(res));
+ 
+   if((nbytes != 1) | (res[0] != 0)) {

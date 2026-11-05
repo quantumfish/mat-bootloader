@@ -1,0 +1,12 @@
+{
+    "version":  "8.1-mat-sck2",
+    "distribution":  "Local source build of official AVRDUDE 8.1 with MAT USBasp SCK extension",
+    "source_url":  "https://github.com/avrdudes/avrdude/releases/tag/v8.1",
+    "upstream_source_archive_sha256":  "2d3016edd5281ea09627c20b865e605d4f5354fe98f269ce20522a5b910ab399",
+    "modified_source_sha256":  "fe5b34afa5e7c55c5789ffb904a6868c97ebad6573c8b2db4161623545423a04",
+    "policy_sha256":  "e46a154fc41f02bb12182fe451ca550d692fbc0e2b3a7295d9b8a57ac833a722",
+    "exe_sha256":  "9aaf91c84dbfcd3873578e4d4cfea99a6810c443f80aa63d8f9f62bbee1d327f",
+    "conf_sha256":  "ab440ad546ad19503a2d9a7e9fc70f7a8477e53628da1e161cbaa9d4e3e4b838",
+    "usb_library":  "Official libusb 1.0.28 MinGW64 static release",
+    "build_recipe":  "tools/build_backend.ps1"
+}

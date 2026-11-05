@@ -1,0 +1,29 @@
+Local Windows integration 0.1.2-dev, 2026-11-03.
+The original source checkpoint notice below describes the received archive.
+This local build includes source-built AVRDUDE 8.1-mat-sck1 and libusb 1.0.28;
+corresponding sources, modifications, licenses and provenance are retained in
+backend/. Current Windows/GNU/model evidence is described in
+ docs/windows-0.1.2.ru.txt. No physical r2 qualification is claimed.
+
+MAT BootTool 0.1.1-dev - source/research checkpoint
+
+Bootloader derivation: Stefan Rueger urboot u8.0 and the MAT ATmega8/L port.
+Existing source notices are preserved. The accompanying LICENSE is the
+unchanged GNU General Public License version 3 from the parent project.
+The generator and interface sources in this package are supplied as part of
+that GPL-3.0 project. No warranty or production qualification is represented.
+
+The frozen assembler/model files are research verification tools. Their use
+does not constitute an independent GNU AVR build or physical device test.
+The r2 hold-BREAK source is firmware/guard24_hold.S; original r1 inputs remain
+unchanged under refs/original. This revision retains the 256-byte allocation
+by moving two bytes from the POR-only reset gate into the release-wait WDR.
+It deliberately checks BREAK after other resets and removes the watchdog
+bound from the shared EEPROM-ready/BREAK-release wait.
+
+No AVRDUDE executable, configuration payload, Windows DLL, USB driver or new
+Windows EXE is included. The future Windows release must retain the licences,
+notices and corresponding-source obligations for the exact reviewed AVRDUDE
+and bundled dependencies. The empty payload lock file is not a verified pin.
+
+Do not label a source-only or untested build as a ready hardware programmer.

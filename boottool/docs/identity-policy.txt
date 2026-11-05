@@ -1,0 +1,166 @@
+MAT Boot Tool: UTC20 identity and durable reservation policy
+==========================================================
+
+Fixed formula
+-------------
+Epoch: 2026-11-01 00:00:00 UTC.
+slot = floor((computer UTC milliseconds - 1793491200000) / 20000)
+cycle = floor(slot / 16777216)
+device ID = slot modulo 16777216 (24 bits).
+
+There is no +1, hash, random part, synthetic future ID, or time server.
+Computer UTC before the epoch is rejected before unsigned subtraction.
+000000 and FFFFFF are never issued. Their real time intervals are skipped by
+waiting; the epoch and period are not shifted to compensate.
+Only the assigned ID's three little-endian bytes go into the existing firmware
+identity/CRC protocol. The full slot/cycle are workstation journal metadata.
+
+Exact boundary examples (UTC)
+-----------------------------
+2026-11-01 00:00:00: slot 0, ID 000000, wait until 00:00:20.
+2026-11-01 00:00:20: slot 1, ID 000001.
+2026-11-03 00:00:00: slot 8640, ID 0021C0.
+2037-06-19 14:44:40: slot 16777214, cycle 0, ID FFFFFE.
+2037-06-19 14:45:00: slot 16777215, cycle 0, ID FFFFFF, wait.
+2037-06-19 14:45:20: slot 16777216, cycle 1, ID 000000, wait.
+2037-06-19 14:45:40: slot 16777217, cycle 1, ID 000001.
+
+The repeated cycle lasts 335544320 seconds: 3883 days, 14:45:20.
+The two reserved intervals create a 40-second gap across each cycle boundary.
+Repeating a low ID in a later cycle is intentional and supported. An old device
+and a new-cycle device may consequently have the same bus identity. The ID
+alone no longer identifies an unambiguous manufacturing date without a cycle.
+
+Caller contract
+---------------
+mat_identity_next() is pure: no clock, filesystem, sleep, or hardware access.
+Return 1 means its slot/cycle/ID represent the supplied current UTC.
+Return 0 means wait_until_unix_ms is the earliest eligible boundary; all ID
+fields are zero. Recompute using actual UTC after waiting, never use a predicted
+future ID. Return -1 rejects a date/overflow/invalid argument.
+
+The programming workflow calls mat_win_reserve_identity() only AFTER all
+read-only programmer/target preflight and immediately BEFORE its first
+destructive operation. Preview/export-only operations must not reserve an ID.
+Call it on a worker thread, not the GUI message-loop thread. Cancellation and
+progress callbacks run on that calling thread and must not perform a second
+reservation recursively.
+
+The Win32 function returns 1 only after persistence and cleanup succeeded,
+0 for cancellation, and -1 for an error. A successful reservation identifies
+one programming transaction; do not regenerate it between pages or retries
+within that transaction. If the transaction fails or the result is uncertain,
+the reservation remains consumed. A fresh provisioning attempt waits for a
+new, current, free full slot. Reusing a recognized existing board ID for
+maintenance is a separate operation, not an implicit feature of this allocator.
+
+Computer time, concurrency, waiting
+----------------------------------
+GetSystemTimeAsFileTime supplies system UTC; time zones and daylight-saving
+display settings do not enter the calculation. This does not prove the clock
+is synchronized or accurate. The tool neither contacts a time service nor
+changes the operating system clock.
+
+A full-slot high-water mark is shared by all GUI/CLI copies on one machine.
+Under the Global named mutex, validate the journal, read current UTC, then
+reserve. Two simultaneous requests cannot both reserve the same full slot.
+An already used interval waits only for the remaining part, not an unconditional
+20 seconds. When several waiters wake, only one wins; the others recompute.
+If the clock jumps forward, use the actual later slot. If it moves backwards,
+wait until UTC passes the full high-water mark, rather than reissuing an old ID.
+An incorrect far-future clock may therefore cause a long wait after correction.
+The operator may cancel and investigate; the allocator does not invent a
+future timestamp or reset history.
+
+The mutex and file handles are released before a time-interval wait. Sleep
+and mutex-wait polling intervals are at most 100 milliseconds; a remaining
+interval shorter than that uses the remaining milliseconds. UTC is reread
+after each sleep and after mutex acquisition. OS scheduling and disk I/O can
+take longer than the polling interval; this is not a real-time timing promise.
+Windows cancellation is also checked after persistence. Cancellation after a
+record was flushed still consumes that slot and returns no ID to the caller.
+
+Machine-wide state and fail-closed behavior
+------------------------------------------
+ProgramData is located through SHGetKnownFolderPath(FOLDERID_ProgramData), not
+an environment variable. Journal:
+  <ProgramData>\MATBootTool\identity-utc20-v1.journal
+Mutex:
+  Global\MATBootTool.Identity.UTC20.v1
+This is independent of EXE location, config location, GUI/CLI mode, and COM port.
+There is NO fallback to a per-user, temporary, EXE-local, or private journal.
+
+A first run creates the directory and journal together. An already existing
+MATBootTool directory without its journal causes failure, not silent history
+reset. A crash in first-run initialization can therefore require investigation.
+Do not precreate this directory merely to store unrelated application logs.
+New ACLs grant read/write/traverse to authenticated users and full control to
+SYSTEM/Administrators; existing ACLs are never weakened. Permission failures
+stop allocation. Directory reparse points, journal reparse points/hard links,
+non-disk journal objects, missing/truncated records, policy mismatches, CRC
+failures, invalid timestamps, sequence errors, and duplicates stop allocation.
+
+The journal is opened exclusively with FILE_FLAG_WRITE_THROUGH. The new header
+and every reservation are followed by checked FlushFileBuffers before success.
+The record is appended BEFORE hardware mutation. A partial record is retained
+and causes fail-closed validation, never truncation, automatic repair, or
+fallback to an earlier apparently valid prefix. WAIT_ABANDONED still grants
+mutex ownership; the entire journal must pass normal validation before use.
+No operation in this component deletes or releases an old reservation.
+
+The journal is not proof against a malicious administrator/user with write
+access, disk/controller lies about flush completion, cloning the workstation
+state, or restoring an older complete valid copy. CRC32 is corruption detection,
+not cryptographic authentication. Do not delete, edit, or roll back this file.
+Keep it as durable manufacturing state separate from reusable board configs.
+Independent computers do not share this journal: simultaneous same-interval
+personalization on different PCs can still produce equal IDs. No cross-PC
+uniqueness claim is made.
+
+Private journal format v1
+-------------------------
+All integers are little-endian; no C structure layout is written to disk.
+Header, 32 bytes:
+  0..7   ASCII "MATIDJ1\n"
+  8..15  epoch Unix milliseconds (u64)
+  16..23 interval milliseconds (u64)
+  24..27 modulus (u32)
+  28..31 IEEE CRC32 of bytes 0..27 (u32)
+Each append-only reservation record, 40 bytes:
+  0..3   ASCII "RSV1"
+  4..11  sequence, starting at 1 (u64)
+  12..19 full slot (u64)
+  20..27 actual reservation UTC Unix milliseconds (u64)
+  28..31 preceding record CRC32, or header CRC32 for record 1 (u32)
+  32..35 IEEE CRC32 of bytes 0..31 (u32)
+  36..39 bitwise complement of this record CRC32 (u32)
+
+The sequence and chain must match, full slots must strictly increase, UTC must
+map to the exact recorded full slot, and reserved IDs are rejected. No automatic
+compaction/rotation is implemented: every call validates the full journal.
+Its size is 32 + 40 * reservation_count bytes. Very large factory journals
+will need a separately reviewed migration/checkpoint design rather than being
+deleted or silently compacted.
+
+Verification and build dependencies
+----------------------------------
+Native tests/test_identity.c exercises epoch and millisecond boundaries, the
+2037 wrap and both reserved slots, partial-interval waits, concurrent-request
+interleaving, rollback, failed-attempt consumption, uint64 overflow, sampled
+arithmetic, all single-bit header/record faults, partial records, reordered and
+replayed records, semantically invalid records with recomputed checksums, and
+the same low ID in a new cycle.
+The portable tests perform no file writes, OS clock changes, or hardware I/O.
+The real Win32 API and crash/power-loss behavior require a Windows validation
+run; native tests do not substitute for that.
+
+Windows compilation additionally links shell32, ole32, uuid, advapi32, and the
+usual kernel32. There are no third-party runtime dependencies in this module.
+Official Win32 references consulted:
+https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeasfiletime
+https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath
+https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-createmutexexw
+https://learn.microsoft.com/en-us/windows/win32/termserv/kernel-object-namespaces
+https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject
+https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew
+https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers

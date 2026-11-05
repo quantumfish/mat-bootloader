@@ -1,0 +1,170 @@
+/* Exercise the production form logic with in-memory controls. No windows,
+ * input injection, programmer, files or identity journal are opened. */
+#include "mat_windows.h"
+#include <assert.h>
+#include <errno.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <wchar.h>
+#include <wctype.h>
+typedef struct {
+    wchar_t text[1024],items[16][128];
+    LPARAM keys[16];
+    int count,selected,checked,enabled;
+} fake_control;
+static fake_control *control(HWND h) { assert(h);return (fake_control*)h; }
+static LRESULT fake_send(HWND h,UINT message,WPARAM w,LPARAM l) {
+    fake_control *c=control(h);
+    switch(message) {
+    case CB_RESETCONTENT:c->count=0;c->selected=-1;return 0;
+    case CB_ADDSTRING:assert(c->count<16);wcscpy(c->items[c->count],(const wchar_t*)l);return c->count++;
+    case CB_SETITEMDATA:assert(w<(WPARAM)c->count);c->keys[w]=l;return 0;
+    case CB_GETITEMDATA:assert(w<(WPARAM)c->count);return c->keys[w];
+    case CB_SETCURSEL:c->selected=(int)w;return c->selected;
+    case CB_GETCURSEL:return c->selected;
+    case BM_SETCHECK:c->checked=(int)w;return 0;
+    case BM_GETCHECK:return c->checked;
+    default:assert(0);return 0;
+    }
+}
+static BOOL fake_set_text(HWND h,LPCWSTR text) {wcscpy(control(h)->text,text);return TRUE;}
+static int fake_text_length(HWND h) {return (int)wcslen(control(h)->text);}
+static int fake_get_text(HWND h,LPWSTR text,int count) {
+    wcsncpy(text,control(h)->text,(size_t)count-1);text[count-1]=0;return (int)wcslen(text);
+}
+static BOOL fake_enable(HWND h,BOOL enabled) {control(h)->enabled=enabled;return TRUE;}
+static HWND fake_focus(HWND h) {return h;}
+static int modal_answer=IDNO,modal_count;
+static int fake_modal(HWND window,LPCWSTR text,LPCWSTR title,UINT flags) {
+    (void)window;(void)title;assert(flags&MB_YESNO);assert(wcsstr(text,L"ISP"));++modal_count;return modal_answer;
+}
+#define MessageBoxW fake_modal
+#define SendMessageW fake_send
+#define SetWindowTextW fake_set_text
+#define GetWindowTextLengthW fake_text_length
+#define GetWindowTextW fake_get_text
+#define EnableWindow fake_enable
+#define SetFocus fake_focus
+#include "../gui_fields.h"
+#include "../gui_form.h"
+#include "../gui_auto.h"
+static void select_key(HWND h,LPARAM key) {
+    int i;fake_control *c=control(h);
+    for(i=0;i<c->count;++i) if(c->keys[i]==key){c->selected=i;return;}
+    assert(0);
+}
+static int has_key(HWND h,LPARAM key) {
+    int i;fake_control *c=control(h);
+    for(i=0;i<c->count;++i) if(c->keys[i]==key)return 1;
+    return 0;
+}
+int main(void) {
+    gui_state g;fake_control controls[FIELD_COUNT],extra[8];size_t i;
+    mat_config c;mat_error error;const field_spec *led=NULL,*level=NULL;
+    memset(&g,0,sizeof(g));memset(controls,0,sizeof(controls));memset(extra,0,sizeof(extra));
+    for(i=0;i<FIELD_COUNT;++i){g.edits[i]=(HWND)&controls[i];controls[i].enabled=1;}
+    g.path_label=(HWND)&extra[0];g.status=(HWND)&extra[1];g.fuse_summary=(HWND)&extra[2];
+    g.probe_button=(HWND)&extra[3];g.programmer_summary=(HWND)&extra[4];g.programmed_id=(HWND)&extra[7];
+    g.buttons[3]=(HWND)&extra[5];g.buttons[4]=(HWND)&extra[6];
+    mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
+    assert(g.config.supply_mv==3300&&g.config.bod_mv==2700);
+    assert(control(CTRL(&g,mcu))->count==1);
+    assert(control(CTRL(&g,clock_startup))->count==1);
+    assert(control(CTRL(&g,bod_mv))->count==2&&!has_key(CTRL(&g,bod_mv),2));
+    assert(!CTRL(&g,template_source_sha256)&&!CTRL(&g,schema_version));
+    assert(!CTRL(&g,lfuse)&&!CTRL(&g,hfuse)&&!CTRL(&g,lock));
+    assert(wcsstr(control(g.fuse_summary)->text,L"LF=BF"));
+    assert(!CTRL(&g,shared_isp_pins_confirmed)&&!CTRL(&g,board_confirmed));
+    for(i=0;i<FIELD_COUNT;++i){
+        if(fields[i].offset==offsetof(mat_config,led))led=&fields[i];
+        if(fields[i].offset==offsetof(mat_config,led_active_level))level=&fields[i];
+        if(fields[i].offset==offsetof(mat_config,profile_name))assert(fields[i].readonly);
+    }
+    assert(led&&level&&led->column==level->column&&led->row==level->row&&level->inline_position);
+    fake_set_text(CTRL(&g,supply_mv),L"5000");refresh_dependencies(&g);
+    assert(control(CTRL(&g,bod_mv))->count==3&&has_key(CTRL(&g,bod_mv),2));
+    select_key(CTRL(&g,bod_mv),2);refresh_dependencies(&g);
+    assert(collect_config(&g,&c,&error)&&c.bod_mv==4000&&c.lfuse==0x3f);
+    fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+    assert(!has_key(CTRL(&g,bod_mv),2));
+    assert(collect_config(&g,&c,&error)&&c.bod_mv==2700&&c.lfuse==0xbf);
+    fake_set_text(CTRL(&g,supply_mv),L"2900");refresh_dependencies(&g);
+    assert(control(CTRL(&g,bod_mv))->count==1);
+    assert(collect_config(&g,&c,&error)&&c.bod_mv==0);
+    fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+    select_key(CTRL(&g,bod_mv),1);refresh_dependencies(&g);
+    select_key(CTRL(&g,clock_type),1);refresh_dependencies(&g);
+    assert(collect_config(&g,&c,&error)&&!strcmp(c.clock_startup,"6ck_65ms")&&!c.crystal_full_swing);
+    assert(!control(CTRL(&g,crystal_full_swing))->enabled);
+    select_key(CTRL(&g,clock_type),0);refresh_dependencies(&g);
+    assert(collect_config(&g,&c,&error)&&!strcmp(c.clock_startup,"16k_65ms"));
+    assert(control(CTRL(&g,crystal_full_swing))->enabled);
+    fake_send(CTRL(&g,crystal_full_swing),BM_SETCHECK,BST_CHECKED,0);
+    fake_set_text(CTRL(&g,led),L"B5");refresh_dependencies(&g);
+    assert(collect_config(&g,&c,&error)&&mat_shared_isp_required(&c));
+    assert(!mat_validate_config(&c,1,&error));
+    assert(!confirm_isp_selection(&g,&c)&&modal_count==1);restore_isp_selection(&g);
+    assert(collect_config(&g,&c,&error)&&c.led.port=='D'&&c.led.bit==3&&!c.board_confirmed);
+    assert(mat_validate_config(&c,1,&error));
+    fake_set_text(CTRL(&g,led),L"B5");assert(read_form(&g,&c,&error,0));modal_answer=IDYES;
+    assert(confirm_isp_selection(&g,&c)&&modal_count==2);
+    assert(collect_config(&g,&c,&error)&&c.shared_isp_pins_confirmed&&mat_validate_config(&c,1,&error));
+    assert(confirm_isp_selection(&g,&c)&&modal_count==2);
+    fake_set_text(CTRL(&g,led),L"B4");assert(read_form(&g,&c,&error,0));
+    assert(confirm_isp_selection(&g,&c)&&modal_count==3);
+    fake_set_text(CTRL(&g,led),L"D5");assert(read_form(&g,&c,&error,0));assert(confirm_isp_selection(&g,&c));
+    assert(collect_config(&g,&c,&error)&&!c.shared_isp_pins_confirmed);
+    fake_set_text(CTRL(&g,de),L"B3");assert(read_form(&g,&c,&error,0));assert(confirm_isp_selection(&g,&c)&&modal_count==4);
+    fake_set_text(CTRL(&g,de),L"D2");assert(read_form(&g,&c,&error,0));assert(confirm_isp_selection(&g,&c));
+    assert(!mat_isp_pin_role("future_mcu",(mat_pin){'B',3}));
+    assert(profile_from_path(L"C:\\profiles\\Плата MAT.json",&c,&error));
+    assert(!strcmp(c.profile_name,"Плата MAT.json"));
+    assert(!CTRL(&g,programmer)&&!CTRL(&g,programmer_port)&&!CTRL(&g,programmer_baud));
+    assert(!CTRL(&g,isp_sck_hz)&&!CTRL(&g,arduino_variant)&&!CTRL(&g,arduino_autoreset_disabled)&&!CTRL(&g,usbasp_sck_mode));
+    {mat_programmer_device device;memset(&device,0,sizeof(device));
+     strcpy(g.config.programmer,"stk500v2");strcpy(g.config.programmer_port,"usb:002:014");
+     strcpy(device.type,"usbasp");strcpy(device.port,"usb:002:014");wcscpy(device.label,L"USBasp — selected MCU found");
+     device.target_checked=1;device.target_matches=1;strcpy(g.search_mcu,"atmega8l");
+     use_detected_programmer(&g,&device);
+     assert(g.programmer_ready&&control(g.buttons[3])->enabled&&control(g.buttons[4])->enabled);
+     assert(wcsstr(control(g.programmer_summary)->text,L"USBasp")&&wcsstr(control(g.programmer_summary)->text,L"atmega8l"));
+     assert(collect_config(&g,&c,&error)&&!strcmp(c.programmer,"usbasp")&&!strcmp(c.programmer_port,"usb:002:014")&&!strcmp(c.usbasp_sck_mode,"auto"));
+     strcpy(device.type,"stk500v2");strcpy(device.port,"COM21");device.serial_baud=115200;
+     use_detected_programmer(&g,&device);
+     assert(collect_config(&g,&c,&error)&&!strcmp(c.programmer,"stk500v2")&&!strcmp(c.programmer_port,"COM21")&&c.programmer_baud==115200);
+     strcpy(device.type,"arduino_as_isp");device.serial_baud=19200;use_detected_programmer(&g,&device);
+     assert(collect_config(&g,&c,&error)&&c.arduino_autoreset_disabled&&mat_validate_config(&c,1,&error));
+     device.native_usb=1;use_detected_programmer(&g,&device);
+     assert(collect_config(&g,&c,&error)&&!strcmp(c.arduino_variant,"native_usb")&&!c.arduino_autoreset_disabled&&mat_validate_config(&c,1,&error));
+     {mat_win_result result;memset(&result,0,sizeof(result));
+      g.request.operation=MAT_OPERATION_PROGRAM;result.exit_code=MAT_EXIT_OK;result.device_id=0x123abc;
+      show_programmed_id(&g,&result);assert(!wcscmp(control(g.programmed_id)->text,L"ID: 123ABC"));
+      result.exit_code=MAT_EXIT_VERIFY;show_programmed_id(&g,&result);assert(!*control(g.programmed_id)->text);
+      result.exit_code=MAT_EXIT_OK;result.device_id=0xffffff;show_programmed_id(&g,&result);assert(!*control(g.programmed_id)->text);
+      result.device_id=0;show_programmed_id(&g,&result);assert(!*control(g.programmed_id)->text);
+      result.device_id=1;g.request.operation=MAT_OPERATION_VERIFY;show_programmed_id(&g,&result);assert(!*control(g.programmed_id)->text);
+      g.request.operation=MAT_OPERATION_PROGRAM;show_programmed_id(&g,&result);assert(!wcscmp(control(g.programmed_id)->text,L"ID: 000001"));
+     }
+     clear_detected_programmer(&g,L"Searching...");
+     assert(!*control(g.programmed_id)->text);
+     assert(!g.programmer_ready&&!control(g.buttons[3])->enabled&&!control(g.buttons[4])->enabled);
+    }
+    {mat_programmer_list list;memset(&list,0,sizeof(list));
+     strcpy(g.search_mcu,"atmega8l");list.count=1;
+     strcpy(list.devices[0].type,"stk500v2");strcpy(list.devices[0].port,"COM23");
+     show_no_target(&g,&list);
+     assert(wcsstr(control(g.programmer_summary)->text,L"не отвечает ни на одном"));
+     assert(wcsstr(control(g.programmer_summary)->text,L"stk500v2 (COM23)"));
+     assert(!g.programmer_ready&&!control(g.buttons[3])->enabled&&!control(g.buttons[4])->enabled);
+     list.count=4;list.devices[1]=list.devices[2]=list.devices[3]=list.devices[0];
+     show_no_target(&g,&list);assert(wcsstr(control(g.programmer_summary)->text,L"ещё 1"));
+     memset(&list,0,sizeof(list));show_no_programmer(&g,&list);
+     assert(wcsstr(control(g.programmer_summary)->text,L"Программаторы не найдены")&&!wcsstr(control(g.programmer_summary)->text,L"Ошибка COM"));
+     wcscpy(list.diagnostics,L"COM23: Win32 433 — device unavailable");show_no_programmer(&g,&list);
+     assert(wcsstr(control(g.programmer_summary)->text,L"Ошибка COM-порта")&&wcsstr(control(g.programmer_summary)->text,L"COM23: Win32 433"));
+    }
+    puts("PASS production form logic: BOD/clock/ISP/Unicode, no programmer controls, atomic automatic configuration, target readiness gates; in-memory controls, no hardware.");
+    return 0;
+}

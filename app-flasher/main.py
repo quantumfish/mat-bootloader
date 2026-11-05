@@ -1,0 +1,47 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+import threading
+from mat_flasher import __version__
+
+def main():
+    if len(sys.argv)==1:
+        import ctypes
+        ctypes.windll.kernel32.FreeConsole()
+        from mat_flasher.gui import main as gui
+        from mat_flasher.singleton import GUILease
+        lease=GUILease()
+        if not lease.acquire():return 0
+        try:return gui()
+        finally:lease.release()
+    parser=argparse.ArgumentParser(description='MAT guard24 r2 RS-485 application flasher '+__version__)
+    parser.add_argument('command',choices=['find','probe','program','verify','validate'])
+    parser.add_argument('--id',type=lambda x:int(x,16));parser.add_argument('--file',type=Path);parser.add_argument('--baud',type=int,default=115200)
+    parser.add_argument('--reset-prompt',action='store_true');parser.add_argument('--uid');parser.add_argument('--yes-write',action='store_true');parser.add_argument('--output',type=Path)
+    args=parser.parse_args()
+    from mat_flasher.protocol import load_image,BAUDS
+    if args.baud not in BAUDS:parser.error('Unsupported boot baud')
+    if args.command in ('program','verify','validate') and not args.file:parser.error('--file is required')
+    if args.command in ('program','verify','probe') and not args.id:parser.error('--id is required')
+    if args.command=='program' and not args.yes_write:parser.error('program requires --yes-write')
+    if args.command!='program' and args.yes_write:parser.error('--yes-write applies to program only')
+    try:
+        if args.command=='validate':print(f'Application valid: {len(load_image(args.file))} normalized bytes');return 0
+        from mat_flasher.workflow import run
+        result=run(args.command,args.id,args.file,args.baud,args.uid,threading.Event(),
+            lambda stage,current,total:print(f'{stage}: {current}/{total}',file=sys.stderr,flush=True),
+            lambda message:print(message,file=sys.stderr,flush=True),entry=(lambda:input('BREAK включён. Перезапустите питание/RESET платы, затем Enter: ')) if args.reset_prompt else None)
+        if isinstance(result,dict) and 'flash' in result:
+            data=result.pop('flash')
+            if args.output:
+                from mat_flasher.engine import durable_write
+                durable_write(args.output,data)
+            result['flash_bytes']=len(data)
+        print(json.dumps(result,ensure_ascii=False,indent=2));return 0
+    except Exception as exc:print(str(exc),file=sys.stderr);return 1
+
+if __name__=='__main__':
+    if sys.stdout:sys.stdout.reconfigure(encoding='utf-8')
+    if sys.stderr:sys.stderr.reconfigure(encoding='utf-8')
+    raise SystemExit(main())

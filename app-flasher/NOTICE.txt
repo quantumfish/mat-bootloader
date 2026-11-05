@@ -1,0 +1,8 @@
+MAT App Flasher uses the GPL-3.0 MAT BootTool core and frozen guard24 r2
+templates, derived from preserved MAT / Stefan Rueger urboot sources.
+Corresponding profile sources are included in ../boottool.
+The Windows HID telemetry module originates in the user's CNTR440 Whistle
+workspace; it is bundled locally without that workspace as a runtime dependency.
+Python, Tcl/Tk, pySerial and PyInstaller retain their own licenses.
+MAT Line Tester 1.0 firmware is supplied unchanged from the user's project;
+its original source and manifest are included separately.

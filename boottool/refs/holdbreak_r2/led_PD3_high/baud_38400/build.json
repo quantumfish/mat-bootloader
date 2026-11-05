@@ -1,0 +1,75 @@
+{
+  "profile": "led_PD3_high",
+  "bootloader_version": "mat-guard24-discovery01-id24-256-r2-holdbreak",
+  "generation": "local_limited_AVR_encoder_and_binary_decoder_NOT_GNU",
+  "gnu_toolchain_assembled": false,
+  "hardware_access": false,
+  "hardware_qualified": false,
+  "source_path": "firmware/guard24_hold.S",
+  "source_sha256": "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b",
+  "original_source_sha256": "3fe5dcf53d611cfcbe27b275fafc5587d778ed53812481d7177535f4e5a85910",
+  "encoder_sha256": "c423f6836e301efb52501d14008c7739a0cc2e0b7702241acb3875c20c03370a",
+  "base_encoder_sha256": "7c6c6d2c1a661beb85f2be6a36d653ef9cd0f734d7f5f611e2b8c853a610cb2b",
+  "calibration": [
+    {
+      "baud": 9600,
+      "instructions": 121,
+      "binary_sha256": "dad8e77f7ae8d9fa09a77904b8e1e43dcf6b0e5c1f10bd85af641e653e8f8dbc"
+    },
+    {
+      "baud": 19200,
+      "instructions": 121,
+      "binary_sha256": "468c22b1ffc2a3c34af76d5efd5f58712ce13b75b07ecf55761b341ea462cdab"
+    },
+    {
+      "baud": 38400,
+      "instructions": 121,
+      "binary_sha256": "50eb4c730db14ca073f36c5f19d00442bd597820a8106a16fc5dd1c59f240ac0"
+    },
+    {
+      "baud": 57600,
+      "instructions": 121,
+      "binary_sha256": "2ec89078b77b7de8aaa6af07559c0297974a70e86e6bb71f1ae2572bb7d87fa8"
+    },
+    {
+      "baud": 115200,
+      "instructions": 121,
+      "binary_sha256": "2fac770c31c77c14515d19ceafd40daa428998d59432c902981fe949cfaacb59"
+    },
+    {
+      "baud": 230400,
+      "instructions": 121,
+      "binary_sha256": "81bf689494faa1b0973c6040fbf628d58aba7a062e7a6bc04b37ab666009510c"
+    },
+    {
+      "baud": 460800,
+      "instructions": 121,
+      "binary_sha256": "8795efbfced0c79e81723711463c2afdcb4f810a639f8e331b04e4b9397446c5"
+    }
+  ],
+  "code_bytes": 250,
+  "metadata_bytes": 6,
+  "occupied_bytes": 256,
+  "free_bytes": 0,
+  "baud": 38400,
+  "identity": "123456",
+  "identity_bits": 24,
+  "binary_sha256": "230bbd4032d887f53bb60e6341ba7d373933de830d6c1b8c016af7cf4d9a901a",
+  "led_port": "D",
+  "led_bit": 3,
+  "active_level": 1,
+  "led_enabled": true,
+  "boot_enable": 7990,
+  "factory_stub_word": "CF9A",
+  "eeprom_entry": "EEWE=0 AND RX high before any SPMCR/EEAR/EERE; WDR makes this wait unbounded",
+  "reset_policy": "EXTRF or valid WDRF/mailbox accepts directly; every remaining reset samples BREAK; HIGH hands off immediately",
+  "break_policy": "22000-cycle continuous LOW qualification; WDR retained in park_low and added at break_wait_release; no hold deadline",
+  "command_watchdog": "Unchanged nominal one-second watchdog after release/readiness; valid RX feeds it, idle/high PARK does not",
+  "new_internal_ABI": [
+    "consumed mailbox high04",
+    "MCUCSR retains prior BORF",
+    "r1 unspecified on direct application handoff"
+  ],
+  "wire_profile": "24-bit IDs and thresholds; 5-byte frames modes00/01 presence01; hard guard; host bound CRC xor F8; NOT 32-bit compatible",
+  "led_reset_contract": "reset high-Z is off for direct resistor+LED or board-provided inactive bias"
+}

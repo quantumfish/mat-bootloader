@@ -1,0 +1,193 @@
+"""Native Windows/offline verification; no programmer operation is performed."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT=Path(__file__).resolve().parents[1]
+BUILD=ROOT/'build/windows'
+OUT=BUILD/'verification'
+CORE=[ROOT/'src'/f'{name}.c' for name in ('config','firmware','sha256','ihex','identity')]
+EXE=BUILD/'MAT_BootTool_x64.exe'
+
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def decode(p):
+    data={};base=0;eof=False
+    for line in p.read_text(encoding='ascii').splitlines():
+        assert not eof and line.startswith(':')
+        b=bytes.fromhex(line[1:]);assert len(b)==b[0]+5 and sum(b)%256==0
+        addr=int.from_bytes(b[1:3],'big');kind=b[3];payload=b[4:-1]
+        if kind==0:
+            for i,value in enumerate(payload):
+                assert base+addr+i not in data
+                data[base+addr+i]=value
+        elif kind==4:
+            assert addr==0 and len(payload)==2
+            base=int.from_bytes(payload,'big')<<16
+        elif kind==1:
+            assert addr==0 and not payload;eof=True
+        else:raise AssertionError(kind)
+    assert eof
+    return bytes(data[i] for i in range(len(data)))
+
+def main():
+    global EXE
+    sys.stdout.reconfigure(encoding='utf-8')
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--compiler',type=Path,required=True)
+    parser.add_argument('--model',action='store_true')
+    parser.add_argument('--executable',type=Path,default=EXE)
+    args=parser.parse_args()
+    EXE=args.executable.resolve()
+    OUT.mkdir(parents=True,exist_ok=True)
+    env=os.environ.copy();env['PATH']=str(args.compiler.parent)+os.pathsep+env['PATH']
+    report={'status':'INCOMPLETE','hardware_access':False,'sanitizers':False,
+            'compiler':str(args.compiler),'commands':[],'cli_cases':[]}
+    path=OUT/'windows-verification.json'
+    def save():path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    def run(cmd,expected=0,label=None,timeout=120):
+        start=time.monotonic()
+        r=subprocess.run(list(map(str,cmd)),cwd=ROOT,env=env,capture_output=True,
+                         text=True,encoding='utf-8',errors='replace',timeout=timeout)
+        row={'label':label,'arguments':list(map(str,cmd)),'exit_code':r.returncode,
+             'elapsed_seconds':round(time.monotonic()-start,3),'stdout':r.stdout,'stderr':r.stderr}
+        report['commands'].append(row);save()
+        assert r.returncode==expected,f'{label or cmd[0]}: {r.returncode}, expected {expected}\n{r.stdout}\n{r.stderr}'
+        print('PASS',label or Path(str(cmd[0])).name,flush=True)
+        return r
+    save()
+    run([args.compiler,'--version'],label='compiler version')
+    run([sys.executable,'-B',ROOT/'tools/prepare_templates.py','--check'],label='frozen templates/provenance')
+    common=['-std=c11','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-Wformat=2','-I',ROOT/'include']
+    for name in ['test_config','test_util','test_identity','test_firmware','test_usbasp_sck','test_usbasp_port']:
+        target=OUT/f'{name}.exe'
+        run([args.compiler,*common,*CORE,ROOT/'tests'/f'{name}.c','-o',target],label=f'compile {name}')
+        run([target],label=name)
+    run([args.compiler,*common,'-I',ROOT/'win',ROOT/'win/quote.c',ROOT/'win/tests/test_quote.c',
+         '-o',OUT/'test_quote.exe'],label='compile argument quoting')
+    run([OUT/'test_quote.exe'],label='argument quoting')
+    run([args.compiler,*common,*CORE,ROOT/'win/file_io.c',ROOT/'win/tests/test_gui_form.c',
+         '-lole32','-o',OUT/'test_gui_form.exe'],label='compile production form logic')
+    run([OUT/'test_gui_form.exe'],label='production form logic (in-memory controls, no desktop input)')
+    for name in ['test_factory_sequence','test_discovery_policy','test_readback_id','test_serial_identity','test_serial_discovery','test_target_selection','test_discovery_scan','test_parallel_discovery','test_serial_cache']:
+        run([args.compiler,*common,'-I',ROOT/'src',*CORE,ROOT/'win/tests'/f'{name}.c','-ladvapi32','-o',OUT/f'{name}.exe'],label=f'compile {name}')
+        run([OUT/f'{name}.exe'],label=name)
+    run([args.compiler,*common,'-municode',ROOT/'win/tests/test_single_instance.c','-luser32','-o',OUT/'test_single_instance.exe'],label='compile single instance')
+    run([OUT/'test_single_instance.exe'],label='single instance cross-process lease and activation policy')
+    preview_rc=OUT/'picker-preview.rc'
+    preview_rc.write_text('1 24 "'+(ROOT/'win/app.manifest').as_posix()+'"\n',encoding='utf-8')
+    run([args.compiler.parent/'windres.exe','-i',preview_rc,'-o',OUT/'picker-preview.o'],label='picker preview manifest')
+    run([args.compiler,*common,ROOT/'win/programmer_picker.c',ROOT/'win/tests/preview_programmer_picker.c',OUT/'picker-preview.o','-lcomctl32','-o',OUT/'preview_programmer_picker.exe'],label='compile production picker UI preview (synthetic list, no hardware)')
+    library=OUT/'matboottool_core.dll' 
+    run([args.compiler,*common,'-shared','-Wl,--export-all-symbols',*CORE,'-o',library],label='Windows core DLL for independent AVR model')
+    config=json.loads((ROOT/'examples/board.example.json').read_text(encoding='utf-8'))
+    copy=OUT/('Unicode and spaces — проверка '+str(time.time_ns()))
+    copy.mkdir(exist_ok=True)
+    config_path=copy/'плата MAT.json'
+    config['profile_name']='MAT — проверка Unicode и пробелов'
+    config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    jobs=Path(os.environ['LOCALAPPDATA'])/'MAT/BootTool/jobs'
+    journal=Path(os.environ.get('PROGRAMDATA',r'C:\ProgramData'))/'MATBootTool/identity-utc20-v1.journal'
+    def snapshot():
+        return {'jobs':sorted(p.name for p in jobs.iterdir()) if jobs.exists() else None,
+                'journal_sha256':digest(journal) if journal.exists() else None}
+    before=snapshot()
+    def cli(label,arguments,expected=0,executable=EXE):
+        r=run([executable,*arguments],expected,label)
+        report['cli_cases'].append({'name':label,'exit_code':r.returncode});save()
+        return r
+    cli('help',['--help'])
+    cli('validate Unicode configuration',['validate','--config',config_path])
+    cli('plan',['plan','--config',config_path])
+    shared_config=json.loads(json.dumps(config))
+    shared_config['led'].update(port='B',bit=5)
+    shared_config['safety']['shared_isp_pins_confirmed']=False
+    shared_path=copy/'unconfirmed-shared.json'
+    shared_path.write_text(json.dumps(shared_config),encoding='utf-8')
+    for name,argv,code in [
+        ('unknown command',['unknown'],2),
+        ('probe erase option refused',['probe','--config',config_path,'--yes-erase'],2),
+        ('missing config',['validate'],2),
+        ('duplicate config',['validate','--config',config_path,'--config',config_path],2),
+        ('missing erase consent',['program','--config',config_path],2),
+        ('unconfirmed shared ISP program',['program','--config',shared_path,'--yes-erase'],3),
+        ('unconfirmed shared ISP verify',['verify','--config',shared_path,'--id','123456'],3),
+        ('reserved verify ID',['verify','--config',config_path,'--id','FFFFFF'],2),
+        ('ID prefix rejected',['verify','--config',config_path,'--id','0x123456'],2),
+        ('offline config COM device rejected',['validate','--config','COM9'],3),
+        ('offline config superscript device rejected',['validate','--config','COM¹'],3),
+        ('offline config namespace rejected',['validate','--config',r'\\.\COM9'],3),
+        ('offline config stream rejected',['validate','--config',str(config_path)+':data'],3),
+    ]:cli(name,argv,code)
+    cli('auto-ID verify with unconfirmed shared ISP refused',['verify','--config',shared_path],3)
+    cli('quick discovery unexpected option refused',['find-programmer','--invalid'],2)
+    cli('discovery unexpected option refused',['list-programmers','--config',config_path],2)
+    bad=copy/'bad.json';bad.write_text('{"schema_version":1,"schema_version":1}',encoding='utf-8')
+    cli('duplicate JSON field',['validate','--config',bad],3)
+    bad.write_text('{"schema_version":1,"unknown":0}',encoding='utf-8')
+    cli('unknown JSON field',['validate','--config',bad],3)
+    saved_programmer=json.loads(json.dumps(config['programmer']))
+    for kind,baud in [('stk500v2',115200),('stk500v1',19200),('arduino_as_isp',19200)]:
+        config['programmer'].update(type=kind,port='COM21',serial_baud=baud)
+        config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        cli(f'{kind} serial profile',['validate','--config',config_path])
+        cli(f'{kind} offline plan',['plan','--config',config_path])
+    config['programmer']=saved_programmer
+    for mode in ['auto','software','legacy','invalid']:
+        config['programmer']['usbasp_sck_mode']=mode
+        config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        cli(f'SCK mode {mode}', ['validate','--config',config_path], 3 if mode=='invalid' else 0)
+    config['programmer'].pop('usbasp_sck_mode')
+    config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    cli('old 0.1.0 JSON defaults to auto',['validate','--config',config_path])
+    config['programmer']['usbasp_sck_mode']='auto'
+    saved_config=json.loads(json.dumps(config))
+    config['bootloader'].update(version='mat-guard24-discovery01-id24-256-r1',source_sha256='3fe5dcf53d611cfcbe27b275fafc5587d778ed53812481d7177535f4e5a85910')
+    config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    cli('stale r1 profile refused by CLI',['validate','--config',config_path],3)
+    config=saved_config
+    for supply,bod,low,code in [(3300,4000,0x3f,3),(5000,4000,0x3f,0),(3300,2700,0xbf,0)]:
+        config['power'].update(supply_mv=supply,bod_mv=bod);config['fuses']['lfuse']=low
+        config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        cli(f'supply {supply} BOD {bod}', ['validate','--config',config_path],code)
+    moved=copy/'MAT BootTool проверка.exe';moved.write_bytes(EXE.read_bytes())
+    cli('EXE Unicode/spaces path',['validate','--config',config_path],executable=moved)
+    reference=ROOT/'build/gnu-r2'
+    generated=[]
+    for pin,level in [(3,0),(3,1),(5,1),(None,1)]:
+        for baud in [9600,19200,38400,57600,115200,230400,460800]:
+            config['led'].update(enabled=pin is not None,port='D',bit=pin if pin is not None else 3,active_level=level)
+            config['rs485']['baud']=baud
+            config_path.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+            prefix=copy/f'образ_D{pin}_{level}_{baud}'
+            cli(f'generate D{pin}/{level}/{baud}',['generate-test','--config',config_path,'--id','123456','--output',prefix])
+            flash=decode(Path(str(prefix)+'.flash.hex'));eeprom=decode(Path(str(prefix)+'.eeprom.hex'))
+            assert len(flash)==8192 and flash[:2]==bytes.fromhex('9acf' if pin is not None else '99cf') and flash[2:0x1f00]==b'\xff'*(0x1f00-2)
+            assert eeprom==bytes([config['rs485']['address']])+b'\xff'*511
+            profile=f'led_PD{pin}_{"high" if level else "low"}' if pin is not None else 'led_none'
+            expected=reference/profile/f'baud_{baud}/program.bin'
+            assert flash[0x1f00:]==expected.read_bytes(),f'Windows generator vs real GNU mismatch: {prefix}'
+            generated.append({'pin':f'PD{pin}','active_level':level,'baud':baud,
+                              'boot_sha256':hashlib.sha256(flash[0x1f00:]).hexdigest()})
+    before_files={s:digest(Path(str(prefix)+s)) for s in ['.flash.hex','.eeprom.hex']}
+    cli('export overwrite refused',['generate-test','--config',config_path,'--id','123456','--output',prefix],4)
+    assert all(digest(Path(str(prefix)+suffix))==value for suffix,value in before_files.items())
+    after=snapshot();assert before==after,'Offline/unconfirmed commands touched jobs or production identity journal'
+    report['offline_filesystem_snapshot_before']=before
+    report['offline_filesystem_snapshot_after']=after
+    report['generated_images_matching_independent_GNU']=generated
+    if args.model:
+        run([sys.executable,'-B',ROOT/'tests/test_firmware_model.py','--library',library],label='bounded AVR execution of Windows-generated bytes',timeout=900)
+        model={'status':'PASS_R2_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1],
+               'core_source_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in [*CORE,ROOT/'include/mat_boottool.h',ROOT/'src/templates.h',ROOT/'tests/test_firmware_model.py']}}
+        (OUT/'firmware-model-verification.json').write_text(json.dumps(model,indent=2)+'\n',encoding='utf-8')
+    report.update(status='PASS_WINDOWS_CORE_AND_CLI_OFFLINE' ,exe_sha256=digest(EXE),
+                  physical_ISP_tested=False,gui_runtime_tested=False)
+    save();print('REPORT',path,flush=True)
+
+if __name__=='__main__':main()

@@ -1,0 +1,32 @@
+#include "mat_boottool.h"
+#include "templates.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    const uint32_t ids[]={1,0x123456,0x010000,0x000100,0x0000ff,0xfffffe};
+    const unsigned rates[]={9600,19200,38400,57600,115200,230400,460800};
+    mat_config config;mat_image image;mat_error error;uint32_t decoded;
+    unsigned led,r,i,k,bit,cases=0;
+    for(led=0;led<2;++led)for(r=0;r<7;++r)for(i=0;i<6;++i){
+        const mat_firmware_template *t=led?&mat_template_led:&mat_template_none;
+        mat_config_defaults(&config);config.led_enabled=(int)led;config.rs485_baud=rates[r];
+        assert(mat_generate_image(&config,ids[i],&image,&error));
+        assert(mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error)&&decoded==ids[i]);++cases;
+        for(k=0;k<4;++k)for(bit=0;bit<8;++bit){
+            unsigned offset=MAT_BOOT_START+t->id_offsets[k]+(bit>=4u);
+            uint8_t mask=(uint8_t)(1u<<(bit%4u));
+            image.flash[offset]^=mask;
+            assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error));++cases;
+            image.flash[offset]^=mask;
+        }
+        image.flash[MAT_BOOT_START+t->id_offsets[0]+1]^=0x80;
+        assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error));++cases;
+        image.flash[MAT_BOOT_START+t->id_offsets[0]+1]^=0x80;
+        image.flash[MAT_BOOT_START+250]^=1;
+        assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error));++cases;
+        assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash)-1,&decoded,&error));++cases;
+    }
+    printf("PASS automatic readback ID: %u cases, LED/no LED, all baud rates, ID byte boundaries, single-bit identity/CRC corruption, wrong opcode/metadata/length; no hardware.\n",cases);
+    return 0;
+}

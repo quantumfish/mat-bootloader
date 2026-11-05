@@ -1,0 +1,7 @@
+{
+  "backend_version": "8.1-mat-sck2",
+  "changes": "Numeric USBasp bus/device matching; SCK policy unchanged",
+  "source_sha256": "fe5b34afa5e7c55c5789ffb904a6868c97ebad6573c8b2db4161623545423a04",
+  "port_matcher_sha256": "37ea3e4e3f97b500cfb05dea68bc3d4b3bb45d890aa53df1c427e6881ff8950d",
+  "build_log": "backend-sck2-build.log"
+}

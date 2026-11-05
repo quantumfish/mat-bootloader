@@ -1,0 +1,6 @@
+/boottool/build/
+/app-flasher/build/
+__pycache__/
+*.pyc
+.venv/
+*.log

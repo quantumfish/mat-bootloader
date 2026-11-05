@@ -1,0 +1,9 @@
+{
+  "backend/libusb/libusb-1.0.a": "9f8cc7c1588f8256f587511c069315100fef496c1e429a01b955a8718ea8b3ef",
+  "backend/libusb/libusb.h": "05f07e806e561b794d170590872789e420cebe481a21a3739e39c55684276e8e",
+  "backend/sources/avrdude-8.1.tar.gz": "2d3016edd5281ea09627c20b865e605d4f5354fe98f269ce20522a5b910ab399",
+  "backend/sources/win_flex_bison-2.5.25.zip": "8d324b62be33604b2c45ad1dd34ab93d722534448f55a16ca7292de32b6ac135",
+  "backend/usbasp.c": "fe5b34afa5e7c55c5789ffb904a6868c97ebad6573c8b2db4161623545423a04",
+  "backend/mat_usbasp_sck.h": "e46a154fc41f02bb12182fe451ca550d692fbc0e2b3a7295d9b8a57ac833a722",
+  "backend/mat_usbasp_port.h": "37ea3e4e3f97b500cfb05dea68bc3d4b3bb45d890aa53df1c427e6881ff8950d"
+}

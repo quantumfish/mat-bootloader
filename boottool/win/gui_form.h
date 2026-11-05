@@ -1,0 +1,156 @@
+static HWND form_control(gui_state *g, size_t offset) {
+    size_t i;
+    for (i=0;i<FIELD_COUNT;++i) if(fields[i].offset==offset) return g->edits[i];
+    return NULL;
+}
+#define CTRL(g,member) form_control((g),offsetof(mat_config,member))
+static int choice_allowed(const field_spec *f, const gui_choice *choice, const mat_config *config) {
+    if(f->offset==offsetof(mat_config,bod_mv)) {
+        mat_config trial; mat_error error; uint8_t low,high;
+        mat_config_defaults(&trial); trial.supply_mv=config->supply_mv; trial.bod_mv=choice->value;
+        return mat_derive_fuses(&trial,&low,&high,&error);
+    }
+    if(f->offset==offsetof(mat_config,clock_startup))
+        return !strcmp(choice->text,!strcmp(config->clock_type,"external_clock") ? "6ck_65ms" : "16k_65ms");
+    return 1;
+}
+static void populate_choice(gui_state *g,size_t index,const mat_config *config) {
+    const field_spec *f=&fields[index]; const char *data=(const char*)config+f->offset;
+    size_t j; LRESULT selected=-1,last=-1;
+    SendMessageW(g->edits[index],CB_RESETCONTENT,0,0);
+    for(j=0;j<f->choice_count;++j) if(choice_allowed(f,&f->choices[j],config)) {
+        LRESULT item=SendMessageW(g->edits[index],CB_ADDSTRING,0,(LPARAM)f->choices[j].label);
+        if(item<0) continue;
+        SendMessageW(g->edits[index],CB_SETITEMDATA,(WPARAM)item,(LPARAM)j); last=item;
+        if(f->kind==FIELD_CHOICE_TEXT) {
+            if(!strcmp(data,f->choices[j].text)) selected=item;
+        } else { unsigned value; memcpy(&value,data,sizeof(value)); if(value==f->choices[j].value) selected=item; }
+    }
+    SendMessageW(g->edits[index],CB_SETCURSEL,(WPARAM)(selected>=0?selected:last),0);
+}
+static int read_form(gui_state *g,mat_config *config,mat_error *error,int focus_error) {
+    size_t i; *config=g->config;
+    for(i=0;i<FIELD_COUNT;++i) {
+        const field_spec *f=&fields[i]; char *data=(char*)config+f->offset; wchar_t text[512];
+        if(f->readonly) continue;
+        if(f->kind==FIELD_CHOICE_TEXT || f->kind==FIELD_CHOICE_UINT) {
+            LRESULT selected=SendMessageW(g->edits[i],CB_GETCURSEL,0,0),key;
+            if(selected<0) goto invalid;
+            key=SendMessageW(g->edits[i],CB_GETITEMDATA,(WPARAM)selected,0);
+            if(key<0 || (size_t)key>=f->choice_count) goto invalid;
+            if(f->kind==FIELD_CHOICE_TEXT) {
+                if(strlen(f->choices[key].text)>=f->capacity) goto invalid;
+                strcpy(data,f->choices[key].text);
+            } else { unsigned value=f->choices[key].value; memcpy(data,&value,sizeof(value)); }
+            continue;
+        }
+        if(f->kind==FIELD_BOOL) {
+            int value=SendMessageW(g->edits[i],BM_GETCHECK,0,0)==BST_CHECKED;
+            memcpy(data,&value,sizeof(value)); continue;
+        }
+        if(GetWindowTextLengthW(g->edits[i])>=511) goto invalid;
+        GetWindowTextW(g->edits[i],text,512);
+        if(f->kind==FIELD_TEXT) {
+            if(!mat_win_wide_to_utf8(text,data,f->capacity)) goto invalid;
+        } else if(f->kind==FIELD_UINT) {
+            wchar_t *end; unsigned long value; size_t j;
+            if(!*text) goto invalid;
+            for(j=0;text[j];++j) if(text[j]<L'0'||text[j]>L'9') goto invalid;
+            errno=0; value=wcstoul(text,&end,10);
+            if(errno||*end||value>0xfffffffful) goto invalid;
+            {unsigned number=(unsigned)value;memcpy(data,&number,sizeof(number));}
+        } else {
+            mat_pin pin;
+            if(wcslen(text)!=2u||towupper(text[0])<L'B'||towupper(text[0])>L'D'||text[1]<L'0'||text[1]>L'7') goto invalid;
+            pin.port=(char)towupper(text[0]);pin.bit=(unsigned)(text[1]-L'0');memcpy(data,&pin,sizeof(pin));
+        }
+        continue;
+invalid:
+        {char label[192];
+         if(!mat_win_wide_to_utf8(f->label,label,sizeof(label))) strcpy(label,"input");
+         snprintf(error->message,sizeof(error->message),"Invalid value in %s. Pins use Latin B/C/D followed by a digit; numbers are decimal.",label);}
+        if(focus_error) SetFocus(g->edits[i]);
+        return 0;
+    }
+    return 1;
+}
+static int shared_assignment_same(const mat_config *a, const mat_config *b) {
+    int a_de=mat_isp_pin_role(a->mcu,a->de)!=NULL,b_de=mat_isp_pin_role(b->mcu,b->de)!=NULL;
+    int a_led=a->led_enabled&&mat_isp_pin_role(a->mcu,a->led),b_led=b->led_enabled&&mat_isp_pin_role(b->mcu,b->led);
+    return !strcmp(a->mcu,b->mcu)&&a_de==b_de&&a_led==b_led&&
+        (!a_de||(a->de.port==b->de.port&&a->de.bit==b->de.bit))&&
+        (!a_led||(a->led.port==b->led.port&&a->led.bit==b->led.bit));
+}
+static int confirm_isp_selection(gui_state *g,const mat_config *config) {
+    wchar_t text[1024],de_role[24]=L"",led_role[24]=L"";
+    const char *role;
+    if(!mat_shared_isp_required(config)) {g->shared_consent=0;g->accepted_pins=*config;return 1;}
+    if(g->shared_consent&&shared_assignment_same(config,&g->accepted_pins)) {g->accepted_pins=*config;return 1;}
+    role=mat_isp_pin_role(config->mcu,config->de);if(role) mat_win_utf8_to_wide(role,de_role,24);
+    role=config->led_enabled?mat_isp_pin_role(config->mcu,config->led):NULL;if(role) mat_win_utf8_to_wide(role,led_role,24);
+    swprintf(text,1024,L"DE/RE: P%lc%u %ls\nLED: %lsP%lc%u %ls\n\n"
+        L"Выбран вывод ISP микроконтроллера. Нагрузка LED или трансивера не должна мешать MOSI/MISO/SCK. "
+        L"Изолируйте RS-485 на время ISP-программирования.\n\nПринять это назначение выводов?",
+        (wint_t)config->de.port,config->de.bit,de_role,config->led_enabled?L"":L"off / ",
+        (wint_t)config->led.port,config->led.bit,led_role);
+    if(MessageBoxW(g->window,text,L"Shared ISP — подтвердите назначение",MB_YESNO|MB_DEFBUTTON2|MB_ICONWARNING)!=IDYES) return 0;
+    g->shared_consent=1;g->accepted_pins=*config;return 1;
+}
+static void restore_isp_selection(gui_state *g) {
+    wchar_t pin[16];g->updating=1;
+    swprintf(pin,16,L"%lc%u",(wint_t)g->accepted_pins.de.port,g->accepted_pins.de.bit);SetWindowTextW(CTRL(g,de),pin);
+    swprintf(pin,16,L"%lc%u",(wint_t)g->accepted_pins.led.port,g->accepted_pins.led.bit);SetWindowTextW(CTRL(g,led),pin);
+    SendMessageW(CTRL(g,led_enabled),BM_SETCHECK,g->accepted_pins.led_enabled?BST_CHECKED:BST_UNCHECKED,0);
+    g->updating=0;
+}
+static void refresh_dependencies(gui_state *g) {
+    mat_config config;mat_error error;uint8_t low,high;size_t i;unsigned previous_bod;
+    if(g->updating||g->worker||!read_form(g,&config,&error,0)) return;
+    if(config.supply_mv<2700u||config.supply_mv>5500u) return;
+    previous_bod=config.bod_mv;g->updating=1;
+    for(i=0;i<FIELD_COUNT;++i) if(fields[i].offset==offsetof(mat_config,bod_mv)||fields[i].offset==offsetof(mat_config,clock_startup))
+        populate_choice(g,i,&config);
+    if(!strcmp(config.clock_type,"external_clock")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
+    EnableWindow(CTRL(g,crystal_full_swing),!strcmp(config.clock_type,"external_crystal"));
+    if(!read_form(g,&config,&error,0)) {g->updating=0;return;}
+    EnableWindow(CTRL(g,led),config.led_enabled);EnableWindow(CTRL(g,led_active_level),config.led_enabled);
+    if(mat_derive_fuses(&config,&low,&high,&error)) {
+        wchar_t summary[128];swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Lock=EF",low,high);
+        SetWindowTextW(g->fuse_summary,summary);
+    } else SetWindowTextW(g->fuse_summary,L"Fuses: проверьте настройки тактирования и питания.");
+    if(previous_bod!=config.bod_mv) SetWindowTextW(g->status,L"Brown-out adjusted to match the power supply.");
+    g->updating=0;
+}
+static void display_config(gui_state *g) {
+    size_t i;g->updating=1;
+    for(i=0;i<FIELD_COUNT;++i) {
+        const field_spec *f=&fields[i];const char *data=(const char*)&g->config+f->offset;wchar_t text[512];
+        if(f->kind==FIELD_CHOICE_TEXT||f->kind==FIELD_CHOICE_UINT) populate_choice(g,i,&g->config);
+        else if(f->kind==FIELD_BOOL) {
+            int value;memcpy(&value,data,sizeof(value));SendMessageW(g->edits[i],BM_SETCHECK,value?BST_CHECKED:BST_UNCHECKED,0);
+        } else {
+            if(f->kind==FIELD_TEXT) {if(!mat_win_utf8_to_wide(data,text,512)) wcscpy(text,L"<invalid UTF-8>");}
+            else if(f->kind==FIELD_UINT) {unsigned value;memcpy(&value,data,sizeof(value));swprintf(text,512,L"%u",value);}
+            else {mat_pin pin;memcpy(&pin,data,sizeof(pin));swprintf(text,512,L"%lc%u",(wint_t)pin.port,pin.bit);}
+            SetWindowTextW(g->edits[i],text);
+        }
+    }
+    SetWindowTextW(g->path_label,*g->path?g->path:L"Unsaved configuration — Save JSON to choose its name");
+    g->updating=0;refresh_dependencies(g);
+}
+static int collect_config(gui_state *g,mat_config *config,mat_error *error) {
+    uint8_t low,high;refresh_dependencies(g);
+    if(!read_form(g,config,error,1)||!mat_derive_fuses(config,&low,&high,error)) return 0;
+    config->lfuse=low;config->hfuse=high;
+    config->board_confirmed=0;
+    config->shared_isp_pins_confirmed=g->shared_consent&&shared_assignment_same(config,&g->accepted_pins)&&mat_shared_isp_required(config);
+    return mat_validate_config(config,0,error);
+}
+static int profile_from_path(const wchar_t *path,mat_config *config,mat_error *error) {
+    const wchar_t *name=path,*p;
+    for(p=path;*p;++p) if(*p==L'\\'||*p==L'/') name=p+1;
+    if(!*name||!mat_win_wide_to_utf8(name,config->profile_name,sizeof(config->profile_name))) {
+        snprintf(error->message,sizeof(error->message),"JSON file name is too long for a profile (maximum 127 UTF-8 bytes).");return 0;
+    }
+    return 1;
+}

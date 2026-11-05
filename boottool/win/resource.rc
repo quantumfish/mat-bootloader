@@ -1,0 +1,32 @@
+#include <windows.h>
+#include "payload_paths.h"
+
+501 RCDATA MAT_BACKEND_EXE_PATH
+502 RCDATA MAT_BACKEND_CONF_PATH
+1 RT_MANIFEST MAT_APPLICATION_MANIFEST_PATH
+
+1 VERSIONINFO
+FILEVERSION 0,1,8,0
+PRODUCTVERSION 0,1,8,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS VS_FF_PRERELEASE
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "MAT BootTool ATmega8L factory installer\0"
+      VALUE "FileVersion", "0.1.8-dev\0"
+      VALUE "ProductName", "MAT BootTool\0"
+      VALUE "ProductVersion", "0.1.8-dev\0"
+      VALUE "OriginalFilename", "MAT_BootTool_x64.exe\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

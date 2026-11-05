@@ -1,0 +1,41 @@
+import tkinter as tk
+import unittest
+from unittest.mock import MagicMock,patch
+from mat_flasher.gui import App
+
+class GUIStartup(unittest.TestCase):
+    def test_hidden_form_initializes(self):
+        root=tk.Tk();root.withdraw()
+        try:
+            app=App(root);root.update_idletasks()
+            self.assertEqual(app.baud.get(),'115200')
+            self.assertEqual(app.entry.get(),'RESET / питание с BREAK')
+            self.assertIsNone(app.worker)
+            self.assertEqual(str(app.speed.cget('state')),'readonly')
+            self.assertIn('Прошить',app.program.cget('text'))
+        finally:root.destroy()
+
+    def test_select_event_starts_identification_without_firmware_file(self):
+        root=tk.Tk(); root.withdraw()
+        try:
+            with patch('mat_flasher.gui.Service') as factory:
+                app=App(root); app.connected=True
+                app.nodes=[{'id':'123456','address':1,'profile':{'mcu':'ATmega8L'}}]
+                app.targets['values']=['ID 123456']; app.targets.current(0)
+                app.targets.event_generate('<<ComboboxSelected>>')
+                self.assertTrue(app.busy)
+                self.assertEqual(factory.return_value.submit.call_args.args,('select',))
+                self.assertEqual(factory.return_value.submit.call_args.kwargs['identity'],0x123456)
+                self.assertFalse(app.file.get())
+        finally:root.destroy()
+
+    def test_verify_result_leaves_connection_and_run_button_available(self):
+        root=tk.Tk(); root.withdraw()
+        try:
+            app=App(root); app.connected=True; app.busy=True
+            app.nodes=[{'id':'123456'}]; app.service=MagicMock()
+            app.done('verify',{'info':{'id':'123456'}},None)
+            self.assertTrue(app.connected); app.service.close.assert_not_called()
+            self.assertEqual(str(app.release.cget('state')),'normal')
+            self.assertIn('загрузчик ожидает',app.status.get())
+        finally:root.destroy()

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "libusb-1.0.28.7z",
+    "url": "https://github.com/libusb/libusb/releases/download/v1.0.28/libusb-1.0.28.7z",
+    "sha256": "ce633f98c3ce6aec82be3c0d273ab8bdd160642174faba4eb47d8dcd92af7f05",
+    "published_digest": null,
+    "provenance": "Official upstream GitHub release over HTTPS; SHA-256 pinned locally"
+  },
+  {
+    "name": "libusb-1.0.28.tar.bz2",
+    "url": "https://github.com/libusb/libusb/releases/download/v1.0.28/libusb-1.0.28.tar.bz2",
+    "sha256": "966bb0d231f94a474eaae2e67da5ec844d3527a1f386456394ff432580634b29",
+    "published_digest": null,
+    "provenance": "Official upstream GitHub release over HTTPS; SHA-256 pinned locally"
+  },
+  {
+    "name": "win_flex_bison-2.5.25.zip",
+    "url": "https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex_bison-2.5.25.zip",
+    "sha256": "8d324b62be33604b2c45ad1dd34ab93d722534448f55a16ca7292de32b6ac135",
+    "published_digest": null,
+    "provenance": "Official upstream GitHub release over HTTPS; SHA-256 pinned locally"
+  }
+]

@@ -1,0 +1,486 @@
+/* GPL-3.0. Offline guard24 r2 operand customizer and ATmega8L validation.
+ * No device, process, file, environment, or clock access occurs in this file.
+ * Fuse basis: Atmel-2486AA-ATmega8_L, tables 4/5/12/15/82/85..88.
+ */
+#include "mat_boottool.h"
+#include "templates.h"
+
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+static int fail(mat_error *error, const char *format, ...)
+{
+    va_list args;
+    if (error) {
+        va_start(args, format);
+        (void)vsnprintf(error->message, sizeof(error->message), format, args);
+        va_end(args);
+    }
+    return 0;
+}
+
+static void clear_error(mat_error *error)
+{
+    if (error) error->message[0] = '\0';
+}
+
+static int terminated(const char *value, size_t capacity)
+{
+    return memchr(value, '\0', capacity) != NULL;
+}
+
+static int boolean(int value) { return value == 0 || value == 1; }
+
+const mat_mcu_profile *mat_find_mcu_profile(const char *name)
+{
+    static const mat_mcu_profile profiles[] = {
+        {"atmega8l", "m8", {0x1e,0x93,0x07}}
+    };
+    size_t i;
+    if (!name) return NULL;
+    for (i=0;i<sizeof(profiles)/sizeof(profiles[0]);++i)
+        if (!strcmp(name,profiles[i].name)) return &profiles[i];
+    return NULL;
+}
+
+static int pin_allowed(mat_pin pin)
+{
+    if (pin.port == 'B' || pin.port == 'C') return pin.bit < 6u;
+    if (pin.port == 'D') return pin.bit >= 2u && pin.bit < 8u;
+    return 0;
+}
+
+static int same_pin(mat_pin left, mat_pin right)
+{
+    return left.port == right.port && left.bit == right.bit;
+}
+
+const char *mat_isp_pin_role(const char *mcu, mat_pin pin)
+{
+    /* Keep MCU-specific ISP mapping here, shared by the validator and GUI. */
+    if (mcu && !strcmp(mcu, "atmega8l") && pin.port == 'B') {
+        if (pin.bit == 3u) return "MOSI";
+        if (pin.bit == 4u) return "MISO";
+        if (pin.bit == 5u) return "SCK";
+    }
+    return NULL;
+}
+
+int mat_shared_isp_required(const mat_config *config)
+{
+    return config && (mat_isp_pin_role(config->mcu, config->de) ||
+        (config->led_enabled && mat_isp_pin_role(config->mcu, config->led)));
+}
+
+int mat_usbasp_port_valid(const char *port)
+{
+    unsigned bus = 0, address = 0;
+    size_t i;
+    if (!port) return 0;
+    if (!strcmp(port, "usb")) return 1;
+    if (strlen(port) != 11u || strncmp(port, "usb:", 4u) || port[7] != ':') return 0;
+    for (i = 4u; i < 11u; ++i) {
+        if (i == 7u) continue;
+        if (port[i] < '0' || port[i] > '9') return 0;
+        if (i < 7u) bus = bus * 10u + (unsigned)(port[i] - '0');
+        else address = address * 10u + (unsigned)(port[i] - '0');
+    }
+    return bus <= 255u && address > 0u && address <= 255u;
+}
+
+static unsigned port_address(mat_pin pin)
+{
+    switch (pin.port) {
+    case 'B': return 0x18u;
+    case 'C': return 0x15u;
+    case 'D': return 0x12u;
+    default: return 0xffu;
+    }
+}
+
+static int baud_allowed(unsigned baud)
+{
+    static const unsigned rates[] = {9600u,19200u,38400u,57600u,115200u,230400u,460800u};
+    size_t index;
+    for (index = 0; index < sizeof(rates) / sizeof(rates[0]); ++index)
+        if (rates[index] == baud) return 1;
+    return 0;
+}
+
+static int com_port(const char *port)
+{
+    size_t index, length = strlen(port);
+    if (length < 4u || length > 8u || memcmp(port, "COM", 3u) != 0 ||
+        port[3] < '1' || port[3] > '9') return 0;
+    for (index = 4u; index < length; ++index)
+        if (port[index] < '0' || port[index] > '9') return 0;
+    return 1;
+}
+
+int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
+                     uint8_t *hfuse, mat_error *error)
+{
+    unsigned low, high;
+    clear_error(error);
+    if (!config || !lfuse || !hfuse) return fail(error, "Null fuse derivation argument.");
+    if (!terminated(config->clock_type, sizeof(config->clock_type)) ||
+        !terminated(config->clock_startup, sizeof(config->clock_startup)))
+        return fail(error, "Clock strings must be NUL-terminated.");
+    if (config->cpu_hz != 7372800u)
+        return fail(error, "This exact guard24 version supports only 7372800 Hz.");
+    if (!boolean(config->crystal_full_swing) || !boolean(config->eesave))
+        return fail(error, "Clock full_swing and EESAVE must be booleans.");
+    if (config->supply_mv < 2700u || config->supply_mv > 5500u)
+        return fail(error, "ATmega8L nominal supply must be in 2700..5500 mV.");
+    if (config->bod_mv != 0u && config->bod_mv != 2700u && config->bod_mv != 4000u)
+        return fail(error, "BOD must be disabled (0), 2700, or 4000 mV.");
+    /* Explicit conservative tool policy, NOT an electrical guarantee:
+     * max BOD thresholds 2.9/4.5 V (table 15) plus 100 mV nominal margin.
+     * Supply tolerance, ripple, hysteresis, programmer levels still need
+     * independent hardware confirmation; no voltage is measured here.
+     */
+    if ((config->bod_mv == 2700u && config->supply_mv < 3000u) ||
+        (config->bod_mv == 4000u && config->supply_mv < 4600u))
+        return fail(error, "Nominal supply needs BOD margin: >=3000 mV for BOD2700, >=4600 mV for BOD4000.");
+    if (strcmp(config->clock_type, "external_crystal") == 0) {
+        if (strcmp(config->clock_startup, "16k_65ms") != 0)
+            return fail(error, "external_crystal requires startup preset 16k_65ms.");
+        /* CKSEL3:1=111 (3..8 MHz), CKSEL0=1, SUT=11. */
+        low = 0x3fu;
+    } else if (strcmp(config->clock_type, "external_clock") == 0) {
+        if (strcmp(config->clock_startup, "6ck_65ms") != 0)
+            return fail(error, "external_clock requires startup preset 6ck_65ms.");
+        if (config->crystal_full_swing)
+            return fail(error, "external_clock requires full_swing=false; CKOPT has different capacitor semantics.");
+        /* CKSEL=0000, SUT=10. CKOPT remains unprogrammed. */
+        low = 0x20u;
+    } else {
+        return fail(error, "Clock type must be external_crystal or external_clock.");
+    }
+    /* BODLEVEL=1 selects nominal 2.7 V; BODEN=0 enables BOD. */
+    if (config->bod_mv == 0u) low |= 0xc0u;
+    else if (config->bod_mv == 2700u) low |= 0x80u;
+    /* RSTDISBL=1, WDTON=0, SPIEN=0, BOOTSZ=11, BOOTRST=0.
+     * CKOPT=0 only for the explicitly requested full-swing crystal mode.
+     */
+    high = 0x86u;
+    if (!config->crystal_full_swing) high |= 0x10u;
+    if (!config->eesave) high |= 0x08u;
+    *lfuse = (uint8_t)low;
+    *hfuse = (uint8_t)high;
+    return 1;
+}
+
+int mat_validate_config(const mat_config *config, int for_programming, mat_error *error)
+{
+    uint8_t low, high;
+    clear_error(error);
+    if (!config) return fail(error, "Null configuration.");
+    if (!boolean(for_programming)) return fail(error, "for_programming must be 0 or 1.");
+#define CHECK_STRING(member) \
+    do { if (!terminated(config->member, sizeof(config->member))) \
+        return fail(error, "Configuration string %s is not terminated.", #member); } while (0)
+    CHECK_STRING(profile_name);
+    CHECK_STRING(mcu);
+    CHECK_STRING(bootloader_version);
+    CHECK_STRING(template_source_sha256);
+    CHECK_STRING(clock_type);
+    CHECK_STRING(clock_startup);
+    CHECK_STRING(programmer);
+    CHECK_STRING(programmer_port);
+    CHECK_STRING(arduino_variant);
+    CHECK_STRING(usbasp_sck_mode);
+#undef CHECK_STRING
+    if (config->schema_version != MAT_CONFIG_VERSION)
+        return fail(error, "Unsupported configuration schema version.");
+    if (!config->profile_name[0]) return fail(error, "Profile name must not be empty.");
+    if (!mat_find_mcu_profile(config->mcu))
+        return fail(error, "Only the ATmega8L board profile is supported.");
+    if (strcmp(config->bootloader_version, MAT_BOOT_VERSION) != 0 ||
+        strcmp(config->template_source_sha256, MAT_SOURCE_SHA256) != 0)
+        return fail(error, "Exact bootloader version and source SHA-256 must match the bundled guard24 profile.");
+    if (!boolean(config->led_enabled) || !boolean(config->board_confirmed) ||
+        !boolean(config->shared_isp_pins_confirmed) ||
+        !boolean(config->arduino_autoreset_disabled))
+        return fail(error, "Configuration boolean is not 0 or 1.");
+    if (!mat_derive_fuses(config, &low, &high, error)) return 0;
+    if (config->lfuse > 255u || config->hfuse > 255u || config->lock > 255u)
+        return fail(error, "Fuse and lock values must be bytes.");
+    if (config->lfuse != low || config->hfuse != high)
+        return fail(error, "Raw fuse values disagree with clock/BOD/EESAVE: expected LF=%02X HF=%02X.", low, high);
+    if (config->lock != 0xefu)
+        return fail(error, "Lock must be EF: boot SPM protected, reads and ISP open.");
+    if (!baud_allowed(config->rs485_baud))
+        return fail(error, "Unsupported RS-485 baud; choose one of the seven audited rates.");
+    if (!pin_allowed(config->de) || !pin_allowed(config->led))
+        return fail(error, "GPIO must be PB0..5, PC0..5, or PD2..7; UART/reset/oscillator pins are reserved.");
+    if (config->led_active_level > 1u)
+        return fail(error, "LED active level must be 0 or 1.");
+    if (config->led_enabled && same_pin(config->de, config->led))
+        return fail(error, "Independent LED and DE/RE cannot use the same GPIO.");
+    if (config->bus_address > 255u)
+        return fail(error, "EEPROM[0] bus address must be a byte.");
+    if (strcmp(config->programmer, "usbasp") != 0 &&
+        strcmp(config->programmer, "arduino_as_isp") != 0 &&
+        strcmp(config->programmer, "stk500v2") != 0 && strcmp(config->programmer, "stk500v1") != 0)
+        return fail(error, "Programmer must be usbasp, stk500v2, stk500v1 or arduino_as_isp.");
+    if (config->isp_sck_hz < 1000u || config->isp_sck_hz > 1500000u)
+        return fail(error, "Requested ISP SCK must be 1000..1500000 Hz.");
+    if (strcmp(config->usbasp_sck_mode, "auto") &&
+        strcmp(config->usbasp_sck_mode, "software") &&
+        strcmp(config->usbasp_sck_mode, "legacy"))
+        return fail(error, "USBasp SCK mode must be auto, software, or legacy.");
+    if (config->programmer_baud < 1200u || config->programmer_baud > 1000000u)
+        return fail(error, "Programmer serial baud must be 1200..1000000.");
+    if (strcmp(config->arduino_variant, "classic") != 0 &&
+        strcmp(config->arduino_variant, "native_usb") != 0)
+        return fail(error, "Arduino variant must be classic or native_usb.");
+    if (strcmp(config->programmer, "arduino_as_isp") == 0 &&
+        strcmp(config->arduino_variant, "native_usb") == 0 &&
+        config->programmer_baud == 1200u)
+        return fail(error, "Native-USB Arduino as ISP cannot use 1200 baud: it may trigger programmer reset (1200-baud touch).");
+    if (strcmp(config->programmer, "usbasp") == 0) {
+        if (!mat_usbasp_port_valid(config->programmer_port))
+            return fail(error, "USBasp port must be usb or an exact usb:BBB:DDD bus/device selector.");
+    } else if (!com_port(config->programmer_port)) {
+        return fail(error, "Arduino ISP port must be COM followed by 1..5 digits, without a leading zero.");
+    }
+    if (for_programming) {
+        if (mat_shared_isp_required(config) &&
+            !config->shared_isp_pins_confirmed)
+            return fail(error, "PB3/PB4/PB5 share ISP: explicitly confirm safe LED/DE electrical loading and bus isolation.");
+        if (strcmp(config->programmer, "arduino_as_isp") == 0 &&
+            strcmp(config->arduino_variant, "classic") == 0 &&
+            !config->arduino_autoreset_disabled)
+            return fail(error, "Classic Arduino as ISP requires confirmed programmer auto-reset suppression.");
+    }
+    return 1;
+}
+
+uint8_t mat_crc8(const uint8_t *bytes, size_t length)
+{
+    uint8_t crc = 0;
+    size_t index;
+    unsigned bit;
+    if (!bytes && length) return 0;
+    for (index = 0; index < length; ++index) {
+        crc ^= bytes[index];
+        for (bit = 0; bit < 8u; ++bit)
+            crc = (uint8_t)((crc & 0x80u) ? ((unsigned)crc << 1) ^ 0x07u : (unsigned)crc << 1);
+    }
+    return crc;
+}
+
+static uint16_t read_word(const uint8_t *bytes, unsigned offset)
+{
+    return (uint16_t)((unsigned)bytes[offset] | ((unsigned)bytes[offset + 1u] << 8));
+}
+
+static void write_word(uint8_t *bytes, unsigned offset, uint16_t word)
+{
+    bytes[offset] = (uint8_t)word;
+    bytes[offset + 1u] = (uint8_t)(word >> 8);
+}
+
+static uint16_t immediate_word(uint16_t opcode_register, unsigned immediate)
+{
+    return (uint16_t)(opcode_register | ((immediate & 0xf0u) << 4) | (immediate & 0x0fu));
+}
+
+static unsigned immediate_value(uint16_t word)
+{
+    return (word & 0x0fu) | ((word >> 4) & 0xf0u);
+}
+
+static uint16_t bit_word(unsigned set, unsigned address, unsigned bit)
+{
+    return (uint16_t)((set ? 0x9a00u : 0x9800u) | (address << 3) | bit);
+}
+
+/* Return opcode/register-immediate patches only. Each word is checked
+ * against the exact pinned word AND the AVR opcode mask before replacement.
+ * allowed_bits is independently audited after all changes are complete.
+ */
+static int patch_word(uint8_t *output, uint16_t allowed_bits[128],
+                      const mat_firmware_template *source, unsigned offset,
+                      uint16_t expected, uint16_t mask, uint16_t opcode,
+                      uint16_t replacement, uint16_t change_mask, mat_error *error)
+{
+    uint16_t old;
+    if ((offset & 1u) || offset + 1u >= source->code_bytes || allowed_bits[offset / 2u])
+        return fail(error, "Invalid or overlapping firmware operand patch site.");
+    old = read_word(output, offset);
+    if (old != expected || read_word(source->bytes, offset) != expected ||
+        (old & mask) != opcode || ((old ^ replacement) & (uint16_t)~change_mask))
+        return fail(error, "Pinned firmware opcode mismatch at boot+%02X.", offset);
+    allowed_bits[offset / 2u] = change_mask;
+    write_word(output, offset, replacement);
+    return 1;
+}
+
+int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t length,
+                      uint32_t *device_id, mat_error *error)
+{
+    static const uint16_t opcodes[4] = {0x50e0u,0x40f0u,0x4090u,0x40f0u};
+    const mat_firmware_template *source;
+    const uint8_t *boot;
+    uint8_t bytes[4];
+    uint32_t id;
+    unsigned i;
+    if (!flash || !device_id || length != MAT_FLASH_BYTES)
+        return fail(error, "A complete Flash readback is required to read the device ID.");
+    if (!mat_validate_config(config, 0, error)) return 0;
+    source = config->led_enabled ? &mat_template_led : &mat_template_none;
+    boot = flash + MAT_BOOT_START;
+    if (memcmp(boot + 250u, source->bytes + 250u, 6u))
+        return fail(error, "Bootloader metadata is not recognized; cannot read its ID.");
+    for (i = 0; i < 4u; ++i) {
+        uint16_t word = read_word(boot, source->id_offsets[i]);
+        if ((word & 0xf0f0u) != opcodes[i])
+            return fail(error, "Bootloader ID instruction/layout does not match this profile.");
+        bytes[i] = (uint8_t)immediate_value(word);
+    }
+    id = (uint32_t)bytes[0] | ((uint32_t)bytes[1] << 8) | ((uint32_t)bytes[2] << 16);
+    if (!id || id >= 0xffffffu || mat_crc8(bytes, 3u) != bytes[3])
+        return fail(error, "Bootloader ID is reserved or its CRC is invalid.");
+    *device_id = id;
+    /* This decodes identity only. The caller must still compare every Flash,
+     * EEPROM and fuse/lock byte with the regenerated exact factory image. */
+    return 1;
+}
+
+int mat_generate_image(const mat_config *config, uint32_t device_id,
+                        mat_image *image, mat_error *error)
+{
+    static const uint8_t metadata[6] = {4,0,8,0x95,0,0x40};
+    static const uint16_t id_old[4] = {0x55e6u,0x43f4u,0x4192u,0x48fau};
+    static const uint16_t id_codes[4] = {0x50e0u,0x40f0u,0x4090u,0x40f0u};
+    static const uint16_t de_old[3] = {0x9a8au,0x9a92u,0x9892u};
+    const mat_firmware_template *source;
+    mat_image result;
+    uint8_t *boot;
+    uint8_t identity[4], normalized[256];
+    uint16_t changed[128] = {0};
+    char digest[65];
+    unsigned index, port, divisor;
+    int displacement;
+    clear_error(error);
+    if (!image) return fail(error, "Null generated-image destination.");
+    if (!mat_validate_config(config, 0, error)) return 0;
+    if (device_id == 0u || device_id >= 0xffffffu)
+        return fail(error, "Device ID must be 000001..FFFFFE; 000000 and FFFFFF are reserved.");
+    source = config->led_enabled ? &mat_template_led : &mat_template_none;
+    mat_sha256_hex(source->bytes, MAT_BOOT_BYTES, digest);
+    if (strcmp(digest, source->sha256) != 0)
+        return fail(error, "Embedded boot template SHA-256 mismatch.");
+    if (source->code_bytes != (config->led_enabled ? 250u : 244u) ||
+        memcmp(source->bytes + 250u, metadata, sizeof(metadata)) != 0 ||
+        source->boot_enable != (config->led_enabled ? 0x1f36u : 0x1f34u) ||
+        read_word(source->bytes, source->boot_enable - MAT_BOOT_START) != 0xbf2du ||
+        /* R2 has an unconditional reset BREAK dispatch and a separate WDR
+         * at the accepted-entry wait. Reject stale r1 templates/descriptors
+         * even if their own internally consistent hash was bundled by mistake.
+         */
+        read_word(source->bytes, 0x20u) != (config->led_enabled ? 0xc004u : 0xc003u) ||
+        read_word(source->bytes, source->boot_enable - MAT_BOOT_START + 10u) != 0x95a8u)
+        return fail(error, "Embedded r2 layout/boot_enable/hold-BREAK contract mismatch.");
+    memset(&result, 0, sizeof(result));
+    memset(result.flash, 0xff, sizeof(result.flash));
+    memset(result.eeprom, 0xff, sizeof(result.eeprom));
+    boot = result.flash + MAT_BOOT_START;
+    memcpy(boot, source->bytes, MAT_BOOT_BYTES);
+    identity[0] = (uint8_t)device_id;
+    identity[1] = (uint8_t)(device_id >> 8);
+    identity[2] = (uint8_t)(device_id >> 16);
+    identity[3] = mat_crc8(identity, 3u);
+    for (index = 0; index < 4u; ++index) {
+        if (!patch_word(boot, changed, source, source->id_offsets[index], id_old[index],
+                        0xf0f0u, id_codes[index], immediate_word(id_codes[index], identity[index]),
+                        0x0f0fu, error)) return 0;
+    }
+    divisor = config->cpu_hz / (16u * config->rs485_baud) - 1u;
+    if (divisor > 255u || config->cpu_hz != 16u * config->rs485_baud * (divisor + 1u))
+        return fail(error, "Baud is not an exact normal-UART divider.");
+    if (!patch_word(boot, changed, source, source->baud_offset, 0xe083u, 0xf0f0u, 0xe080u,
+                    immediate_word(0xe080u, divisor), 0x0f0fu, error)) return 0;
+    port = port_address(config->de);
+    for (index = 0; index < 3u; ++index) {
+        unsigned address = index == 0u ? port - 1u : port;
+        unsigned set = index != 2u;
+        if (!patch_word(boot, changed, source, source->de_offsets[index], de_old[index],
+                        0xff00u, set ? 0x9a00u : 0x9800u,
+                        bit_word(set, address, config->de.bit), 0x00ffu, error)) return 0;
+    }
+    if (config->led_enabled) {
+        port = port_address(config->led);
+        if (!patch_word(boot, changed, source, source->led_offsets[0], 0x9893u, 0xfd00u, 0x9800u,
+                        bit_word(!config->led_active_level, port, config->led.bit), 0x02ffu, error) ||
+            !patch_word(boot, changed, source, source->led_offsets[1], 0x9a93u, 0xfd00u, 0x9800u,
+                        bit_word(config->led_active_level, port, config->led.bit), 0x02ffu, error) ||
+            !patch_word(boot, changed, source, source->led_offsets[2], 0x9a8bu, 0xff00u, 0x9a00u,
+                        bit_word(1u, port - 1u, config->led.bit), 0x00ffu, error)) return 0;
+    }
+    /* Independently restrict every changed bit, restore only authorized words,
+     * then hash the whole image back to the pinned r2 provenance checksum.
+     */
+    memcpy(normalized, boot, sizeof(normalized));
+    for (index = 0; index < MAT_BOOT_BYTES; index += 2u) {
+        uint16_t before = read_word(source->bytes, index), after = read_word(boot, index);
+        if (((before ^ after) & (uint16_t)~changed[index / 2u]) != 0u)
+            return fail(error, "Unexpected firmware bit modification at boot+%02X.", index);
+        if (changed[index / 2u]) write_word(normalized, index, before);
+    }
+    mat_sha256_hex(normalized, sizeof(normalized), digest);
+    if (strcmp(digest, source->sha256) != 0)
+        return fail(error, "Post-patch normalized template integrity check failed.");
+    for (index = 0; index < 4u; ++index)
+        if (immediate_value(read_word(boot, source->id_offsets[index])) != identity[index])
+            return fail(error, "Post-patch identity decode failed.");
+    if (immediate_value(read_word(boot, source->baud_offset)) != divisor)
+        return fail(error, "Post-patch baud decode failed.");
+    for (index = 0; index < 3u; ++index) {
+        uint16_t word = read_word(boot, source->de_offsets[index]);
+        unsigned wanted_port = port_address(config->de) - (index == 0u ? 1u : 0u);
+        if ((word & 0xff00u) != (index == 2u ? 0x9800u : 0x9a00u) ||
+            ((word >> 3) & 31u) != wanted_port || (word & 7u) != config->de.bit)
+            return fail(error, "Post-patch DE instruction decode failed.");
+    }
+    if (config->led_enabled) {
+        for (index = 0; index < 3u; ++index) {
+            uint16_t word = read_word(boot, source->led_offsets[index]);
+            unsigned wanted_set = index == 2u ? 1u : (index == 0u ? !config->led_active_level : config->led_active_level);
+            unsigned wanted_port = port_address(config->led) - (index == 2u ? 1u : 0u);
+            if ((word & 0xff00u) != (wanted_set ? 0x9a00u : 0x9800u) ||
+                ((word >> 3) & 31u) != wanted_port || (word & 7u) != config->led.bit)
+                return fail(error, "Post-patch LED instruction decode failed.");
+        }
+    }
+    for (index = source->code_bytes; index < 250u; ++index)
+        if (boot[index] != 0xffu) return fail(error, "Unused boot padding was modified.");
+    if (memcmp(boot + 250u, metadata, sizeof(metadata)) != 0)
+        return fail(error, "Boot metadata was modified.");
+    /* ATmega8 has a 12-bit WORD PC. A one-word factory trampoline at word 0
+     * wraps to this exact private entry point. It is not a general app API.
+     * R2: CF9A -> 1F36 with a dedicated LED, CF99 -> 1F34 without LED.
+     */
+    displacement = (int)(source->boot_enable / 2u) - 1 - 4096;
+    if (displacement < -2048 || displacement > 2047 || (source->boot_enable & 1u))
+        return fail(error, "Factory trampoline target is not an ATmega8 RJMP.");
+    result.factory_stub_word = (uint16_t)(0xc000u | ((unsigned)displacement & 0x0fffu));
+    if (((1u + ((unsigned)displacement & 0x0fffu)) & 0x0fffu) * 2u != source->boot_enable)
+        return fail(error, "Factory trampoline wrap check failed.");
+    write_word(result.flash, 0u, result.factory_stub_word);
+    result.eeprom[0] = (uint8_t)config->bus_address;
+    result.lfuse = (uint8_t)config->lfuse;
+    result.hfuse = (uint8_t)config->hfuse;
+    result.lock = (uint8_t)config->lock;
+    result.device_id = device_id;
+    result.identity_crc = identity[3];
+    result.boot_enable_address = source->boot_enable;
+    result.code_bytes = source->code_bytes;
+    mat_sha256_hex(result.flash, sizeof(result.flash), result.flash_sha256);
+    mat_sha256_hex(result.eeprom, sizeof(result.eeprom), result.eeprom_sha256);
+    *image = result;
+    return 1;
+}
