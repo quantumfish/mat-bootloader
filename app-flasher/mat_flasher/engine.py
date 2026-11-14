@@ -46,6 +46,11 @@ class Session:
             self.poisoned=True;raise
     def read_range(self,address,length):
         return self.exchange(read_packet(address,length,self.device),length+2)
+    def read_boot(self):
+        # The 328 reserves 512 bytes even though its code occupies 256 bytes.
+        # Each READ completes independently, refreshing the active session.
+        return b''.join(self.read_range(address,min(256,self.device.flash_size-address))
+                        for address in range(self.device.app_size,self.device.flash_size,256))
     def read_flash(self,progress=lambda *args:None,stage='Чтение Flash'):
         result=bytearray()
         for address in range(0,self.device.flash_size,256):
@@ -63,7 +68,7 @@ class Session:
         app_size=self.device.app_size;page_size=self.device.page_size
         root=Path(job_root);root.mkdir(parents=True,exist_ok=True);job=root/str(uuid.uuid4());job.mkdir()
         report={'status':'started','id':f'{self.identity:06X}','mcu':self.device.name,
-                'flash_bytes':self.device.flash_size,'boot_start':app_size,'page_bytes':page_size,
+                'flash_bytes':self.device.flash_size,'boot_start':app_size,'boot_bytes':self.device.boot_bytes,'page_bytes':page_size,
                 'source':source_name,'writes_attempted':0,'pages_verified':0,'boot_changed':False}
         def persist(name,value):durable_write(job/name,json.dumps(value,ensure_ascii=False,indent=2).encode('utf-8'))
         persist('request.json',report)
@@ -78,7 +83,7 @@ class Session:
             changed=[at for at in range(0,app_size,page_size) if before[at:at+page_size]!=image[at:at+page_size]]
             changed.sort(key=lambda at:(at==0,at))
             self.select()
-            if self.read_range(app_size,256)!=before[app_size:]:raise ProtocolError('Загрузчик изменился до первой WRITE')
+            if self.read_boot()!=before[app_size:]:raise ProtocolError('Загрузчик изменился до первой WRITE')
             if self.info()!=address:raise ProtocolError('Адрес EEPROM изменился до WRITE')
             for index,at in enumerate(changed):
                 page=image[at:at+page_size];self.exchange(write_packet(at,page,self.device),2,writing=True)

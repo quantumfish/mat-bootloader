@@ -1,14 +1,26 @@
 /*
- * ATmega8 / ATmega16 application-side request for MAT Guard24. GPL-3.0.
+ * ATmega8/16/88/168/328 application-side request for MAT Guard24. GPL-3.0.
  * Derived from the MAT record218 mailbox example. Link INTO THE APPLICATION.
- * Fixed ABI: SRAM 0x045E=D3, 0x045F=FF; no linker reservation required.
+ * Fixed ABI: SRAM RAMEND-1=D3, RAMEND=FF; no linker reservation required.
  * The function never returns. Finish EEPROM writes and release RS-485 first.
- * ATmega8 requires the profile's WDTON fuse. ATmega16 has no WDTON fuse;
+ * ATmega8/88/168/328 require the profile's WDTON fuse. ATmega16 has none;
  * this function explicitly enables the shortest watchdog reset timeout.
  */
 #include <avr/io.h>
-#if (!defined(__AVR_ATmega8__) && !defined(__AVR_ATmega16__) && !defined(__AVR_ATmega16A__)) || RAMEND != 0x045f || _SFR_IO_ADDR(WDTCR) != 0x21
-#error ATmega8/16 SRAM and Watchdog layout required
+#if defined(__AVR_ATmega8__) || defined(__AVR_ATmega16__) || defined(__AVR_ATmega16A__)
+#if RAMEND != 0x045f || _SFR_IO_ADDR(WDTCR) != 0x21
+#error Unexpected legacy SRAM or watchdog layout
+#endif
+#define MAT_WDT_REGISTER WDTCR
+#define MAT_WDT_EXTENDED 0
+#elif defined(__AVR_ATmega88__) || defined(__AVR_ATmega88P__) || defined(__AVR_ATmega168__) || defined(__AVR_ATmega168P__) || defined(__AVR_ATmega328__) || defined(__AVR_ATmega328P__)
+#if _SFR_MEM_ADDR(WDTCSR) != 0x60
+#error Unexpected modern watchdog layout
+#endif
+#define MAT_WDT_REGISTER WDTCSR
+#define MAT_WDT_EXTENDED 1
+#else
+#error Unsupported MCU: choose the same MCU as the installed Guard24 profile
 #endif
 #if defined(WDCE)
 #define MAT_WDT_CHANGE WDCE
@@ -23,8 +35,13 @@ mat_boot_request:
     wdr
     ldi r24,(1<<MAT_WDT_CHANGE)|(1<<WDE)
     ldi r25,(1<<WDE)
-    out _SFR_IO_ADDR(WDTCR),r24
-    out _SFR_IO_ADDR(WDTCR),r25
+#if MAT_WDT_EXTENDED
+    sts _SFR_MEM_ADDR(MAT_WDT_REGISTER),r24
+    sts _SFR_MEM_ADDR(MAT_WDT_REGISTER),r25
+#else
+    out _SFR_IO_ADDR(MAT_WDT_REGISTER),r24
+    out _SFR_IO_ADDR(MAT_WDT_REGISTER),r25
+#endif
     /* These writes may destroy the old application stack: no CALL/RET/IRQ
      * or WDR is permitted afterward. Only the hardware reset can continue. */
     ldi r24,0xd3

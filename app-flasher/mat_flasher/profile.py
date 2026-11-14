@@ -23,6 +23,7 @@ class ProfileInspector:
         result=json.loads(out.value)
         # Refuse a stale DLL before any programming; geometry must agree end to end.
         for key,value in (('flash_bytes',self.device.flash_size),('boot_start',self.device.app_size),
-                          ('page_bytes',self.device.page_size),('info_address',self.device.info_address)):
+                          ('page_bytes',self.device.page_size),('info_address',self.device.info_address),
+                          ('boot_bytes',self.device.boot_bytes)):
             if result.get(key)!=value:raise ValueError('Profile DLL MCU geometry mismatch: '+key)
         return result

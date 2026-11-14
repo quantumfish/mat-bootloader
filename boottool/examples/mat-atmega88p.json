@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "profile_name": "mat-atmega88p.json",
+  "mcu": "atmega88p",
+  "bootloader": {
+    "version": "mat-guard24-discovery01-id24-256-r3-modern",
+    "source_sha256": "e63327123dccdb663ebb4c12e7b7c31825277a5718180bdacc05b015568397c0"
+  },
+  "clock": {
+    "type": "external_crystal",
+    "hz": 7372800,
+    "startup": "16k_65ms",
+    "full_swing": true
+  },
+  "power": {"supply_mv": 3300, "bod_mv": 2700},
+  "rs485": {"baud": 115200, "de": {"port": "D", "bit": 2}, "address": 1},
+  "led": {"enabled": true, "port": "D", "bit": 5, "active_level": 1},
+  "fuses": {"eesave": false, "lfuse": 247, "hfuse": 205, "efuse": 254, "lock": 239},
+  "safety": {"board_confirmed": false, "shared_isp_pins_confirmed": false},
+  "programmer": {
+    "type": "usbasp",
+    "port": "usb",
+    "serial_baud": 19200,
+    "isp_sck_hz": 125000,
+    "arduino_variant": "classic",
+    "arduino_autoreset_disabled": false,
+    "usbasp_sck_mode": "auto"
+  }
+}

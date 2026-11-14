@@ -59,7 +59,7 @@ class Config(C.Structure):
         ("crystal_full_swing", C.c_int), ("supply_mv", C.c_uint), ("bod_mv", C.c_uint),
         ("rs485_baud", C.c_uint), ("de", Pin), ("led_enabled", C.c_int), ("led", Pin),
         ("led_active_level", C.c_uint), ("bus_address", C.c_uint), ("eesave", C.c_int),
-        ("lfuse", C.c_uint), ("hfuse", C.c_uint), ("lock", C.c_uint),
+        ("lfuse", C.c_uint), ("hfuse", C.c_uint), ("efuse", C.c_uint), ("lock", C.c_uint),
         ("board_confirmed", C.c_int), ("shared_isp_pins_confirmed", C.c_int),
         ("programmer", C.c_char * 24), ("programmer_port", C.c_char * 128),
         ("programmer_baud", C.c_uint), ("isp_sck_hz", C.c_uint),
@@ -74,16 +74,20 @@ class Error(C.Structure):
 
 class Generated(C.Structure):
     _fields_ = [
-        ("_flash_storage", C.c_uint8 * 16384), ("eeprom", C.c_uint8 * 512),
-        ("lfuse", C.c_uint8), ("hfuse", C.c_uint8), ("lock", C.c_uint8),
+        ("_flash_storage", C.c_uint8 * 32768), ("_eeprom_storage", C.c_uint8 * 1024),
+        ("lfuse", C.c_uint8), ("hfuse", C.c_uint8), ("efuse", C.c_uint8), ("lock", C.c_uint8),
         ("device_id", C.c_uint32), ("identity_crc", C.c_uint8),
         ("boot_enable_address", C.c_uint16), ("factory_stub_word", C.c_uint16),
         ("code_bytes", C.c_uint), ("flash_sha256", C.c_char * 65),
         ("eeprom_sha256", C.c_char * 65),
         ("flash_bytes", C.c_uint), ("eeprom_bytes", C.c_uint),
         ("boot_start", C.c_uint), ("page_bytes", C.c_uint),
-        ("info_address", C.c_uint), ("factory_stub_bytes", C.c_uint),
+        ("info_address", C.c_uint), ("factory_stub_bytes", C.c_uint), ("boot_bytes", C.c_uint),
     ]
+
+    @property
+    def eeprom(self):
+        return self._eeprom_storage[:self.eeprom_bytes]
 
     @property
     def flash(self):

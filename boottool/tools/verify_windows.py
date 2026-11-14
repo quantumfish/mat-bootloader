@@ -42,12 +42,15 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--compiler',type=Path,required=True)
     parser.add_argument('--model',action='store_true')
+    parser.add_argument('--avr-bin',type=Path,help='with --model, also run modern AVR models and independent GNU assemblies')
     parser.add_argument('--executable',type=Path,default=EXE)
     args=parser.parse_args()
     EXE=args.executable.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy();env['PATH']=str(args.compiler.parent)+os.pathsep+env['PATH']
     report={'status':'INCOMPLETE','hardware_access':False,'sanitizers':False,
+            'bounded_models_requested':args.model,'modern_model_requested':bool(args.model and args.avr_bin),
+            'modern_execution_model':{'status':'NOT_RUN'},
             'compiler':str(args.compiler),'commands':[],'cli_cases':[]}
     path=OUT/'windows-verification.json'
     def save():path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -65,8 +68,9 @@ def main():
     run([args.compiler,'--version'],label='compiler version')
     run([sys.executable,'-B',ROOT/'tools/prepare_templates.py','--check'],label='frozen templates/provenance')
     run([sys.executable,'-B',ROOT/'tools/prepare_m16_templates.py'],label='ATmega16 templates/provenance')
+    run([sys.executable,'-B',ROOT/'tools/prepare_modern_templates.py'],label='modern templates/provenance')
     common=['-std=c11','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-Wformat=2','-I',ROOT/'include']
-    for name in ['test_config','test_util','test_identity','test_firmware','test_m16','test_usbasp_sck','test_usbasp_port']:
+    for name in ['test_config','test_util','test_identity','test_firmware','test_m16','test_modern','test_usbasp_sck','test_usbasp_port']:
         target=OUT/f'{name}.exe'
         run([args.compiler,*common,*CORE,ROOT/'tests'/f'{name}.c','-o',target],label=f'compile {name}')
         run([target],label=name)
@@ -76,7 +80,7 @@ def main():
     run([args.compiler,*common,*CORE,ROOT/'win/file_io.c',ROOT/'win/tests/test_gui_form.c',
          '-lole32','-o',OUT/'test_gui_form.exe'],label='compile production form logic')
     run([OUT/'test_gui_form.exe'],label='production form logic (in-memory controls, no desktop input)')
-    for name in ['test_factory_sequence','test_discovery_policy','test_readback_id','test_serial_identity','test_serial_discovery','test_target_selection','test_discovery_scan','test_parallel_discovery','test_serial_cache']:
+    for name in ['test_factory_sequence','test_target_snapshot','test_discovery_policy','test_readback_id','test_serial_identity','test_serial_discovery','test_target_selection','test_discovery_scan','test_parallel_discovery','test_serial_cache']:
         run([args.compiler,*common,'-I',ROOT/'src',*CORE,ROOT/'win/tests'/f'{name}.c','-ladvapi32','-o',OUT/f'{name}.exe'],label=f'compile {name}')
         run([OUT/f'{name}.exe'],label=name)
     run([args.compiler,*common,'-municode',ROOT/'win/tests/test_single_instance.c','-luser32','-o',OUT/'test_single_instance.exe'],label='compile single instance')
@@ -211,16 +215,50 @@ def main():
             m16_config['power']['supply_mv']=3300
             m16_path.write_text(json.dumps(m16_config),encoding='utf-8')
             cli('plain ATmega16 undervoltage rejected',['validate','--config',m16_path],3)
+    modern=json.loads((ROOT/'refs/modern-provenance.json').read_text())
+    modern_generated=[]
+    for variant,base,size,boot,page,ee in [
+        ('atmega88','atmega88',8192,0x1f00,64,512),('atmega88p','atmega88',8192,0x1f00,64,512),
+        ('atmega168','atmega168',16384,0x3f00,128,512),('atmega168p','atmega168',16384,0x3f00,128,512),
+        ('atmega328','atmega328p',32768,0x7e00,128,1024),('atmega328p','atmega328p',32768,0x7e00,128,1024)]:
+        modern_config=json.loads(json.dumps(config));modern_config['mcu']=variant
+        modern_config['bootloader'].update(version=modern['version'],source_sha256=modern['source_sha256'])
+        modern_config['power'].update(supply_mv=3300,bod_mv=2700)
+        modern_config['fuses'].update(lfuse=0xf7,hfuse=0xce if size==32768 else 0xcd,efuse=0xfd if size==32768 else 0xfe)
+        modern_config['rs485']['baud']=115200
+        for led in [True,False]:
+            modern_config['led'].update(enabled=led,port='D',bit=3,active_level=1)
+            fixture=next(p for p in modern['profiles'] if p['mcu']==base and p['enabled']==led)
+            modern_path=copy/f'{variant}-led{int(led)}.json';modern_path.write_text(json.dumps(modern_config),encoding='utf-8')
+            cli(f'{variant} LED={led} configuration',['validate','--config',modern_path])
+            plan=cli(f'{variant} LED={led} plan',['plan','--config',modern_path]).stdout
+            assert f'Flash {size} bytes' in plan and f'boot {size-boot} bytes at 0x{boot:04X}' in plan and f'page {page} bytes; EEPROM {ee}' in plan
+            assert f'Extended={modern_config["fuses"]["efuse"]:02X}' in plan
+            modern_prefix=copy/f'{variant}-led{int(led)}'
+            cli(f'{variant} LED={led} Windows export',['generate-test','--config',modern_path,'--id','123456','--output',modern_prefix])
+            flash=decode(Path(str(modern_prefix)+'.flash.hex'));eeprom=decode(Path(str(modern_prefix)+'.eeprom.hex'))
+            assert len(flash)==size and flash[boot:]==bytes.fromhex(fixture['hex'])
+            assert len(eeprom)==ee and eeprom==bytes([modern_config['rs485']['address']])+b'\xff'*(ee-1)
+            if size==32768:assert flash[0x7ea6:0x7fa6]==b'\xff'*256
+            modern_generated.append({'mcu':variant,'led':led,'flash_bytes':size,'boot_bytes':size-boot,'code_bytes':fixture['code_bytes'],'boot_sha256':hashlib.sha256(flash[boot:]).hexdigest()})
+        modern_config['fuses']['efuse']^=1;modern_path.write_text(json.dumps(modern_config),encoding='utf-8')
+        cli(f'{variant} wrong extended fuse rejected',['validate','--config',modern_path],3)
     after=snapshot();assert before==after,'Offline/unconfirmed commands touched jobs or production identity journal'
     report['offline_filesystem_snapshot_before']=before
     report['offline_filesystem_snapshot_after']=after
     report['generated_images_matching_independent_GNU']=generated
     report['m16_windows_exports']=m16_generated
+    report['modern_windows_exports_matching_GNU']=modern_generated
     if args.model:
         run([sys.executable,'-B',ROOT/'tests/test_firmware_model.py','--library',library],label='bounded AVR execution of Windows-generated bytes',timeout=900)
         model={'status':'PASS_R2_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1],
                'core_source_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in [*CORE,ROOT/'include/mat_boottool.h',ROOT/'src/templates.h',ROOT/'tests/test_firmware_model.py']}}
         (OUT/'firmware-model-verification.json').write_text(json.dumps(model,indent=2)+'\n',encoding='utf-8')
+        run([sys.executable,'-B',ROOT/'tests/test_m16_model.py','--library',library],label='bounded ATmega16 execution of Windows-generated bytes',timeout=900)
+        report['m16_execution_model']={'status':'PASS_M16_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1]}
+        if args.avr_bin:
+            run([sys.executable,'-B',ROOT/'tests/test_modern_model.py','--library',library,'--avr-bin',args.avr_bin],label='bounded modern AVR execution of Windows-generated bytes',timeout=900)
+            report['modern_execution_model']={'status':'PASS_MODERN_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1]}
     report.update(status='PASS_WINDOWS_CORE_AND_CLI_OFFLINE' ,exe_sha256=digest(EXE),
                   physical_ISP_tested=False,gui_runtime_tested=False)
     save();print('REPORT',path,flush=True)

@@ -35,7 +35,7 @@ int main(void) {
         c.supply_mv=i?2699:4499; CHECK(!mat_derive_fuses(&c,&lf,&hf,&error));
     }
     mat_config_defaults(&c);before=c;
-    CHECK(!mat_config_set_mcu(&c,"atmega328p",&error) && !memcmp(&c,&before,sizeof(c)));
+    CHECK(!mat_config_set_mcu(&c,"atmega32",&error) && !memcmp(&c,&before,sizeof(c)));
     CHECK(mat_config_set_mcu(&c,"atmega16",&error));
     c.supply_mv=5000;
     for(i=0;i<4;++i) {

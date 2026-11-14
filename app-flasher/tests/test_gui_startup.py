@@ -2,6 +2,7 @@ import tkinter as tk
 import unittest
 from unittest.mock import MagicMock,patch
 from mat_flasher.gui import App
+from mat_flasher.protocol import DEVICES
 
 class GUIStartup(unittest.TestCase):
     def test_hidden_form_initializes(self):
@@ -29,6 +30,16 @@ class GUIStartup(unittest.TestCase):
             with patch('mat_flasher.gui.Service') as factory:
                 app.start('find')
                 self.assertEqual(factory.return_value.submit.call_args.kwargs['mcu'],'atmega16')
+        finally:root.destroy()
+
+    def test_modern_families_are_explicit_choices(self):
+        root=tk.Tk();root.withdraw()
+        try:
+            app=App(root)
+            self.assertEqual(tuple(app.mcu_choice.cget('values')),tuple(target.label for target in DEVICES.values()))
+            for name in ('atmega88','atmega168','atmega328'):
+                app.mcu.set(DEVICES[name].label);app.file.set('previous.hex');app.change_mcu()
+                self.assertEqual(app.chosen_mcu(),name);self.assertFalse(app.file.get())
         finally:root.destroy()
 
     def test_select_event_starts_identification_without_firmware_file(self):

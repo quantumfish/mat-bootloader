@@ -54,6 +54,7 @@ def main():
     parser.add_argument("--no-sanitizers", action="store_true")
     parser.add_argument("--leak-check", action="store_true",
                         help="Enable LeakSanitizer only on hosts that permit its process/thread inspection")
+    parser.add_argument("--avr-bin",type=Path,help="Also run modern GNU/instruction verification using this AVR toolchain")
     args = parser.parse_args()
     BUILD.mkdir(parents=True, exist_ok=True)
     cc = shlex.split(os.environ.get("CC", "gcc"))
@@ -85,7 +86,7 @@ def main():
     if not args.no_sanitizers:
         # Non-PIE avoids ASan shadow-address collisions in some container kernels.
         flags += ["-fsanitize=address,undefined", "-fno-pie", "-no-pie"]
-    for name in ("test_config", "test_util", "test_identity", "test_firmware", "test_m16"):
+    for name in ("test_config", "test_util", "test_identity", "test_firmware", "test_m16", "test_modern"):
         report["commands"].append(run(cc + common + flags + CORE +
                                       [ROOT / "tests" / f"{name}.c", "-o", BUILD / name]))
         report["commands"].append(run([BUILD / name], env=env))
@@ -99,6 +100,9 @@ def main():
                                   "--library", BUILD / "libmatboottool.so"]))
     report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_m16_model.py",
                                   "--library", BUILD / "libmatboottool.so"]))
+    if args.avr_bin:
+        report["commands"].append(run([sys.executable, ROOT/"tools/verify_gnu_modern.py", "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin]))
+        report["commands"].append(run([sys.executable, ROOT/"tests/test_modern_model.py", "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin]))
     report["source_sha256"] = {
         str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
         for folder in ("src", "include", "tests", "tools", "win", "refs", "firmware")

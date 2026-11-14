@@ -15,7 +15,7 @@ try {
  $boottoolRoot=Join-Path $projectRoot '../boottool'
  if(Test-Path -LiteralPath (Join-Path $boottoolRoot 'include/mat_boottool.h')) {
   Copy-Item -LiteralPath (Join-Path $boottoolRoot 'include/mat_boottool.h') -Destination native/include/mat_boottool.h
-  foreach($coreName in @('config.c','firmware.c','sha256.c','ihex.c','templates.h','templates_m16.h')) {
+  foreach($coreName in @('config.c','firmware.c','sha256.c','ihex.c','templates.h','templates_m16.h','templates_modern.h')) {
    Copy-Item -LiteralPath (Join-Path $boottoolRoot "src/$coreName") -Destination (Join-Path 'native/core' $coreName)
   }
  }

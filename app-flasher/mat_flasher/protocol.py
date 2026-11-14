@@ -9,10 +9,14 @@ class Device:
     app_size: int
     page_size: int
     info_address: int
+    boot_bytes: int
 
 DEVICES={
-    'atmega8l':Device('atmega8l','ATmega8L',8192,0x1F00,64,0x4000),
-    'atmega16':Device('atmega16','ATmega16 / 16L / 16A',16384,0x3F00,128,0x8000),
+    'atmega8l':Device('atmega8l','ATmega8L',8192,0x1F00,64,0x4000,256),
+    'atmega16':Device('atmega16','ATmega16 / 16L / 16A',16384,0x3F00,128,0x8000,256),
+    'atmega88':Device('atmega88','ATmega88 / 88P',8192,0x1F00,64,0x8000,256),
+    'atmega168':Device('atmega168','ATmega168 / 168P',16384,0x3F00,128,0x8000,256),
+    'atmega328':Device('atmega328','ATmega328 / 328P',32768,0x7E00,128,0x8000,512),
 }
 def device(mcu='atmega8l'):
     if isinstance(mcu,Device):

@@ -1,3 +1,11 @@
+MAT BootTool 0.3.0-dev, Windows x64, 2026-11-14.
+This release adds ATmega16/L/A and ATmega88/P, ATmega168/P, ATmega328/P.
+The Windows EXE embeds AVRDUDE 8.1-mat-sck2; corresponding sources and
+licenses are included in this repository. Build and offline verification
+results are described in docs/release-0.3.0.md at the repository root.
+New MCU ports have not been tested on physical boards.
+The following historical notices describe earlier source checkpoints.
+
 Local Windows integration 0.1.2-dev, 2026-11-03.
 The original source checkpoint notice below describes the received archive.
 This local build includes source-built AVRDUDE 8.1-mat-sck1 and libusb 1.0.28;

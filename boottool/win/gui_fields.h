@@ -13,12 +13,17 @@ typedef struct {
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 static const gui_choice mcu_choices[] = {
     {L"ATmega8L", "atmega8l", 0}, {L"ATmega16 (4.5–5.5 V)", "atmega16", 0},
-    {L"ATmega16L (2.7–5.5 V)", "atmega16l", 0}, {L"ATmega16A (2.7–5.5 V)", "atmega16a", 0}};
+    {L"ATmega16L (2.7–5.5 V)", "atmega16l", 0}, {L"ATmega16A (2.7–5.5 V)", "atmega16a", 0},
+    {L"ATmega88 / 88A", "atmega88", 0}, {L"ATmega88P / 88PA", "atmega88p", 0},
+    {L"ATmega168 / 168A", "atmega168", 0}, {L"ATmega168P / 168PA", "atmega168p", 0},
+    {L"ATmega328", "atmega328", 0}, {L"ATmega328P", "atmega328p", 0}};
 static const gui_choice clock_choices[] = {
     {L"External crystal", "external_crystal", 0}, {L"External clock", "external_clock", 0}};
 static const gui_choice startup_choices[] = {
     {L"16K clocks + 65 ms", "16k_65ms", 0}, {L"6 clocks + 65 ms", "6ck_65ms", 0}};
-static const gui_choice bod_choices[] = {{L"Off", NULL, 0}, {L"2.7 V", NULL, 2700}, {L"4.0 V", NULL, 4000}};
+static const gui_choice bod_choices[] = {
+    {L"Off", NULL, 0}, {L"2.7 V", NULL, 2700}, {L"4.0 V", NULL, 4000},
+    {L"4.3 V", NULL, 4300}};
 static const gui_choice baud_choices[] = {
     {L"9600",NULL,9600}, {L"19200",NULL,19200}, {L"38400",NULL,38400},
     {L"57600",NULL,57600}, {L"115200",NULL,115200}, {L"230400",NULL,230400}, {L"460800",NULL,460800}};

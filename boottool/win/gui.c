@@ -142,7 +142,7 @@ static void begin_operation(gui_state *g, mat_operation operation)
     SendMessageW(g->progress_bar,PBM_SETSTATE,PBST_NORMAL,0);SendMessageW(g->progress_bar,PBM_SETPOS,0,0);
     enable_controls(g, 0);
     SetWindowTextW(g->status, operation == MAT_OPERATION_PROGRAM ? L"Programming worker active..." :
-                   operation == MAT_OPERATION_PROBE ? L"Read-only USBasp detection/preflight active..." : L"Read-only verification worker active...");
+                   operation == MAT_OPERATION_PROBE ? L"Read-only programmer preflight active..." : L"Read-only verification worker active...");
     g->worker = CreateThread(NULL, 0, worker_main, g, 0, NULL);
     if (!g->worker) {
         CloseHandle(g->cancel_event); g->cancel_event = NULL;
@@ -323,7 +323,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         if (id == ID_VALIDATE) {
             if (!collect_config(g, &config, &error)) { show_error(g, error.message); return 0; }
             g->config = config; display_config(g);
-            append_log(g, L"Offline validation passed. Plan: preflight -> real UTC ID reservation -> chip erase -> full Flash/EEPROM -> HF then LF fuse -> full readback -> lock EF last.");
+            append_log(g, L"Offline validation passed. Plan: preflight -> real UTC ID reservation -> chip erase -> full Flash/EEPROM -> supported extended fuse -> HF then LF fuse -> full readback -> lock EF last.");
 
             SetWindowTextW(g->status, L"Configuration valid. No hardware/journal was accessed."); return 0;
         }
@@ -447,7 +447,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.2.0 - ATmega8L / ATmega16 factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.3.0 - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;

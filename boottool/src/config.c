@@ -24,6 +24,7 @@ static const struct field fields[] = {
     UINT_FIELD("led.bit", led.bit), UINT_FIELD("led.active_level", led_active_level),
     BOOL_FIELD("fuses.eesave", eesave), UINT_FIELD("fuses.lfuse", lfuse),
     UINT_FIELD("fuses.hfuse", hfuse), UINT_FIELD("fuses.lock", lock),
+    UINT_FIELD("fuses.efuse", efuse),
     BOOL_FIELD("safety.board_confirmed", board_confirmed),
     BOOL_FIELD("safety.shared_isp_pins_confirmed", shared_isp_pins_confirmed),
     STR_FIELD("programmer.type", programmer), STR_FIELD("programmer.port", programmer_port),
@@ -57,7 +58,7 @@ void mat_config_defaults(mat_config *c) {
     c->rs485_baud = 115200; c->de.port = 'D'; c->de.bit = 2;
     c->led_enabled = 1; c->led.port = 'D'; c->led.bit = 3; c->led_active_level = 1;
     c->bus_address = 1;
-    c->eesave = 0; c->lfuse = 0xbf; c->hfuse = 0x8e; c->lock = 0xef;
+    c->eesave = 0; c->lfuse = 0xbf; c->hfuse = 0x8e; c->lock = 0xef; c->efuse = 0xff;
     c->board_confirmed = 0; c->shared_isp_pins_confirmed = 0;
     strcpy(c->programmer, "usbasp"); strcpy(c->programmer_port, "usb");
     c->programmer_baud = 19200; c->isp_sck_hz = 125000;
@@ -68,7 +69,7 @@ void mat_config_defaults(mat_config *c) {
 int mat_config_set_mcu(mat_config *c, const char *name, mat_error *error) {
     const mat_mcu_profile *profile = mat_find_mcu_profile(name);
     mat_config next;
-    uint8_t low, high;
+    uint8_t low, high, extended;
     if (!c || !profile) return fail(error, "Unsupported MCU profile.");
     next = *c;
     if (strncmp(next.mcu, profile->name, sizeof(next.mcu))) next.shared_isp_pins_confirmed = 0;
@@ -81,8 +82,11 @@ int mat_config_set_mcu(mat_config *c, const char *name, mat_error *error) {
         (next.led.port == next.de.port && next.led.bit == next.de.bit)) {
         next.led.port = 'D'; next.led.bit = next.de.port == 'D' && next.de.bit == 3u ? 5u : 3u;
     }
+    if (profile->has_efuse && next.bod_mv == 4000u) next.bod_mv=4300u;
+    if (!profile->has_efuse && next.bod_mv == 4300u) next.bod_mv=4000u;
+    if (!mat_derive_efuse(&next, &extended, error)) return 0;
     if (!mat_derive_fuses(&next, &low, &high, error)) return 0;
-    next.lfuse = low; next.hfuse = high; next.lock = 0xefu;
+    next.lfuse = low; next.hfuse = high; next.efuse=extended; next.lock = 0xefu;
     *c = next;
     if (error) error->message[0] = 0;
     return 1;
@@ -237,12 +241,13 @@ int mat_config_parse(const char *json, size_t length, mat_config *config, mat_er
     if (!json || !config || !length || length > MAT_MAX_JSON_BYTES) return fail(error, "Invalid JSON buffer/size (maximum 32768 bytes)");
     memset(&p, 0, sizeof(p)); p.start = p.p = (const unsigned char *)json; p.end = p.p + length; p.error = error;
     strcpy(p.value.usbasp_sck_mode, "auto");
+    p.value.efuse=0xffu; /* Optional in pre-modern JSON profiles. */
     if (length >= 3 && p.p[0] == 0xef && p.p[1] == 0xbb && p.p[2] == 0xbf) p.p += 3;
     space(&p);
     if (!object(&p, "", 0)) return 0;
     space(&p);
     if (p.p != p.end) return error_at(&p, "trailing content");
-    for (i = 0; i < FIELD_COUNT; ++i) if (!p.seen[i] && strcmp(fields[i].path, "programmer.usbasp_sck_mode"))
+    for (i = 0; i < FIELD_COUNT; ++i) if (!p.seen[i] && strcmp(fields[i].path,"fuses.efuse") && strcmp(fields[i].path, "programmer.usbasp_sck_mode"))
         return fail(error, "Missing configuration key: %s", fields[i].path);
     *config = p.value;
     if (error) error->message[0] = 0;
@@ -292,7 +297,7 @@ int mat_config_format(const mat_config *c, char *json, size_t capacity, mat_erro
     put(&w, "  \"power\": {\"supply_mv\": %u, \"bod_mv\": %u},\n", c->supply_mv,c->bod_mv);
     put(&w, "  \"rs485\": {\"baud\": %u, \"de\": {\"port\": \"%c\", \"bit\": %u}, \"address\": %u},\n", c->rs485_baud,c->de.port,c->de.bit,c->bus_address);
     put(&w, "  \"led\": {\"enabled\": %s, \"port\": \"%c\", \"bit\": %u, \"active_level\": %u},\n",boolean(c->led_enabled),c->led.port,c->led.bit,c->led_active_level);
-    put(&w, "  \"fuses\": {\"eesave\": %s, \"lfuse\": %u, \"hfuse\": %u, \"lock\": %u},\n",boolean(c->eesave),c->lfuse,c->hfuse,c->lock);
+    put(&w, "  \"fuses\": {\"eesave\": %s, \"lfuse\": %u, \"hfuse\": %u, \"efuse\": %u, \"lock\": %u},\n",boolean(c->eesave),c->lfuse,c->hfuse,c->efuse,c->lock);
     put(&w, "  \"safety\": {\"board_confirmed\": %s, \"shared_isp_pins_confirmed\": %s},\n",boolean(c->board_confirmed),boolean(c->shared_isp_pins_confirmed));
     put(&w, "  \"programmer\": {\n    \"type\": "); QS(&w,c,programmer);
     put(&w, ",\n    \"port\": "); QS(&w,c,programmer_port);

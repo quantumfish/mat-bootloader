@@ -70,7 +70,7 @@ int main(void) {
     g.buttons[3]=(HWND)&extra[5];g.buttons[4]=(HWND)&extra[6];
     mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
     assert(g.config.supply_mv==3300&&g.config.bod_mv==2700);
-    assert(control(CTRL(&g,mcu))->count==4);
+    assert(control(CTRL(&g,mcu))->count==10);
     assert(control(CTRL(&g,clock_startup))->count==1);
     assert(control(CTRL(&g,bod_mv))->count==2&&!has_key(CTRL(&g,bod_mv),2));
     assert(!CTRL(&g,template_source_sha256)&&!CTRL(&g,schema_version));
@@ -185,8 +185,24 @@ int main(void) {
     assert(!has_key(CTRL(&g,bod_mv),2));
     select_key(CTRL(&g,mcu),3);assert(change_mcu(&g,&error));
     assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega16a")&&c.supply_mv==3300);
+    for(i=4;i<10;++i){
+        select_key(CTRL(&g,mcu),(LPARAM)i);assert(change_mcu(&g,&error));
+        assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,mcu_choices[i].text));
+        assert(mat_validate_config(&c,1,&error)&&mat_find_mcu_profile(c.mcu)->has_efuse);
+        assert(wcsstr(control(g.fuse_summary)->text,L"Extended="));
+        assert(control(CTRL(&g,bod_mv))->count==2&&!has_key(CTRL(&g,bod_mv),2)&&!has_key(CTRL(&g,bod_mv),3));
+        fake_set_text(CTRL(&g,supply_mv),L"5000");refresh_dependencies(&g);
+        assert(has_key(CTRL(&g,bod_mv),3)&&!has_key(CTRL(&g,bod_mv),2));
+        select_key(CTRL(&g,bod_mv),3);refresh_dependencies(&g);
+        assert(collect_config(&g,&c,&error)&&c.bod_mv==4300);
+        fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+        assert(!has_key(CTRL(&g,bod_mv),3)&&collect_config(&g,&c,&error)&&c.bod_mv==2700);
+        fake_set_text(CTRL(&g,led),L"B5");assert(read_form(&g,&c,&error,0));
+        assert(mat_shared_isp_required(&c)&&!strcmp(mat_isp_pin_role(c.mcu,c.led),"SCK"));
+        fake_set_text(CTRL(&g,led),L"D5");
+    }
     select_key(CTRL(&g,mcu),0);assert(change_mcu(&g,&error));
     assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega8l")&&!strcmp(c.bootloader_version,MAT_BOOT_VERSION));
-    puts("PASS production form logic: four MCU variants, atomic provenance/fuses/voltage, BOD/clock/ISP/Unicode, automatic programmer readiness; in-memory controls, no hardware.");
+    puts("PASS production form logic: ten MCU variants, atomic provenance/fuses/voltage, modern BOD/extended fuse/ISP, Unicode and automatic programmer readiness; in-memory controls, no hardware.");
     return 0;
 }

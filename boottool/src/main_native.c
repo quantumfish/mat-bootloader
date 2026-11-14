@@ -11,7 +11,7 @@
 
 static void usage(void) {
     puts("MAT BootTool " MAT_TOOL_VERSION " - offline reference CLI (NO hardware access)\n"
-         "  default-config --out FILE [--mcu atmega8l|atmega16|atmega16l|atmega16a]\n"
+         "  default-config --out FILE [--mcu atmega8l|atmega16[l/a]|atmega88[p]|atmega168[p]|atmega328[p]]\n"
          "  validate --config FILE\n"
          "  plan --config FILE\n"
          "  generate-test --config FILE --id HEX --out NEW_DIRECTORY\n"
@@ -57,10 +57,11 @@ static void plan(const mat_config *c) {
     printf("RS485: %u baud, DE=/RE P%c%u, EEPROM[0]=%u\nLED: %s P%c%u active=%u\n",
            c->rs485_baud,c->de.port,c->de.bit,c->bus_address,c->led_enabled?"enabled":"disabled",c->led.port,c->led.bit,c->led_active_level);
     printf("Fuses: LF=%02X HF=%02X LOCK=%02X (read protection OFF)\n",c->lfuse,c->hfuse,c->lock);
+    if(profile->has_efuse) printf("Extended fuse: EF=%02X (implemented mask %02X)\n",c->efuse,profile->efuse_mask);
     printf("Flash: %u bytes; factory %u-byte jump at 0000; boot at %04X..%04X, page %u; INFO %04X\n",
            profile->flash_bytes,profile->flash_bytes==8192u?2u:4u,profile->boot_start,profile->flash_bytes-1u,profile->page_bytes,profile->info_address);
+    printf("EEPROM: %u bytes; address at 000; remaining bytes FF, regardless of EESAVE\n",profile->eeprom_bytes);
     puts(
-         "EEPROM: address at 000; 001..1FF=FF, regardless of previous EESAVE\n"
          "Identity: floor((UTC-2026-11-01T00:00:00Z)/20s) modulo 2^24\n"
          "Reserved 000000/FFFFFF and already-reserved full slots wait; no future IDs\n"
          "Program order: preflight, durable ID reservation, erase, write, full readback, locks last");
@@ -117,7 +118,7 @@ int main(int argc,char **argv) {
     }
     if(!strcmp(command,"plan")){plan(&c);return 0;}
     {
-        mat_image image;uint64_t id;char flash_hex[48000],ee_hex[1600],json[MAT_MAX_JSON_BYTES],manifest[2000];int n;
+        mat_image image;uint64_t id;char flash_hex[96000],ee_hex[3200],json[MAT_MAX_JSON_BYTES],manifest[2000];int n;
         if(!out || !id_string || !number(id_string,16,&id) || id>0xffffff){usage();return 2;}
         if(!mat_generate_image(&c,(uint32_t)id,&image,&error))goto failed;
         if(!mat_ihex_encode(image.flash,image.flash_bytes,0,flash_hex,sizeof(flash_hex),&error) ||
@@ -130,14 +131,14 @@ int main(int argc,char **argv) {
             "  \"template_source_sha256\": \"%s\",\n  \"test_id_hex\": \"%06X\",\n"
             "  \"id_crc8\": %u,\n  \"boot_enable_address\": %u,\n  \"factory_stub_word\": %u,\n"
             "  \"boot_code_bytes\": %u,\n  \"flash_sha256\": \"%s\",\n  \"eeprom_sha256\": \"%s\",\n"
-            "  \"lfuse\": %u,\n  \"hfuse\": %u,\n  \"lock\": %u\n}\n",
+            "  \"lfuse\": %u,\n  \"hfuse\": %u,\n  \"efuse\": %u,\n  \"lock\": %u\n}\n",
             MAT_TOOL_VERSION,c.bootloader_version,c.template_source_sha256,(unsigned)id,image.identity_crc,
             image.boot_enable_address,image.factory_stub_word,image.code_bytes,image.flash_sha256,image.eeprom_sha256,
-            image.lfuse,image.hfuse,image.lock);
+            image.lfuse,image.hfuse,image.efuse,image.lock);
         if(n<0 || (size_t)n>=sizeof(manifest)){fputs("Manifest overflow\n",stderr);return 3;}
         if(mkdir(out,0700)){fprintf(stderr,"Cannot create NEW output directory: %s\n",strerror(errno));return 3;}
         if(!child(out,"test_flash.bin",image.flash,image.flash_bytes) ||
-           !child(out,"test_bootloader.bin",image.flash+image.boot_start,MAT_BOOT_BYTES) ||
+           !child(out,"test_bootloader.bin",image.flash+image.boot_start,image.boot_bytes) ||
            !child(out,"test_flash.hex",flash_hex,strlen(flash_hex)) ||
            !child(out,"test_eeprom.bin",image.eeprom,image.eeprom_bytes) ||
            !child(out,"test_eeprom.hex",ee_hex,strlen(ee_hex)) ||
@@ -145,8 +146,8 @@ int main(int argc,char **argv) {
            !child(out,"test_manifest.json",manifest,(size_t)n)){
             fputs("Export failed. Partial files are left for inspection; do not program them.\n",stderr);return 3;
         }
-        printf("UNRESERVED TEST IMAGE ONLY: %s\nID %06X, boot %u code bytes in the 256-byte section, factory jump %04X\nFlash SHA256 %s\nNo hardware opened; no production ID allocated.\n",
-               out,(unsigned)id,image.code_bytes,image.factory_stub_word,image.flash_sha256);
+        printf("UNRESERVED TEST IMAGE ONLY: %s\nID %06X, boot %u code bytes in the %u-byte section, factory jump %04X\nFlash SHA256 %s\nNo hardware opened; no production ID allocated.\n",
+               out,(unsigned)id,image.code_bytes,image.boot_bytes,image.factory_stub_word,image.flash_sha256);
         return 0;
     }
 failed:

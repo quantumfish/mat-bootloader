@@ -43,7 +43,7 @@ class Blinker:
             self.session=Session(self.io,self.identity,self.baud,self.inspect,self.clock,self.device)
             self.session.select()
             # A stale list entry must not silently identify a changed boot image.
-            if self.session.read_range(self.device.app_size,256)!=self.boot:
+            if self.session.read_boot()!=self.boot:
                 raise ProtocolError('Загрузчик выбранной платы изменился; повторите поиск.')
             self.phase='on'; self.off_at=self.clock()+.24
             self.deadline=self.clock()+.075

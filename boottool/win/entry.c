@@ -92,12 +92,13 @@ int mat_win_cli(int argc, wchar_t **argv)
     wchar_t line[2048];
     if (argc == 2 && (!wcscmp(argv[1], L"--help") || !wcscmp(argv[1], L"-h"))) {
         mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE),
-            L"MAT BootTool: ATmega8L / ATmega16 family factory bootloader installer\r\n"
+            L"MAT BootTool: AVR factory bootloader installer\r\n"
             L"No arguments / --gui: graphical interface\r\n"
             L"validate --config FILE\r\n"
             L"plan --config FILE\r\n"
-            L"find-programmer [--mcu atmega8l|atmega16|atmega16l|atmega16a] (first matching target, no writes)\r\n"
+            L"find-programmer [--mcu MCU] (first matching target, no writes)\r\n"
             L"list-programmers [--mcu MCU] (identify programmers and check selected MCU signatures, no writes)\r\n"
+            L"MCU: atmega8l, atmega16/16l/16a, atmega88/88p, atmega168/168p, atmega328/328p\r\n"
             L"probe --config FILE (read-only preflight, no ID reservation)\r\n"
             L"generate-test --config FILE --id HEX6 --output PREFIX\r\n"
             L"program --config FILE --yes-erase\r\n"
@@ -160,18 +161,19 @@ int mat_win_cli(int argc, wchar_t **argv)
     }
     if (!wcscmp(command, L"plan")) {
         const mat_mcu_profile *mcu=mat_find_mcu_profile(config.mcu);
-        wchar_t name[24];mat_win_utf8_to_wide(config.mcu,name,24);
+        wchar_t name[24],extended[40]=L"";mat_win_utf8_to_wide(config.mcu,name,24);
+        if(mcu->has_efuse)swprintf(extended,40,L" Extended=%02X",config.efuse);
         swprintf(line, 2048,
             L"OFFLINE PLAN - no hardware or identity reservation\r\n"
-            L"Target %ls; Flash %u bytes; boot 256 bytes at 0x%04X; page %u bytes; EEPROM %u bytes\r\n"
+            L"Target %ls; Flash %u bytes; boot %u bytes at 0x%04X; page %u bytes; EEPROM %u bytes\r\n"
             L"Clock %lu Hz; RS-485 %u baud; DE %lc%u; EEPROM[0]=%u\r\n"
-            L"Derived/config-checked fuses LF=%02X HF=%02X; final lock EF\r\n"
+            L"Derived/config-checked fuses LF=%02X HF=%02X%ls; final lock EF\r\n"
             L"Read-only preflight -> actual UTC ID reservation -> chip erase -> full memories\r\n"
-            L"-> HF fuse -> LF/clock fuse -> full readback -> lock EF -> lock readback\r\n"
+            L"-> supported extended fuse -> HF fuse -> LF/clock fuse -> full readback -> lock EF -> lock readback\r\n"
             L"Existing application/data are REPLACED, not restored. Program includes mandatory full Verify.\r\n",
-            name,mcu->flash_bytes,mcu->boot_start,mcu->page_bytes,mcu->eeprom_bytes,
+            name,mcu->flash_bytes,mcu->boot_bytes,mcu->boot_start,mcu->page_bytes,mcu->eeprom_bytes,
             (unsigned long)config.cpu_hz, config.rs485_baud, (wint_t)config.de.port,
-            config.de.bit, config.bus_address, config.lfuse, config.hfuse);
+            config.de.bit, config.bus_address, config.lfuse, config.hfuse,extended);
         mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE), line);
         return MAT_EXIT_OK;
     }

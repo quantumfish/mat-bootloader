@@ -75,6 +75,7 @@ invalid:
     }
     if(strcmp(config->mcu,g->config.mcu)) {
         char selected[sizeof(config->mcu)];strcpy(selected,config->mcu);
+        strcpy(config->mcu,g->config.mcu);
         if(!mat_config_set_mcu(config,selected,error))return 0;
     }
     return 1;
@@ -109,7 +110,7 @@ static void restore_isp_selection(gui_state *g) {
     g->updating=0;
 }
 static void refresh_dependencies(gui_state *g) {
-    mat_config config;mat_error error;uint8_t low,high;size_t i;unsigned previous_bod;
+    mat_config config;mat_error error;uint8_t low,high,extended;size_t i;unsigned previous_bod;
     if(g->updating||g->worker||!read_form(g,&config,&error,0)) return;
     if(config.supply_mv<2700u||config.supply_mv>5500u) return;
     previous_bod=config.bod_mv;g->updating=1;
@@ -119,8 +120,11 @@ static void refresh_dependencies(gui_state *g) {
     EnableWindow(CTRL(g,crystal_full_swing),!strcmp(config.clock_type,"external_crystal"));
     if(!read_form(g,&config,&error,0)) {g->updating=0;return;}
     EnableWindow(CTRL(g,led),config.led_enabled);EnableWindow(CTRL(g,led_active_level),config.led_enabled);
-    if(mat_derive_fuses(&config,&low,&high,&error)) {
-        wchar_t summary[128];swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Lock=EF",low,high);
+    if(mat_derive_fuses(&config,&low,&high,&error)&&mat_derive_efuse(&config,&extended,&error)) {
+        wchar_t summary[128];
+        const mat_mcu_profile *mcu=mat_find_mcu_profile(config.mcu);
+        if(mcu&&mcu->has_efuse) swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Extended=%02X   Lock=EF",low,high,extended);
+        else swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Lock=EF",low,high);
         SetWindowTextW(g->fuse_summary,summary);
     } else SetWindowTextW(g->fuse_summary,L"Fuses: проверьте настройки тактирования и питания.");
     if(previous_bod!=config.bod_mv) SetWindowTextW(g->status,L"Brown-out adjusted to match the power supply.");
@@ -152,9 +156,10 @@ static int change_mcu(gui_state *g,mat_error *error) {
     return 1;
 }
 static int collect_config(gui_state *g,mat_config *config,mat_error *error) {
-    uint8_t low,high;refresh_dependencies(g);
-    if(!read_form(g,config,error,1)||!mat_derive_fuses(config,&low,&high,error)) return 0;
-    config->lfuse=low;config->hfuse=high;
+    uint8_t low,high,extended;refresh_dependencies(g);
+    if(!read_form(g,config,error,1)||!mat_derive_fuses(config,&low,&high,error)||
+       !mat_derive_efuse(config,&extended,error)) return 0;
+    config->lfuse=low;config->hfuse=high;config->efuse=extended;
     config->board_confirmed=0;
     config->shared_isp_pins_confirmed=g->shared_consent&&shared_assignment_same(config,&g->accepted_pins)&&mat_shared_isp_required(config);
     return mat_validate_config(config,0,error);

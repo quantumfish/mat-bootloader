@@ -39,9 +39,9 @@ typedef struct {
 
 typedef struct {
     uint8_t flash[MAT_MAX_FLASH_BYTES];
-    uint8_t eeprom[MAT_EEPROM_BYTES];
+    uint8_t eeprom[MAT_MAX_EEPROM_BYTES];
     uint8_t signature[3];
-    uint8_t lfuse, hfuse, lock;
+    uint8_t lfuse, hfuse, efuse, lock;
 } target_snapshot;
 
 static int acquire_hardware_mutex(engine *e)
@@ -496,40 +496,7 @@ static int read_exact(engine *e, const wchar_t *name, void *bytes, DWORD length)
     return 1;
 }
 
-static int snapshot(engine *e, const wchar_t *prefix, target_snapshot *state)
-{
-    static const wchar_t *const memories[] = { L"signature", L"flash", L"eeprom", L"lfuse", L"hfuse", L"lock" };
-    const mat_mcu_profile *mcu = mat_find_mcu_profile(e->request->config.mcu);
-    wchar_t specifications[6][128], filenames[6][80], message[256];
-    const wchar_t *arguments[12];
-    unsigned i;
-    if (!mcu || mcu->flash_bytes > sizeof(state->flash) || mcu->eeprom_bytes > sizeof(state->eeprom))
-        return fail(e, MAT_EXIT_CONFIG, "Unsupported target memory geometry");
-    /* Deterministic unused capacity makes the legacy programmer's repeated
-     * whole-snapshot comparison independent of allocation contents. */
-    memset(state, 0, sizeof(*state));
-    for (i = 0; i < 6u; ++i) {
-        swprintf(filenames[i], 80, L"%ls_%ls.bin", prefix, memories[i]);
-        swprintf(specifications[i], 128, L"%ls:r:%ls:r", memories[i], filenames[i]);
-        arguments[2u * i] = L"-U"; arguments[2u * i + 1u] = specifications[i];
-    }
-    swprintf(message, 256, L"Reading signature, all %u Flash bytes, all %u EEPROM bytes and fuse/lock bytes...",
-             mcu->flash_bytes, mcu->eeprom_bytes);
-    if (!run_backend(e, message, arguments, 12)) return 0;
-    if (!read_exact(e, filenames[0], state->signature, 3) ||
-        !read_exact(e, filenames[1], state->flash, mcu->flash_bytes) ||
-        !read_exact(e, filenames[2], state->eeprom, mcu->eeprom_bytes) ||
-        !read_exact(e, filenames[3], &state->lfuse, 1) ||
-        !read_exact(e, filenames[4], &state->hfuse, 1) ||
-        !read_exact(e, filenames[5], &state->lock, 1)) return 0;
-    if (memcmp(state->signature, mcu->signature, sizeof(state->signature))) {
-        char mismatch[256];
-        snprintf(mismatch, sizeof(mismatch), "Device signature does not match selected %s (expected %02X %02X %02X); override is forbidden",
-                 mcu->name, mcu->signature[0], mcu->signature[1], mcu->signature[2]);
-        return fail(e, MAT_EXIT_PREFLIGHT, mismatch);
-    }
-    return 1;
-}
+#include "target_snapshot.h"
 
 #include "image_compare.h"
 
@@ -537,7 +504,11 @@ static int save_expected(engine *e, const mat_image *image)
 {
     wchar_t path[MAT_PATH_CAP];
     char manifest[1024];
+    char efuse_text[8] = "null";
+    const mat_mcu_profile *mcu = mat_find_mcu_profile(e->request->config.mcu);
     int n;
+    if (!mcu) return fail(e, MAT_EXIT_CONFIG, "Unsupported selected MCU");
+    if (mcu->has_efuse) snprintf(efuse_text, sizeof(efuse_text), "%u", image->efuse);
     if (!make_path(e, L"expected_flash.bin", path)) return 0;
     if (!mat_win_write_new(path, image->flash, image->flash_bytes, &e->error))
         return fail(e, MAT_EXIT_IO, e->error.message);
@@ -546,13 +517,13 @@ static int save_expected(engine *e, const mat_image *image)
         return fail(e, MAT_EXIT_IO, e->error.message);
     n = snprintf(manifest, sizeof(manifest),
         "{\"tool\":\"%s\",\"bootloader\":\"%s\",\"backend\":\"%s\","
-        "\"mcu\":\"%s\",\"flash_bytes\":%u,\"eeprom_bytes\":%u,\"boot_start\":%u,\"page_bytes\":%u,"
+        "\"mcu\":\"%s\",\"flash_bytes\":%u,\"eeprom_bytes\":%u,\"boot_start\":%u,\"boot_bytes\":%u,\"page_bytes\":%u,"
         "\"device_id\":\"%06X\",\"flash_sha256\":\"%s\",\"eeprom_sha256\":\"%s\","
-        "\"lfuse\":%u,\"hfuse\":%u,\"lock\":239,\"identity_reserved\":%s,"
+        "\"lfuse\":%u,\"hfuse\":%u,\"efuse\":%s,\"lock\":239,\"identity_reserved\":%s,"
         "\"reserved_full_slot\":%llu,\"reserved_cycle\":%llu}\n",
         MAT_TOOL_VERSION, e->request->config.bootloader_version, MAT_BACKEND_VERSION,
-        e->request->config.mcu, image->flash_bytes, image->eeprom_bytes, image->boot_start, image->page_bytes, image->device_id,
-        image->flash_sha256, image->eeprom_sha256, image->lfuse, image->hfuse,
+        e->request->config.mcu, image->flash_bytes, image->eeprom_bytes, image->boot_start, mcu->boot_bytes, image->page_bytes, image->device_id,
+        image->flash_sha256, image->eeprom_sha256, image->lfuse, image->hfuse, efuse_text,
         e->result->identity_reserved ? "true" : "false",
         (unsigned long long)e->result->reserved_slot, (unsigned long long)e->result->reserved_cycle);
     if (n < 0 || (size_t)n >= sizeof(manifest)) return fail(e, MAT_EXIT_INTERNAL, "Manifest overflow");

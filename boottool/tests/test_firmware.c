@@ -128,7 +128,7 @@ static void check_image(const mat_config *config, uint32_t id, const mat_image *
     for (index = image->code_bytes; index < 250u; ++index) CHECK(boot[index] == 0xffu);
     mat_sha256_hex(image->flash, image->flash_bytes, digest);
     CHECK(strcmp(digest, image->flash_sha256) == 0);
-    mat_sha256_hex(image->eeprom, sizeof(image->eeprom), digest);
+    mat_sha256_hex(image->eeprom, image->eeprom_bytes, digest);
     CHECK(strcmp(digest, image->eeprom_sha256) == 0);
     ++image_cases;
 }

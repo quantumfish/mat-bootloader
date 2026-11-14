@@ -4,12 +4,14 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.2.0-dev"
+#define MAT_TOOL_VERSION "0.3.0-dev"
 #define MAT_CONFIG_VERSION 1u
 #define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r2-holdbreak"
 #define MAT_SOURCE_SHA256 "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
 #define MAT_FLASH_BYTES 8192u
-#define MAT_MAX_FLASH_BYTES 16384u
+#define MAT_MAX_FLASH_BYTES 32768u
+#define MAT_MAX_EEPROM_BYTES 1024u
+#define MAT_MAX_BOOT_BYTES 512u
 #define MAT_BOOT_START 0x1f00u
 #define MAT_BOOT_BYTES 256u
 #define MAT_EEPROM_BYTES 512u
@@ -33,7 +35,7 @@ typedef struct {
     char clock_startup[24];          /* conservative supported preset */
     int crystal_full_swing;
     unsigned supply_mv;
-    unsigned bod_mv;                 /* 0, 2700, 4000 */
+    unsigned bod_mv;                 /* legacy0/2700/4000, modern0/2700/4300 */
     unsigned rs485_baud;
     mat_pin de;
     int led_enabled;
@@ -41,7 +43,7 @@ typedef struct {
     unsigned led_active_level;
     unsigned bus_address;            /* EEPROM[0] */
     int eesave;                     /* future chip-erase policy; initial EEPROM is cleared */
-    unsigned lfuse, hfuse, lock;
+    unsigned lfuse, hfuse, efuse, lock;
     int board_confirmed;            /* deprecated v1 JSON field; no longer a programming gate */
     int shared_isp_pins_confirmed;
     char programmer[24];            /* usbasp / arduino_as_isp */
@@ -60,6 +62,9 @@ typedef struct {
     const char *boot_version, *source_sha256;
     unsigned minimum_supply_mv;
     int watchdog_fuse;
+    unsigned boot_bytes;
+    int has_efuse;
+    uint8_t efuse_mask;
 } mat_mcu_profile;
 const mat_mcu_profile *mat_find_mcu_profile(const char *name);
 int mat_pin_allowed(const char *mcu, mat_pin pin);
@@ -72,8 +77,8 @@ typedef struct { char message[512]; } mat_error;
 
 typedef struct {
     uint8_t flash[MAT_MAX_FLASH_BYTES];
-    uint8_t eeprom[MAT_EEPROM_BYTES];
-    uint8_t lfuse, hfuse, lock;
+    uint8_t eeprom[MAT_MAX_EEPROM_BYTES];
+    uint8_t lfuse, hfuse, efuse, lock;
     uint32_t device_id;
     uint8_t identity_crc;
     uint16_t boot_enable_address;
@@ -82,7 +87,7 @@ typedef struct {
     char flash_sha256[65];
     char eeprom_sha256[65];
     unsigned flash_bytes, eeprom_bytes, boot_start, page_bytes, info_address;
-    unsigned factory_stub_bytes;
+    unsigned factory_stub_bytes, boot_bytes;
 } mat_image;
 
 /* These functions are read-only with respect to hardware and files. */
@@ -95,6 +100,15 @@ int mat_config_parse(const char *json, size_t length, mat_config *config, mat_er
 int mat_config_format(const mat_config *config, char *json, size_t capacity, mat_error *error);
 int mat_validate_config(const mat_config *config, int for_programming, mat_error *error);
 int mat_derive_fuses(const mat_config *config, uint8_t *lfuse, uint8_t *hfuse, mat_error *error);
+int mat_derive_efuse(const mat_config *config, uint8_t *efuse, mat_error *error);
+typedef struct {
+    unsigned boot_bytes, code_bytes;
+    unsigned de_offset, led_off_offset, led_on_offset, led_ddr_offset; /* de_offset: PORT SBI, not DDR SBI */
+    unsigned id_offsets[4];
+    unsigned gpio_port_io[4], gpio_ddr_io[4]; /* A/B/C/D; unavailable=0xff */
+    int led_enabled;
+} mat_boot_layout;
+int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layout, mat_error *error);
 int mat_generate_image(const mat_config *config, uint32_t device_id, mat_image *image, mat_error *error);
 int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t length, uint32_t *device_id, mat_error *error);
 uint8_t mat_crc8(const uint8_t *bytes, size_t length);
