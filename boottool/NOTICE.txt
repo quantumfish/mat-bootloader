@@ -1,3 +1,10 @@
+MAT BootTool 0.4.0-dev, Windows x64, 2026-11-14.
+Optional DE/RE GPIO mode added for all supported MCU profiles.
+USART-only derivatives preserve RX gating, FIFO flushing and BREAK.
+Existing DE-enabled firmware remains byte-for-byte unchanged.
+See repository docs/release-0.4.0.md and docs/serial-rs232.md.
+No physical qualification of the new mode is claimed.
+
 MAT BootTool 0.3.0-dev, Windows x64, 2026-11-14.
 This release adds ATmega16/L/A and ATmega88/P, ATmega168/P, ATmega328/P.
 The Windows EXE embeds AVRDUDE 8.1-mat-sck2; corresponding sources and

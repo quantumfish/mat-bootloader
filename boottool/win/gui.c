@@ -164,8 +164,9 @@ static void layout(gui_state *g, int width, int height)
     for(i=0;i<FIELD_COUNT;++i) {
         const field_spec *f=&fields[i];int x=16+f->column*(column_width+16),y=form_y+f->row*row_height;
         int edit_x=x+label_width+4,edit_width=column_width-label_width-8;
-        if(f->offset==offsetof(mat_config,led)) edit_width=52;
-        if(f->inline_position) {x=edit_x+60;label_width=72;edit_x=x+76;edit_width=column_width-188-8-60-76;}
+        if(f->offset==offsetof(mat_config,led)||f->offset==offsetof(mat_config,de)) edit_width=52;
+        if(f->inline_position==1) {x=edit_x+60;label_width=72;edit_x=x+76;edit_width=column_width-188-8-60-76;}
+        if(f->inline_position==2) {x=edit_x+60;label_width=0;edit_x=x;edit_width=column_width-188-8-60;}
         MoveWindow(g->labels[i],x,y+5,label_width,24,TRUE);
         MoveWindow(g->edits[i],edit_x,y,edit_width,
                    f->kind==FIELD_CHOICE_TEXT||f->kind==FIELD_CHOICE_UINT?180:28,TRUE);
@@ -293,6 +294,11 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
            fields[id-1000u].offset==offsetof(mat_config,mcu)) {
             if(!change_mcu(g,&error)){show_error(g,error.message);return 0;}
             begin_discovery(g,0);return 0;
+        }
+        if(id>=1000u&&id<1000u+FIELD_COUNT&&HIWORD(wparam)==CBN_SELCHANGE&&
+           fields[id-1000u].offset==offsetof(mat_config,de_enabled)) {
+            if(!change_mcu(g,&error))show_error(g,error.message);
+            return 0;
         }
         if(id>=1000u&&id<1000u+FIELD_COUNT&&
            ((HIWORD(wparam)==EN_KILLFOCUS&&(fields[id-1000u].offset==offsetof(mat_config,de)||fields[id-1000u].offset==offsetof(mat_config,led)))||
@@ -447,7 +453,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.3.0 - AVR factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.4.0 - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;

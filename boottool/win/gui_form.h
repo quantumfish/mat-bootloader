@@ -49,7 +49,10 @@ static int read_form(gui_state *g,mat_config *config,mat_error *error,int focus_
             int value=SendMessageW(g->edits[i],BM_GETCHECK,0,0)==BST_CHECKED;
             memcpy(data,&value,sizeof(value)); continue;
         }
-        if(GetWindowTextLengthW(g->edits[i])>=511) goto invalid;
+        if(GetWindowTextLengthW(g->edits[i])>=511) {
+            if(f->offset==offsetof(mat_config,de)&&!config->de_enabled)continue;
+            goto invalid;
+        }
         GetWindowTextW(g->edits[i],text,512);
         if(f->kind==FIELD_TEXT) {
             if(!mat_win_wide_to_utf8(text,data,f->capacity)) goto invalid;
@@ -62,7 +65,10 @@ static int read_form(gui_state *g,mat_config *config,mat_error *error,int focus_
             {unsigned number=(unsigned)value;memcpy(data,&number,sizeof(number));}
         } else {
             mat_pin pin;
-            if(wcslen(text)!=2u||towupper(text[0])<L'A'||towupper(text[0])>L'D'||text[1]<L'0'||text[1]>L'7') goto invalid;
+            if(wcslen(text)!=2u||towupper(text[0])<L'A'||towupper(text[0])>L'D'||text[1]<L'0'||text[1]>L'7') {
+                if(f->offset==offsetof(mat_config,de)&&!config->de_enabled)continue;
+                goto invalid;
+            }
             pin.port=(char)towupper(text[0]);pin.bit=(unsigned)(text[1]-L'0');memcpy(data,&pin,sizeof(pin));
         }
         continue;
@@ -78,32 +84,39 @@ invalid:
         strcpy(config->mcu,g->config.mcu);
         if(!mat_config_set_mcu(config,selected,error))return 0;
     }
+    if(config->de_enabled!=g->config.de_enabled) {
+        int enabled=config->de_enabled;config->de_enabled=g->config.de_enabled;
+        if(!mat_config_set_de_enabled(config,enabled,error))return 0;
+    }
     return 1;
 }
 static int shared_assignment_same(const mat_config *a, const mat_config *b) {
-    int a_de=mat_isp_pin_role(a->mcu,a->de)!=NULL,b_de=mat_isp_pin_role(b->mcu,b->de)!=NULL;
+    int a_de=a->de_enabled&&mat_isp_pin_role(a->mcu,a->de),b_de=b->de_enabled&&mat_isp_pin_role(b->mcu,b->de);
     int a_led=a->led_enabled&&mat_isp_pin_role(a->mcu,a->led),b_led=b->led_enabled&&mat_isp_pin_role(b->mcu,b->led);
     return !strcmp(a->mcu,b->mcu)&&a_de==b_de&&a_led==b_led&&
         (!a_de||(a->de.port==b->de.port&&a->de.bit==b->de.bit))&&
         (!a_led||(a->led.port==b->led.port&&a->led.bit==b->led.bit));
 }
 static int confirm_isp_selection(gui_state *g,const mat_config *config) {
-    wchar_t text[1024],de_role[24]=L"",led_role[24]=L"";
+    wchar_t text[1024],de_role[24]=L"",led_role[24]=L"",de_description[80];
     const char *role;
     if(!mat_shared_isp_required(config)) {g->shared_consent=0;g->accepted_pins=*config;return 1;}
     if(g->shared_consent&&shared_assignment_same(config,&g->accepted_pins)) {g->accepted_pins=*config;return 1;}
-    role=mat_isp_pin_role(config->mcu,config->de);if(role) mat_win_utf8_to_wide(role,de_role,24);
+    role=config->de_enabled?mat_isp_pin_role(config->mcu,config->de):NULL;if(role) mat_win_utf8_to_wide(role,de_role,24);
     role=config->led_enabled?mat_isp_pin_role(config->mcu,config->led):NULL;if(role) mat_win_utf8_to_wide(role,led_role,24);
-    swprintf(text,1024,L"DE/RE: P%lc%u %ls\nLED: %lsP%lc%u %ls\n\n"
+    if(config->de_enabled)swprintf(de_description,80,L"P%lc%u %ls",(wint_t)config->de.port,config->de.bit,de_role);
+    else wcscpy(de_description,L"не используется");
+    swprintf(text,1024,L"DE/RE: %ls\nLED: %lsP%lc%u %ls\n\n"
         L"Выбран вывод ISP микроконтроллера. Нагрузка LED или трансивера не должна мешать MOSI/MISO/SCK. "
         L"Изолируйте RS-485 на время ISP-программирования.\n\nПринять это назначение выводов?",
-        (wint_t)config->de.port,config->de.bit,de_role,config->led_enabled?L"":L"off / ",
+        de_description,config->led_enabled?L"":L"off / ",
         (wint_t)config->led.port,config->led.bit,led_role);
     if(MessageBoxW(g->window,text,L"Shared ISP — подтвердите назначение",MB_YESNO|MB_DEFBUTTON2|MB_ICONWARNING)!=IDYES) return 0;
     g->shared_consent=1;g->accepted_pins=*config;return 1;
 }
 static void restore_isp_selection(gui_state *g) {
-    wchar_t pin[16];g->updating=1;
+    wchar_t pin[16];size_t i;g->updating=1;
+    for(i=0;i<FIELD_COUNT;++i)if(fields[i].offset==offsetof(mat_config,de_enabled))populate_choice(g,i,&g->accepted_pins);
     swprintf(pin,16,L"%lc%u",(wint_t)g->accepted_pins.de.port,g->accepted_pins.de.bit);SetWindowTextW(CTRL(g,de),pin);
     swprintf(pin,16,L"%lc%u",(wint_t)g->accepted_pins.led.port,g->accepted_pins.led.bit);SetWindowTextW(CTRL(g,led),pin);
     SendMessageW(CTRL(g,led_enabled),BM_SETCHECK,g->accepted_pins.led_enabled?BST_CHECKED:BST_UNCHECKED,0);
@@ -119,6 +132,7 @@ static void refresh_dependencies(gui_state *g) {
     if(!strcmp(config.clock_type,"external_clock")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
     EnableWindow(CTRL(g,crystal_full_swing),!strcmp(config.clock_type,"external_crystal"));
     if(!read_form(g,&config,&error,0)) {g->updating=0;return;}
+    EnableWindow(CTRL(g,de),config.de_enabled);
     EnableWindow(CTRL(g,led),config.led_enabled);EnableWindow(CTRL(g,led_active_level),config.led_enabled);
     if(mat_derive_fuses(&config,&low,&high,&error)&&mat_derive_efuse(&config,&extended,&error)) {
         wchar_t summary[128];

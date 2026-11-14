@@ -54,8 +54,9 @@ static void plan(const mat_config *c) {
            MAT_TOOL_VERSION,c->profile_name,c->mcu,c->bootloader_version,c->template_source_sha256);
     printf("Clock: %s, %u Hz, %s, full_swing=%d\nSupply: %u mV, BOD: %u mV\n",
            c->clock_type,(unsigned)c->cpu_hz,c->clock_startup,c->crystal_full_swing,c->supply_mv,c->bod_mv);
-    printf("RS485: %u baud, DE=/RE P%c%u, EEPROM[0]=%u\nLED: %s P%c%u active=%u\n",
-           c->rs485_baud,c->de.port,c->de.bit,c->bus_address,c->led_enabled?"enabled":"disabled",c->led.port,c->led.bit,c->led_active_level);
+    printf("UART: %u baud, EEPROM[0]=%u\n",c->rs485_baud,c->bus_address);
+    if(c->de_enabled)printf("DE=/RE: P%c%u\n",c->de.port,c->de.bit);else puts("DE=/RE: unused");
+    printf("LED: %s P%c%u active=%u\n",c->led_enabled?"enabled":"disabled",c->led.port,c->led.bit,c->led_active_level);
     printf("Fuses: LF=%02X HF=%02X LOCK=%02X (read protection OFF)\n",c->lfuse,c->hfuse,c->lock);
     if(profile->has_efuse) printf("Extended fuse: EF=%02X (implemented mask %02X)\n",c->efuse,profile->efuse_mask);
     printf("Flash: %u bytes; factory %u-byte jump at 0000; boot at %04X..%04X, page %u; INFO %04X\n",

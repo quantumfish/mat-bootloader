@@ -32,6 +32,9 @@ int main(void){
     strcpy(work,json);replace_once(work,sizeof(work),", \"efuse\": 255","");
     assert(mat_config_parse(work,strlen(work),&b,&e));
     assert(b.efuse==0xff && mat_validate_config(&b,0,&e));++tests;
+    strcpy(work,json);replace_once(work,sizeof(work),"\"de\": {\"enabled\": true, ","\"de\": {");
+    assert(mat_config_parse(work,strlen(work),&b,&e));
+    assert(b.de_enabled==1 && mat_validate_config(&b,0,&e));++tests;
     {const char *modes[]={"auto","software","legacy"};
      for(i=0;i<3;++i){mat_config_defaults(&b);strcpy(b.usbasp_sck_mode,modes[i]);
        assert(mat_validate_config(&b,0,&e));

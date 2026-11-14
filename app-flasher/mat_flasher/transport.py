@@ -9,6 +9,20 @@ from . import cntr_hid as H
 
 class Cancelled(RuntimeError):pass
 
+def validate_port(port):
+    if not isinstance(port,str) or not port.startswith('COM') or not port[3:].isdigit() or not 1<=int(port[3:])<=99999:
+        raise ValueError('Укажите COM-порт, например COM3.')
+    return port
+
+def serial_ports():
+    """Enumerate Windows port names only; never open or probe an attached device."""
+    ports=[]
+    for item in list_ports.comports():
+        try:port=validate_port(item.device)
+        except ValueError:continue
+        ports.append({'port':port,'description':item.description or port})
+    return sorted(ports,key=lambda item:int(item['port'][3:]))
+
 def cntr_devices():
     return [{'port':p.device,'uid':p.serial_number} for p in list_ports.comports() if p.vid==0xCAFE and p.pid==0x4403 and p.serial_number]
 
@@ -47,7 +61,7 @@ class HardwareLease:
 
 class SerialTransport:
     def __init__(self,port,baud,cancel,termination=False):
-        if not port.startswith('COM') or not port[3:].isdigit() or not 1<=int(port[3:])<=99999:raise ValueError('Invalid COM port')
+        validate_port(port)
         self.cancel=cancel;self.handle=None;self.baud=baud
         self.handle=H.create('\\\\.\\'+port,0xC0000000,0,None,3,0,None)
         if self.handle==H.INVALID:self.handle=None;raise C.WinError(C.get_last_error())
@@ -61,11 +75,12 @@ class SerialTransport:
             if not S.GetCommState(self.handle,C.byref(dcb)):raise C.WinError(C.get_last_error())
             dcb.BaudRate=baud;dcb.ByteSize=8;dcb.Parity=0;dcb.StopBits=0;dcb.fBinary=1;dcb.fParity=0
             dcb.fOutxCtsFlow=dcb.fOutxDsrFlow=dcb.fDsrSensitivity=dcb.fOutX=dcb.fInX=0
+            dcb.fNull=0;dcb.fErrorChar=0
             dcb.fDtrControl=0;dcb.fRtsControl=1 if termination else 0;dcb.fAbortOnError=1
             if not S.SetCommState(self.handle,C.byref(dcb)):raise C.WinError(C.get_last_error())
             timeouts=S.COMMTIMEOUTS(0xFFFFFFFF,0,0,0,250)
             if not S.SetCommTimeouts(self.handle,C.byref(timeouts)):raise C.WinError(C.get_last_error())
-        except BaseException:self.close();raise
+        except BaseException:self.close(suppress_errors=True);raise
     def check_cancel(self):
         if self.cancel.is_set():raise Cancelled('Операция отменена; состояние записи смотрите в журнале.')
     def check_clean(self,allow_input=False):
@@ -96,11 +111,22 @@ class SerialTransport:
             if not received.value:time.sleep(.001)
         return bytes(data)
     def set_break(self,enabled):
-        if not (self.break_on if enabled else self.break_off)(self.handle):raise C.WinError(C.get_last_error())
+        if not (self.break_on if enabled else self.break_off)(self.handle):
+            cause=C.WinError(C.get_last_error())
+            raise RuntimeError('Драйвер COM не выполнил '+('SetCommBreak' if enabled else 'ClearCommBreak')+
+                               '; для загрузчика необходим управляемый BREAK. '+str(cause)) from cause
     def pause(self,duration):
         if self.cancel.wait(duration):raise Cancelled('Операция отменена')
-    def close(self):
+    def close(self,suppress_errors=False):
         if self.handle:
-            self.break_off(self.handle);H.close(self.handle);self.handle=None
+            failure=None
+            try:
+                if not self.break_off(self.handle):
+                    failure=RuntimeError('Не удалось снять BREAK при закрытии COM: '+str(C.WinError(C.get_last_error())))
+            except BaseException as exc:failure=exc
+            finally:
+                try:H.close(self.handle)
+                finally:self.handle=None
+            if failure and not suppress_errors:raise failure
     def __enter__(self):return self
-    def __exit__(self,*args):self.close()
+    def __exit__(self,exc_type,exc_value,traceback):self.close(suppress_errors=exc_type is not None)

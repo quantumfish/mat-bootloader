@@ -28,6 +28,7 @@ static const gui_choice baud_choices[] = {
     {L"9600",NULL,9600}, {L"19200",NULL,19200}, {L"38400",NULL,38400},
     {L"57600",NULL,57600}, {L"115200",NULL,115200}, {L"230400",NULL,230400}, {L"460800",NULL,460800}};
 static const gui_choice level_choices[] = {{L"Low (0)",NULL,0}, {L"High (1)",NULL,1}};
+static const gui_choice de_choices[] = {{L"DE/RE используется",NULL,1}, {L"DE/RE не используется",NULL,0}};
 #define TF(label,member,ro,c,r) {label,FIELD_TEXT,offsetof(mat_config,member),sizeof(((mat_config*)0)->member),ro,c,r,0,NULL,0}
 #define UF(label,member,c,r) {label,FIELD_UINT,offsetof(mat_config,member),0,0,c,r,0,NULL,0}
 #define BF(label,member,c,r) {label,FIELD_BOOL,offsetof(mat_config,member),0,0,c,r,0,NULL,0}
@@ -45,8 +46,9 @@ static const field_spec fields[] = {
     UF(L"Power supply, mV", supply_mv, 0, 7),
     CU(L"Brown-out", bod_mv, 0, 8, bod_choices),
     BF(L"EESAVE for future erases", eesave, 0, 9),
-    CU(L"RS-485 baud", rs485_baud, 1, 0, baud_choices),
-    PF(L"DE and /RE joined", de, 1, 1),
+    CU(L"UART baud", rs485_baud, 1, 0, baud_choices),
+    {L"DE / RE mode",FIELD_CHOICE_UINT,offsetof(mat_config,de_enabled),0,0,1,1,2,de_choices,COUNT(de_choices)},
+    PF(L"DE / RE pin", de, 1, 1),
     BF(L"LED fitted", led_enabled, 1, 2),
     PF(L"LED pin", led, 1, 3),
     {L"Active level",FIELD_CHOICE_UINT,offsetof(mat_config,led_active_level),0,0,1,3,1,level_choices,COUNT(level_choices)},

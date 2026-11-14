@@ -21,6 +21,8 @@ def main():
     parser.add_argument('command',choices=['find','probe','program','verify','validate'])
     parser.add_argument('--id',type=lambda x:int(x,16));parser.add_argument('--file',type=Path);parser.add_argument('--baud',type=int,default=115200)
     parser.add_argument('--reset-prompt',action='store_true');parser.add_argument('--uid');parser.add_argument('--yes-write',action='store_true');parser.add_argument('--output',type=Path)
+    parser.add_argument('--transport',choices=('cntr440','serial'),default='cntr440',help='CNTR440 RS-485 or ordinary COM with BREAK')
+    parser.add_argument('--port',help='COM port for --transport serial, e.g. COM3')
     args=parser.parse_args()
     from mat_flasher.protocol import load_image,BAUDS
     if args.baud not in BAUDS:parser.error('Unsupported boot baud')
@@ -28,12 +30,15 @@ def main():
     if args.command in ('program','verify','probe') and not args.id:parser.error('--id is required')
     if args.command=='program' and not args.yes_write:parser.error('program requires --yes-write')
     if args.command!='program' and args.yes_write:parser.error('--yes-write applies to program only')
+    if args.transport=='serial' and args.command!='validate' and not args.port:parser.error('--transport serial requires --port COMn')
+    if args.transport=='serial' and args.uid:parser.error('--uid applies to cntr440 only')
+    if args.transport=='cntr440' and args.port:parser.error('--port applies to serial only')
     try:
         if args.command=='validate':print(f'Application valid: {len(load_image(args.file,args.mcu))} normalized bytes ({args.mcu})');return 0
         from mat_flasher.workflow import run
         result=run(args.command,args.id,args.file,args.baud,args.uid,threading.Event(),
             lambda stage,current,total:print(f'{stage}: {current}/{total}',file=sys.stderr,flush=True),
-            lambda message:print(message,file=sys.stderr,flush=True),entry=(lambda:input('BREAK включён. Перезапустите питание/RESET платы, затем Enter: ')) if args.reset_prompt else None,mcu=args.mcu)
+            lambda message:print(message,file=sys.stderr,flush=True),entry=(lambda:input('BREAK включён. Перезапустите питание/RESET платы, затем Enter: ')) if args.reset_prompt else None,mcu=args.mcu,transport=args.transport,port=args.port)
         if isinstance(result,dict) and 'flash' in result:
             data=result.pop('flash')
             if args.output:

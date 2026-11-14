@@ -1,12 +1,16 @@
-MAT App Flasher uses the GPL-3.0 MAT BootTool core, frozen ATmega8L guard24 r2
-templates and the ATmega16/88/168/328 ports, derived from preserved MAT / Stefan Rueger
+MAT App Flasher 0.4.0 uses the GPL-3.0 MAT BootTool core, frozen ATmega8L guard24 r2
+templates, ATmega16/88/168/328 ports and optional no-DE variants, derived from preserved MAT / Stefan Rueger
 urboot sources.
 Corresponding profile sources are included in ../boottool.
 The Windows HID telemetry module originates in the user's CNTR440 Whistle
 workspace; it is bundled locally without that workspace as a runtime dependency.
+CNTR440 RS-485 remains the default transport. Ordinary Windows COM/RS-232 uses
+Win32 serial and BREAK control without CNTR440 HID requests or termination control.
 Python, Tcl/Tk, pySerial and PyInstaller retain their own licenses.
 Test fixtures use synthetic identity 123456 and contain no device backups.
 ATmega16 fixtures can be regenerated with tools/make_m16_fixtures.c linked
 against native/core/config.c, firmware.c and sha256.c with native/include.
 Modern fixtures use tools/make_modern_fixtures.c with the same core sources.
+No-DE fixtures use tools/make_no_de_fixtures.c; DE-enabled fixtures remain unchanged.
 Hardware qualification of the ATmega16/88/168/328 ports remains separate from offline tests.
+No-DE firmware variants and ordinary COM/RS-232 have not been tested on hardware.

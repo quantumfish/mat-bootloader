@@ -101,6 +101,15 @@ int main(void) {
             ++cases;
         }
      }}
-    printf("PASS factory Program+Verify: %u cases; full Flash/EEPROM geometries, extended-fuse implemented bits, lock, transport failures, cancellation and progress; no hardware.\n",cases);
+    {const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p"};unsigned m,led;
+     for(m=0;m<10;++m)for(led=0;led<2;++led){
+        mat_config_defaults(&config);assert(mat_config_set_mcu(&config,names[m],&error));
+        assert(mat_config_set_de_enabled(&config,0,&error));config.led_enabled=(int)led;config.led.port=config.de.port;config.led.bit=config.de.bit;
+        request.config=config;assert(mat_generate_image(&config,0x123456,&image,&error));
+        reset(&e,&result,&image);assert(factory_write_verify(&e,&state,&image)&&!strcmp(e.calls,"EWRLK"));++cases;
+        for(i=image.boot_start;i<image.flash_bytes;++i){reset(&e,&result,&image);e.corrupt_flash=(int)i;
+            assert(!factory_write_verify(&e,&state,&image)&&result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
+     }}
+    printf("PASS factory Program+Verify: %u cases; full memories, no-DE LED/no-LED exact boot comparison, extended fuse, lock, failures, cancellation and progress; no hardware.\n",cases);
     return 0;
 }

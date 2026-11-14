@@ -51,6 +51,7 @@ def main():
     report={'status':'INCOMPLETE','hardware_access':False,'sanitizers':False,
             'bounded_models_requested':args.model,'modern_model_requested':bool(args.model and args.avr_bin),
             'modern_execution_model':{'status':'NOT_RUN'},
+            'no_de_execution_model':{'status':'NOT_RUN'},
             'compiler':str(args.compiler),'commands':[],'cli_cases':[]}
     path=OUT/'windows-verification.json'
     def save():path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -69,8 +70,9 @@ def main():
     run([sys.executable,'-B',ROOT/'tools/prepare_templates.py','--check'],label='frozen templates/provenance')
     run([sys.executable,'-B',ROOT/'tools/prepare_m16_templates.py'],label='ATmega16 templates/provenance')
     run([sys.executable,'-B',ROOT/'tools/prepare_modern_templates.py'],label='modern templates/provenance')
+    run([sys.executable,'-B',ROOT/'tools/prepare_no_de_templates.py'],label='no-DE templates/provenance')
     common=['-std=c11','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-Wformat=2','-I',ROOT/'include']
-    for name in ['test_config','test_util','test_identity','test_firmware','test_m16','test_modern','test_usbasp_sck','test_usbasp_port']:
+    for name in ['test_config','test_util','test_identity','test_firmware','test_m16','test_modern','test_no_de','test_usbasp_sck','test_usbasp_port']:
         target=OUT/f'{name}.exe'
         run([args.compiler,*common,*CORE,ROOT/'tests'/f'{name}.c','-o',target],label=f'compile {name}')
         run([target],label=name)
@@ -243,12 +245,38 @@ def main():
             modern_generated.append({'mcu':variant,'led':led,'flash_bytes':size,'boot_bytes':size-boot,'code_bytes':fixture['code_bytes'],'boot_sha256':hashlib.sha256(flash[boot:]).hexdigest()})
         modern_config['fuses']['efuse']^=1;modern_path.write_text(json.dumps(modern_config),encoding='utf-8')
         cli(f'{variant} wrong extended fuse rejected',['validate','--config',modern_path],3)
+    no_de_manifest=json.loads((ROOT/'refs/no-de-provenance.json').read_text(encoding='utf-8'))
+    no_de_configs=OUT/'no-de-profiles';no_de_configs.mkdir(exist_ok=True)
+    run([args.compiler,*common,*CORE,ROOT/'win/tests/make_no_de_profiles.c','-o',OUT/'make_no_de_profiles.exe'],label='compile no-DE configuration fixture producer')
+    run([OUT/'make_no_de_profiles.exe',no_de_configs],label='generate no-DE configuration fixtures with public profile setter')
+    no_de_generated=[]
+    aliases={'atmega16l':'atmega16','atmega16a':'atmega16','atmega88p':'atmega88','atmega168p':'atmega168','atmega328':'atmega328p'}
+    for no_de_path in sorted(no_de_configs.glob('*.json')):
+        c=json.loads(no_de_path.read_text(encoding='utf-8'));assert c['rs485']['de']['enabled'] is False
+        variant=c['mcu'];led=c['led']['enabled'];fixture=next(p for p in no_de_manifest['profiles'] if p['mcu']==aliases.get(variant,variant) and p['enabled']==led)
+        no_de_path=copy/no_de_path.name;no_de_path.write_text(json.dumps(c,ensure_ascii=False),encoding='utf-8')
+        cli(f'{variant} no-DE LED={led} configuration',['validate','--config',no_de_path])
+        plan=cli(f'{variant} no-DE LED={led} plan',['plan','--config',no_de_path]).stdout;assert 'DE/RE unused' in plan
+        prefix=copy/f'no-de-{variant}-led{int(led)}'
+        cli(f'{variant} no-DE LED={led} Windows export',['generate-test','--config',no_de_path,'--id','123456','--output',prefix])
+        flash=decode(Path(str(prefix)+'.flash.hex'));boot=fixture['boot_start']
+        assert flash[boot:]==bytes.fromhex(fixture['hex'])
+        no_de_generated.append({'mcu':variant,'led':led,'boot_sha256':hashlib.sha256(flash[boot:]).hexdigest(),'code_bytes':fixture['code_bytes']})
+        c['rs485']['de'].update(port='B',bit=3)
+        no_de_path.write_text(json.dumps(c),encoding='utf-8')
+        cli(f'{variant} unused ISP DE pin ignores consent',['validate','--config',no_de_path])
+        prefix=copy/f'no-de-stored-pin-{variant}-led{int(led)}'
+        cli(f'{variant} unused DE pin preserves bytes',['generate-test','--config',no_de_path,'--id','123456','--output',prefix])
+        assert decode(Path(str(prefix)+'.flash.hex'))==flash
+        c['rs485']['de']['enabled']=True;no_de_path.write_text(json.dumps(c),encoding='utf-8')
+        cli(f'{variant} DE flag/provenance mismatch refused',['validate','--config',no_de_path],3)
     after=snapshot();assert before==after,'Offline/unconfirmed commands touched jobs or production identity journal'
     report['offline_filesystem_snapshot_before']=before
     report['offline_filesystem_snapshot_after']=after
     report['generated_images_matching_independent_GNU']=generated
     report['m16_windows_exports']=m16_generated
     report['modern_windows_exports_matching_GNU']=modern_generated
+    report['no_de_windows_exports_matching_GNU']=no_de_generated
     if args.model:
         run([sys.executable,'-B',ROOT/'tests/test_firmware_model.py','--library',library],label='bounded AVR execution of Windows-generated bytes',timeout=900)
         model={'status':'PASS_R2_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1],
@@ -259,6 +287,8 @@ def main():
         if args.avr_bin:
             run([sys.executable,'-B',ROOT/'tests/test_modern_model.py','--library',library,'--avr-bin',args.avr_bin],label='bounded modern AVR execution of Windows-generated bytes',timeout=900)
             report['modern_execution_model']={'status':'PASS_MODERN_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1]}
+            run([sys.executable,'-B',ROOT/'tests/test_no_de_model.py','--library',library,'--avr-bin',args.avr_bin],label='bounded no-DE AVR execution of Windows-generated bytes',timeout=900)
+            report['no_de_execution_model']={'status':'PASS_NO_DE_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1]}
     report.update(status='PASS_WINDOWS_CORE_AND_CLI_OFFLINE' ,exe_sha256=digest(EXE),
                   physical_ISP_tested=False,gui_runtime_tested=False)
     save();print('REPORT',path,flush=True)

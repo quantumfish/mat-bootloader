@@ -6,6 +6,9 @@ from tkinter import ttk, filedialog, messagebox
 from . import __version__
 from .protocol import BAUDS, DEVICES, load_image
 from .maintenance import Service
+from .transport import serial_ports, validate_port
+
+TRANSPORTS={"cntr440":"CNTR440 / RS-485","serial":"COM / RS-232 (BREAK)"}
 
 
 class App:
@@ -15,14 +18,15 @@ class App:
         self.nodes=[]; self.operation=None; self.busy=False; self.connected=False; self.closing=False
         self.file=tk.StringVar(); self.baud=tk.StringVar(value='115200')
         self.mcu=tk.StringVar(value=DEVICES['atmega8l'].label)
+        self.transport=tk.StringVar(value=TRANSPORTS['cntr440']); self.port=tk.StringVar()
         self.entry=tk.StringVar(value='RESET / питание с BREAK')
         self.status=tk.StringVar(value='Нажмите «Найти платы», затем перезапустите питание по подсказке окна.')
         self.result=tk.StringVar()
-        root.title(f'MAT App Flasher {__version__} — RS-485')
-        root.geometry('860x760'); root.minsize(760,600)
+        root.title(f'MAT App Flasher {__version__} — UART')
+        root.geometry('880x850'); root.minsize(780,690)
         root.option_add('*Font','{Segoe UI} 11')
         outer=ttk.Frame(root,padding=16); outer.pack(fill='both',expand=True)
-        outer.columnconfigure(1,weight=1); outer.rowconfigure(9,weight=1)
+        outer.columnconfigure(1,weight=1); outer.rowconfigure(11,weight=1)
         ttk.Label(outer,text='Приложение').grid(row=0,column=0,sticky='w',pady=6)
         self.path=ttk.Entry(outer,textvariable=self.file,state='readonly')
         self.path.grid(row=0,column=1,sticky='ew',padx=10)
@@ -33,19 +37,28 @@ class App:
             values=[target.label for target in DEVICES.values()],state='readonly',width=26)
         self.mcu_choice.grid(row=1,column=1,sticky='w',padx=10)
         self.mcu_choice.bind('<<ComboboxSelected>>',self.change_mcu)
-        ttk.Label(outer,text='Скорость загрузчика').grid(row=2,column=0,sticky='w',pady=6)
+        ttk.Label(outer,text='Подключение').grid(row=2,column=0,sticky='w',pady=6)
+        self.transport_choice=ttk.Combobox(outer,textvariable=self.transport,values=list(TRANSPORTS.values()),state='readonly',width=26)
+        self.transport_choice.grid(row=2,column=1,columnspan=2,sticky='w',padx=10)
+        self.transport_choice.bind('<<ComboboxSelected>>',self.change_transport)
+        ttk.Label(outer,text='COM-порт').grid(row=3,column=0,sticky='w',pady=6)
+        self.port_choice=ttk.Combobox(outer,textvariable=self.port,state='disabled',width=26)
+        self.port_choice.grid(row=3,column=1,sticky='w',padx=10)
+        self.refresh=ttk.Button(outer,text='Обновить',command=self.refresh_ports,state='disabled')
+        self.refresh.grid(row=3,column=2)
+        ttk.Label(outer,text='Скорость загрузчика').grid(row=4,column=0,sticky='w',pady=6)
         self.speed=ttk.Combobox(outer,textvariable=self.baud,values=BAUDS,state='readonly',width=14)
-        self.speed.grid(row=2,column=1,sticky='w',padx=10)
+        self.speed.grid(row=4,column=1,sticky='w',padx=10)
         self.find=ttk.Button(outer,text='Найти платы',command=lambda:self.start('find'))
-        self.find.grid(row=2,column=2)
-        ttk.Label(outer,text='Вход в загрузчик').grid(row=3,column=0,sticky='w',pady=6)
+        self.find.grid(row=4,column=2)
+        ttk.Label(outer,text='Вход в загрузчик').grid(row=5,column=0,sticky='w',pady=6)
         self.entry_choice=ttk.Combobox(outer,textvariable=self.entry,values=['Загрузчик уже активен','RESET / питание с BREAK'],state='readonly')
-        self.entry_choice.grid(row=3,column=1,columnspan=2,sticky='ew',padx=(10,0))
-        ttk.Label(outer,text='Плата').grid(row=4,column=0,sticky='w',pady=6)
+        self.entry_choice.grid(row=5,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        ttk.Label(outer,text='Плата').grid(row=6,column=0,sticky='w',pady=6)
         self.targets=ttk.Combobox(outer,state='readonly')
-        self.targets.grid(row=4,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        self.targets.grid(row=6,column=1,columnspan=2,sticky='ew',padx=(10,0))
         self.targets.bind('<<ComboboxSelected>>',self.select_target)
-        buttons=ttk.Frame(outer); buttons.grid(row=5,column=0,columnspan=3,sticky='w',pady=14)
+        buttons=ttk.Frame(outer); buttons.grid(row=7,column=0,columnspan=3,sticky='w',pady=14)
         self.program=ttk.Button(buttons,text='Прошить и проверить',command=lambda:self.start('program'))
         self.program.pack(side='left')
         self.verify=ttk.Button(buttons,text='Проверить',command=lambda:self.start('verify'))
@@ -54,13 +67,13 @@ class App:
         self.release.pack(side='left',padx=(0,10))
         self.stop=ttk.Button(buttons,text='Отмена',command=self.cancel.set,state='disabled')
         self.stop.pack(side='left')
-        ttk.Label(outer,textvariable=self.result).grid(row=6,column=0,columnspan=3,sticky='w')
+        ttk.Label(outer,textvariable=self.result).grid(row=8,column=0,columnspan=3,sticky='w')
         self.bar=ttk.Progressbar(outer,maximum=100)
-        self.bar.grid(row=7,column=0,columnspan=3,sticky='ew',pady=8)
-        ttk.Label(outer,textvariable=self.status,wraplength=800).grid(row=8,column=0,columnspan=3,sticky='w',pady=(0,10))
+        self.bar.grid(row=9,column=0,columnspan=3,sticky='ew',pady=8)
+        ttk.Label(outer,textvariable=self.status,wraplength=800).grid(row=10,column=0,columnspan=3,sticky='w',pady=(0,10))
         self.log=tk.Text(outer,height=16,wrap='word',state='disabled')
-        self.log.grid(row=9,column=0,columnspan=3,sticky='nsew')
-        ttk.Label(outer,text='Выбранная плата мигает. После поиска, Program и Verify загрузчик остаётся активным.\n«Запустить приложение» или закрытие окна освобождает соединение.',wraplength=800).grid(row=10,column=0,columnspan=3,sticky='w',pady=(12,0))
+        self.log.grid(row=11,column=0,columnspan=3,sticky='nsew')
+        ttk.Label(outer,text='Выбранная плата мигает. После поиска, Program и Verify загрузчик остаётся активным.\n«Запустить приложение» или закрытие окна освобождает соединение.',wraplength=800).grid(row=12,column=0,columnspan=3,sticky='w',pady=(12,0))
         self.controls()
         root.protocol('WM_DELETE_WINDOW',self.close); root.after(60,self.poll)
 
@@ -76,9 +89,31 @@ class App:
             widget.configure(state='normal' if idle and self.connected and self.nodes else 'disabled')
         self.release.configure(state='normal' if idle and self.connected else 'disabled')
         self.targets.configure(state='readonly' if idle and self.connected and self.nodes else 'disabled')
-        for widget in (self.speed,self.entry_choice,self.mcu_choice):
+        for widget in (self.speed,self.entry_choice,self.mcu_choice,self.transport_choice):
             widget.configure(state='readonly' if idle and not self.connected else 'disabled')
+        ports_enabled=idle and not self.connected and self.transport.get()==TRANSPORTS['serial']
+        self.port_choice.configure(state='readonly' if ports_enabled else 'disabled')
+        self.refresh.configure(state='normal' if ports_enabled else 'disabled')
         self.stop.configure(state='normal' if self.busy and not self.closing else 'disabled')
+
+    def chosen_transport(self):
+        for name,label in TRANSPORTS.items():
+            if label==self.transport.get():return name
+        raise ValueError('Выберите способ подключения')
+
+    def refresh_ports(self):
+        if self.connected or self.busy:return
+        try:
+            ports=[item['port'] for item in serial_ports()]
+            self.port_choice['values']=ports
+            if self.port.get() not in ports:self.port.set(ports[0] if len(ports)==1 else '')
+        except Exception as exc:
+            messagebox.showerror('COM-порты',str(exc),parent=self.root)
+
+    def change_transport(self,event=None):
+        if self.chosen_transport()=='serial':self.refresh_ports()
+        self.result.set(''); self.controls()
+        self.status.set('Выберите COM-порт с поддержкой BREAK.' if self.chosen_transport()=='serial' else 'CNTR440 будет найден автоматически.')
 
     def chosen_mcu(self):
         for name,target in DEVICES.items():
@@ -109,6 +144,10 @@ class App:
     def start(self,operation):
         if self.busy or self.closing: return
         identity=None
+        try:
+            transport=self.chosen_transport(); port=validate_port(self.port.get()) if transport=='serial' else None
+        except ValueError as exc:
+            messagebox.showerror('Подключение',str(exc),parent=self.root); return
         if operation in ('program','verify','select'):
             selected=self.targets.current()
             if not self.connected or not 0<=selected<len(self.nodes):
@@ -124,7 +163,7 @@ class App:
         if self.service is None:
             self.service=Service(self.events,self.cancel); self.worker=self.service.thread
         self.service.submit(operation,identity=identity,image_path=self.file.get(),baud=int(self.baud.get()),
-            entry=self.wait_for_reset if self.entry.get()!='Загрузчик уже активен' else None,mcu=self.chosen_mcu())
+            entry=self.wait_for_reset if self.entry.get()!='Загрузчик уже активен' else None,mcu=self.chosen_mcu(),transport=transport,port=port)
 
     def poll(self):
         try:

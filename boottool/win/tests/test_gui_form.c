@@ -37,8 +37,9 @@ static int fake_get_text(HWND h,LPWSTR text,int count) {
 static BOOL fake_enable(HWND h,BOOL enabled) {control(h)->enabled=enabled;return TRUE;}
 static HWND fake_focus(HWND h) {return h;}
 static int modal_answer=IDNO,modal_count;
+static wchar_t last_modal[1024];
 static int fake_modal(HWND window,LPCWSTR text,LPCWSTR title,UINT flags) {
-    (void)window;(void)title;assert(flags&MB_YESNO);assert(wcsstr(text,L"ISP"));++modal_count;return modal_answer;
+    (void)window;(void)title;assert(flags&MB_YESNO);assert(wcsstr(text,L"ISP"));wcscpy(last_modal,text);++modal_count;return modal_answer;
 }
 #define MessageBoxW fake_modal
 #define SendMessageW fake_send
@@ -70,6 +71,7 @@ int main(void) {
     g.buttons[3]=(HWND)&extra[5];g.buttons[4]=(HWND)&extra[6];
     mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
     assert(g.config.supply_mv==3300&&g.config.bod_mv==2700);
+    assert(g.config.de_enabled&&control(CTRL(&g,de))->enabled);
     assert(control(CTRL(&g,mcu))->count==10);
     assert(control(CTRL(&g,clock_startup))->count==1);
     assert(control(CTRL(&g,bod_mv))->count==2&&!has_key(CTRL(&g,bod_mv),2));
@@ -203,6 +205,43 @@ int main(void) {
     }
     select_key(CTRL(&g,mcu),0);assert(change_mcu(&g,&error));
     assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega8l")&&!strcmp(c.bootloader_version,MAT_BOOT_VERSION));
-    puts("PASS production form logic: ten MCU variants, atomic provenance/fuses/voltage, modern BOD/extended fuse/ISP, Unicode and automatic programmer readiness; in-memory controls, no hardware.");
+    /* DE mode is independent of the saved pin. The same atomic profile update
+     * is used by the MCU selector and the DE/RE mode selector. */
+    {int before_modal;char json[8192];mat_config restored;
+     mat_config_defaults(&g.config);g.accepted_pins=g.config;g.shared_consent=0;display_config(&g);
+     select_key(CTRL(&g,de_enabled),1);assert(change_mcu(&g,&error));
+     assert(!g.config.de_enabled&&!control(CTRL(&g,de))->enabled&&!wcscmp(control(CTRL(&g,de))->text,L"D2"));
+     assert(strcmp(g.config.bootloader_version,MAT_BOOT_VERSION));
+     fake_set_text(CTRL(&g,led),L"D2");assert(collect_config(&g,&c,&error)&&!c.de_enabled);
+     assert(mat_config_format(&c,json,sizeof(json),&error)&&mat_config_parse(json,strlen(json),&restored,&error));
+     assert(!restored.de_enabled&&restored.de.port=='D'&&restored.de.bit==2&&restored.led.bit==2);
+     g.config=restored;display_config(&g);assert(!control(CTRL(&g,de))->enabled);
+     fake_set_text(CTRL(&g,led),L"D5");select_key(CTRL(&g,de_enabled),0);assert(change_mcu(&g,&error));
+     assert(collect_config(&g,&c,&error)&&c.de_enabled&&c.de.port=='D'&&c.de.bit==2&&control(CTRL(&g,de))->enabled);
+     assert(!strcmp(c.bootloader_version,MAT_BOOT_VERSION));
+     fake_set_text(CTRL(&g,de),L"B3");select_key(CTRL(&g,de_enabled),1);before_modal=modal_count;
+     assert(change_mcu(&g,&error)&&modal_count==before_modal);
+     assert(collect_config(&g,&c,&error)&&!c.de_enabled&&c.de.port=='B'&&c.de.bit==3&&!mat_shared_isp_required(&c));
+     fake_set_text(CTRL(&g,led),L"B4");assert(read_form(&g,&c,&error,0));modal_answer=IDYES;
+     assert(confirm_isp_selection(&g,&c)&&modal_count==before_modal+1);
+     assert(wcsstr(last_modal,L"DE/RE: не используется\n")&&wcsstr(last_modal,L"LED: PB4 MISO\n"));
+     fake_set_text(CTRL(&g,led),L"D5");assert(read_form(&g,&c,&error,0));assert(confirm_isp_selection(&g,&c));
+     before_modal=modal_count;modal_answer=IDNO;select_key(CTRL(&g,de_enabled),0);assert(change_mcu(&g,&error));
+     assert(modal_count==before_modal+1&&!g.config.de_enabled&&!control(CTRL(&g,de))->enabled);
+     assert(!wcscmp(control(CTRL(&g,de))->text,L"B3"));
+     modal_answer=IDYES;select_key(CTRL(&g,de_enabled),0);assert(change_mcu(&g,&error));
+     assert(collect_config(&g,&c,&error)&&c.de_enabled&&c.shared_isp_pins_confirmed&&c.de.bit==3);
+     select_key(CTRL(&g,de_enabled),1);assert(change_mcu(&g,&error));
+     for(i=0;i<COUNT(mcu_choices);++i){select_key(CTRL(&g,mcu),(LPARAM)i);assert(change_mcu(&g,&error));
+        assert(collect_config(&g,&c,&error)&&!c.de_enabled&&c.de.port=='B'&&c.de.bit==3);
+        assert(!control(CTRL(&g,de))->enabled&&!mat_shared_isp_required(&c));}
+     fake_set_text(CTRL(&g,de),L"");assert(collect_config(&g,&c,&error)&&!c.de_enabled&&c.de.port=='B'&&c.de.bit==3);
+     mat_config_defaults(&c);assert(mat_config_format(&c,json,sizeof(json),&error));
+     {const char *needle="\"enabled\": true, ";char *at=strstr(strstr(json,"\"de\": {"),needle);assert(at);
+      memmove(at,at+strlen(needle),strlen(at+strlen(needle))+1);}
+     assert(mat_config_parse(json,strlen(json),&restored,&error)&&restored.de_enabled&&mat_validate_config(&restored,0,&error));
+     g.config=restored;display_config(&g);assert(control(CTRL(&g,de))->enabled&&g.config.de_enabled);
+    }
+    puts("PASS production form logic: ten MCU variants, DE/RE unused profile/pin roundtrip and ISP consent, automatic fuses/voltage/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
     return 0;
 }

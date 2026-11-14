@@ -517,12 +517,12 @@ static int save_expected(engine *e, const mat_image *image)
         return fail(e, MAT_EXIT_IO, e->error.message);
     n = snprintf(manifest, sizeof(manifest),
         "{\"tool\":\"%s\",\"bootloader\":\"%s\",\"backend\":\"%s\","
-        "\"mcu\":\"%s\",\"flash_bytes\":%u,\"eeprom_bytes\":%u,\"boot_start\":%u,\"boot_bytes\":%u,\"page_bytes\":%u,"
+        "\"mcu\":\"%s\",\"de_enabled\":%s,\"flash_bytes\":%u,\"eeprom_bytes\":%u,\"boot_start\":%u,\"boot_bytes\":%u,\"page_bytes\":%u,"
         "\"device_id\":\"%06X\",\"flash_sha256\":\"%s\",\"eeprom_sha256\":\"%s\","
         "\"lfuse\":%u,\"hfuse\":%u,\"efuse\":%s,\"lock\":239,\"identity_reserved\":%s,"
         "\"reserved_full_slot\":%llu,\"reserved_cycle\":%llu}\n",
         MAT_TOOL_VERSION, e->request->config.bootloader_version, MAT_BACKEND_VERSION,
-        e->request->config.mcu, image->flash_bytes, image->eeprom_bytes, image->boot_start, mcu->boot_bytes, image->page_bytes, image->device_id,
+        e->request->config.mcu, e->request->config.de_enabled?"true":"false", image->flash_bytes, image->eeprom_bytes, image->boot_start, mcu->boot_bytes, image->page_bytes, image->device_id,
         image->flash_sha256, image->eeprom_sha256, image->lfuse, image->hfuse, efuse_text,
         e->result->identity_reserved ? "true" : "false",
         (unsigned long long)e->result->reserved_slot, (unsigned long long)e->result->reserved_cycle);

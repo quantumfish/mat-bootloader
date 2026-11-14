@@ -1,7 +1,7 @@
 import tkinter as tk
 import unittest
 from unittest.mock import MagicMock,patch
-from mat_flasher.gui import App
+from mat_flasher.gui import App,TRANSPORTS
 from mat_flasher.protocol import DEVICES
 
 class GUIStartup(unittest.TestCase):
@@ -40,6 +40,27 @@ class GUIStartup(unittest.TestCase):
             for name in ('atmega88','atmega168','atmega328'):
                 app.mcu.set(DEVICES[name].label);app.file.set('previous.hex');app.change_mcu()
                 self.assertEqual(app.chosen_mcu(),name);self.assertFalse(app.file.get())
+        finally:root.destroy()
+
+    def test_serial_port_choice_refresh_and_connection_lock(self):
+        root=tk.Tk();root.withdraw()
+        try:
+            app=App(root)
+            self.assertEqual(app.chosen_transport(),'cntr440')
+            self.assertEqual(str(app.port_choice.cget('state')),'disabled')
+            with patch('mat_flasher.gui.serial_ports',return_value=[{'port':'COM3'},{'port':'COM22'}]) as ports:
+                app.transport.set(TRANSPORTS['serial']);app.change_transport()
+                ports.assert_called_once();self.assertFalse(app.port.get())
+                self.assertEqual(tuple(app.port_choice.cget('values')),('COM3','COM22'))
+                app.port.set('COM22')
+                with patch('mat_flasher.gui.Service') as service:
+                    app.start('find')
+                    self.assertEqual(service.return_value.submit.call_args.kwargs['transport'],'serial')
+                    self.assertEqual(service.return_value.submit.call_args.kwargs['port'],'COM22')
+                app.busy=False;app.connected=True;app.controls()
+                for widget in (app.transport_choice,app.port_choice,app.refresh):
+                    self.assertEqual(str(widget.cget('state')),'disabled')
+                app.refresh_ports();ports.assert_called_once()
         finally:root.destroy()
 
     def test_select_event_starts_identification_without_firmware_file(self):

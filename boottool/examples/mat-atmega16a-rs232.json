@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "profile_name": "mat-atmega16a-rs232.json",
+  "mcu": "atmega16a",
+  "bootloader": {
+    "version": "mat-guard24-discovery01-id24-256-r2-holdbreak-m16-node",
+    "source_sha256": "d8c88f5eb790153f916a80da59b5910d5ec9393054925c58aaf87f5b2ddf3ebd"
+  },
+  "clock": {
+    "type": "external_crystal",
+    "hz": 7372800,
+    "startup": "16k_65ms",
+    "full_swing": true
+  },
+  "power": {"supply_mv": 3300, "bod_mv": 2700},
+  "rs485": {"baud": 115200, "de": {"enabled": false, "port": "D", "bit": 2}, "address": 1},
+  "led": {"enabled": true, "port": "D", "bit": 5, "active_level": 1},
+  "fuses": {"eesave": false, "lfuse": 191, "hfuse": 206, "efuse": 255, "lock": 239},
+  "safety": {"board_confirmed": false, "shared_isp_pins_confirmed": false},
+  "programmer": {
+    "type": "usbasp",
+    "port": "usb",
+    "serial_baud": 19200,
+    "isp_sck_hz": 125000,
+    "arduino_variant": "classic",
+    "arduino_autoreset_disabled": false,
+    "usbasp_sck_mode": "auto"
+  }
+}

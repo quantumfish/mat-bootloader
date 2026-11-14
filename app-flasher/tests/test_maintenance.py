@@ -118,3 +118,18 @@ class MaintenanceTests(unittest.TestCase):
         finally:
             service.close(); self.assertTrue(service.closed.wait(2)); service.thread.join()
         connection.release.assert_called_once()
+
+    def test_blink_disconnect_keeps_primary_fault_and_worker_can_close(self):
+        events=queue.Queue();connection=MagicMock();connection.connected=True
+        connection.blinker.tick.side_effect=OSError('primary blink disconnect')
+        connection.hold.side_effect=RuntimeError('secondary hold failure')
+        def release():
+            connection.connected=False
+            raise RuntimeError('secondary close failure')
+        connection.release.side_effect=release
+        service=Service(events,threading.Event(),connection_factory=lambda *args:connection)
+        try:
+            kind,value=events.get(timeout=2);self.assertEqual(kind,'log')
+            kind,value=events.get(timeout=2);self.assertEqual((kind,value),('fault','primary blink disconnect'))
+        finally:
+            service.close();self.assertTrue(service.closed.wait(2));service.thread.join()

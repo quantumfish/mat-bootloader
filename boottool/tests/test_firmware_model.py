@@ -57,7 +57,7 @@ class Config(C.Structure):
         ("template_source_sha256", C.c_char * 65), ("clock_type", C.c_char * 24),
         ("cpu_hz", C.c_uint32), ("clock_startup", C.c_char * 24),
         ("crystal_full_swing", C.c_int), ("supply_mv", C.c_uint), ("bod_mv", C.c_uint),
-        ("rs485_baud", C.c_uint), ("de", Pin), ("led_enabled", C.c_int), ("led", Pin),
+        ("rs485_baud", C.c_uint), ("de_enabled", C.c_int), ("de", Pin), ("led_enabled", C.c_int), ("led", Pin),
         ("led_active_level", C.c_uint), ("bus_address", C.c_uint), ("eesave", C.c_int),
         ("lfuse", C.c_uint), ("hfuse", C.c_uint), ("efuse", C.c_uint), ("lock", C.c_uint),
         ("board_confirmed", C.c_int), ("shared_isp_pins_confirmed", C.c_int),

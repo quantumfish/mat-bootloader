@@ -6,6 +6,7 @@
 #include "templates.h"
 #include "templates_m16.h"
 #include "templates_modern.h"
+#include "templates_no_de.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -65,6 +66,28 @@ const mat_mcu_profile *mat_find_mcu_profile(const char *name)
     return NULL;
 }
 
+static void mode_metadata(const mat_mcu_profile *profile, int de_enabled, const char **version, const char **sha)
+{
+    if (de_enabled) {*version=profile->boot_version;*sha=profile->source_sha256;}
+    else if (profile->has_efuse) {*version=MAT_BOOT_VERSION_NO_DE_MODERN;*sha=MAT_SOURCE_SHA256_NO_DE_MODERN;}
+    else if (profile->flash_bytes==16384u) {*version=MAT_BOOT_VERSION_NO_DE_M16;*sha=MAT_SOURCE_SHA256_NO_DE_M16;}
+    else {*version=MAT_BOOT_VERSION_NO_DE_M8;*sha=MAT_SOURCE_SHA256_NO_DE_M8;}
+}
+
+int mat_config_set_de_enabled(mat_config *config, int enabled, mat_error *error)
+{
+    const mat_mcu_profile *profile;
+    const char *version,*sha;
+    if (!config || !boolean(enabled) || !terminated(config->mcu,sizeof(config->mcu)) ||
+        !(profile=mat_find_mcu_profile(config->mcu))) return fail(error,"Invalid DE mode or MCU.");
+    mode_metadata(profile,enabled,&version,&sha);
+    config->de_enabled=enabled;
+    memset(config->bootloader_version,0,sizeof(config->bootloader_version));
+    memset(config->template_source_sha256,0,sizeof(config->template_source_sha256));
+    strcpy(config->bootloader_version,version);strcpy(config->template_source_sha256,sha);
+    clear_error(error);return 1;
+}
+
 int mat_pin_allowed(const char *mcu, mat_pin pin)
 {
     const mat_mcu_profile *profile = mat_find_mcu_profile(mcu);
@@ -99,7 +122,7 @@ const char *mat_isp_pin_role(const char *mcu, mat_pin pin)
 
 int mat_shared_isp_required(const mat_config *config)
 {
-    return config && (mat_isp_pin_role(config->mcu, config->de) ||
+    return config && ((config->de_enabled && mat_isp_pin_role(config->mcu, config->de)) ||
         (config->led_enabled && mat_isp_pin_role(config->mcu, config->led)));
 }
 
@@ -251,6 +274,7 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
 {
     uint8_t low, high, extended;
     const mat_mcu_profile *profile;
+    const char *expected_version,*expected_sha;
     clear_error(error);
     if (!config) return fail(error, "Null configuration.");
     if (!boolean(for_programming)) return fail(error, "for_programming must be 0 or 1.");
@@ -274,8 +298,10 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
     profile = mat_find_mcu_profile(config->mcu);
     if (!profile)
         return fail(error, "Unsupported MCU; choose a bundled ATmega8L/16/88/168/328 profile.");
-    if (strcmp(config->bootloader_version, profile->boot_version) != 0 ||
-        strcmp(config->template_source_sha256, profile->source_sha256) != 0)
+    if (!boolean(config->de_enabled)) return fail(error,"DE enabled must be 0 or 1.");
+    mode_metadata(profile,config->de_enabled,&expected_version,&expected_sha);
+    if (strcmp(config->bootloader_version, expected_version) != 0 ||
+        strcmp(config->template_source_sha256, expected_sha) != 0)
         return fail(error, "Exact bootloader version and source SHA-256 must match the bundled guard24 profile.");
     if (!boolean(config->led_enabled) || !boolean(config->board_confirmed) ||
         !boolean(config->shared_isp_pins_confirmed) ||
@@ -292,11 +318,13 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
         return fail(error, "Lock must be EF: boot SPM protected, reads and ISP open.");
     if (!baud_allowed(config->rs485_baud))
         return fail(error, "Unsupported RS-485 baud; choose one of the seven audited rates.");
-    if (!mat_pin_allowed(config->mcu, config->de) || !mat_pin_allowed(config->mcu, config->led))
+    if (!config->de_enabled && (config->de.port < 'A' || config->de.port > 'D' || config->de.bit > 7u))
+        return fail(error,"Stored unused DE pin must still have port A..D and bit 0..7.");
+    if ((config->de_enabled && !mat_pin_allowed(config->mcu, config->de)) || !mat_pin_allowed(config->mcu, config->led))
         return fail(error, "GPIO is not available on this MCU profile; UART/reset/oscillator pins are reserved.");
     if (config->led_active_level > 1u)
         return fail(error, "LED active level must be 0 or 1.");
-    if (config->led_enabled && same_pin(config->de, config->led))
+    if (config->de_enabled && config->led_enabled && same_pin(config->de, config->led))
         return fail(error, "Independent LED and DE/RE cannot use the same GPIO.");
     if (config->bus_address > 255u)
         return fail(error, "EEPROM[0] bus address must be a byte.");
@@ -401,6 +429,15 @@ static int patch_word(uint8_t *output, uint16_t allowed_bits[MAT_MAX_BOOT_BYTES 
 static const mat_firmware_template *template_for(const mat_config *config,
                                                 const mat_mcu_profile *profile)
 {
+    if (!config->de_enabled) {
+        if (profile->has_efuse) {
+            if(profile->flash_bytes==8192u) return config->led_enabled ? &mat_template_no_de_m88_led : &mat_template_no_de_m88_none;
+            if(profile->flash_bytes==16384u) return config->led_enabled ? &mat_template_no_de_m168_led : &mat_template_no_de_m168_none;
+            return config->led_enabled ? &mat_template_no_de_m328_led : &mat_template_no_de_m328_none;
+        }
+        if(profile->flash_bytes==16384u) return config->led_enabled ? &mat_template_no_de_m16_led : &mat_template_no_de_m16_none;
+        return config->led_enabled ? &mat_template_no_de_m8_led : &mat_template_no_de_m8_none;
+    }
     if (profile->has_efuse) {
         if (profile->flash_bytes == 8192u) return config->led_enabled ? &mat_template_m88_led : &mat_template_m88_none;
         if (profile->flash_bytes == 16384u) return config->led_enabled ? &mat_template_m168_led : &mat_template_m168_none;
@@ -411,14 +448,14 @@ static const mat_firmware_template *template_for(const mat_config *config,
     return config->led_enabled ? &mat_template_led : &mat_template_none;
 }
 
-int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layout, mat_error *error)
+int mat_get_boot_layout_ex(const char *mcu, int led_enabled, int de_enabled, mat_boot_layout *layout, mat_error *error)
 {
     mat_config config;
     const mat_mcu_profile *profile=mat_find_mcu_profile(mcu);
     const mat_firmware_template *source;
     unsigned i;
-    if (!profile || !layout || !boolean(led_enabled)) return fail(error,"Invalid boot layout request.");
-    memset(&config,0,sizeof(config));config.led_enabled=led_enabled;
+    if (!profile || !layout || !boolean(led_enabled) || !boolean(de_enabled)) return fail(error,"Invalid boot layout request.");
+    memset(&config,0,sizeof(config));config.led_enabled=led_enabled;config.de_enabled=de_enabled;
     source=template_for(&config,profile);
     memset(layout,0,sizeof(*layout));
     layout->boot_bytes=profile->boot_bytes;layout->code_bytes=source->code_bytes;
@@ -430,7 +467,12 @@ int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layou
         layout->gpio_port_io[i]=(profile->has_efuse && i==0) ? 0xffu : port_address(profile,pin);
         layout->gpio_ddr_io[i]=layout->gpio_port_io[i]==0xffu ? 0xffu : layout->gpio_port_io[i]-1u;
     }
-    layout->led_enabled=led_enabled;clear_error(error);return 1;
+    layout->led_enabled=led_enabled;layout->de_enabled=de_enabled;clear_error(error);return 1;
+}
+
+int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layout, mat_error *error)
+{
+    return mat_get_boot_layout_ex(mcu,led_enabled,1,layout,error);
 }
 
 int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t length,
@@ -494,7 +536,7 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
     mat_sha256_hex(source->bytes, profile->boot_bytes, digest);
     if (strcmp(digest, source->sha256) != 0)
         return fail(error, "Embedded boot template SHA-256 mismatch.");
-    if (!profile->has_efuse && (source->code_bytes != (config->led_enabled ? 250u : 244u) ||
+    if (config->de_enabled && !profile->has_efuse && (source->code_bytes != (config->led_enabled ? 250u : 244u) ||
         memcmp(source->bytes + 250u, metadata, sizeof(metadata)) != 0 ||
         source->boot_enable != profile->boot_start + (config->led_enabled ? 0x36u : 0x34u) ||
         read_word(source->bytes, source->boot_enable - profile->boot_start) != 0xbf2du ||
@@ -533,7 +575,7 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
     if (!patch_word(boot, changed, source, profile->boot_bytes, source->baud_offset, 0xe083u, 0xf0f0u, 0xe080u,
                     immediate_word(0xe080u, divisor), 0x0f0fu, error)) return 0;
     port = port_address(profile, config->de);
-    for (index = 0; index < 3u; ++index) {
+    for (index = 0; config->de_enabled && index < 3u; ++index) {
         unsigned address = index == 0u ? port - 1u : port;
         unsigned set = index != 2u;
         if (!patch_word(boot, changed, source, profile->boot_bytes, source->de_offsets[index], de_old[index],
@@ -567,7 +609,7 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
             return fail(error, "Post-patch identity decode failed.");
     if (immediate_value(read_word(boot, source->baud_offset)) != divisor)
         return fail(error, "Post-patch baud decode failed.");
-    for (index = 0; index < 3u; ++index) {
+    for (index = 0; config->de_enabled && index < 3u; ++index) {
         uint16_t word = read_word(boot, source->de_offsets[index]);
         unsigned wanted_port = port_address(profile, config->de) - (index == 0u ? 1u : 0u);
         if ((word & 0xff00u) != (index == 2u ? 0x9800u : 0x9a00u) ||

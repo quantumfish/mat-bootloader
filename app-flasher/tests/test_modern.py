@@ -71,6 +71,7 @@ class ModernTests(unittest.TestCase):
                 ('noled_pb1',9600,'PB1',None,False,1)):
                 with self.subTest(mcu=mcu,variant=variant):
                     original=fixture(mcu,variant);profile=inspect(original,baud,0x123456)
+                    self.assertTrue(profile['de_enabled'])
                     self.assertEqual(profile['de'],de);self.assertEqual(profile['led_enabled'],enabled)
                     self.assertEqual(profile['boot_bytes'],target.boot_bytes)
                     if enabled:

@@ -161,19 +161,21 @@ int mat_win_cli(int argc, wchar_t **argv)
     }
     if (!wcscmp(command, L"plan")) {
         const mat_mcu_profile *mcu=mat_find_mcu_profile(config.mcu);
-        wchar_t name[24],extended[40]=L"";mat_win_utf8_to_wide(config.mcu,name,24);
+        wchar_t name[24],extended[40]=L"",de_description[48];mat_win_utf8_to_wide(config.mcu,name,24);
         if(mcu->has_efuse)swprintf(extended,40,L" Extended=%02X",config.efuse);
+        if(config.de_enabled)swprintf(de_description,48,L"DE/RE P%lc%u",(wint_t)config.de.port,config.de.bit);
+        else wcscpy(de_description,L"DE/RE unused");
         swprintf(line, 2048,
             L"OFFLINE PLAN - no hardware or identity reservation\r\n"
             L"Target %ls; Flash %u bytes; boot %u bytes at 0x%04X; page %u bytes; EEPROM %u bytes\r\n"
-            L"Clock %lu Hz; RS-485 %u baud; DE %lc%u; EEPROM[0]=%u\r\n"
+            L"Clock %lu Hz; serial %u baud; %ls; EEPROM[0]=%u\r\n"
             L"Derived/config-checked fuses LF=%02X HF=%02X%ls; final lock EF\r\n"
             L"Read-only preflight -> actual UTC ID reservation -> chip erase -> full memories\r\n"
             L"-> supported extended fuse -> HF fuse -> LF/clock fuse -> full readback -> lock EF -> lock readback\r\n"
             L"Existing application/data are REPLACED, not restored. Program includes mandatory full Verify.\r\n",
             name,mcu->flash_bytes,mcu->boot_bytes,mcu->boot_start,mcu->page_bytes,mcu->eeprom_bytes,
-            (unsigned long)config.cpu_hz, config.rs485_baud, (wint_t)config.de.port,
-            config.de.bit, config.bus_address, config.lfuse, config.hfuse,extended);
+            (unsigned long)config.cpu_hz, config.rs485_baud, de_description,
+            config.bus_address, config.lfuse, config.hfuse,extended);
         mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE), line);
         return MAT_EXIT_OK;
     }

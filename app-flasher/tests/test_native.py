@@ -10,6 +10,7 @@ class NativeTests(unittest.TestCase):
     def test_exact_profile_and_mutations(self):
         original=(Path(__file__).parent/'fixtures/r2_pd3_115200_123456.flash.bin').read_bytes();inspect=ProfileInspector()
         profile=inspect(original,115200,0x123456)
+        self.assertTrue(profile['de_enabled'])
         self.assertEqual(profile['led'],'PD3');self.assertEqual(profile['de'],'PD2')
         for offset in (0,32,80,120,180,244,250,255):
             altered=bytearray(original);altered[0x1f00+offset]^=0x40

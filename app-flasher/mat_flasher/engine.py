@@ -63,13 +63,14 @@ class Session:
         self.hold();profile=self.inspect(flash,self.baud,self.identity)
         self.select();address=self.info();self.hold()
         return {'id':f'{self.identity:06X}','address':address,'profile':profile},flash
-    def flash(self,image,job_root,source_name='',progress=lambda *args:None,keep_boot=False):
+    def flash(self,image,job_root,source_name='',progress=lambda *args:None,keep_boot=False,transport_metadata=None):
         image=validate_image(image,self.device)
         app_size=self.device.app_size;page_size=self.device.page_size
         root=Path(job_root);root.mkdir(parents=True,exist_ok=True);job=root/str(uuid.uuid4());job.mkdir()
         report={'status':'started','id':f'{self.identity:06X}','mcu':self.device.name,
                 'flash_bytes':self.device.flash_size,'boot_start':app_size,'boot_bytes':self.device.boot_bytes,'page_bytes':page_size,
                 'source':source_name,'writes_attempted':0,'pages_verified':0,'boot_changed':False}
+        if transport_metadata is not None:report['transport']=dict(transport_metadata)
         def persist(name,value):durable_write(job/name,json.dumps(value,ensure_ascii=False,indent=2).encode('utf-8'))
         persist('request.json',report)
         try:

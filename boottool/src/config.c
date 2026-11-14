@@ -18,7 +18,7 @@ static const struct field fields[] = {
     STR_FIELD("clock.type", clock_type), UINT_FIELD("clock.hz", cpu_hz),
     STR_FIELD("clock.startup", clock_startup), BOOL_FIELD("clock.full_swing", crystal_full_swing),
     UINT_FIELD("power.supply_mv", supply_mv), UINT_FIELD("power.bod_mv", bod_mv),
-    UINT_FIELD("rs485.baud", rs485_baud), CHAR_FIELD("rs485.de.port", de.port),
+    UINT_FIELD("rs485.baud", rs485_baud), BOOL_FIELD("rs485.de.enabled", de_enabled), CHAR_FIELD("rs485.de.port", de.port),
     UINT_FIELD("rs485.de.bit", de.bit), UINT_FIELD("rs485.address", bus_address),
     BOOL_FIELD("led.enabled", led_enabled), CHAR_FIELD("led.port", led.port),
     UINT_FIELD("led.bit", led.bit), UINT_FIELD("led.active_level", led_active_level),
@@ -55,7 +55,7 @@ void mat_config_defaults(mat_config *c) {
     strcpy(c->clock_startup, "16k_65ms");
     c->crystal_full_swing = 1;
     c->supply_mv = 3300; c->bod_mv = 2700;
-    c->rs485_baud = 115200; c->de.port = 'D'; c->de.bit = 2;
+    c->rs485_baud = 115200; c->de_enabled=1; c->de.port = 'D'; c->de.bit = 2;
     c->led_enabled = 1; c->led.port = 'D'; c->led.bit = 3; c->led_active_level = 1;
     c->bus_address = 1;
     c->eesave = 0; c->lfuse = 0xbf; c->hfuse = 0x8e; c->lock = 0xef; c->efuse = 0xff;
@@ -76,10 +76,11 @@ int mat_config_set_mcu(mat_config *c, const char *name, mat_error *error) {
     strcpy(next.mcu, profile->name);
     strcpy(next.bootloader_version, profile->boot_version);
     strcpy(next.template_source_sha256, profile->source_sha256);
+    if (!mat_config_set_de_enabled(&next,next.de_enabled,error)) return 0;
     if (next.supply_mv < profile->minimum_supply_mv) next.supply_mv = 5000u;
-    if (!mat_pin_allowed(name, next.de)) { next.de.port = 'D'; next.de.bit = 2u; }
+    if (next.de_enabled && !mat_pin_allowed(name, next.de)) { next.de.port = 'D'; next.de.bit = 2u; }
     if (!mat_pin_allowed(name, next.led) ||
-        (next.led.port == next.de.port && next.led.bit == next.de.bit)) {
+        (next.de_enabled && next.led.port == next.de.port && next.led.bit == next.de.bit)) {
         next.led.port = 'D'; next.led.bit = next.de.port == 'D' && next.de.bit == 3u ? 5u : 3u;
     }
     if (profile->has_efuse && next.bod_mv == 4000u) next.bod_mv=4300u;
@@ -241,13 +242,14 @@ int mat_config_parse(const char *json, size_t length, mat_config *config, mat_er
     if (!json || !config || !length || length > MAT_MAX_JSON_BYTES) return fail(error, "Invalid JSON buffer/size (maximum 32768 bytes)");
     memset(&p, 0, sizeof(p)); p.start = p.p = (const unsigned char *)json; p.end = p.p + length; p.error = error;
     strcpy(p.value.usbasp_sck_mode, "auto");
+    p.value.de_enabled=1;
     p.value.efuse=0xffu; /* Optional in pre-modern JSON profiles. */
     if (length >= 3 && p.p[0] == 0xef && p.p[1] == 0xbb && p.p[2] == 0xbf) p.p += 3;
     space(&p);
     if (!object(&p, "", 0)) return 0;
     space(&p);
     if (p.p != p.end) return error_at(&p, "trailing content");
-    for (i = 0; i < FIELD_COUNT; ++i) if (!p.seen[i] && strcmp(fields[i].path,"fuses.efuse") && strcmp(fields[i].path, "programmer.usbasp_sck_mode"))
+    for (i = 0; i < FIELD_COUNT; ++i) if (!p.seen[i] && strcmp(fields[i].path,"rs485.de.enabled") && strcmp(fields[i].path,"fuses.efuse") && strcmp(fields[i].path, "programmer.usbasp_sck_mode"))
         return fail(error, "Missing configuration key: %s", fields[i].path);
     *config = p.value;
     if (error) error->message[0] = 0;
@@ -295,7 +297,7 @@ int mat_config_format(const mat_config *c, char *json, size_t capacity, mat_erro
     put(&w, ",\n    \"hz\": %u,\n    \"startup\": ", (unsigned)c->cpu_hz); QS(&w,c,clock_startup);
     put(&w, ",\n    \"full_swing\": %s\n  },\n", boolean(c->crystal_full_swing));
     put(&w, "  \"power\": {\"supply_mv\": %u, \"bod_mv\": %u},\n", c->supply_mv,c->bod_mv);
-    put(&w, "  \"rs485\": {\"baud\": %u, \"de\": {\"port\": \"%c\", \"bit\": %u}, \"address\": %u},\n", c->rs485_baud,c->de.port,c->de.bit,c->bus_address);
+    put(&w, "  \"rs485\": {\"baud\": %u, \"de\": {\"enabled\": %s, \"port\": \"%c\", \"bit\": %u}, \"address\": %u},\n", c->rs485_baud,boolean(c->de_enabled),c->de.port,c->de.bit,c->bus_address);
     put(&w, "  \"led\": {\"enabled\": %s, \"port\": \"%c\", \"bit\": %u, \"active_level\": %u},\n",boolean(c->led_enabled),c->led.port,c->led.bit,c->led_active_level);
     put(&w, "  \"fuses\": {\"eesave\": %s, \"lfuse\": %u, \"hfuse\": %u, \"efuse\": %u, \"lock\": %u},\n",boolean(c->eesave),c->lfuse,c->hfuse,c->efuse,c->lock);
     put(&w, "  \"safety\": {\"board_confirmed\": %s, \"shared_isp_pins_confirmed\": %s},\n",boolean(c->board_confirmed),boolean(c->shared_isp_pins_confirmed));

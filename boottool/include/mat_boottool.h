@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.3.0-dev"
+#define MAT_TOOL_VERSION "0.4.0-dev"
 #define MAT_CONFIG_VERSION 1u
 #define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r2-holdbreak"
 #define MAT_SOURCE_SHA256 "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
@@ -37,6 +37,7 @@ typedef struct {
     unsigned supply_mv;
     unsigned bod_mv;                 /* legacy0/2700/4000, modern0/2700/4300 */
     unsigned rs485_baud;
+    int de_enabled;                 /* 0: USART only; no DE GPIO instructions */
     mat_pin de;
     int led_enabled;
     mat_pin led;
@@ -96,6 +97,8 @@ void mat_config_defaults(mat_config *config);
  * A plain ATmega16 requires >=4.5 V; selecting it raises a lower nominal supply
  * to 5 V. ATmega16L/A retain their distinct voltage ratings in the profile. */
 int mat_config_set_mcu(mat_config *config, const char *name, mat_error *error);
+/* Select pinned DE/no-DE template metadata, preserving the stored pin. */
+int mat_config_set_de_enabled(mat_config *config, int enabled, mat_error *error);
 int mat_config_parse(const char *json, size_t length, mat_config *config, mat_error *error);
 int mat_config_format(const mat_config *config, char *json, size_t capacity, mat_error *error);
 int mat_validate_config(const mat_config *config, int for_programming, mat_error *error);
@@ -106,9 +109,10 @@ typedef struct {
     unsigned de_offset, led_off_offset, led_on_offset, led_ddr_offset; /* de_offset: PORT SBI, not DDR SBI */
     unsigned id_offsets[4];
     unsigned gpio_port_io[4], gpio_ddr_io[4]; /* A/B/C/D; unavailable=0xff */
-    int led_enabled;
+    int led_enabled, de_enabled;
 } mat_boot_layout;
 int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layout, mat_error *error);
+int mat_get_boot_layout_ex(const char *mcu, int led_enabled, int de_enabled, mat_boot_layout *layout, mat_error *error);
 int mat_generate_image(const mat_config *config, uint32_t device_id, mat_image *image, mat_error *error);
 int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t length, uint32_t *device_id, mat_error *error);
 uint8_t mat_crc8(const uint8_t *bytes, size_t length);

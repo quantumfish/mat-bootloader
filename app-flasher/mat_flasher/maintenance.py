@@ -2,6 +2,7 @@
 from contextlib import ExitStack
 import json
 import queue
+import sys
 import threading
 import time
 
@@ -9,7 +10,7 @@ from .engine import Session, discover, durable_write, ProtocolError
 from .profile import ProfileInspector
 from .protocol import device, load_image
 from .transport import HardwareLease, SerialTransport, cntr_state
-from .workflow import choose_adapter, job_root
+from .workflow import prepare_transport, transport_label, job_root
 
 
 class Blinker:
@@ -55,38 +56,37 @@ class Connection:
         self.stack=None; self.io=None; self.adapter=None; self.inspect=None
         self.baud=None; self.blinker=None; self.nodes={}; self.boots={}
         self.device=device()
+        self.transport='cntr440'
 
     @property
     def connected(self):
         return self.io is not None
 
-    def open(self,baud,uid=None,entry=None,mcu='atmega8l'):
+    def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None):
         target=device(mcu)
         if self.connected:
-            if baud!=self.baud or target!=self.device or (uid and uid!=self.adapter['uid']):
+            if baud!=self.baud or target!=self.device or transport!=self.transport or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
                 raise RuntimeError('Сначала запустите приложение/освободите соединение для смены MCU, адаптера или скорости.')
             return
-        adapter=choose_adapter(uid); state=cntr_state(adapter['uid'])
-        if state['mode']!=0:
-            raise RuntimeError('CNTR440 сейчас в режиме CAN; переключите адаптер в RS-485.')
-        if state['status']['version']<39:
-            raise RuntimeError('Для BREAK требуется CNTR440 v39 или новее.')
+        adapter,state=prepare_transport(transport,port,uid)
         inspect=ProfileInspector(target)
         stack=ExitStack()
         try:
             stack.enter_context(HardwareLease())
-            io=stack.enter_context(SerialTransport(adapter['port'],baud,self.cancel,state['status']['termination']))
+            io=stack.enter_context(SerialTransport(adapter['port'],baud,self.cancel,state['status']['termination'] if state else False))
+            # Confirm the selected driver's BREAK support before publishing a live connection.
+            io.set_break(True)
             if entry:
-                io.set_break(True)
                 entry()
                 io.pause(.100)
                 # Discovery/SELECT will release this held BREAK without a human gap.
             self.stack=stack; self.io=io; self.adapter=adapter; self.baud=baud; self.inspect=inspect; self.device=target
+            self.transport=transport
             self.blinker=Blinker(io,baud,inspect,mcu=target)
-            self.log(f"{target.label}; CNTR440 {adapter['uid']}, {adapter['port']}, {baud} бод; соединение удерживается")
+            self.log(f"{target.label}; {transport_label(adapter)}, {baud} бод; соединение удерживается")
             self.notify('connection',True)
         except BaseException:
-            stack.close()
+            stack.__exit__(*sys.exc_info())
             raise
 
     def hold(self):
@@ -98,13 +98,14 @@ class Connection:
             if self.io:
                 # OFF by BREAK, then release; application starts by the boot WDT.
                 self.hold()
+        except BaseException:
+            if self.stack:self.stack.__exit__(*sys.exc_info())
+            raise
+        else:
+            if self.stack:self.stack.close()
         finally:
-            try:
-                if self.stack:
-                    self.stack.close()
-            finally:
-                self.stack=None; self.io=None; self.blinker=None
-                self.nodes={}; self.boots={}; self.notify('connection',False)
+            self.stack=None; self.io=None; self.blinker=None
+            self.nodes={}; self.boots={}; self.notify('connection',False)
 
     def select(self,identity):
         if identity not in self.nodes:
@@ -117,7 +118,7 @@ class Connection:
             self.hold()
         return node
 
-    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l'):
+    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None):
         if operation=='release':
             self.release()
             return None
@@ -126,8 +127,10 @@ class Connection:
         target=device(mcu)
         if self.connected and target!=self.device:
             raise RuntimeError('Сначала освободите соединение для смены MCU.')
+        if self.connected and (transport!=self.transport or (port and port!=self.adapter['port'])):
+            raise RuntimeError('Сначала освободите соединение для смены транспорта или COM-порта.')
         image=load_image(image_path,target) if operation in ('program','verify') else None
-        self.open(baud,uid,entry,target)
+        self.open(baud,uid,entry,target,transport,port)
         self.hold()
         try:
             if operation=='select':
@@ -143,13 +146,15 @@ class Connection:
                 raise RuntimeError('Сначала найдите и выберите плату в этом сеансе.')
             session=Session(self.io,identity,self.baud,self.inspect,mcu=self.device)
             if operation=='program':
-                before=cntr_state(self.adapter['uid'])
-                job,report=session.flash(image,job_root(),str(image_path),self.progress,keep_boot=True)
-                after=cntr_state(self.adapter['uid'])
-                durable_write(job/'transport-after.json',json.dumps(after,ensure_ascii=False,indent=2).encode('utf-8'))
-                for key in ('parity','framing','noise','overrun','overflow','dma'):
-                    if int(after['errors'][key])!=int(before['errors'][key]):
-                        raise RuntimeError(f'Счётчик CNTR440 {key} изменился; проверьте журнал {job}')
+                before=cntr_state(self.adapter['uid']) if self.transport=='cntr440' else None
+                job,report=session.flash(image,job_root(),str(image_path),self.progress,keep_boot=True,
+                                         transport_metadata={**self.adapter,'transport':self.transport,'baud':self.baud})
+                if before:
+                    after=cntr_state(self.adapter['uid'])
+                    durable_write(job/'transport-after.json',json.dumps(after,ensure_ascii=False,indent=2).encode('utf-8'))
+                    for key in ('parity','framing','noise','overrun','overflow','dma'):
+                        if int(after['errors'][key])!=int(before['errors'][key]):
+                            raise RuntimeError(f'Счётчик CNTR440 {key} изменился; проверьте журнал {job}')
                 self.log(f'Приложение записано и проверено. ID {identity:06X}; загрузчик ожидает.')
                 self.log(f'Резервная копия и журнал: {job}')
                 result={'job':str(job),**report}
@@ -165,12 +170,9 @@ class Connection:
             self.select(identity)
             return result
         except BaseException:
-            self.hold()
+            try:self.hold()
+            except Exception as cleanup:self.log('Не удалось удержать BREAK после ошибки: '+str(cleanup))
             raise
-        finally:
-            # select/blink intentionally keeps its ON phase. Every other idle is held.
-            if self.blinker and self.blinker.identity is None:
-                self.io.set_break(True)
 
 
 class Service:
@@ -207,7 +209,8 @@ class Service:
                         except Exception as exc:
                             try:connection.hold()
                             except Exception:
-                                connection.release()
+                                try:connection.release()
+                                except Exception as cleanup:self.events.put(('log','Ошибка закрытия COM после сбоя индикации: '+str(cleanup)))
                             self.events.put(('fault',str(exc)))
                     continue
                 if operation=='close':
@@ -219,4 +222,5 @@ class Service:
                     self.events.put(('done',(operation,None,str(exc))))
         finally:
             try:connection.release()
+            except Exception as cleanup:self.events.put(('fault','Ошибка освобождения COM: '+str(cleanup)))
             finally:self.closed.set()
