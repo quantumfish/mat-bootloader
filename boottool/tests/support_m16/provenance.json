@@ -1,0 +1,26 @@
+{
+  "model_base.py": {
+    "original_sha256": "d4f0ebda6efaf42a797afd044e4168a9c99bda959d3d89a4624eed3761c52fea",
+    "derived_sha256": "162e09c2c8289576838cd9498ef03863daab4bbe3180e8cd006519966e3e5f02"
+  },
+  "model_strict.py": {
+    "original_sha256": "fa76ad8c8fd435fad2fa0978a5f9819b9b24007b41533ae661b66ab0b95db67e",
+    "derived_sha256": "a587bb22e39fe1f03d2842bcedf31ada098c4cd1afa9e71750d21264983ec490"
+  },
+  "model_bus.py": {
+    "original_sha256": "350a0b76b1934e07e00baad4f4fcf0c9cb16c35e505f259b0f1c77d6d5443b27",
+    "derived_sha256": "e1a0ed5ad752b3431d2fc0e3d0cfbe73c6c11159cb249301f776d1c62291b90b"
+  },
+  "slow_model.py": {
+    "original_sha256": "265af17f4b3744fb75b8dab76d58c06cdac9a88ba2092831aa4f47e0a3d23bd4",
+    "derived_sha256": "08b61c2cd95127f71b63eb1306e92bc4b4f4a34a6b88681bbaba336a85bc6d0d"
+  },
+  "discovery_model.py": {
+    "original_sha256": "024ee67ca58c4e73d81bc03a977845b21e012c9ee40b03f08ef076fe3e825630",
+    "derived_sha256": "c132df7b7b1769102f9c2f0b4a11874f5b7c7facdbe46554d3794e3fb50637b6"
+  },
+  "eeprom_model.py": {
+    "original_sha256": "3b287e4c4826433a01997e78f84189b627b496f42dcc57c4acbda25d234096e7",
+    "derived_sha256": "596903c82a9d6755ab0104bfe22c85010edc42e854c7f708bb49daf41f91d86e"
+  }
+}

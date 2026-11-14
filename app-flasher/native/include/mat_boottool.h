@@ -4,11 +4,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.1.8-dev"
+#define MAT_TOOL_VERSION "0.2.0-dev"
 #define MAT_CONFIG_VERSION 1u
 #define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r2-holdbreak"
 #define MAT_SOURCE_SHA256 "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
 #define MAT_FLASH_BYTES 8192u
+#define MAT_MAX_FLASH_BYTES 16384u
 #define MAT_BOOT_START 0x1f00u
 #define MAT_BOOT_BYTES 256u
 #define MAT_EEPROM_BYTES 512u
@@ -55,8 +56,13 @@ typedef struct {
 typedef struct {
     const char *name, *avrdude_part;
     uint8_t signature[3];
+    unsigned flash_bytes, boot_start, page_bytes, eeprom_bytes, info_address;
+    const char *boot_version, *source_sha256;
+    unsigned minimum_supply_mv;
+    int watchdog_fuse;
 } mat_mcu_profile;
 const mat_mcu_profile *mat_find_mcu_profile(const char *name);
+int mat_pin_allowed(const char *mcu, mat_pin pin);
 
 const char *mat_isp_pin_role(const char *mcu, mat_pin pin);
 int mat_shared_isp_required(const mat_config *config);
@@ -65,7 +71,7 @@ int mat_usbasp_port_valid(const char *port);
 typedef struct { char message[512]; } mat_error;
 
 typedef struct {
-    uint8_t flash[MAT_FLASH_BYTES];
+    uint8_t flash[MAT_MAX_FLASH_BYTES];
     uint8_t eeprom[MAT_EEPROM_BYTES];
     uint8_t lfuse, hfuse, lock;
     uint32_t device_id;
@@ -75,10 +81,16 @@ typedef struct {
     unsigned code_bytes;
     char flash_sha256[65];
     char eeprom_sha256[65];
+    unsigned flash_bytes, eeprom_bytes, boot_start, page_bytes, info_address;
+    unsigned factory_stub_bytes;
 } mat_image;
 
 /* These functions are read-only with respect to hardware and files. */
 void mat_config_defaults(mat_config *config);
+/* Change profile atomically, preserve compatible settings and derive fuses.
+ * A plain ATmega16 requires >=4.5 V; selecting it raises a lower nominal supply
+ * to 5 V. ATmega16L/A retain their distinct voltage ratings in the profile. */
+int mat_config_set_mcu(mat_config *config, const char *name, mat_error *error);
 int mat_config_parse(const char *json, size_t length, mat_config *config, mat_error *error);
 int mat_config_format(const mat_config *config, char *json, size_t capacity, mat_error *error);
 int mat_validate_config(const mat_config *config, int for_programming, mat_error *error);

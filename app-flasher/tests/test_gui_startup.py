@@ -12,7 +12,23 @@ class GUIStartup(unittest.TestCase):
             self.assertEqual(app.entry.get(),'RESET / питание с BREAK')
             self.assertIsNone(app.worker)
             self.assertEqual(str(app.speed.cget('state')),'readonly')
+            self.assertEqual(app.chosen_mcu(),'atmega8l')
+            self.assertEqual(str(app.mcu_choice.cget('state')),'readonly')
             self.assertIn('Прошить',app.program.cget('text'))
+        finally:root.destroy()
+
+    def test_mcu_change_clears_old_image_and_locks_during_connection(self):
+        root=tk.Tk();root.withdraw()
+        try:
+            app=App(root);app.file.set('old-m8-image.hex')
+            app.mcu_choice.current(1);app.change_mcu()
+            self.assertEqual(app.chosen_mcu(),'atmega16')
+            self.assertFalse(app.file.get())
+            app.connected=True;app.controls()
+            self.assertEqual(str(app.mcu_choice.cget('state')),'disabled')
+            with patch('mat_flasher.gui.Service') as factory:
+                app.start('find')
+                self.assertEqual(factory.return_value.submit.call_args.kwargs['mcu'],'atmega16')
         finally:root.destroy()
 
     def test_select_event_starts_identification_without_firmware_file(self):

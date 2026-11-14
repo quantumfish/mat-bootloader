@@ -50,8 +50,9 @@ static int parse_id(const wchar_t *text, uint32_t *id)
 
 static int generate_test(const mat_config *config, uint32_t id, const wchar_t *prefix)
 {
+    const size_t hex_capacity = MAT_MAX_FLASH_BYTES * 3u + 1024u;
     mat_image *image = (mat_image *)malloc(sizeof(*image));
-    char *hex = (char *)malloc(40000u);
+    char *hex = (char *)malloc(hex_capacity);
     wchar_t *path = (wchar_t *)malloc(MAT_PATH_CAP * sizeof(wchar_t));
     mat_error error;
     int code = MAT_EXIT_IO;
@@ -62,12 +63,12 @@ static int generate_test(const mat_config *config, uint32_t id, const wchar_t *p
     if (GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES) { code = cli_error(MAT_EXIT_IO, "Flash output already exists; no overwrite"); goto done; }
     swprintf(path, MAT_PATH_CAP, L"%ls.eeprom.hex", prefix);
     if (GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES) { code = cli_error(MAT_EXIT_IO, "EEPROM output already exists; no overwrite"); goto done; }
-    if (!mat_ihex_encode(image->flash, MAT_FLASH_BYTES, 0, hex, 40000u, &error)) {
+    if (!mat_ihex_encode(image->flash, image->flash_bytes, 0, hex, hex_capacity, &error)) {
         code = cli_error(MAT_EXIT_INTERNAL, error.message); goto done;
     }
     swprintf(path, MAT_PATH_CAP, L"%ls.flash.hex", prefix);
     if (!mat_win_write_new(path, hex, strlen(hex), &error)) { code = cli_error(MAT_EXIT_IO, error.message); goto done; }
-    if (!mat_ihex_encode(image->eeprom, MAT_EEPROM_BYTES, 0, hex, 40000u, &error)) {
+    if (!mat_ihex_encode(image->eeprom, image->eeprom_bytes, 0, hex, hex_capacity, &error)) {
         code = cli_error(MAT_EXIT_INTERNAL, error.message); goto done;
     }
     swprintf(path, MAT_PATH_CAP, L"%ls.eeprom.hex", prefix);
@@ -91,12 +92,12 @@ int mat_win_cli(int argc, wchar_t **argv)
     wchar_t line[2048];
     if (argc == 2 && (!wcscmp(argv[1], L"--help") || !wcscmp(argv[1], L"-h"))) {
         mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE),
-            L"MAT BootTool: ATmega8L factory bootloader installer\r\n"
+            L"MAT BootTool: ATmega8L / ATmega16 family factory bootloader installer\r\n"
             L"No arguments / --gui: graphical interface\r\n"
             L"validate --config FILE\r\n"
             L"plan --config FILE\r\n"
-            L"find-programmer (stop at the first programmer with selected MCU, no target writes)\r\n"
-            L"list-programmers (programmer identification + selected MCU signature checks, no target writes)\r\n"
+            L"find-programmer [--mcu atmega8l|atmega16|atmega16l|atmega16a] (first matching target, no writes)\r\n"
+            L"list-programmers [--mcu MCU] (identify programmers and check selected MCU signatures, no writes)\r\n"
             L"probe --config FILE (read-only preflight, no ID reservation)\r\n"
             L"generate-test --config FILE --id HEX6 --output PREFIX\r\n"
             L"program --config FILE --yes-erase\r\n"
@@ -111,9 +112,11 @@ int mat_win_cli(int argc, wchar_t **argv)
     if (argc < 2) return cli_error(MAT_EXIT_USAGE, "Missing command; use --help");
     command = argv[1];
     if(!wcscmp(command,L"list-programmers")||!wcscmp(command,L"find-programmer")) {
-        mat_programmer_list list;unsigned n;
-        if(argc!=2) return cli_error(MAT_EXIT_USAGE,"Programmer discovery commands accept no options");
-        if(!(wcscmp(command,L"find-programmer")?mat_win_discover_for_mcu:mat_win_find_for_mcu)(&list,"atmega8l",NULL,&error)) return cli_error(MAT_EXIT_PREFLIGHT,error.message);
+        mat_programmer_list list;unsigned n;char mcu[24]="atmega8l";
+        if(argc!=2 && (argc!=4 || wcscmp(argv[2],L"--mcu") || !mat_win_wide_to_utf8(argv[3],mcu,sizeof(mcu))))
+            return cli_error(MAT_EXIT_USAGE,"Programmer discovery accepts only optional --mcu MCU");
+        if(!mat_find_mcu_profile(mcu)) return cli_error(MAT_EXIT_CONFIG,"Unsupported selected MCU");
+        if(!(wcscmp(command,L"find-programmer")?mat_win_discover_for_mcu:mat_win_find_for_mcu)(&list,mcu,NULL,&error)) return cli_error(MAT_EXIT_PREFLIGHT,error.message);
         for(n=0;n<list.count;++n){mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE),list.devices[n].label);mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE),L"\r\n");}
         {unsigned candidates[MAT_PROGRAMMER_LIMIT],matches=mat_target_candidates(&list,candidates);
          if(matches==1){mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE),L"Automatic choice: ");mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE),list.devices[candidates[0]].label);mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE),L"\r\n");}
@@ -156,14 +159,17 @@ int mat_win_cli(int argc, wchar_t **argv)
         return MAT_EXIT_OK;
     }
     if (!wcscmp(command, L"plan")) {
+        const mat_mcu_profile *mcu=mat_find_mcu_profile(config.mcu);
+        wchar_t name[24];mat_win_utf8_to_wide(config.mcu,name,24);
         swprintf(line, 2048,
             L"OFFLINE PLAN - no hardware or identity reservation\r\n"
-            L"Target ATmega8L; Flash 8192 bytes; boot 256 bytes at 0x1F00; EEPROM 512 bytes\r\n"
+            L"Target %ls; Flash %u bytes; boot 256 bytes at 0x%04X; page %u bytes; EEPROM %u bytes\r\n"
             L"Clock %lu Hz; RS-485 %u baud; DE %lc%u; EEPROM[0]=%u\r\n"
             L"Derived/config-checked fuses LF=%02X HF=%02X; final lock EF\r\n"
             L"Read-only preflight -> actual UTC ID reservation -> chip erase -> full memories\r\n"
             L"-> HF fuse -> LF/clock fuse -> full readback -> lock EF -> lock readback\r\n"
             L"Existing application/data are REPLACED, not restored. Program includes mandatory full Verify.\r\n",
+            name,mcu->flash_bytes,mcu->boot_start,mcu->page_bytes,mcu->eeprom_bytes,
             (unsigned long)config.cpu_hz, config.rs485_baud, (wint_t)config.de.port,
             config.de.bit, config.bus_address, config.lfuse, config.hfuse);
         mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE), line);

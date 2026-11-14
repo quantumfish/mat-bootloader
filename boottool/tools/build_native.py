@@ -70,6 +70,7 @@ def main():
     save_report(report)
     report["commands"].append(run(cc + ["--version"]))
     report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_templates.py", "--check"]))
+    report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_m16_templates.py"]))
     report["commands"].append(run(cc + common + ["-O2"] + CORE +
                                   [ROOT / "src" / "main_native.c", "-o", BUILD / "mat_boottool_native"]))
     report["commands"].append(run(cc + common + ["-O2", "-shared", "-fPIC"] + CORE +
@@ -84,7 +85,7 @@ def main():
     if not args.no_sanitizers:
         # Non-PIE avoids ASan shadow-address collisions in some container kernels.
         flags += ["-fsanitize=address,undefined", "-fno-pie", "-no-pie"]
-    for name in ("test_config", "test_util", "test_identity", "test_firmware"):
+    for name in ("test_config", "test_util", "test_identity", "test_firmware", "test_m16"):
         report["commands"].append(run(cc + common + flags + CORE +
                                       [ROOT / "tests" / f"{name}.c", "-o", BUILD / name]))
         report["commands"].append(run([BUILD / name], env=env))
@@ -95,6 +96,8 @@ def main():
     report["commands"].append(run([BUILD / "mat_boottool_native", "--help"]))
     report["commands"].append(run([sys.executable, ROOT / "tests" / "test_cli.py"]))
     report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_firmware_model.py",
+                                  "--library", BUILD / "libmatboottool.so"]))
+    report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_m16_model.py",
                                   "--library", BUILD / "libmatboottool.so"]))
     report["source_sha256"] = {
         str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()

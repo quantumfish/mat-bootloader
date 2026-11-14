@@ -3,11 +3,14 @@ static int compare_image(engine *e, const target_snapshot *state, const mat_imag
 {
     unsigned i;
     char message[512];
-    for (i = 0; i < MAT_FLASH_BYTES; ++i) if (state->flash[i] != image->flash[i]) {
+    if (!image->flash_bytes || image->flash_bytes > sizeof(state->flash) ||
+        !image->eeprom_bytes || image->eeprom_bytes > sizeof(state->eeprom))
+        return fail(e, MAT_EXIT_VERIFY, "Invalid expected target memory geometry");
+    for (i = 0; i < image->flash_bytes; ++i) if (state->flash[i] != image->flash[i]) {
         snprintf(message, sizeof(message), "Flash verification failed at byte 0x%04X (including factory stub and boot section)", i);
         return fail(e, MAT_EXIT_VERIFY, message);
     }
-    for (i = 0; i < MAT_EEPROM_BYTES; ++i) if (state->eeprom[i] != image->eeprom[i]) {
+    for (i = 0; i < image->eeprom_bytes; ++i) if (state->eeprom[i] != image->eeprom[i]) {
         snprintf(message, sizeof(message), "EEPROM verification failed at byte 0x%03X (including erased FF cells)", i);
         return fail(e, MAT_EXIT_VERIFY, message);
     }

@@ -1,13 +1,19 @@
 /*
- * ATmega8 application-side request for MAT BUS256. GPL-3.0.
+ * ATmega8 / ATmega16 application-side request for MAT Guard24. GPL-3.0.
  * Derived from the MAT record218 mailbox example. Link INTO THE APPLICATION.
  * Fixed ABI: SRAM 0x045E=D3, 0x045F=FF; no linker reservation required.
  * The function never returns. Finish EEPROM writes and release RS-485 first.
- * WDTON must be programmed for the installed BUS256 bootloader.
+ * ATmega8 requires the profile's WDTON fuse. ATmega16 has no WDTON fuse;
+ * this function explicitly enables the shortest watchdog reset timeout.
  */
 #include <avr/io.h>
-#if !defined(__AVR_ATmega8__) || RAMEND != 0x045f || _SFR_IO_ADDR(WDTCR) != 0x21
-#error Fixed ATmega8 SRAM and Watchdog layout required
+#if (!defined(__AVR_ATmega8__) && !defined(__AVR_ATmega16__) && !defined(__AVR_ATmega16A__)) || RAMEND != 0x045f || _SFR_IO_ADDR(WDTCR) != 0x21
+#error ATmega8/16 SRAM and Watchdog layout required
+#endif
+#if defined(WDCE)
+#define MAT_WDT_CHANGE WDCE
+#else
+#define MAT_WDT_CHANGE WDTOE
 #endif
 .section .text.mat_boot_request,"ax",@progbits
 .global mat_boot_request
@@ -15,7 +21,7 @@
 mat_boot_request:
     cli
     wdr
-    ldi r24,(1<<WDCE)|(1<<WDE)
+    ldi r24,(1<<MAT_WDT_CHANGE)|(1<<WDE)
     ldi r25,(1<<WDE)
     out _SFR_IO_ADDR(WDTCR),r24
     out _SFR_IO_ADDR(WDTCR),r25

@@ -38,7 +38,7 @@ typedef struct {
 } engine;
 
 typedef struct {
-    uint8_t flash[MAT_FLASH_BYTES];
+    uint8_t flash[MAT_MAX_FLASH_BYTES];
     uint8_t eeprom[MAT_EEPROM_BYTES];
     uint8_t signature[3];
     uint8_t lfuse, hfuse, lock;
@@ -499,23 +499,35 @@ static int read_exact(engine *e, const wchar_t *name, void *bytes, DWORD length)
 static int snapshot(engine *e, const wchar_t *prefix, target_snapshot *state)
 {
     static const wchar_t *const memories[] = { L"signature", L"flash", L"eeprom", L"lfuse", L"hfuse", L"lock" };
-    wchar_t specifications[6][128], filenames[6][80];
+    const mat_mcu_profile *mcu = mat_find_mcu_profile(e->request->config.mcu);
+    wchar_t specifications[6][128], filenames[6][80], message[256];
     const wchar_t *arguments[12];
     unsigned i;
+    if (!mcu || mcu->flash_bytes > sizeof(state->flash) || mcu->eeprom_bytes > sizeof(state->eeprom))
+        return fail(e, MAT_EXIT_CONFIG, "Unsupported target memory geometry");
+    /* Deterministic unused capacity makes the legacy programmer's repeated
+     * whole-snapshot comparison independent of allocation contents. */
+    memset(state, 0, sizeof(*state));
     for (i = 0; i < 6u; ++i) {
         swprintf(filenames[i], 80, L"%ls_%ls.bin", prefix, memories[i]);
         swprintf(specifications[i], 128, L"%ls:r:%ls:r", memories[i], filenames[i]);
         arguments[2u * i] = L"-U"; arguments[2u * i + 1u] = specifications[i];
     }
-    if (!run_backend(e, L"Reading signature, all 8192 Flash bytes, all 512 EEPROM bytes and fuse/lock bytes...", arguments, 12)) return 0;
+    swprintf(message, 256, L"Reading signature, all %u Flash bytes, all %u EEPROM bytes and fuse/lock bytes...",
+             mcu->flash_bytes, mcu->eeprom_bytes);
+    if (!run_backend(e, message, arguments, 12)) return 0;
     if (!read_exact(e, filenames[0], state->signature, 3) ||
-        !read_exact(e, filenames[1], state->flash, MAT_FLASH_BYTES) ||
-        !read_exact(e, filenames[2], state->eeprom, MAT_EEPROM_BYTES) ||
+        !read_exact(e, filenames[1], state->flash, mcu->flash_bytes) ||
+        !read_exact(e, filenames[2], state->eeprom, mcu->eeprom_bytes) ||
         !read_exact(e, filenames[3], &state->lfuse, 1) ||
         !read_exact(e, filenames[4], &state->hfuse, 1) ||
         !read_exact(e, filenames[5], &state->lock, 1)) return 0;
-    if (state->signature[0] != 0x1e || state->signature[1] != 0x93 || state->signature[2] != 0x07)
-        return fail(e, MAT_EXIT_PREFLIGHT, "Device signature is not ATmega8 family (expected 1E 93 07); override is forbidden");
+    if (memcmp(state->signature, mcu->signature, sizeof(state->signature))) {
+        char mismatch[256];
+        snprintf(mismatch, sizeof(mismatch), "Device signature does not match selected %s (expected %02X %02X %02X); override is forbidden",
+                 mcu->name, mcu->signature[0], mcu->signature[1], mcu->signature[2]);
+        return fail(e, MAT_EXIT_PREFLIGHT, mismatch);
+    }
     return 1;
 }
 
@@ -527,17 +539,19 @@ static int save_expected(engine *e, const mat_image *image)
     char manifest[1024];
     int n;
     if (!make_path(e, L"expected_flash.bin", path)) return 0;
-    if (!mat_win_write_new(path, image->flash, MAT_FLASH_BYTES, &e->error))
+    if (!mat_win_write_new(path, image->flash, image->flash_bytes, &e->error))
         return fail(e, MAT_EXIT_IO, e->error.message);
     if (!make_path(e, L"expected_eeprom.bin", path)) return 0;
-    if (!mat_win_write_new(path, image->eeprom, MAT_EEPROM_BYTES, &e->error))
+    if (!mat_win_write_new(path, image->eeprom, image->eeprom_bytes, &e->error))
         return fail(e, MAT_EXIT_IO, e->error.message);
     n = snprintf(manifest, sizeof(manifest),
         "{\"tool\":\"%s\",\"bootloader\":\"%s\",\"backend\":\"%s\","
+        "\"mcu\":\"%s\",\"flash_bytes\":%u,\"eeprom_bytes\":%u,\"boot_start\":%u,\"page_bytes\":%u,"
         "\"device_id\":\"%06X\",\"flash_sha256\":\"%s\",\"eeprom_sha256\":\"%s\","
         "\"lfuse\":%u,\"hfuse\":%u,\"lock\":239,\"identity_reserved\":%s,"
         "\"reserved_full_slot\":%llu,\"reserved_cycle\":%llu}\n",
-        MAT_TOOL_VERSION, MAT_BOOT_VERSION, MAT_BACKEND_VERSION, image->device_id,
+        MAT_TOOL_VERSION, e->request->config.bootloader_version, MAT_BACKEND_VERSION,
+        e->request->config.mcu, image->flash_bytes, image->eeprom_bytes, image->boot_start, image->page_bytes, image->device_id,
         image->flash_sha256, image->eeprom_sha256, image->lfuse, image->hfuse,
         e->result->identity_reserved ? "true" : "false",
         (unsigned long long)e->result->reserved_slot, (unsigned long long)e->result->reserved_cycle);
@@ -659,18 +673,18 @@ int mat_win_run(const mat_win_request *request, mat_win_result *result)
         result->exit_code = MAT_EXIT_OK;
         if(!strcmp(request->config.programmer,"usbasp"))
             snprintf(result->message, sizeof(result->message),
-                 "USBasp check passed: ATmega8 signature 1E 93 07, full Flash/EEPROM/fuses read. SCK mode=%s%s. No ID reserved, no target writes.",
-                 e->usbasp_sck_mode, !strcmp(e->usbasp_sck_mode, "legacy") ? "; fixed/jumper clock, actual Hz unknown; repeated read identical" : "");
+                 "USBasp check passed: selected %s signature, full Flash/EEPROM/fuses read. SCK mode=%s%s. No ID reserved, no target writes.",
+                 request->config.mcu, e->usbasp_sck_mode, !strcmp(e->usbasp_sck_mode, "legacy") ? "; fixed/jumper clock, actual Hz unknown; repeated read identical" : "");
         else
             snprintf(result->message,sizeof(result->message),
-                 "%s check passed at %s, %u baud: ATmega8 signature 1E 93 07, full Flash/EEPROM/fuses read. No ID reserved, no target writes.",
-                 request->config.programmer,request->config.programmer_port,request->config.programmer_baud);
+                 "%s check passed at %s, %u baud: selected %s signature, full Flash/EEPROM/fuses read. No ID reserved, no target writes.",
+                 request->config.programmer,request->config.programmer_port,request->config.programmer_baud,request->config.mcu);
         goto done;
     }
     if (request->operation == MAT_OPERATION_VERIFY) {
         result->device_id = request->verify_id;
         if(!result->device_id) {
-            if(!mat_read_image_id(&request->config,state->flash,MAT_FLASH_BYTES,&result->device_id,&e->error)) {
+            if(!mat_read_image_id(&request->config,state->flash,mat_find_mcu_profile(request->config.mcu)->flash_bytes,&result->device_id,&e->error)) {
                 fail(e,MAT_EXIT_VERIFY,e->error.message);goto done;
             }
             if(!mat_generate_image(&request->config,result->device_id,image,&e->error)) {fail(e,MAT_EXIT_VERIFY,e->error.message);goto done;}
@@ -733,7 +747,8 @@ int mat_win_check_target(const mat_programmer_device *device,const char *mcu,HAN
     result=(mat_win_result*)calloc(1,sizeof(*result));
     if(!result){snprintf(error->message,sizeof(error->message),"Cannot allocate target signature result");return -1;}
     memset(&request,0,sizeof(request));mat_config_defaults(&request.config);
-    strcpy(request.config.mcu,mcu);strcpy(request.config.programmer,device->type);strcpy(request.config.programmer_port,device->port);
+    if(!mat_config_set_mcu(&request.config,mcu,error)){free(result);return -1;}
+    strcpy(request.config.programmer,device->type);strcpy(request.config.programmer_port,device->port);
     if(device->serial_baud)request.config.programmer_baud=device->serial_baud;
     strcpy(request.config.arduino_variant,device->native_usb?"native_usb":"classic");
     request.operation=MAT_OPERATION_SIGNATURE;request.cancel_event=cancel_event;

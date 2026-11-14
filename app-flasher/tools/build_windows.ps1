@@ -10,6 +10,15 @@ $Python=(Get-Command $Python -CommandType Application -ErrorAction Stop).Source
 Push-Location -LiteralPath $projectRoot
 try {
  New-Item -ItemType Directory -Force -Path build | Out-Null
+ # Keep the standalone source bundle in sync with the canonical BootTool core.
+ # When building the full repository, always compile the current matching core.
+ $boottoolRoot=Join-Path $projectRoot '../boottool'
+ if(Test-Path -LiteralPath (Join-Path $boottoolRoot 'include/mat_boottool.h')) {
+  Copy-Item -LiteralPath (Join-Path $boottoolRoot 'include/mat_boottool.h') -Destination native/include/mat_boottool.h
+  foreach($coreName in @('config.c','firmware.c','sha256.c','ihex.c','templates.h','templates_m16.h')) {
+   Copy-Item -LiteralPath (Join-Path $boottoolRoot "src/$coreName") -Destination (Join-Path 'native/core' $coreName)
+  }
+ }
  & $Compiler -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -shared -static-libgcc -I native/include native/profile_bridge.c native/core/config.c native/core/firmware.c native/core/sha256.c native/core/ihex.c -o build/mat_profile.dll
  if($LASTEXITCODE){throw 'Profile DLL compilation failed'}
  & $Python -m unittest discover -s tests -v

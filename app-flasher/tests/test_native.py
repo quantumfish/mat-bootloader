@@ -19,6 +19,33 @@ class NativeTests(unittest.TestCase):
     def fake(self):
         transport=SerialTransport.__new__(SerialTransport);transport.handle=1;transport.cancel=threading.Event();transport.check_clean=lambda **kwargs:None
         return transport
+    def test_m16_exact_profiles_gpio_and_mcu_mismatch(self):
+        fixtures=Path(__file__).parent/'fixtures';inspect=ProfileInspector('atmega16')
+        cases=[('m16_pd5_115200_123456.flash.bin',115200,'PD2','PD5',True,1),
+               ('m16_pa7_low_pc7_57600_123456.flash.bin',57600,'PC7','PA7',True,0),
+               ('m16_noled_pb7_9600_123456.flash.bin',9600,'PB7',None,False,1)]
+        for name,baud,de,led,enabled,level in cases:
+            original=(fixtures/name).read_bytes();profile=inspect(original,baud,0x123456)
+            self.assertEqual(profile['mcu'],'ATmega16');self.assertEqual(profile['de'],de)
+            self.assertEqual(profile['led_enabled'],enabled)
+            if enabled:
+                self.assertEqual(profile['led'],led);self.assertEqual(profile['led_active_level'],level)
+            self.assertEqual(profile['flash_bytes'],16384);self.assertEqual(profile['boot_start'],0x3f00)
+            self.assertEqual(profile['page_bytes'],128);self.assertEqual(profile['info_address'],0x8000)
+            self.assertEqual(original[0x3ffa:],b'\xff'*6)
+            for pages in (2,4):
+                stale=bytearray(original);stale[0x3ffa:]=bytes([pages,0,8,0x95,0,0x40])
+                with self.assertRaises(ValueError):inspect(stale,baud,0x123456)
+            with self.assertRaises(ValueError):inspect(original,baud,0x123457)
+            with self.assertRaises(ValueError):ProfileInspector()(original,baud,0x123456)
+            for offset in (0,2,38,84,110,128,180,244,250,255):
+                altered=bytearray(original);altered[0x3f00+offset]^=0x40
+                with self.assertRaises(ValueError,msg=f'{name} boot+{offset}'):
+                    inspect(altered,baud,0x123456)
+        # A smaller MCU can alias reads above its physical Flash. Such a read
+        # must still fail full boot matching for the selected ATmega16 profile.
+        m8=(fixtures/'r2_pd3_115200_123456.flash.bin').read_bytes()
+        with self.assertRaises(ValueError):inspect(m8+m8,115200,0x123456)
     def test_fragmented_read(self):
         transport=self.fake();fragments=[b'\x20',b'abc',b'd',b'\x2e'];calls=[]
         def read(handle,buffer,size,count,overlapped):

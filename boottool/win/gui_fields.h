@@ -11,7 +11,9 @@ typedef struct {
     size_t choice_count;
 } field_spec;
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
-static const gui_choice mcu_choices[] = {{L"ATmega8L", "atmega8l", 0}};
+static const gui_choice mcu_choices[] = {
+    {L"ATmega8L", "atmega8l", 0}, {L"ATmega16 (4.5–5.5 V)", "atmega16", 0},
+    {L"ATmega16L (2.7–5.5 V)", "atmega16l", 0}, {L"ATmega16A (2.7–5.5 V)", "atmega16a", 0}};
 static const gui_choice clock_choices[] = {
     {L"External crystal", "external_crystal", 0}, {L"External clock", "external_clock", 0}};
 static const gui_choice startup_choices[] = {

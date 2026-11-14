@@ -12,20 +12,29 @@ int main(void) {
         const mat_firmware_template *t=led?&mat_template_led:&mat_template_none;
         mat_config_defaults(&config);config.led_enabled=(int)led;config.rs485_baud=rates[r];
         assert(mat_generate_image(&config,ids[i],&image,&error));
-        assert(mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error)&&decoded==ids[i]);++cases;
+        assert(mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error)&&decoded==ids[i]);++cases;
         for(k=0;k<4;++k)for(bit=0;bit<8;++bit){
             unsigned offset=MAT_BOOT_START+t->id_offsets[k]+(bit>=4u);
             uint8_t mask=(uint8_t)(1u<<(bit%4u));
             image.flash[offset]^=mask;
-            assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error));++cases;
+            assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
             image.flash[offset]^=mask;
         }
         image.flash[MAT_BOOT_START+t->id_offsets[0]+1]^=0x80;
-        assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error));++cases;
+        assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
         image.flash[MAT_BOOT_START+t->id_offsets[0]+1]^=0x80;
         image.flash[MAT_BOOT_START+250]^=1;
-        assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash),&decoded,&error));++cases;
-        assert(!mat_read_image_id(&config,image.flash,sizeof(image.flash)-1,&decoded,&error));++cases;
+        assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
+        assert(!mat_read_image_id(&config,image.flash,image.flash_bytes-1,&decoded,&error));++cases;
+    }
+    for(led=0;led<2;++led)for(r=0;r<7;++r)for(i=0;i<6;++i){
+        mat_config_defaults(&config);assert(mat_config_set_mcu(&config,"atmega16",&error));
+        config.led_enabled=(int)led;config.rs485_baud=rates[r];
+        assert(mat_generate_image(&config,ids[i],&image,&error));
+        assert(mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error)&&decoded==ids[i]);++cases;
+        assert(!mat_read_image_id(&config,image.flash,8192,&decoded,&error));++cases;
+        image.flash[image.boot_start+250]^=1;
+        assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
     }
     printf("PASS automatic readback ID: %u cases, LED/no LED, all baud rates, ID byte boundaries, single-bit identity/CRC corruption, wrong opcode/metadata/length; no hardware.\n",cases);
     return 0;

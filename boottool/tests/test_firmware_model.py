@@ -74,13 +74,20 @@ class Error(C.Structure):
 
 class Generated(C.Structure):
     _fields_ = [
-        ("flash", C.c_uint8 * 8192), ("eeprom", C.c_uint8 * 512),
+        ("_flash_storage", C.c_uint8 * 16384), ("eeprom", C.c_uint8 * 512),
         ("lfuse", C.c_uint8), ("hfuse", C.c_uint8), ("lock", C.c_uint8),
         ("device_id", C.c_uint32), ("identity_crc", C.c_uint8),
         ("boot_enable_address", C.c_uint16), ("factory_stub_word", C.c_uint16),
         ("code_bytes", C.c_uint), ("flash_sha256", C.c_char * 65),
         ("eeprom_sha256", C.c_char * 65),
+        ("flash_bytes", C.c_uint), ("eeprom_bytes", C.c_uint),
+        ("boot_start", C.c_uint), ("page_bytes", C.c_uint),
+        ("info_address", C.c_uint), ("factory_stub_bytes", C.c_uint),
     ]
+
+    @property
+    def flash(self):
+        return self._flash_storage[:self.flash_bytes]
 
 
 class Generator:

@@ -7,7 +7,8 @@ static HWND form_control(gui_state *g, size_t offset) {
 static int choice_allowed(const field_spec *f, const gui_choice *choice, const mat_config *config) {
     if(f->offset==offsetof(mat_config,bod_mv)) {
         mat_config trial; mat_error error; uint8_t low,high;
-        mat_config_defaults(&trial); trial.supply_mv=config->supply_mv; trial.bod_mv=choice->value;
+        mat_config_defaults(&trial); strcpy(trial.mcu,config->mcu);
+        trial.supply_mv=config->supply_mv; trial.bod_mv=choice->value;
         return mat_derive_fuses(&trial,&low,&high,&error);
     }
     if(f->offset==offsetof(mat_config,clock_startup))
@@ -61,16 +62,20 @@ static int read_form(gui_state *g,mat_config *config,mat_error *error,int focus_
             {unsigned number=(unsigned)value;memcpy(data,&number,sizeof(number));}
         } else {
             mat_pin pin;
-            if(wcslen(text)!=2u||towupper(text[0])<L'B'||towupper(text[0])>L'D'||text[1]<L'0'||text[1]>L'7') goto invalid;
+            if(wcslen(text)!=2u||towupper(text[0])<L'A'||towupper(text[0])>L'D'||text[1]<L'0'||text[1]>L'7') goto invalid;
             pin.port=(char)towupper(text[0]);pin.bit=(unsigned)(text[1]-L'0');memcpy(data,&pin,sizeof(pin));
         }
         continue;
 invalid:
         {char label[192];
          if(!mat_win_wide_to_utf8(f->label,label,sizeof(label))) strcpy(label,"input");
-         snprintf(error->message,sizeof(error->message),"Invalid value in %s. Pins use Latin B/C/D followed by a digit; numbers are decimal.",label);}
+         snprintf(error->message,sizeof(error->message),"Invalid value in %s. Pins use Latin A/B/C/D followed by a digit; numbers are decimal.",label);}
         if(focus_error) SetFocus(g->edits[i]);
         return 0;
+    }
+    if(strcmp(config->mcu,g->config.mcu)) {
+        char selected[sizeof(config->mcu)];strcpy(selected,config->mcu);
+        if(!mat_config_set_mcu(config,selected,error))return 0;
     }
     return 1;
 }
@@ -135,8 +140,16 @@ static void display_config(gui_state *g) {
             SetWindowTextW(g->edits[i],text);
         }
     }
+    mat_win_utf8_to_wide(g->config.bootloader_version,g->boot_tip_text,160);
     SetWindowTextW(g->path_label,*g->path?g->path:L"Unsaved configuration — Save JSON to choose its name");
     g->updating=0;refresh_dependencies(g);
+}
+static int change_mcu(gui_state *g,mat_error *error) {
+    mat_config config;
+    if(!read_form(g,&config,error,1)){display_config(g);return 0;}
+    if(!confirm_isp_selection(g,&config)){display_config(g);return 1;}
+    g->config=config;display_config(g);
+    return 1;
 }
 static int collect_config(gui_state *g,mat_config *config,mat_error *error) {
     uint8_t low,high;refresh_dependencies(g);

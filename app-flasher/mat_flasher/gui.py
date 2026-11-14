@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
 from . import __version__
-from .protocol import BAUDS, load_image
+from .protocol import BAUDS, DEVICES, load_image
 from .maintenance import Service
 
 
@@ -14,32 +14,38 @@ class App:
         self.cancel=threading.Event(); self.entry_ready=threading.Event()
         self.nodes=[]; self.operation=None; self.busy=False; self.connected=False; self.closing=False
         self.file=tk.StringVar(); self.baud=tk.StringVar(value='115200')
+        self.mcu=tk.StringVar(value=DEVICES['atmega8l'].label)
         self.entry=tk.StringVar(value='RESET / питание с BREAK')
         self.status=tk.StringVar(value='Нажмите «Найти платы», затем перезапустите питание по подсказке окна.')
         self.result=tk.StringVar()
         root.title(f'MAT App Flasher {__version__} — RS-485')
-        root.geometry('860x720'); root.minsize(760,560)
+        root.geometry('860x760'); root.minsize(760,600)
         root.option_add('*Font','{Segoe UI} 11')
         outer=ttk.Frame(root,padding=16); outer.pack(fill='both',expand=True)
-        outer.columnconfigure(1,weight=1); outer.rowconfigure(8,weight=1)
+        outer.columnconfigure(1,weight=1); outer.rowconfigure(9,weight=1)
         ttk.Label(outer,text='Приложение').grid(row=0,column=0,sticky='w',pady=6)
         self.path=ttk.Entry(outer,textvariable=self.file,state='readonly')
         self.path.grid(row=0,column=1,sticky='ew',padx=10)
         self.open=ttk.Button(outer,text='Открыть…',command=self.open_file)
         self.open.grid(row=0,column=2)
-        ttk.Label(outer,text='Скорость загрузчика').grid(row=1,column=0,sticky='w',pady=6)
+        ttk.Label(outer,text='Микроконтроллер').grid(row=1,column=0,sticky='w',pady=6)
+        self.mcu_choice=ttk.Combobox(outer,textvariable=self.mcu,
+            values=[target.label for target in DEVICES.values()],state='readonly',width=26)
+        self.mcu_choice.grid(row=1,column=1,sticky='w',padx=10)
+        self.mcu_choice.bind('<<ComboboxSelected>>',self.change_mcu)
+        ttk.Label(outer,text='Скорость загрузчика').grid(row=2,column=0,sticky='w',pady=6)
         self.speed=ttk.Combobox(outer,textvariable=self.baud,values=BAUDS,state='readonly',width=14)
-        self.speed.grid(row=1,column=1,sticky='w',padx=10)
+        self.speed.grid(row=2,column=1,sticky='w',padx=10)
         self.find=ttk.Button(outer,text='Найти платы',command=lambda:self.start('find'))
-        self.find.grid(row=1,column=2)
-        ttk.Label(outer,text='Вход в загрузчик').grid(row=2,column=0,sticky='w',pady=6)
+        self.find.grid(row=2,column=2)
+        ttk.Label(outer,text='Вход в загрузчик').grid(row=3,column=0,sticky='w',pady=6)
         self.entry_choice=ttk.Combobox(outer,textvariable=self.entry,values=['Загрузчик уже активен','RESET / питание с BREAK'],state='readonly')
-        self.entry_choice.grid(row=2,column=1,columnspan=2,sticky='ew',padx=(10,0))
-        ttk.Label(outer,text='Плата').grid(row=3,column=0,sticky='w',pady=6)
+        self.entry_choice.grid(row=3,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        ttk.Label(outer,text='Плата').grid(row=4,column=0,sticky='w',pady=6)
         self.targets=ttk.Combobox(outer,state='readonly')
-        self.targets.grid(row=3,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        self.targets.grid(row=4,column=1,columnspan=2,sticky='ew',padx=(10,0))
         self.targets.bind('<<ComboboxSelected>>',self.select_target)
-        buttons=ttk.Frame(outer); buttons.grid(row=4,column=0,columnspan=3,sticky='w',pady=14)
+        buttons=ttk.Frame(outer); buttons.grid(row=5,column=0,columnspan=3,sticky='w',pady=14)
         self.program=ttk.Button(buttons,text='Прошить и проверить',command=lambda:self.start('program'))
         self.program.pack(side='left')
         self.verify=ttk.Button(buttons,text='Проверить',command=lambda:self.start('verify'))
@@ -48,13 +54,13 @@ class App:
         self.release.pack(side='left',padx=(0,10))
         self.stop=ttk.Button(buttons,text='Отмена',command=self.cancel.set,state='disabled')
         self.stop.pack(side='left')
-        ttk.Label(outer,textvariable=self.result).grid(row=5,column=0,columnspan=3,sticky='w')
+        ttk.Label(outer,textvariable=self.result).grid(row=6,column=0,columnspan=3,sticky='w')
         self.bar=ttk.Progressbar(outer,maximum=100)
-        self.bar.grid(row=6,column=0,columnspan=3,sticky='ew',pady=8)
-        ttk.Label(outer,textvariable=self.status,wraplength=800).grid(row=7,column=0,columnspan=3,sticky='w',pady=(0,10))
+        self.bar.grid(row=7,column=0,columnspan=3,sticky='ew',pady=8)
+        ttk.Label(outer,textvariable=self.status,wraplength=800).grid(row=8,column=0,columnspan=3,sticky='w',pady=(0,10))
         self.log=tk.Text(outer,height=16,wrap='word',state='disabled')
-        self.log.grid(row=8,column=0,columnspan=3,sticky='nsew')
-        ttk.Label(outer,text='Выбранная плата мигает. После поиска, Program и Verify загрузчик остаётся активным.\n«Запустить приложение» или закрытие окна освобождает соединение.',wraplength=800).grid(row=9,column=0,columnspan=3,sticky='w',pady=(12,0))
+        self.log.grid(row=9,column=0,columnspan=3,sticky='nsew')
+        ttk.Label(outer,text='Выбранная плата мигает. После поиска, Program и Verify загрузчик остаётся активным.\n«Запустить приложение» или закрытие окна освобождает соединение.',wraplength=800).grid(row=10,column=0,columnspan=3,sticky='w',pady=(12,0))
         self.controls()
         root.protocol('WM_DELETE_WINDOW',self.close); root.after(60,self.poll)
 
@@ -70,14 +76,23 @@ class App:
             widget.configure(state='normal' if idle and self.connected and self.nodes else 'disabled')
         self.release.configure(state='normal' if idle and self.connected else 'disabled')
         self.targets.configure(state='readonly' if idle and self.connected and self.nodes else 'disabled')
-        for widget in (self.speed,self.entry_choice):
+        for widget in (self.speed,self.entry_choice,self.mcu_choice):
             widget.configure(state='readonly' if idle and not self.connected else 'disabled')
         self.stop.configure(state='normal' if self.busy and not self.closing else 'disabled')
 
+    def chosen_mcu(self):
+        for name,target in DEVICES.items():
+            if target.label==self.mcu.get():return name
+        raise ValueError('Выберите поддерживаемый микроконтроллер')
+
+    def change_mcu(self,event=None):
+        self.file.set(''); self.result.set('')
+        self.status.set('Выбран '+self.mcu.get()+'. Откройте приложение, собранное для этого MCU.')
+
     def open_file(self):
-        path=filedialog.askopenfilename(title='Приложение ATmega8L',filetypes=[('AVR firmware','*.hex *.bin'),('Все файлы','*.*')])
+        path=filedialog.askopenfilename(title='Приложение '+self.mcu.get(),filetypes=[('AVR firmware','*.hex *.bin'),('Все файлы','*.*')])
         if path:
-            try: load_image(path)
+            try: load_image(path,self.chosen_mcu())
             except Exception as exc:
                 messagebox.showerror('Образ не принят',str(exc),parent=self.root); return
             self.file.set(path); self.result.set('')
@@ -109,7 +124,7 @@ class App:
         if self.service is None:
             self.service=Service(self.events,self.cancel); self.worker=self.service.thread
         self.service.submit(operation,identity=identity,image_path=self.file.get(),baud=int(self.baud.get()),
-            entry=self.wait_for_reset if self.entry.get()!='Загрузчик уже активен' else None)
+            entry=self.wait_for_reset if self.entry.get()!='Загрузчик уже активен' else None,mcu=self.chosen_mcu())
 
     def poll(self):
         try:

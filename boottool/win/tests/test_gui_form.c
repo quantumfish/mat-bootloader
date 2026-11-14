@@ -70,7 +70,7 @@ int main(void) {
     g.buttons[3]=(HWND)&extra[5];g.buttons[4]=(HWND)&extra[6];
     mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
     assert(g.config.supply_mv==3300&&g.config.bod_mv==2700);
-    assert(control(CTRL(&g,mcu))->count==1);
+    assert(control(CTRL(&g,mcu))->count==4);
     assert(control(CTRL(&g,clock_startup))->count==1);
     assert(control(CTRL(&g,bod_mv))->count==2&&!has_key(CTRL(&g,bod_mv),2));
     assert(!CTRL(&g,template_source_sha256)&&!CTRL(&g,schema_version));
@@ -165,6 +165,28 @@ int main(void) {
      wcscpy(list.diagnostics,L"COM23: Win32 433 — device unavailable");show_no_programmer(&g,&list);
      assert(wcsstr(control(g.programmer_summary)->text,L"Ошибка COM-порта")&&wcsstr(control(g.programmer_summary)->text,L"COM23: Win32 433"));
     }
-    puts("PASS production form logic: BOD/clock/ISP/Unicode, no programmer controls, atomic automatic configuration, target readiness gates; in-memory controls, no hardware.");
+    /* Changing MCU changes provenance/fuses together, displays required
+     * voltage, and uses the new MCU's ISP pin map in the modal dialog. */
+    mat_config_defaults(&g.config);g.accepted_pins=g.config;g.shared_consent=0;display_config(&g);
+    select_key(CTRL(&g,mcu),1);assert(change_mcu(&g,&error));
+    assert(!strcmp(g.config.mcu,"atmega16")&&g.config.supply_mv==5000);
+    assert(!wcscmp(control(CTRL(&g,supply_mv))->text,L"5000"));
+    assert(collect_config(&g,&c,&error)&&mat_validate_config(&c,1,&error));
+    assert(!strcmp(c.bootloader_version,mat_find_mcu_profile("atmega16")->boot_version));
+    assert(!strcmp(c.template_source_sha256,mat_find_mcu_profile("atmega16")->source_sha256));
+    fake_set_text(CTRL(&g,led),L"A0");assert(collect_config(&g,&c,&error)&&c.led.port=='A');
+    fake_set_text(CTRL(&g,led),L"B7");assert(read_form(&g,&c,&error,0));
+    assert(mat_shared_isp_required(&c)&&!strcmp(mat_isp_pin_role(c.mcu,c.led),"SCK"));
+    modal_answer=IDYES;assert(confirm_isp_selection(&g,&c));
+    assert(collect_config(&g,&c,&error)&&c.shared_isp_pins_confirmed&&mat_validate_config(&c,1,&error));
+    fake_set_text(CTRL(&g,led),L"D5");select_key(CTRL(&g,mcu),2);assert(change_mcu(&g,&error));
+    fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+    assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega16l")&&c.supply_mv==3300);
+    assert(!has_key(CTRL(&g,bod_mv),2));
+    select_key(CTRL(&g,mcu),3);assert(change_mcu(&g,&error));
+    assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega16a")&&c.supply_mv==3300);
+    select_key(CTRL(&g,mcu),0);assert(change_mcu(&g,&error));
+    assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega8l")&&!strcmp(c.bootloader_version,MAT_BOOT_VERSION));
+    puts("PASS production form logic: four MCU variants, atomic provenance/fuses/voltage, BOD/clock/ISP/Unicode, automatic programmer readiness; in-memory controls, no hardware.");
     return 0;
 }

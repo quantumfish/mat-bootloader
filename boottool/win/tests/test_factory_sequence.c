@@ -6,7 +6,7 @@
 #include <string.h>
 #include <wchar.h>
 typedef struct {
-    uint8_t flash[MAT_FLASH_BYTES],eeprom[MAT_EEPROM_BYTES],signature[3],lfuse,hfuse,lock;
+    uint8_t flash[MAT_MAX_FLASH_BYTES],eeprom[MAT_EEPROM_BYTES],signature[3],lfuse,hfuse,lock;
 } target_snapshot;
 typedef struct {
     mat_win_result *result;
@@ -62,13 +62,21 @@ int main(void) {
     mat_config config;mat_error error;mat_image image;target_snapshot state;mat_win_result result;engine e;unsigned i,cases=0;
     mat_config_defaults(&config);assert(mat_generate_image(&config,0x123456,&image,&error));
     reset(&e,&result,&image);assert(factory_write_verify(&e,&state,&image));assert(!strcmp(e.calls,"EWRLK")&&e.last_percent==98);++cases;
-    for(i=0;i<MAT_FLASH_BYTES;++i){reset(&e,&result,&image);e.corrupt_flash=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
-    for(i=0;i<MAT_EEPROM_BYTES;++i){reset(&e,&result,&image);e.corrupt_eeprom=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
+    for(i=0;i<image.flash_bytes;++i){reset(&e,&result,&image);e.corrupt_flash=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
+    for(i=0;i<image.eeprom_bytes;++i){reset(&e,&result,&image);e.corrupt_eeprom=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
     for(i=1;i<=2;++i){reset(&e,&result,&image);e.corrupt_fuse=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
     for(i=1;i<=5;++i){reset(&e,&result,&image);e.fail_at=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(e.count==i&&result.exit_code!=MAT_EXIT_OK);++cases;}
     reset(&e,&result,&image);e.cancelled=1;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_CANCELLED&&!strcmp(e.calls,"EWR"));++cases;
     reset(&e,&result,&image);e.corrupt_lock=1;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY);++cases;
     reset(&e,&result,&image);e.read_file_failure=1;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY);++cases;
+    assert(mat_config_set_mcu(&config,"atmega16",&error));
+    assert(mat_generate_image(&config,0x123456,&image,&error));
+    assert(image.flash_bytes==16384u&&image.eeprom_bytes==512u&&image.boot_start==0x3f00u&&image.page_bytes==128u);
+    reset(&e,&result,&image);assert(factory_write_verify(&e,&state,&image));assert(!strcmp(e.calls,"EWRLK"));++cases;
+    /* Exercise every byte, including the additional 8 KiB and boot tail, so a
+     * lingering ATmega8 loop bound cannot pass the ATmega16 transaction. */
+    for(i=0;i<image.flash_bytes;++i){reset(&e,&result,&image);e.corrupt_flash=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
+    reset(&e,&result,&image);image.flash_bytes=0;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY);++cases;
     printf("PASS factory Program+Verify: %u cases; every Flash/EEPROM byte, both fuses, lock, transport failures, cancellation, monotonic stage progress below 100 until caller success; no hardware.\n",cases);
     return 0;
 }

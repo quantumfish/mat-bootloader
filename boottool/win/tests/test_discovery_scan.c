@@ -7,6 +7,7 @@
 typedef int (*mat_discovery_visitor)(void*,mat_programmer_device*);
 static unsigned usb_count,com_count,com_opened,checks,matched,fail_id,usb_fail,serial_fail,lease_fail;
 static unsigned released,closed,cancel_after,visited[MAT_PROGRAMMER_LIMIT];
+static const char *expected_mcu="atmega8l";
 static int discovery_error(mat_error *error,const char *message) {snprintf(error->message,sizeof(error->message),"%s",message);return 0;}
 static int discovery_cancelled(HANDLE event) {(void)event;return cancel_after&&checks>=cancel_after;}
 static void device_at(mat_programmer_device *device,unsigned id,int usb) {
@@ -42,7 +43,7 @@ static int serial_lease(HANDLE *lease,mat_error *error) {
 static BOOL fake_release(HANDLE lease){assert(lease==(HANDLE)(INT_PTR)1);++released;return TRUE;}
 static BOOL fake_close(HANDLE lease){assert(lease==(HANDLE)(INT_PTR)1);++closed;return TRUE;}
 int mat_win_check_target(const mat_programmer_device *device,const char *mcu,HANDLE event,mat_error *error) {
-    (void)event;assert(!strcmp(mcu,"atmega8l"));visited[checks++]=device->pid;
+    (void)event;assert(!strcmp(mcu,expected_mcu));visited[checks++]=device->pid;
     if(device->pid==fail_id){discovery_error(error,"cancelled");return -1;}
     return (matched&(1u<<device->pid))!=0;
 }
@@ -77,6 +78,9 @@ int main(void) {
     reset(2,3,0);fail_id=1;assert(!mat_discover_targets(&list,"atmega8l",NULL,&error,1)&&checks==1&&!com_opened&&closed==1);++cases;
     reset(2,3,0);cancel_after=1;assert(!mat_discover_targets(&list,"atmega8l",NULL,&error,1)&&checks==1&&!com_opened&&closed==1);++cases;
     reset(0,3,0);fail_id=2;assert(!mat_discover_targets(&list,"atmega8l",NULL,&error,1)&&checks==2&&com_opened==2&&closed==1);++cases;
+    expected_mcu="atmega16";reset(1,2,1u<<2);
+    assert(mat_discover_targets(&list,"atmega16",NULL,&error,1));
+    assert(checks==2&&com_opened==1&&list.devices[1].target_matches);++cases;
     printf("PASS production discovery scan: %u cases; immediate MCU checks, stop at first match, USB-before-COM, full scan, no match, cancellation/failures and lease release; no hardware.\n",cases);
     return 0;
 }

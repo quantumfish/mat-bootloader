@@ -16,6 +16,8 @@ def main():
         try:return gui()
         finally:lease.release()
     parser=argparse.ArgumentParser(description='MAT guard24 r2 RS-485 application flasher '+__version__)
+    from mat_flasher.protocol import DEVICES
+    parser.add_argument('--mcu',choices=DEVICES,default='atmega8l',help='Target MCU family (default: atmega8l)')
     parser.add_argument('command',choices=['find','probe','program','verify','validate'])
     parser.add_argument('--id',type=lambda x:int(x,16));parser.add_argument('--file',type=Path);parser.add_argument('--baud',type=int,default=115200)
     parser.add_argument('--reset-prompt',action='store_true');parser.add_argument('--uid');parser.add_argument('--yes-write',action='store_true');parser.add_argument('--output',type=Path)
@@ -27,11 +29,11 @@ def main():
     if args.command=='program' and not args.yes_write:parser.error('program requires --yes-write')
     if args.command!='program' and args.yes_write:parser.error('--yes-write applies to program only')
     try:
-        if args.command=='validate':print(f'Application valid: {len(load_image(args.file))} normalized bytes');return 0
+        if args.command=='validate':print(f'Application valid: {len(load_image(args.file,args.mcu))} normalized bytes ({args.mcu})');return 0
         from mat_flasher.workflow import run
         result=run(args.command,args.id,args.file,args.baud,args.uid,threading.Event(),
             lambda stage,current,total:print(f'{stage}: {current}/{total}',file=sys.stderr,flush=True),
-            lambda message:print(message,file=sys.stderr,flush=True),entry=(lambda:input('BREAK включён. Перезапустите питание/RESET платы, затем Enter: ')) if args.reset_prompt else None)
+            lambda message:print(message,file=sys.stderr,flush=True),entry=(lambda:input('BREAK включён. Перезапустите питание/RESET платы, затем Enter: ')) if args.reset_prompt else None,mcu=args.mcu)
         if isinstance(result,dict) and 'flash' in result:
             data=result.pop('flash')
             if args.output:

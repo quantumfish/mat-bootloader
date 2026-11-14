@@ -65,6 +65,29 @@ void mat_config_defaults(mat_config *c) {
     strcpy(c->usbasp_sck_mode, "auto");
 }
 
+int mat_config_set_mcu(mat_config *c, const char *name, mat_error *error) {
+    const mat_mcu_profile *profile = mat_find_mcu_profile(name);
+    mat_config next;
+    uint8_t low, high;
+    if (!c || !profile) return fail(error, "Unsupported MCU profile.");
+    next = *c;
+    if (strncmp(next.mcu, profile->name, sizeof(next.mcu))) next.shared_isp_pins_confirmed = 0;
+    strcpy(next.mcu, profile->name);
+    strcpy(next.bootloader_version, profile->boot_version);
+    strcpy(next.template_source_sha256, profile->source_sha256);
+    if (next.supply_mv < profile->minimum_supply_mv) next.supply_mv = 5000u;
+    if (!mat_pin_allowed(name, next.de)) { next.de.port = 'D'; next.de.bit = 2u; }
+    if (!mat_pin_allowed(name, next.led) ||
+        (next.led.port == next.de.port && next.led.bit == next.de.bit)) {
+        next.led.port = 'D'; next.led.bit = next.de.port == 'D' && next.de.bit == 3u ? 5u : 3u;
+    }
+    if (!mat_derive_fuses(&next, &low, &high, error)) return 0;
+    next.lfuse = low; next.hfuse = high; next.lock = 0xefu;
+    *c = next;
+    if (error) error->message[0] = 0;
+    return 1;
+}
+
 struct parser {
     const unsigned char *start, *p, *end;
     mat_config value;

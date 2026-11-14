@@ -247,7 +247,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         SendMessageW(g->status, WM_SETFONT, (WPARAM)g->font, TRUE);
         SendMessageW(g->log, WM_SETFONT, (WPARAM)g->font, TRUE);
         enable_controls(g, 1); display_config(g);
-        append_log(g, L"ATmega8L only. Factory install replaces the whole application and EEPROM. Verify compares the factory image, not later application firmware.");
+        append_log(g, L"Select the exact MCU variant. Factory install replaces the whole application and EEPROM. Verify compares the factory image, not later application firmware.");
 
         return 0;
     }
@@ -289,6 +289,11 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         mat_config config;
         wchar_t *path;
         if (g->updating) return 0;
+        if(id>=1000u&&id<1000u+FIELD_COUNT&&HIWORD(wparam)==CBN_SELCHANGE&&
+           fields[id-1000u].offset==offsetof(mat_config,mcu)) {
+            if(!change_mcu(g,&error)){show_error(g,error.message);return 0;}
+            begin_discovery(g,0);return 0;
+        }
         if(id>=1000u&&id<1000u+FIELD_COUNT&&
            ((HIWORD(wparam)==EN_KILLFOCUS&&(fields[id-1000u].offset==offsetof(mat_config,de)||fields[id-1000u].offset==offsetof(mat_config,led)))||
             (HIWORD(wparam)==BN_CLICKED&&fields[id-1000u].offset==offsetof(mat_config,led_enabled)))) {
@@ -442,7 +447,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.1.8 - ATmega8L factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.2.0 - ATmega8L / ATmega16 factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;
