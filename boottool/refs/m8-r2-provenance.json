@@ -1,0 +1,417 @@
+{
+  "bootloader_version": "mat-guard24-discovery01-id24-256-r2-holdbreak",
+  "source_sha256": "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b",
+  "source_path": "firmware/guard24_hold.S",
+  "new_gnu_avr_build": false,
+  "hardware_access": false,
+  "hardware_qualified": false,
+  "baseline_origin": "Authored r2 source, assembled by the unmodified historical limited encoder after reproducing seven GNU SW248 calibration binaries and all 21 original guard24 r1 images.",
+  "original_source_sha256": "3fe5dcf53d611cfcbe27b275fafc5587d778ed53812481d7177535f4e5a85910",
+  "immutable_inputs": {
+    "refs/original/experiments/guard24_combined/bus256_info_led.S": "3fe5dcf53d611cfcbe27b275fafc5587d778ed53812481d7177535f4e5a85910",
+    "refs/original/experiments/guard24_combined/assemble_local.py": "c423f6836e301efb52501d14008c7739a0cc2e0b7702241acb3875c20c03370a",
+    "refs/original/experiments/info256_combined/assemble_local.py": "7c6c6d2c1a661beb85f2be6a36d653ef9cd0f734d7f5f611e2b8c853a610cb2b",
+    "refs/original/experiments/discovery_ultra_audit/rolling_rx248.S": "402d9d1ae8479f1f4a9167463827cf18d8e66273400002422470a88b9a385698",
+    "tests/support/model_base.py": "d4f0ebda6efaf42a797afd044e4168a9c99bda959d3d89a4624eed3761c52fea",
+    "tests/support/model_strict.py": "fa76ad8c8fd435fad2fa0978a5f9819b9b24007b41533ae661b66ab0b95db67e",
+    "tests/support/model_bus.py": "350a0b76b1934e07e00baad4f4fcf0c9cb16c35e505f259b0f1c77d6d5443b27",
+    "tests/support/slow_model.py": "265af17f4b3744fb75b8dab76d58c06cdac9a88ba2092831aa4f47e0a3d23bd4",
+    "tests/support/discovery_model.py": "024ee67ca58c4e73d81bc03a977845b21e012c9ee40b03f08ef076fe3e825630",
+    "tests/support/eeprom_model.py": "3b287e4c4826433a01997e78f84189b627b496f42dcc57c4acbda25d234096e7",
+    "tests/support/polarity_model.py": "a7a1aecc6c196fa11e65700ee03be4f822ffcf30ffbe81eb763443ff59b2419a"
+  },
+  "historical_templates": {
+    "led": {
+      "profile": "led_PD3_high",
+      "code_bytes": 250,
+      "boot_enable": 7992,
+      "sha256": "b0e2f9dfdb624d430318f71f249d36c1a6559da362d2b13a1d518cf2463d59d5",
+      "baud_offset": 58,
+      "id_offsets": [
+        84,
+        86,
+        88,
+        104
+      ],
+      "de_offsets": [
+        2,
+        212,
+        222
+      ],
+      "led_offsets": [
+        40,
+        110,
+        112
+      ]
+    },
+    "none": {
+      "profile": "led_none",
+      "code_bytes": 244,
+      "boot_enable": 7990,
+      "sha256": "f3092aa6f21bb8e5b13f7e76cc110a07edbf29c0069e902e62644a9c4c1ca407",
+      "baud_offset": 56,
+      "id_offsets": [
+        82,
+        84,
+        86,
+        102
+      ],
+      "de_offsets": [
+        2,
+        206,
+        216
+      ],
+      "led_offsets": []
+    }
+  },
+  "templates": {
+    "led": {
+      "profile": "led_PD3_high",
+      "code_bytes": 250,
+      "boot_enable": 7990,
+      "sha256": "0e7f44854d287d7e05a7eefab26d9f6c55efc1508c8038bb28158e28f9dfc9c6",
+      "baud_offset": 56,
+      "id_offsets": [
+        84,
+        86,
+        88,
+        104
+      ],
+      "de_offsets": [
+        2,
+        212,
+        222
+      ],
+      "led_offsets": [
+        38,
+        110,
+        112
+      ]
+    },
+    "none": {
+      "profile": "led_none",
+      "code_bytes": 244,
+      "boot_enable": 7988,
+      "sha256": "2867455951562627b4707e956bb2ef2278649764fbc202db29336fd5f0d542b8",
+      "baud_offset": 54,
+      "id_offsets": [
+        82,
+        84,
+        86,
+        102
+      ],
+      "de_offsets": [
+        2,
+        206,
+        216
+      ],
+      "led_offsets": []
+    }
+  },
+  "gnu_calibration": [
+    {
+      "baud": 9600,
+      "instructions": 121,
+      "binary_sha256": "dad8e77f7ae8d9fa09a77904b8e1e43dcf6b0e5c1f10bd85af641e653e8f8dbc"
+    },
+    {
+      "baud": 19200,
+      "instructions": 121,
+      "binary_sha256": "468c22b1ffc2a3c34af76d5efd5f58712ce13b75b07ecf55761b341ea462cdab"
+    },
+    {
+      "baud": 38400,
+      "instructions": 121,
+      "binary_sha256": "50eb4c730db14ca073f36c5f19d00442bd597820a8106a16fc5dd1c59f240ac0"
+    },
+    {
+      "baud": 57600,
+      "instructions": 121,
+      "binary_sha256": "2ec89078b77b7de8aaa6af07559c0297974a70e86e6bb71f1ae2572bb7d87fa8"
+    },
+    {
+      "baud": 115200,
+      "instructions": 121,
+      "binary_sha256": "2fac770c31c77c14515d19ceafd40daa428998d59432c902981fe949cfaacb59"
+    },
+    {
+      "baud": 230400,
+      "instructions": 121,
+      "binary_sha256": "81bf689494faa1b0973c6040fbf628d58aba7a062e7a6bc04b37ab666009510c"
+    },
+    {
+      "baud": 460800,
+      "instructions": 121,
+      "binary_sha256": "8795efbfced0c79e81723711463c2afdcb4f810a639f8e331b04e4b9397446c5"
+    }
+  ],
+  "reproduced_guard24_images": [
+    {
+      "profile": "led_PD3_high",
+      "baud": 9600,
+      "sha256": "c75f62c6c48e9cfeb6beeec6b1fb8243c0a1c4086d96a2908819c354055217e8"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 19200,
+      "sha256": "73ed1cf9c9eda98967a9dccbf599fdbce13afd1cae152222fe04d53fb8b7d406"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 38400,
+      "sha256": "8c89a53d7ec24002229d192e077c626595be10d73e808601c070af0be91897cd"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 57600,
+      "sha256": "2fdf783be9097a5d9d6052464733ea615b4d66c4e56f656371969ae209c47986"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 115200,
+      "sha256": "b0e2f9dfdb624d430318f71f249d36c1a6559da362d2b13a1d518cf2463d59d5"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 230400,
+      "sha256": "8284782a5dcc72e40f86c5bbd51821e10f4c33c393e2faed06c4a8b579ec9e0f"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 460800,
+      "sha256": "d7fb989e751cc1200f23f1b8ffeebd243f75bcdd5aeb0f5e7138a47099a1ac57"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 9600,
+      "sha256": "fbcc6b50aba81da9961bb2b941406e8b516cf06944c1043a9de3fc8fd2947ee7"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 19200,
+      "sha256": "ecdf1ae045991f8ebfec8a41f0e9326810e90a34ea4bb7d844f4866ba0043ee3"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 38400,
+      "sha256": "782aea8dca40e75705851cf858fd489863f76a08b8c5dfb344e27e306e5af6b0"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 57600,
+      "sha256": "06b8d58757dd745671b4d1b35b941fcc02c20ffe17d87972c9516c81840b8492"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 115200,
+      "sha256": "d4b821d077e16e5d053e5eadc3c26939bb84d91f4fa677f3eacb1bff718c6005"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 230400,
+      "sha256": "5846d2da0f1a141c3be553c61fa99dac93dbd2d807ceacec669016da4b83b1b9"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 460800,
+      "sha256": "f94a85efd16cca65c70a3c8a8318599e5d42310b443695218e66e3a316495301"
+    },
+    {
+      "profile": "led_none",
+      "baud": 9600,
+      "sha256": "76dfbea877a61d45dc83ea7b4a898efb26a508230af9a4e63495016b8011376b"
+    },
+    {
+      "profile": "led_none",
+      "baud": 19200,
+      "sha256": "a97ed78d98c3e83477d562e44f5830739fbced4acb82a00ac2de6d8f47636509"
+    },
+    {
+      "profile": "led_none",
+      "baud": 38400,
+      "sha256": "a5b2a7dc3934eb432e22be278fda21f47b7551b757d0e46c1fc232dd2e4a5df1"
+    },
+    {
+      "profile": "led_none",
+      "baud": 57600,
+      "sha256": "d823b86f0e6ac47908c6bff0ab1a9c8e36a730cf604da9e9054462e87a5935fe"
+    },
+    {
+      "profile": "led_none",
+      "baud": 115200,
+      "sha256": "f3092aa6f21bb8e5b13f7e76cc110a07edbf29c0069e902e62644a9c4c1ca407"
+    },
+    {
+      "profile": "led_none",
+      "baud": 230400,
+      "sha256": "a9d0d222e816774b2f869d59ad52a830a806bf5bc239d2b74691d761eecaaa0a"
+    },
+    {
+      "profile": "led_none",
+      "baud": 460800,
+      "sha256": "88dfdf97aa100b357eaa6a284f271965a6af4a2955bd5407b837804e7af56aeb"
+    }
+  ],
+  "current_guard24_r2_images": [
+    {
+      "profile": "led_PD3_high",
+      "baud": 9600,
+      "sha256": "1b4374301739058cac4d5b49f75999f3797e41fe7fb4764420c818eb31029003"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 19200,
+      "sha256": "fb263a5cb4c37339259563303b261484c29d5ca0a45d82ab18a857003e2ee38a"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 38400,
+      "sha256": "230bbd4032d887f53bb60e6341ba7d373933de830d6c1b8c016af7cf4d9a901a"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 57600,
+      "sha256": "7e283f56cc9260a214f8d3d9c68e1c5f0d3e90e37a856c54b1cf81cfc0993d6e"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 115200,
+      "sha256": "0e7f44854d287d7e05a7eefab26d9f6c55efc1508c8038bb28158e28f9dfc9c6"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 230400,
+      "sha256": "914eb4015446d39e720d3482838c1909fc869ae3fc0f688cc196b8e46eb6894b"
+    },
+    {
+      "profile": "led_PD3_high",
+      "baud": 460800,
+      "sha256": "4d311e4969fbe2755511e8a24cd5a6491cbc0c2f39d30313a7ed27707aaa3018"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 9600,
+      "sha256": "85bc477a34661579afa8df43e7e9e27ab5237525a3fc88ea3a947b4219d5d3ed"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 19200,
+      "sha256": "58e27d0f8de0ae89406ecb0f5a1d5890078e4df910dc417fa667f127faa02d10"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 38400,
+      "sha256": "2d67cd802c4fac425955fa12eb77d8f1f9d42309e1fa50f632646164ca3a4b17"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 57600,
+      "sha256": "2b0c52c883890b7608c2b7ee3917cbba8bca2f0836deff15ea1ba86c73d82bba"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 115200,
+      "sha256": "80fde623068b7629b20c27433639119be698ce0ec60049db51c2e547f3d01df9"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 230400,
+      "sha256": "58bdcaa92cc6545c6a414de0795950fdc4814394781c375d4b2cd87c217ed94c"
+    },
+    {
+      "profile": "led_PD3_low",
+      "baud": 460800,
+      "sha256": "4f39fcffcc4a88c293c32e63525655c2f8f18ee3c5d7a11aafb372e049f1a50d"
+    },
+    {
+      "profile": "led_none",
+      "baud": 9600,
+      "sha256": "3c1ce843111b33778ab3cf06dc4345a5ab4e4ee1e69a0697fdb3babbbe718a22"
+    },
+    {
+      "profile": "led_none",
+      "baud": 19200,
+      "sha256": "116f7b7ed51e62fef77fdf1b8b8f89f1ac19ee798822d53bc4da694d00c879bc"
+    },
+    {
+      "profile": "led_none",
+      "baud": 38400,
+      "sha256": "fd93fde79f247ee68bae2335543e3f135014d7979f580d0217158b6ff9b9d2a5"
+    },
+    {
+      "profile": "led_none",
+      "baud": 57600,
+      "sha256": "a5a529ca68d750685d5ac62ab89a328957ead860a5af90c6864543080efd9535"
+    },
+    {
+      "profile": "led_none",
+      "baud": 115200,
+      "sha256": "2867455951562627b4707e956bb2ef2278649764fbc202db29336fd5f0d542b8"
+    },
+    {
+      "profile": "led_none",
+      "baud": 230400,
+      "sha256": "9d6f189c592d4747a90bca0ea6273e60da0c683161982b6f668d2870820012bd"
+    },
+    {
+      "profile": "led_none",
+      "baud": 460800,
+      "sha256": "bb0e0d2fa7e4e2b9f84998a49915789b9ab2be29704f4a6e1d93ed49392a2b93"
+    }
+  ],
+  "r2_instruction_delta": {
+    "removed": "sbrc r2,PORF at mailbox_done; remaining resets now unconditionally enter park_high",
+    "added": "wdr as the first instruction at break_wait_release",
+    "verified": "For all 21 profiles, the full parsed instruction stream equals r1 with exactly these two edits; every decoded branch target is validated.",
+    "size": "Dedicated LED: 250 code + 6 metadata. No LED: 244 code + 6 padding + 6 metadata. Both images exactly 256 bytes.",
+    "unchanged": "park_low WDR, 22000-cycle continuous-LOW qualification, getch WDR, selected-session timeouts, Discovery01/SELECT separation, Flash guards, EEPROM access ordering",
+    "tradeoffs": "BREAK admission also applies after non-mailbox WDT and BOR resets; a hypothetical permanently busy EEWE now waits indefinitely instead of timing out."
+  },
+  "patch_policy": {
+    "id": "Three little-endian SUBI/SBCI immediates and canonical CRC8 poly07 init00 immediate; IDs 000000/FFFFFF forbidden.",
+    "baud": "One LDI immediate, normal 8N1 UART, F_CPU7372800 and seven exact divisors only.",
+    "de": "Three SBI/CBI I/O-address/bit operands only; one instruction each; hardware reset latch LOW is retained.",
+    "led": "Three dedicated GPIO instructions: off/on opcode polarity plus GPIO operands, DDR enable GPIO operands.",
+    "integrity": "Pinned r2 full-image SHA256 before patch; exact expected opcode words/masks; per-bit change whitelist and normalized full-image SHA256 after patch.",
+    "factory_stub": "ATmega8 12-bit WORD-PC RJMP at byte0 to the exact r2 boot_enable; CF9A with dedicated LED (1F36), CF99 without (1F34). Not a general running-application API."
+  },
+  "memory_contract": {
+    "flash_bytes": 8192,
+    "boot_start": 7936,
+    "boot_bytes": 256,
+    "application": "Only factory RJMP bytes 0000/0001; all 0002..1EFF are FF.",
+    "eeprom": "512 bytes, only address000 contains configured bus-address byte; all001..1FF are FF.",
+    "lock_byte": 239,
+    "effective_lock_mask": 63,
+    "effective_lock_value": 47
+  },
+  "fuse_policy": {
+    "primary_source": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2486-8-bit-AVR-microcontroller-ATmega8_L_datasheet.pdf",
+    "tables": [
+      4,
+      5,
+      12,
+      15,
+      82,
+      85,
+      86,
+      87,
+      88
+    ],
+    "external_crystal": "7372800 Hz; CKSEL1111, SUT11, preset16k_65ms; CKOPT controlled by explicit full_swing.",
+    "external_clock": "7372800 Hz; CKSEL0000, SUT10, preset6ck_65ms; CKOPT unprogrammed, full_swing must be false.",
+    "mandatory_high_fuse": "RSTDISBL1 WDTON0 SPIEN0 BOOTSZ11 BOOTRST0; EESAVE follows explicit future chip-erase policy.",
+    "bod_margin_policy": "Nominal supply2700..5500mV; BOD2700 requires>=3000mV, BOD4000>=4600mV: table15 maximum threshold plus100mV software policy, not an electrical guarantee."
+  },
+  "limitations": [
+    "No GNU AVR compiler, Windows execution, hardware, analog bus or supply-tolerance qualification is claimed.",
+    "The immutable limited encoder is not a full AVR assembler/preprocessor. Historical GNU calibration and independent word decoding reduce, but do not eliminate, common-mode tool errors.",
+    "While RX remains LOW or EEWE remains busy, the accepted-entry wait feeds WDT indefinitely; there is no automatic stuck-LOW or stuck-EEWE escape.",
+    "There is no new post-reset grace window. Without EXTRF or valid WDRF/mailbox, BREAK must already be LOW when reset code first samples RX; otherwise it hands off immediately.",
+    "BOR/non-mailbox WDT resets can now admit a qualified BREAK. This is intentional and does not authenticate a host on the physical bus.",
+    "Shared ISP GPIO PB3/PB4/PB5 requires operator acknowledgment before programming; no voltage or load is measured.",
+    "Reset-only private entry assumptions are retained. The two-byte factory trampoline relies on the exact bundled boot version and BOOTRST.",
+    "Page-zero-last reduces update exposure but does not make erase/write atomic or guarantee recovery from page-zero power loss.",
+    "Native software models use declared ideal GPIO/UART/Flash assumptions and do not qualify silicon errata or power loss."
+  ]
+}

@@ -63,13 +63,14 @@ class Session:
         self.hold();profile=self.inspect(flash,self.baud,self.identity)
         self.select();address=self.info();self.hold()
         return {'id':f'{self.identity:06X}','address':address,'profile':profile},flash
-    def flash(self,image,job_root,source_name='',progress=lambda *args:None,keep_boot=False,transport_metadata=None):
+    def flash(self,image,job_root,source_name='',progress=lambda *args:None,keep_boot=False,transport_metadata=None,retain_backup=True):
         image=validate_image(image,self.device)
         app_size=self.device.app_size;page_size=self.device.page_size
         root=Path(job_root);root.mkdir(parents=True,exist_ok=True);job=root/str(uuid.uuid4());job.mkdir()
         report={'status':'started','id':f'{self.identity:06X}','mcu':self.device.name,
                 'flash_bytes':self.device.flash_size,'boot_start':app_size,'boot_bytes':self.device.boot_bytes,'page_bytes':page_size,
-                'source':source_name,'writes_attempted':0,'pages_verified':0,'boot_changed':False}
+                'source':source_name,'writes_attempted':0,'pages_verified':0,'boot_changed':False,
+                'backup_retained':bool(retain_backup)}
         if transport_metadata is not None:report['transport']=dict(transport_metadata)
         def persist(name,value):durable_write(job/name,json.dumps(value,ensure_ascii=False,indent=2).encode('utf-8'))
         persist('request.json',report)
@@ -78,7 +79,8 @@ class Session:
             self.select();second=self.read_flash(progress,'Повторное чтение резервной копии')
             if before!=second:raise ProtocolError('Два полных чтения Flash не совпали. Запись запрещена.')
             address=self.info();self.hold()
-            durable_write(job/'before.flash.bin',before);durable_write(job/'application.bin',image)
+            if retain_backup:durable_write(job/'before.flash.bin',before)
+            durable_write(job/'application.bin',image)
             report.update(info=info,eeprom_address=address,flash_before_sha256=hashlib.sha256(before).hexdigest(),application_sha256=hashlib.sha256(image).hexdigest())
             persist('preflight.json',report)
             changed=[at for at in range(0,app_size,page_size) if before[at:at+page_size]!=image[at:at+page_size]]
@@ -94,7 +96,8 @@ class Session:
             if actual[:app_size]!=image:raise ProtocolError('Итоговая проверка приложения не совпала')
             if actual[app_size:]!=before[app_size:]:report['boot_changed']=True;raise ProtocolError('Проверка загрузчика не совпала')
             if self.info()!=address:raise ProtocolError('Проверка адреса EEPROM не совпала')
-            self.hold();durable_write(job/'after.flash.bin',actual)
+            self.hold()
+            if retain_backup:durable_write(job/'after.flash.bin',actual)
             report.update(status='programmed_and_verified',writes_attempted=self.write_attempts,pages_verified=self.pages_written,
                           pages_skipped=app_size//page_size-len(changed),boot_unchanged=True,boot_retained=keep_boot,flash_after_sha256=hashlib.sha256(actual).hexdigest())
             persist('result.json',report)

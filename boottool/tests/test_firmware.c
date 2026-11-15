@@ -124,7 +124,7 @@ static void check_image(const mat_config *config, uint32_t id, const mat_image *
     }
     mat_sha256_hex(normalized, sizeof(normalized), digest);
     CHECK(strcmp(digest, base_hash) == 0);
-    CHECK(memcmp(boot + 250u, "\x04\x00\x08\x95\x00\x40", 6u) == 0);
+    CHECK(memcmp(boot + 250u, "\xff\xff\xff\xff\xff\xff", 6u) == 0);
     for (index = image->code_bytes; index < 250u; ++index) CHECK(boot[index] == 0xffu);
     mat_sha256_hex(image->flash, image->flash_bytes, digest);
     CHECK(strcmp(digest, image->flash_sha256) == 0);

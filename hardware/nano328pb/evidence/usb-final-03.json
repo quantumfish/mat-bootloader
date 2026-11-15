@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "port": "COM26",
+  "adapter": "CH340",
+  "mcu": "atmega328pb",
+  "id": "00F36C",
+  "exe_sha256": "16c5d0587493abba05120d4aa7492ca47f4993aa12e280ea5a32daba3f69a992",
+  "isp_used": false,
+  "original_backup_saved": false,
+  "pattern_may_be_present": false,
+  "stages": [
+    {
+      "name": "01-dtr-discovery-read",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xclock=16000000L",
+        "-xbackup=none",
+        "-D",
+        "-Uflash:r:-:r"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727"
+    },
+    {
+      "name": "02-dtr-write-verify-hex",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xclock=16000000L",
+        "-xbackup=none",
+        "-D",
+        "-Uflash:w:<local>/known-usb-pattern.hex:i",
+        "-Uflash:v:<local>/known-usb-pattern.hex:i",
+        "-Uflash:r:-:i"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 90124,
+      "stdout_sha256": "a845bb4eac0ffa119db6e0e150c35dff5345e81893d21a4d8a1d2bb64d833100",
+      "flash_sha256": "10b068eae153db14a4a8875f813a6c157e3299774245231c0eb76ca39c736abb"
+    },
+    {
+      "name": "03-dtr-no-write",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xclock=16000000L",
+        "-xbackup=none",
+        "-D",
+        "-n",
+        "-Uflash:w:<local>/bench_app.hex:i",
+        "-Uflash:r:-:r"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "10b068eae153db14a4a8875f813a6c157e3299774245231c0eb76ca39c736abb",
+      "flash_sha256": "10b068eae153db14a4a8875f813a6c157e3299774245231c0eb76ca39c736abb"
+    },
+    {
+      "name": "04-dtr-restore-verify",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xclock=16000000L",
+        "-xbackup=none",
+        "-D",
+        "-Uflash:w:<local>/bench_app.hex:i",
+        "-Uflash:v:<local>/bench_app.hex:i",
+        "-Uflash:r:-:r"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727"
+    },
+    {
+      "name": "05-GUI-worker-DTR-Verify-hold",
+      "status": "PASS",
+      "held_seconds": 4,
+      "profile": {
+        "profile": "mat-guard24-discovery01-id24-256-r5-modern-node",
+        "mcu": "ATmega328PB",
+        "id": "00F36C",
+        "baud": 250000,
+        "cpu_hz": 16000000,
+        "selected_mcu": "atmega328pb",
+        "silicon_identified": false,
+        "clock_measured": false,
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "code_bytes": 250,
+        "page_bytes": 128,
+        "info_address": 32768,
+        "boot_layout": "contiguous",
+        "de_enabled": false,
+        "de": null,
+        "led_enabled": true,
+        "led": "PD5",
+        "led_active_level": 1
+      }
+    }
+  ],
+  "automatic_retry": false,
+  "started_utc": "2026-11-15T11:15:44.524412+00:00",
+  "application_reply": {
+    "version": 1,
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "request_counter": 1,
+    "uptime_ms": 284
+  },
+  "final_application_running": true,
+  "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+  "finished_utc": "2026-11-15T11:16:26.450689+00:00",
+  "retention_checks": [
+    {
+      "stage": "02-dtr-write-verify-hex",
+      "before_after_backup_files_absent": true,
+      "pages_verified": 1
+    },
+    {
+      "stage": "04-dtr-restore-verify",
+      "before_after_backup_files_absent": true,
+      "pages_verified": 1
+    }
+  ],
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/usb-final-03/report.json",
+    "source_sha256": "f59fefac999ce82ab2b7bb31743df5e34e5a42367392193a8c7edd586dc60eb2",
+    "publication_transform": "Removed local absolute command paths; retained final EXE hash, explicit clock arguments, all stages, profile, memory hashes, exit codes, no-ISP result and backup-retention checks."
+  }
+}

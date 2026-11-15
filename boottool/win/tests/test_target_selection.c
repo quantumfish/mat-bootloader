@@ -12,13 +12,13 @@ int main(void)
     assert(profile&&!strcmp(profile->avrdude_part,"m16")&&!memcmp(profile->signature,(uint8_t[]){0x1e,0x94,0x03},3));++cases;
     assert(profile->flash_bytes==16384u&&profile->page_bytes==128u&&profile->boot_start==0x3f00u);++cases;
     assert(mat_find_mcu_profile("atmega16l")&&mat_find_mcu_profile("atmega16a"));++cases;
-    {const char *names[]={"atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p"};
-     const char *parts[]={"m88","m88p","m168","m168p","m328","m328p"};
-     const uint8_t signatures[][3]={{0x1e,0x93,0x0a},{0x1e,0x93,0x0f},{0x1e,0x94,0x06},{0x1e,0x94,0x0b},{0x1e,0x95,0x14},{0x1e,0x95,0x0f}};
-     unsigned i;for(i=0;i<6;++i){profile=mat_find_mcu_profile(names[i]);
+    {const char *names[]={"atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
+     const char *parts[]={"m88","m88p","m168","m168p","m328","m328p","m328pb"};
+     const uint8_t signatures[][3]={{0x1e,0x93,0x0a},{0x1e,0x93,0x0f},{0x1e,0x94,0x06},{0x1e,0x94,0x0b},{0x1e,0x95,0x14},{0x1e,0x95,0x0f},{0x1e,0x95,0x16}};
+     unsigned i;for(i=0;i<sizeof(names)/sizeof(*names);++i){profile=mat_find_mcu_profile(names[i]);
         assert(profile&&!strcmp(profile->avrdude_part,parts[i])&&!memcmp(profile->signature,signatures[i],3));
-        assert(profile->flash_bytes==(8192u<<(i/2u))&&profile->boot_bytes==(i<4?256u:512u));
-        assert(profile->has_efuse&&profile->efuse_mask==7u);++cases;
+        assert(profile->flash_bytes==(i<2?8192u:i<4?16384u:32768u)&&profile->boot_bytes==(i<4?256u:512u));
+        assert(profile->has_efuse&&profile->efuse_mask==(i==6?15u:7u));++cases;
      }}
     assert(!mat_find_mcu_profile("unsupported")&&!mat_find_mcu_profile(NULL));++cases;
     memset(&list,0,sizeof(list));assert(!mat_target_candidates(&list,indices));++cases;

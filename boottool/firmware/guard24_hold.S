@@ -184,7 +184,7 @@ mailbox_done:
 high_dispatch:
     sbis IO(UCSRB),TXEN
 rjmp_application:
-    rjmp urboot_version+6
+    rjmp mat_application_wrap
 
 /* Shared reset/runtime detector. TXEN is zero until the first accepted entry;
  * on HIGH, high_dispatch goes to the app after reset or restarts this counter
@@ -404,11 +404,9 @@ frame_error_abort:
     ret
 
 
-.section .version,"a",@progbits
-.global urboot_version
-.type urboot_version,@object
-urboot_version:
-    .word 4
-    .word 0x9508
-    .word 0x4000
-.size urboot_version,.-urboot_version
+/* No urclock metadata: MAT SELECT/discovery uses its own protocol.
+ * Linker-placed erased padding retains the 256-byte hardware boot section. */
+.section .boot_padding,"a",@progbits
+    .fill 6,1,0xff
+    .global mat_application_wrap
+mat_application_wrap:

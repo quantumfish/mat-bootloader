@@ -1,0 +1,41 @@
+{
+  "status": "programmed_and_verified",
+  "started_utc": "2026-11-15T10:12:02.778976+00:00",
+  "original_backup_requested": false,
+  "original_memories_backed_up": false,
+  "automatic_retry": false,
+  "hardware_write_started": true,
+  "preflight": {
+    "signature": "1e9516",
+    "lfuse": "ff",
+    "hfuse": "da",
+    "efuse": "fd",
+    "lock": "cf"
+  },
+  "id": "00F36C",
+  "completed_utc": "2026-11-15T10:13:21.469310+00:00",
+  "factory": {
+    "mcu": "atmega328pb",
+    "cpu_hz": 16000000,
+    "baud": 250000,
+    "de_enabled": false,
+    "led": "PD5",
+    "led_active_level": 1,
+    "id": "00F36C",
+    "lfuse": 255,
+    "hfuse": 206,
+    "efuse": 244,
+    "lock": 239,
+    "boot_start": 32256,
+    "boot_bytes": 512,
+    "code_bytes": 250,
+    "flash_sha256": "7757ad3343b832583d1ca1ba4edaa24b866c684431a6b6d81712a49c47a65cd6",
+    "eeprom_sha256": "5446826e1ded6249879d44afb1ec661b904fb2cd71e9d721a7abfffb3e0837da",
+    "original_backup_requested": false
+  },
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/factory-02/installation.json",
+    "source_sha256": "cf344e63f7425cfcfd3ce1b1c279570cd4127eff39af1ca43dc935e9dc5e1d54",
+    "publication_transform": "Removed local absolute paths, adapter UID and allocation bookkeeping; reduced CNTR telemetry to firmware, baud, termination, error counts and BREAK count."
+  }
+}

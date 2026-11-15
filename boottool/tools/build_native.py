@@ -89,7 +89,7 @@ def main():
     if not args.no_sanitizers:
         # Non-PIE avoids ASan shadow-address collisions in some container kernels.
         flags += ["-fsanitize=address,undefined", "-fno-pie", "-no-pie"]
-    for name in ("test_config", "test_util", "test_identity", "test_firmware", "test_m16", "test_modern", "test_modern_revisions", "test_no_de"):
+    for name in ("test_config", "test_util", "test_identity", "test_firmware", "test_m16", "test_modern", "test_modern_revisions", "test_m8_revisions", "test_nano_clock", "test_clocks", "test_no_de"):
         report["commands"].append(run(cc + common + flags + CORE +
                                       [ROOT / "tests" / f"{name}.c", "-o", BUILD / name]))
         report["commands"].append(run([BUILD / name], env=env))
@@ -102,6 +102,8 @@ def main():
     report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_firmware_model.py",
                                   "--library", BUILD / "libmatboottool.so"]))
     report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_m16_model.py",
+                                  "--library", BUILD / "libmatboottool.so"]))
+    report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_clock_models.py",
                                   "--library", BUILD / "libmatboottool.so"]))
     if args.avr_bin:
         report["commands"].append(run([sys.executable, ROOT/"tools/prepare_legacy_modern_templates.py", "--avr-bin", args.avr_bin]))

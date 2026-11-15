@@ -63,6 +63,7 @@ class SerialTransport:
     def __init__(self,port,baud,cancel,termination=False):
         validate_port(port)
         self.cancel=cancel;self.handle=None;self.baud=baud
+        self.break_held=None;self.dtr_asserted=None
         self.handle=H.create('\\\\.\\'+port,0xC0000000,0,None,3,0,None)
         if self.handle==H.INVALID:self.handle=None;raise C.WinError(C.get_last_error())
         self.readfile=H.api(H.kernel,'ReadFile',W.BOOL,W.HANDLE,W.LPVOID,W.DWORD,C.POINTER(W.DWORD),W.LPVOID)
@@ -78,6 +79,7 @@ class SerialTransport:
             dcb.fNull=0;dcb.fErrorChar=0
             dcb.fDtrControl=0;dcb.fRtsControl=1 if termination else 0;dcb.fAbortOnError=1
             if not S.SetCommState(self.handle,C.byref(dcb)):raise C.WinError(C.get_last_error())
+            self.dtr_asserted=False
             timeouts=S.COMMTIMEOUTS(0xFFFFFFFF,0,0,0,250)
             if not S.SetCommTimeouts(self.handle,C.byref(timeouts)):raise C.WinError(C.get_last_error())
         except BaseException:self.close(suppress_errors=True);raise
@@ -111,10 +113,31 @@ class SerialTransport:
             if not received.value:time.sleep(.001)
         return bytes(data)
     def set_break(self,enabled):
+        # Invalidate knowledge before the call: a failed driver operation leaves
+        # the physical state uncertain, even if the previous request succeeded.
+        self.break_held=None
         if not (self.break_on if enabled else self.break_off)(self.handle):
             cause=C.WinError(C.get_last_error())
             raise RuntimeError('Драйвер COM не выполнил '+('SetCommBreak' if enabled else 'ClearCommBreak')+
                                '; для загрузчика необходим управляемый BREAK. '+str(cause)) from cause
+        self.break_held=bool(enabled)
+    def reset_dtr(self):
+        """Arduino auto-reset under an already confirmed BREAK; caller settles 100 ms.
+
+        CLRDTR lets the reset capacitor recover, then SETDTR supplies the edge.
+        DTR stays asserted until COM closes; later SELECT/keepalive never pulses it.
+        """
+        self.check_cancel()
+        if self.handle is None or self.break_held is not True:
+            raise RuntimeError('DTR reset требует успешно включённого BREAK в открытом COM-порту.')
+        for command,name in ((S.CLRDTR,'CLRDTR'),(S.SETDTR,'SETDTR')):
+            self.check_cancel();self.dtr_asserted=None
+            if not S.EscapeCommFunction(self.handle,command):
+                cause=C.WinError(C.get_last_error())
+                raise RuntimeError('Драйвер COM не выполнил '+name+'; сброс DTR не подтверждён. '+str(cause)) from cause
+            self.dtr_asserted=command==S.SETDTR
+            if command==S.CLRDTR:self.pause(.050)
+        self.check_cancel()
     def pause(self,duration):
         if self.cancel.wait(duration):raise Cancelled('Операция отменена')
     def close(self,suppress_errors=False):
@@ -126,7 +149,7 @@ class SerialTransport:
             except BaseException as exc:failure=exc
             finally:
                 try:H.close(self.handle)
-                finally:self.handle=None
+                finally:self.handle=None;self.break_held=None;self.dtr_asserted=None
             if failure and not suppress_errors:raise failure
     def __enter__(self):return self
     def __exit__(self,exc_type,exc_value,traceback):self.close(suppress_errors=exc_type is not None)

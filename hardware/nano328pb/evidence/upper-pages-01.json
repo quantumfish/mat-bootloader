@@ -1,0 +1,233 @@
+{
+  "status": "PASS",
+  "phase": "upper-rww-nrww-pages",
+  "started_utc": "2026-11-15T10:24:06.361601+00:00",
+  "factory": {
+    "mcu": "atmega328pb",
+    "cpu_hz": 16000000,
+    "baud": 250000,
+    "de_enabled": false,
+    "led": "PD5",
+    "led_active_level": 1,
+    "id": "00F36C",
+    "lfuse": 255,
+    "hfuse": 206,
+    "efuse": 244,
+    "lock": 239,
+    "boot_start": 32256,
+    "boot_bytes": 512,
+    "code_bytes": 250,
+    "flash_sha256": "7757ad3343b832583d1ca1ba4edaa24b866c684431a6b6d81712a49c47a65cd6",
+    "eeprom_sha256": "5446826e1ded6249879d44afb1ec661b904fb2cd71e9d721a7abfffb3e0837da",
+    "original_backup_requested": false
+  },
+  "baud": 250000,
+  "original_backup_requested": false,
+  "original_backup_saved": false,
+  "automatic_write_retry": false,
+  "writes_attempted": 6,
+  "pages_verified": 6,
+  "stages": [
+    {
+      "name": "ISP signature/reset under held BREAK",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:06.659073+00:00",
+      "signature": "1E9516"
+    },
+    {
+      "name": "Initial complete image equals known application and factory boot",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:11.634987+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Page WRITE and immediate readback",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:11.751521+00:00",
+      "phase": "pattern",
+      "address": 28544,
+      "region": "last RWW application page",
+      "bytes": 128
+    },
+    {
+      "name": "Page WRITE and immediate readback",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:11.859731+00:00",
+      "phase": "pattern",
+      "address": 28672,
+      "region": "first NRWW application page",
+      "bytes": 128
+    },
+    {
+      "name": "Page WRITE and immediate readback",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:11.953754+00:00",
+      "phase": "pattern",
+      "address": 32128,
+      "region": "last application page",
+      "bytes": 128
+    },
+    {
+      "name": "All three patterns and the complete remaining Flash verified",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:13.577799+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "c4a6c6de7df30f44bad7e6719a077e6188ded1d105cde6983b5fa9805be74944",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Page WRITE and immediate readback",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:13.684702+00:00",
+      "phase": "restore",
+      "address": 28544,
+      "region": "last RWW application page",
+      "bytes": 128
+    },
+    {
+      "name": "Page WRITE and immediate readback",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:13.781474+00:00",
+      "phase": "restore",
+      "address": 28672,
+      "region": "first NRWW application page",
+      "bytes": 128
+    },
+    {
+      "name": "Page WRITE and immediate readback",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:13.876518+00:00",
+      "phase": "restore",
+      "address": 32128,
+      "region": "last application page",
+      "bytes": 128
+    },
+    {
+      "name": "Restored complete Flash equals the known original image",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:15.511597+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Restored application answers PING",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:17.039119+00:00",
+      "response": {
+        "version": 1,
+        "command": "p",
+        "boot_reset_flags": 8,
+        "application_mcusr": 0,
+        "request_counter": 1,
+        "uptime_ms": 271
+      }
+    },
+    {
+      "name": "CNTR440 UART error counters unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:24:17.045210+00:00",
+      "deltas": {
+        "parity": 0,
+        "framing": 0,
+        "noise": 0,
+        "overrun": 0,
+        "overflow": 0,
+        "dma": 0
+      }
+    }
+  ],
+  "expected_application_sha256": "1b7281a2ad6e3040d4a3050fdec594bc156891d407d9ce6006389976a136e25e",
+  "expected_full_flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+  "automatic_rollback": false,
+  "restoration_started": true,
+  "restoration_completed": true,
+  "pattern_full_image_verified": true,
+  "final_application_running": true,
+  "write_may_have_occurred": true,
+  "possibly_remaining_pattern_pages": [],
+  "pages": [
+    {
+      "address": 28544,
+      "region": "last RWW application page",
+      "state": "restore_verified",
+      "last_verified": "restore",
+      "possibly_contains_pattern": false,
+      "original_sha256": "e9175db65a9789096ca9cb5524d3abc2107df03e3c9ba3af1aca628f9c5d3bd2",
+      "pattern_sha256": "f7f16e959c58bb96c07bba0e881bbd7b8d90af1f4dbb45f18f1bdd5142fcdbb3",
+      "pattern_write_intended": true,
+      "pattern_acknowledged": true,
+      "restore_write_intended": true,
+      "restore_acknowledged": true
+    },
+    {
+      "address": 28672,
+      "region": "first NRWW application page",
+      "state": "restore_verified",
+      "last_verified": "restore",
+      "possibly_contains_pattern": false,
+      "original_sha256": "e9175db65a9789096ca9cb5524d3abc2107df03e3c9ba3af1aca628f9c5d3bd2",
+      "pattern_sha256": "21a9a8230bc73b8749f59ac9b9e83fc232f31aeb986715b391d1bd2757eba9f9",
+      "pattern_write_intended": true,
+      "pattern_acknowledged": true,
+      "restore_write_intended": true,
+      "restore_acknowledged": true
+    },
+    {
+      "address": 32128,
+      "region": "last application page",
+      "state": "restore_verified",
+      "last_verified": "restore",
+      "possibly_contains_pattern": false,
+      "original_sha256": "e9175db65a9789096ca9cb5524d3abc2107df03e3c9ba3af1aca628f9c5d3bd2",
+      "pattern_sha256": "a8d83db6b036761df057c9876b4c1b53ca49b039e9606ffb2abf9040027b11bb",
+      "pattern_write_intended": true,
+      "pattern_acknowledged": true,
+      "restore_write_intended": true,
+      "restore_acknowledged": true
+    }
+  ],
+  "cntr_before": {
+    "status": {
+      "version": 39,
+      "baud": 250000,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 150
+  },
+  "cntr_after": {
+    "status": {
+      "version": 39,
+      "baud": 250000,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 215
+  },
+  "finished_utc": "2026-11-15T10:24:17.046325+00:00",
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/upper-pages-01/report.json",
+    "source_sha256": "3ed4ff9a28744407a990fe1c81e3bd447d9ba94cb6862a141f7c534b95f3601d",
+    "publication_transform": "Removed local absolute paths, adapter UID and allocation bookkeeping; reduced CNTR telemetry to firmware, baud, termination, error counts and BREAK count."
+  }
+}

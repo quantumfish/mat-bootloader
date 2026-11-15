@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "port": "COM26",
+  "adapter": "CH340",
+  "mcu": "atmega328pb",
+  "id": "00F36C",
+  "exe_sha256": "f1471443edaf4db729e0135c8fbffc7e475913dd5032bdc510773d35074b4ddc",
+  "isp_used": false,
+  "original_backup_saved": false,
+  "pattern_may_be_present": false,
+  "stages": [
+    {
+      "name": "01-dtr-discovery-read",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xbackup=none",
+        "-D",
+        "-Uflash:r:-:r"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727"
+    },
+    {
+      "name": "02-dtr-write-verify-hex",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xbackup=none",
+        "-D",
+        "-Uflash:w:<local>/known-usb-pattern.hex:i",
+        "-Uflash:v:<local>/known-usb-pattern.hex:i",
+        "-Uflash:r:-:i"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 90124,
+      "stdout_sha256": "a845bb4eac0ffa119db6e0e150c35dff5345e81893d21a4d8a1d2bb64d833100",
+      "flash_sha256": "10b068eae153db14a4a8875f813a6c157e3299774245231c0eb76ca39c736abb"
+    },
+    {
+      "name": "03-dtr-no-write",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xbackup=none",
+        "-D",
+        "-n",
+        "-Uflash:w:<local>/bench_app.hex:i",
+        "-Uflash:r:-:r"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "10b068eae153db14a4a8875f813a6c157e3299774245231c0eb76ca39c736abb",
+      "flash_sha256": "10b068eae153db14a4a8875f813a6c157e3299774245231c0eb76ca39c736abb"
+    },
+    {
+      "name": "04-dtr-restore-verify",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-carduino",
+        "-PCOM26",
+        "-b250000",
+        "-xbackup=none",
+        "-D",
+        "-Uflash:w:<local>/bench_app.hex:i",
+        "-Uflash:v:<local>/bench_app.hex:i",
+        "-Uflash:r:-:r"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727"
+    },
+    {
+      "name": "05-GUI-worker-DTR-Verify-hold",
+      "status": "PASS",
+      "held_seconds": 4,
+      "profile": {
+        "profile": "mat-guard24-discovery01-id24-256-r5-modern-node",
+        "mcu": "ATmega328PB",
+        "id": "00F36C",
+        "baud": 250000,
+        "cpu_hz": 16000000,
+        "selected_mcu": "atmega328pb",
+        "silicon_identified": false,
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "code_bytes": 250,
+        "page_bytes": 128,
+        "info_address": 32768,
+        "boot_layout": "contiguous",
+        "de_enabled": false,
+        "de": null,
+        "led_enabled": true,
+        "led": "PD5",
+        "led_active_level": 1
+      }
+    }
+  ],
+  "automatic_retry": false,
+  "started_utc": "2026-11-15T10:44:21.018033+00:00",
+  "application_reply": {
+    "version": 1,
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "request_counter": 1,
+    "uptime_ms": 285
+  },
+  "final_application_running": true,
+  "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+  "finished_utc": "2026-11-15T10:45:03.083311+00:00",
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/usb-02/report.json",
+    "source_sha256": "752a9c7dbe49d6655580d7dffc72d6f3dfb26979bad21b466aedd5a3f14f74db",
+    "publication_transform": "Removed local absolute paths and any adapter UID; retained stages, profile, memory hashes, exit codes, and explicit no-ISP result."
+  }
+}

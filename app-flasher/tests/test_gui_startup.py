@@ -2,7 +2,7 @@ import tkinter as tk
 import unittest
 from unittest.mock import MagicMock,patch
 from mat_flasher.gui import App,TRANSPORTS
-from mat_flasher.protocol import DEVICES
+from mat_flasher.protocol import DEVICES,CLOCK_LABELS,allowed_clocks,allowed_bauds
 
 class GUIStartup(unittest.TestCase):
     def test_hidden_form_initializes(self):
@@ -37,9 +37,36 @@ class GUIStartup(unittest.TestCase):
         try:
             app=App(root)
             self.assertEqual(tuple(app.mcu_choice.cget('values')),tuple(target.label for target in DEVICES.values()))
-            for name in ('atmega88','atmega168','atmega328'):
+            for name in ('atmega88','atmega168','atmega328','atmega328pb'):
                 app.mcu.set(DEVICES[name].label);app.file.set('previous.hex');app.change_mcu()
                 self.assertEqual(app.chosen_mcu(),name);self.assertFalse(app.file.get())
+            self.assertIn('по UART тип кристалла не определяется',app.status.get())
+            app.clock.set(CLOCK_LABELS[16000000]);app.change_clock()
+            with patch('mat_flasher.gui.Service') as service:
+                app.start('find')
+                self.assertEqual(service.return_value.submit.call_args.kwargs['mcu'],'atmega328pb')
+                self.assertEqual(service.return_value.submit.call_args.kwargs['cpu_hz'],16000000)
+        finally:root.destroy()
+
+    def test_all_eleven_mcus_and_allowed_crystal_rates(self):
+        root=tk.Tk();root.withdraw()
+        try:
+            app=App(root)
+            self.assertEqual(len(DEVICES),11)
+            for name,target in DEVICES.items():
+                app.mcu.set(target.label);app.change_mcu()
+                self.assertEqual(tuple(app.clock_choice['values']),tuple(app.clock_label(x) for x in allowed_clocks(name)))
+                for hz in allowed_clocks(name):
+                    app.clock.set(app.clock_label(hz));app.file.set('wrong-clock.hex');app.change_clock()
+                    self.assertEqual(app.chosen_clock(),hz)
+                    self.assertFalse(app.file.get())
+                    self.assertEqual(tuple(map(int,app.speed['values'])),allowed_bauds(hz))
+                    self.assertIn(int(app.baud.get()),allowed_bauds(hz))
+            app.clock.set(app.clock_label(20000000));app.change_clock()
+            app.mcu.set('ATmega16L');app.change_mcu()
+            self.assertEqual(app.chosen_clock(),7372800)
+            app.connected=True;app.controls()
+            self.assertEqual(str(app.clock_choice.cget('state')),'disabled')
         finally:root.destroy()
 
     def test_serial_port_choice_refresh_and_connection_lock(self):

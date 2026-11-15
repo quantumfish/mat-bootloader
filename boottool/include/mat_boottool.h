@@ -4,10 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.5.0"
+#define MAT_TOOL_VERSION "0.6.0"
 #define MAT_CONFIG_VERSION 1u
-#define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r2-holdbreak"
-#define MAT_SOURCE_SHA256 "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
+#define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r3-nometa"
+#define MAT_SOURCE_SHA256 "f46af566ff4102b97a67fd3b41c1a1197fd59856c264607f33cfd6bf865caa9e"
 #define MAT_FLASH_BYTES 8192u
 #define MAT_MAX_FLASH_BYTES 32768u
 #define MAT_MAX_EEPROM_BYTES 1024u
@@ -31,7 +31,7 @@ typedef struct {
     char bootloader_version[80];
     char template_source_sha256[65];
     char clock_type[24];             /* external_crystal / external_clock */
-    uint32_t cpu_hz;                 /* this profile supports 7372800 only */
+    uint32_t cpu_hz;                 /* Selected oscillator frequency; exact UART divisor required. */
     char clock_startup[24];          /* conservative supported preset */
     int crystal_full_swing;
     unsigned supply_mv;
@@ -97,14 +97,19 @@ void mat_config_defaults(mat_config *config);
  * A plain ATmega16 requires >=4.5 V; selecting it raises a lower nominal supply
  * to 5 V. ATmega16L/A retain their distinct voltage ratings in the profile. */
 int mat_config_set_mcu(mat_config *config, const char *name, mat_error *error);
+/* Explicit clock whitelist and MCU speed grade; does not measure clock/power.
+ * Fuse derivation additionally enforces oscillator source and voltage limits. */
+int mat_clock_allowed(const char *mcu, uint32_t hz);
+int mat_baud_allowed(uint32_t hz, unsigned baud);
+/* Atomic clock/baud/fuse selection; preserves declared voltage and BOD. */
+int mat_config_set_clock(mat_config *config, uint32_t hz, mat_error *error);
 /* Select pinned DE/no-DE template metadata, preserving the stored pin. */
 int mat_config_set_de_enabled(mat_config *config, int enabled, mat_error *error);
 #define MAT_BOOT_REVISION_CURRENT 0
-#define MAT_BOOT_REVISION_LEGACY_MODERN 1
-/* Explicit immutable r3/r4 compatibility for exact legacy image verification. */
+/* Reserved revision API: only CURRENT is supported; other values fail. */
 int mat_config_set_boot_revision(mat_config *config, int revision, mat_error *error);
-/* Upgrade only an exact known version/SHA pair; preserve every board setting.
- * Parsing never performs this migration. upgraded may be NULL. */
+/* Validate current version/SHA only; historical revisions are rejected.
+ * Kept for caller ABI compatibility: upgraded is always zero, no migration. */
 int mat_config_upgrade_known_boot_metadata(mat_config *config, int *upgraded, mat_error *error);
 int mat_config_parse(const char *json, size_t length, mat_config *config, mat_error *error);
 int mat_config_format(const mat_config *config, char *json, size_t capacity, mat_error *error);

@@ -1,0 +1,12 @@
+{
+  "mcu": "atmega328pb",
+  "recorded_hardware_date": "2026-11-15",
+  "byte_identical_tested_inputs": {
+    "bench_app.c": "ca699252b92a43663ad609214de934cf3d9e7906e3ff42e56a7e420b30fc2fa6",
+    "startup.S": "d023e1b91ae49d05d15035c0f35b48109a244f347e4b6e597551f0ffa563fed1",
+    "request_boot.S": "2fa6c06b512e090dd2e968d685ec3df9af300c600d90d5d8f451859d75e29f47",
+    "bench_protocol.py": "137c830489352f8ff0430c56cd6db5ef18448429177b0d4f935f55af200a4712"
+  },
+  "portable_build_script_sha256": "cededade07e6f8041f854ebd0c09a946b8e0d3a31748062c81e66e6022bdbd29",
+  "build_script_changes": "Repo-relative helper, toolchain via argument/environment/PATH, configurable output; does not overwrite helper snapshot; expected signature labelled as compile-time expectation. No hardware access."
+}

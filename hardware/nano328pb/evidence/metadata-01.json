@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "original_memories_backed_up": false,
+  "started_utc": "2026-11-15T10:15:49.256750+00:00",
+  "eeprom_bytes_verified": 1024,
+  "values": {
+    "signature": "1e9516",
+    "lfuse": "ff",
+    "hfuse": "ce",
+    "efuse": "f4",
+    "lock": "ef"
+  },
+  "finished_utc": "2026-11-15T10:15:51.239920+00:00",
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/metadata-01/report.json",
+    "source_sha256": "22fcf89921a994c0c0a87ec63629989ab1e4aa413e0c3f64e2927724d017aed2",
+    "publication_transform": "Removed local absolute paths, adapter UID and allocation bookkeeping; reduced CNTR telemetry to firmware, baud, termination, error counts and BREAK count."
+  }
+}

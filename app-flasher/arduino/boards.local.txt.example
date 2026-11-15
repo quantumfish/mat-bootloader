@@ -1,0 +1,13 @@
+# Merge into boards.local.txt; replace BOARD_ID by the existing core's board ID.
+# For boards with CPU menus, apply these properties at the selected menu level.
+# Use a core that truly builds the selected silicon: atmega328p OR atmega328pb.
+# The uploader does not adapt compiled interrupt vectors or identify silicon.
+BOARD_ID.upload.tool=matguard24
+BOARD_ID.upload.tool.serial=matguard24
+BOARD_ID.upload.speed=250000
+BOARD_ID.upload.maximum_size=32256
+BOARD_ID.build.f_cpu=16000000L
+# PB example only when the selected core supports PB:
+# BOARD_ID.build.mcu=atmega328pb
+# P example:
+# BOARD_ID.build.mcu=atmega328p

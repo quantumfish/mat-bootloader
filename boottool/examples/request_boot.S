@@ -13,7 +13,7 @@
 #endif
 #define MAT_WDT_REGISTER WDTCR
 #define MAT_WDT_EXTENDED 0
-#elif defined(__AVR_ATmega88__) || defined(__AVR_ATmega88P__) || defined(__AVR_ATmega168__) || defined(__AVR_ATmega168P__) || defined(__AVR_ATmega328__) || defined(__AVR_ATmega328P__)
+#elif defined(__AVR_ATmega88__) || defined(__AVR_ATmega88P__) || defined(__AVR_ATmega168__) || defined(__AVR_ATmega168P__) || defined(__AVR_ATmega328__) || defined(__AVR_ATmega328P__) || defined(__AVR_ATmega328PB__)
 #if _SFR_MEM_ADDR(WDTCSR) != 0x60
 #error Unexpected modern watchdog layout
 #endif

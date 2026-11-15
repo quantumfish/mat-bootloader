@@ -1,0 +1,236 @@
+{
+  "status": "PASS",
+  "phase": "protection-and-recovery",
+  "started_utc": "2026-11-15T10:30:58.289814+00:00",
+  "factory": {
+    "mcu": "atmega328pb",
+    "cpu_hz": 16000000,
+    "baud": 250000,
+    "de_enabled": false,
+    "led": "PD5",
+    "led_active_level": 1,
+    "id": "00F36C",
+    "lfuse": 255,
+    "hfuse": 206,
+    "efuse": 244,
+    "lock": 239,
+    "boot_start": 32256,
+    "boot_bytes": 512,
+    "code_bytes": 250,
+    "flash_sha256": "7757ad3343b832583d1ca1ba4edaa24b866c684431a6b6d81712a49c47a65cd6",
+    "eeprom_sha256": "5446826e1ded6249879d44afb1ec661b904fb2cd71e9d721a7abfffb3e0837da",
+    "original_backup_requested": false
+  },
+  "baud": 250000,
+  "original_backup_requested": false,
+  "original_backup_saved": false,
+  "automatic_write_retry": false,
+  "writes_attempted": 0,
+  "pages_verified": 0,
+  "stages": [
+    {
+      "name": "ISP signature/reset under held BREAK",
+      "status": "PASS",
+      "utc": "2026-11-15T10:30:58.607466+00:00",
+      "signature": "1E9516"
+    },
+    {
+      "name": "Exact initial known image",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:03.608157+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "DISCOVERY interval boundary",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:03.743788+00:00",
+      "lower": 0,
+      "upper": 62315,
+      "presence": false
+    },
+    {
+      "name": "DISCOVERY interval boundary",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:03.796615+00:00",
+      "lower": 0,
+      "upper": 62316,
+      "presence": true
+    },
+    {
+      "name": "DISCOVERY interval boundary",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:03.846881+00:00",
+      "lower": 62315,
+      "upper": 62316,
+      "presence": true
+    },
+    {
+      "name": "DISCOVERY interval boundary",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:03.974647+00:00",
+      "lower": 62316,
+      "upper": 62317,
+      "presence": false
+    },
+    {
+      "name": "Wrong SELECT ID rejected; BREAK/SELECT recovered",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:04.157489+00:00"
+    },
+    {
+      "name": "Wrong SELECT CRC rejected; BREAK/SELECT recovered",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:04.347104+00:00"
+    },
+    {
+      "name": "SYNC without SELECT rejected; BREAK/SELECT recovered",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:04.542774+00:00"
+    },
+    {
+      "name": "Protected WRITE 0x7E00 leaves all Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:06.263007+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Protected WRITE 0x7F80 leaves all Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:07.967249+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Protected WRITE 0x7FFF leaves all Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:09.675662+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Protected WRITE 0x8000 leaves all Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:11.383575+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Protected WRITE 0xFF80 leaves all Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:13.100433+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Invalid page length: BREAK recovery and full Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:14.882691+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Invalid READ footer: BREAK recovery and full Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:16.658550+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Truncated application page: BREAK recovery and full Flash unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:18.385379+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1
+    },
+    {
+      "name": "Restored application answers PING",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:19.910275+00:00",
+      "response": {
+        "version": 1,
+        "command": "p",
+        "boot_reset_flags": 8,
+        "application_mcusr": 0,
+        "request_counter": 1,
+        "uptime_ms": 282
+      }
+    },
+    {
+      "name": "CNTR440 UART error counters unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:31:19.919052+00:00",
+      "deltas": {
+        "parity": 0,
+        "framing": 0,
+        "noise": 0,
+        "overrun": 0,
+        "overflow": 0,
+        "dma": 0
+      }
+    }
+  ],
+  "pages": [],
+  "protected_write_requests": 5,
+  "valid_application_writes": 0,
+  "automatic_rollback": false,
+  "cntr_before": {
+    "status": {
+      "version": 39,
+      "baud": 250000,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 215
+  },
+  "possibly_remaining_pattern_pages": [],
+  "final_application_running": true,
+  "cntr_after": {
+    "status": {
+      "version": 39,
+      "baud": 250000,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 329
+  },
+  "finished_utc": "2026-11-15T10:31:19.920361+00:00",
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/guards-01/report.json",
+    "source_sha256": "4a3fd1ea3d994d7b88dc6b5969e36438ef6e378068cdeb04aea48bd795e1b3dd",
+    "publication_transform": "Removed local absolute paths, adapter UID and allocation bookkeeping; reduced CNTR telemetry to firmware, baud, termination, error counts and BREAK count."
+  }
+}

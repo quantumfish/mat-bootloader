@@ -66,14 +66,39 @@ void mat_config_defaults(mat_config *c) {
     strcpy(c->usbasp_sck_mode, "auto");
 }
 
+int mat_config_set_clock(mat_config *c, uint32_t hz, mat_error *error) {
+    mat_config next;
+    const mat_mcu_profile *profile;
+    uint8_t low,high,extended;
+    if (!c || !memchr(c->mcu,0,sizeof(c->mcu)) ||
+        !(profile=mat_find_mcu_profile(c->mcu)) || !mat_clock_allowed(c->mcu,hz))
+        return fail(error,"Unsupported CPU clock for this MCU grade.");
+    next=*c;next.cpu_hz=hz;
+    if (!mat_baud_allowed(hz,next.rs485_baud)) next.rs485_baud=mat_baud_allowed(hz,115200u)?115200u:250000u;
+    if (!strcmp(next.clock_type,"external_crystal") && strcmp(next.mcu,"atmega328pb") &&
+        hz>(profile->has_efuse?16000000u:8000000u)) next.crystal_full_swing=1;
+    if (!mat_derive_fuses(&next,&low,&high,error) || !mat_derive_efuse(&next,&extended,error)) return 0;
+    next.lfuse=low;next.hfuse=high;next.efuse=extended;*c=next;
+    if(error)error->message[0]=0;
+    return 1;
+}
+
 int mat_config_set_mcu(mat_config *c, const char *name, mat_error *error) {
     const mat_mcu_profile *profile = mat_find_mcu_profile(name);
     mat_config next;
     uint8_t low, high, extended;
     if (!c || !profile) return fail(error, "Unsupported MCU profile.");
     next = *c;
+    if (!mat_clock_allowed(name,next.cpu_hz) ||
+        (!strcmp(name,"atmega328pb") && next.cpu_hz>16000000u && !strcmp(next.clock_type,"external_crystal"))) {
+        next.cpu_hz = 7372800u;
+        next.rs485_baud = 115200u;
+    }
     if (strncmp(next.mcu, profile->name, sizeof(next.mcu))) next.shared_isp_pins_confirmed = 0;
     strcpy(next.mcu, profile->name);
+    if (!strcmp(profile->name,"atmega328pb")) next.crystal_full_swing = 0;
+    if (!strcmp(next.clock_type,"external_crystal") && strcmp(profile->name,"atmega328pb") &&
+        next.cpu_hz>(profile->has_efuse?16000000u:8000000u)) next.crystal_full_swing=1;
     strcpy(next.bootloader_version, profile->boot_version);
     strcpy(next.template_source_sha256, profile->source_sha256);
     if (!mat_config_set_de_enabled(&next,next.de_enabled,error)) return 0;

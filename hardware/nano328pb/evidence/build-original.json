@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "mcu": "atmega328pb",
+  "signature": "1E9516",
+  "cpu_hz": 16000000,
+  "baud": 250000,
+  "uart_ubrr": 3,
+  "de_enabled": false,
+  "led": "PD5",
+  "untouched_gpio": "PD2",
+  "image_bytes": 742,
+  "flash_limit": 32256,
+  "stack_top": 2301,
+  "interrupt_vector_table_bytes": 180,
+  "pb_register_compile_assertions": true,
+  "mailbox": [
+    2302,
+    2303
+  ],
+  "data_region_length": 2046,
+  "sections": {
+    ".data": 0,
+    ".text": 742,
+    ".bss": 8,
+    ".noinit": 2,
+    ".comment": 18,
+    ".note.gnu.avr.deviceinfo": 64,
+    ".debug_aranges": 64,
+    ".debug_info": 2354,
+    ".debug_abbrev": 2198,
+    ".debug_line": 227,
+    ".debug_str": 898,
+    ".debug_line_str": 92
+  },
+  "request_boot_source_sha256": "2fa6c06b512e090dd2e968d685ec3df9af300c600d90d5d8f451859d75e29f47",
+  "toolchain": "avr-gcc.exe (GCC) 16.1.0",
+  "sha256": {
+    "bench_app.c": "ca699252b92a43663ad609214de934cf3d9e7906e3ff42e56a7e420b30fc2fa6",
+    "startup.S": "d023e1b91ae49d05d15035c0f35b48109a244f347e4b6e597551f0ffa563fed1",
+    "request_boot.S": "2fa6c06b512e090dd2e968d685ec3df9af300c600d90d5d8f451859d75e29f47",
+    "bench_app.elf": "d68440bad578c276931330dcd8b80e0159ccc0087943db66e0e2e26a2c1afcd5",
+    "bench_app.hex": "74c93f9cc57dc3260e16e4ab729237fcdb7ac5129997969f16c6d85124b6e811",
+    "bench_app.bin": "d8385140a7e1a7e8c06326dcfd630d4e9fc6ffbb175b432399a1bf6432cdc585"
+  },
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/build/build-verification.json",
+    "source_sha256": "84d76d9dec603e2cb77e0b41ccbc0559ec4b0e7a973fcc99febe381e1dbce1d5",
+    "publication_transform": "Removed local absolute paths, adapter UID and allocation bookkeeping; reduced CNTR telemetry to firmware, baud, termination, error counts and BREAK count."
+  }
+}

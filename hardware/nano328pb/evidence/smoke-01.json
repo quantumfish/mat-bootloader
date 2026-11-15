@@ -1,0 +1,206 @@
+{
+  "status": "PASS",
+  "phase": "smoke",
+  "started_utc": "2026-11-15T10:13:36.910272+00:00",
+  "factory": {
+    "mcu": "atmega328pb",
+    "cpu_hz": 16000000,
+    "baud": 250000,
+    "de_enabled": false,
+    "led": "PD5",
+    "led_active_level": 1,
+    "id": "00F36C",
+    "lfuse": 255,
+    "hfuse": 206,
+    "efuse": 244,
+    "lock": 239,
+    "boot_start": 32256,
+    "boot_bytes": 512,
+    "code_bytes": 250,
+    "flash_sha256": "7757ad3343b832583d1ca1ba4edaa24b866c684431a6b6d81712a49c47a65cd6",
+    "eeprom_sha256": "5446826e1ded6249879d44afb1ec661b904fb2cd71e9d721a7abfffb3e0837da",
+    "original_backup_requested": false
+  },
+  "baud": 250000,
+  "original_backup_requested": false,
+  "original_backup_saved": false,
+  "automatic_write_retry": false,
+  "writes_attempted": 0,
+  "pages_verified": 0,
+  "stages": [
+    {
+      "name": "ISP signature/reset under held BREAK",
+      "status": "PASS",
+      "utc": "2026-11-15T10:13:37.242364+00:00",
+      "signature": "1E9516"
+    },
+    {
+      "name": "Discovery and exact full-boot profile",
+      "status": "PASS",
+      "utc": "2026-11-15T10:13:40.590547+00:00",
+      "nodes": [
+        {
+          "id": "00F36C",
+          "address": 1,
+          "profile": {
+            "profile": "mat-guard24-discovery01-id24-256-r5-modern-node",
+            "mcu": "ATmega328PB",
+            "id": "00F36C",
+            "baud": 250000,
+            "cpu_hz": 16000000,
+            "selected_mcu": "atmega328pb",
+            "silicon_identified": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PD5",
+            "led_active_level": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Full Flash and INFO read",
+      "status": "PASS",
+      "utc": "2026-11-15T10:13:42.196824+00:00",
+      "flash_bytes": 32768,
+      "flash_sha256": "7757ad3343b832583d1ca1ba4edaa24b866c684431a6b6d81712a49c47a65cd6",
+      "boot_sha256": "3c8be79588591ae50fcfbc2362e2db28484da2963ecdf626a669e13e8b3467a2",
+      "info": 1,
+      "factory_flash_equal": true
+    },
+    {
+      "name": "Held BREAK survives watchdog",
+      "status": "PASS",
+      "utc": "2026-11-15T10:13:46.283312+00:00",
+      "duration_seconds": 4
+    },
+    {
+      "name": "READ lengths and upper Flash boundaries",
+      "status": "PASS",
+      "utc": "2026-11-15T10:13:46.421105+00:00",
+      "ranges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          32255,
+          1
+        ],
+        [
+          32255,
+          256
+        ],
+        [
+          32256,
+          256
+        ],
+        [
+          32511,
+          1
+        ],
+        [
+          32512,
+          256
+        ],
+        [
+          32639,
+          128
+        ],
+        [
+          32766,
+          2
+        ],
+        [
+          32767,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "LED selection and session keepalive",
+      "status": "PASS",
+      "utc": "2026-11-15T10:13:49.578411+00:00",
+      "duration_seconds": 3,
+      "phase_transitions": 9,
+      "boot_unchanged": true,
+      "visual_led_observation": false
+    },
+    {
+      "name": "CNTR440 UART error counters unchanged",
+      "status": "PASS",
+      "utc": "2026-11-15T10:13:49.584052+00:00",
+      "deltas": {
+        "parity": 0,
+        "framing": 0,
+        "noise": 0,
+        "overrun": 0,
+        "overflow": 0,
+        "dma": 0
+      }
+    }
+  ],
+  "cntr_before": {
+    "status": {
+      "version": 39,
+      "baud": 115226,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 0
+  },
+  "cntr_after": {
+    "status": {
+      "version": 39,
+      "baud": 250000,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 59
+  },
+  "final_application_running": false,
+  "finished_utc": "2026-11-15T10:13:49.585423+00:00",
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/smoke-01/report.json",
+    "source_sha256": "dcf1399e2f30563e6bebc02a09c6ce4a4eb72a6b6f16a23365e75cd0dc1f6bee",
+    "publication_transform": "Removed local absolute paths, adapter UID and allocation bookkeeping; reduced CNTR telemetry to firmware, baud, termination, error counts and BREAK count."
+  }
+}

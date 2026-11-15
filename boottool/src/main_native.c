@@ -11,7 +11,7 @@
 
 static void usage(void) {
     puts("MAT BootTool " MAT_TOOL_VERSION " - offline reference CLI (NO hardware access)\n"
-         "  default-config --out FILE [--mcu atmega8l|atmega16[l/a]|atmega88[p]|atmega168[p]|atmega328[p]]\n"
+         "  default-config --out FILE [--mcu atmega8l|atmega16[l/a]|atmega88[p]|atmega168[p]|atmega328[p/pb]]\n"
          "  validate --config FILE\n"
          "  plan --config FILE\n"
          "  generate-test --config FILE --id HEX --out NEW_DIRECTORY\n"
@@ -20,13 +20,12 @@ static void usage(void) {
          "Production personalization/ISP is implemented by the Windows entry point.");
 }
 static int load_config(const char *path,mat_config *c,mat_error *e) {
-    char bytes[MAT_MAX_JSON_BYTES+1];size_t n;int upgraded;FILE *f=fopen(path,"rb");
+    char bytes[MAT_MAX_JSON_BYTES+1];size_t n;FILE *f=fopen(path,"rb");
     if(!f){snprintf(e->message,sizeof(e->message),"Cannot open configuration: %s",strerror(errno));return 0;}
     n=fread(bytes,1,sizeof(bytes),f);
     if(ferror(f)){fclose(f);snprintf(e->message,sizeof(e->message),"Cannot read configuration");return 0;}
     if(fclose(f)){snprintf(e->message,sizeof(e->message),"Cannot close configuration");return 0;}
-    if(!mat_config_parse(bytes,n,c,e) || !mat_config_upgrade_known_boot_metadata(c,&upgraded,e))return 0;
-    if(upgraded)fprintf(stderr,"Known legacy boot metadata upgraded to %s; board settings preserved.\n",c->bootloader_version);
+    if(!mat_config_parse(bytes,n,c,e) || !mat_config_upgrade_known_boot_metadata(c,NULL,e))return 0;
     return 1;
 }
 static int write_new(const char *path,const void *data,size_t length) {

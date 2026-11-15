@@ -1,9 +1,9 @@
-Current Windows release: 0.5.0. See ../README_RU.md and
-../../docs/release-0.5.0.md for the supported MCUs, builds and verification.
+Current Windows release: 0.6.0. See ../README_RU.md and
+../../docs/release-0.6.0.md for the supported MCUs, builds and verification.
 The pinned backend payload, its sources and build recipe are supplied in
 deps/ and backend/. Historical notes follow: statements below about missing
 Windows tools, absent payloads, ATmega8L-only scope and strict no-legacy
-operation describe the original upstream source checkpoint, not release 0.5.
+operation describe the original upstream source checkpoint, not release 0.6.
 
 MAT BootTool Windows implementation - source/build status
 ========================================================

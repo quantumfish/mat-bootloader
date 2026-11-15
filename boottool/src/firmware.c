@@ -6,7 +6,6 @@
 #include "templates.h"
 #include "templates_m16.h"
 #include "templates_modern.h"
-#include "templates_modern_legacy.h"
 #include "templates_no_de.h"
 
 #include <stdarg.h>
@@ -58,7 +57,9 @@ const mat_mcu_profile *mat_find_mcu_profile(const char *name)
         {"atmega328", "m328", {0x1e,0x95,0x14}, 32768u,0x7e00u,128u,1024u,0x8000u,
          MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,512u,1,7u},
         {"atmega328p", "m328p", {0x1e,0x95,0x0f}, 32768u,0x7e00u,128u,1024u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,512u,1,7u}
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,512u,1,7u},
+        {"atmega328pb", "m328pb", {0x1e,0x95,0x16}, 32768u,0x7e00u,128u,1024u,0x8000u,
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,512u,1,15u}
     };
     size_t i;
     if (!name) return NULL;
@@ -81,12 +82,6 @@ static int metadata_revision(const mat_config *config, const mat_mcu_profile *pr
     mode_metadata(profile,config->de_enabled,&version,&sha);
     if (!strcmp(config->bootloader_version,version) && !strcmp(config->template_source_sha256,sha))
         return MAT_BOOT_REVISION_CURRENT;
-    if (profile->has_efuse) {
-        version=config->de_enabled ? MAT_BOOT_VERSION_MODERN_LEGACY : MAT_BOOT_VERSION_NO_DE_MODERN_LEGACY;
-        sha=config->de_enabled ? MAT_SOURCE_SHA256_MODERN_LEGACY : MAT_SOURCE_SHA256_NO_DE_MODERN_LEGACY;
-        if (!strcmp(config->bootloader_version,version) && !strcmp(config->template_source_sha256,sha))
-            return MAT_BOOT_REVISION_LEGACY_MODERN;
-    }
     return -1;
 }
 
@@ -97,11 +92,9 @@ int mat_config_set_boot_revision(mat_config *config, int revision, mat_error *er
     if (!config || !terminated(config->mcu,sizeof(config->mcu)) ||
         !(profile=mat_find_mcu_profile(config->mcu)) || !boolean(config->de_enabled))
         return fail(error,"Invalid boot revision configuration.");
-    if (revision==MAT_BOOT_REVISION_CURRENT) mode_metadata(profile,config->de_enabled,&version,&sha);
-    else if (revision==MAT_BOOT_REVISION_LEGACY_MODERN && profile->has_efuse) {
-        version=config->de_enabled ? MAT_BOOT_VERSION_MODERN_LEGACY : MAT_BOOT_VERSION_NO_DE_MODERN_LEGACY;
-        sha=config->de_enabled ? MAT_SOURCE_SHA256_MODERN_LEGACY : MAT_SOURCE_SHA256_NO_DE_MODERN_LEGACY;
-    } else return fail(error,"Boot revision is not available for this MCU.");
+    if (revision!=MAT_BOOT_REVISION_CURRENT)
+        return fail(error,"Only the current boot revision is supported.");
+    mode_metadata(profile,config->de_enabled,&version,&sha);
     memset(config->bootloader_version,0,sizeof(config->bootloader_version));
     memset(config->template_source_sha256,0,sizeof(config->template_source_sha256));
     strcpy(config->bootloader_version,version);strcpy(config->template_source_sha256,sha);
@@ -119,11 +112,7 @@ int mat_config_upgrade_known_boot_metadata(mat_config *config, int *upgraded, ma
         !boolean(config->de_enabled) || !(profile=mat_find_mcu_profile(config->mcu)))
         return fail(error,"Invalid boot metadata configuration.");
     revision=metadata_revision(config,profile);
-    if (revision<0) return fail(error,"Unknown bootloader version/source SHA-256; automatic migration refused.");
-    if (revision==MAT_BOOT_REVISION_LEGACY_MODERN) {
-        if (!mat_config_set_boot_revision(config,MAT_BOOT_REVISION_CURRENT,error)) return 0;
-        if (upgraded) *upgraded=1;
-    }
+    if (revision<0) return fail(error,"Only the current bootloader version/source SHA-256 is supported.");
     clear_error(error);return 1;
 }
 
@@ -212,12 +201,27 @@ static unsigned port_address(const mat_mcu_profile *profile, mat_pin pin)
     }
 }
 
-static int baud_allowed(unsigned baud)
+int mat_clock_allowed(const char *mcu, uint32_t hz)
 {
-    static const unsigned rates[] = {9600u,19200u,38400u,57600u,115200u,230400u,460800u};
+    static const uint32_t clocks[] = {3686400u,4000000u,7372800u,8000000u,12000000u,16000000u,20000000u};
+    const mat_mcu_profile *profile=mat_find_mcu_profile(mcu);
+    uint32_t maximum;
     size_t index;
+    if (!profile) return 0;
+    maximum=(!strcmp(mcu,"atmega8l") || !strcmp(mcu,"atmega16l")) ? 8000000u :
+        profile->has_efuse ? 20000000u : 16000000u;
+    for (index=0;index<sizeof(clocks)/sizeof(clocks[0]);++index)
+        if (hz==clocks[index]) return hz<=maximum;
+    return 0;
+}
+
+int mat_baud_allowed(uint32_t hz, unsigned baud)
+{
+    static const unsigned rates[] = {9600u,19200u,38400u,57600u,115200u,230400u,250000u,460800u};
+    size_t index;
+    if (!mat_clock_allowed("atmega328p",hz)) return 0;
     for (index = 0; index < sizeof(rates) / sizeof(rates[0]); ++index)
-        if (rates[index] == baud) return 1;
+        if (rates[index] == baud) return hz%(16u*baud)==0u && hz/(16u*baud)>=1u && hz/(16u*baud)<=256u;
     return 0;
 }
 
@@ -243,22 +247,30 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
     if (!terminated(config->clock_type, sizeof(config->clock_type)) ||
         !terminated(config->clock_startup, sizeof(config->clock_startup)))
         return fail(error, "Clock strings must be NUL-terminated.");
-    if (config->cpu_hz != 7372800u)
-        return fail(error, "This exact guard24 version supports only 7372800 Hz.");
+    if (!mat_clock_allowed(config->mcu,config->cpu_hz))
+        return fail(error, "Unsupported CPU clock for this MCU grade; choose a listed frequency within its speed limit.");
+    if (config->cpu_hz > 8000000u && config->supply_mv < 4500u)
+        return fail(error, "Clocks above 8 MHz require a declared nominal supply of at least 4500 mV; voltage is not measured.");
     if (!boolean(config->crystal_full_swing) || !boolean(config->eesave))
         return fail(error, "Clock full_swing and EESAVE must be booleans.");
+    if (!strcmp(profile->name,"atmega328pb") && config->crystal_full_swing)
+        return fail(error, "ATmega328PB has no full-swing crystal oscillator; select low-power crystal mode.");
     if (config->supply_mv < profile->minimum_supply_mv || config->supply_mv > 5500u)
         return fail(error, "%s nominal supply must be in %u..5500 mV; signature cannot identify voltage grade.", profile->name, profile->minimum_supply_mv);
     if (profile->has_efuse) {
         unsigned bod;
         if (config->bod_mv != 0u && config->bod_mv != 2700u && config->bod_mv != 4300u)
-            return fail(error, "Modern BOD must be disabled (0), 2700, or 4300 mV at 7372800 Hz.");
+            return fail(error, "Modern BOD must be disabled (0), 2700, or 4300 mV.");
         if ((config->bod_mv == 2700u && config->supply_mv < 3000u) ||
             (config->bod_mv == 4300u && config->supply_mv < 4600u))
             return fail(error, "Nominal supply needs BOD margin: >=3000 mV for BOD2700, >=4600 mV for BOD4300.");
         if (!strcmp(config->clock_type, "external_crystal")) {
             if (strcmp(config->clock_startup,"16k_65ms")) return fail(error,"external_crystal requires startup preset 16k_65ms.");
-            low = config->crystal_full_swing ? 0xf7u : 0xffu;
+            if (config->cpu_hz>16000000u && !config->crystal_full_swing)
+                return fail(error,"Low-power crystal oscillator supports at most 16 MHz; ATmega328PB at 20 MHz requires external_clock.");
+            /* DS40002061 / DS40001906: CKSEL[3:1] 110 for 3..8 MHz,
+             * 111 for 8..16 MHz; full-swing 011 supports up to 20 MHz. */
+            low = config->crystal_full_swing ? 0xf7u : config->cpu_hz<8000000u ? 0xfdu : 0xffu;
         } else if (!strcmp(config->clock_type,"external_clock")) {
             if (strcmp(config->clock_startup,"6ck_65ms") || config->crystal_full_swing)
                 return fail(error,"external_clock requires 6ck_65ms and full_swing=false.");
@@ -284,6 +296,8 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
     if (strcmp(config->clock_type, "external_crystal") == 0) {
         if (strcmp(config->clock_startup, "16k_65ms") != 0)
             return fail(error, "external_crystal requires startup preset 16k_65ms.");
+        if (config->cpu_hz>8000000u && !config->crystal_full_swing)
+            return fail(error,"ATmega16/16A crystals above 8 MHz require full_swing=true (CKOPT=0).");
         /* CKSEL3:1=111 (3..8 MHz), CKSEL0=1, SUT=11. */
         low = 0x3fu;
     } else if (strcmp(config->clock_type, "external_clock") == 0) {
@@ -319,7 +333,10 @@ int mat_derive_efuse(const mat_config *config, uint8_t *efuse, mat_error *error)
     if (!efuse || !mat_derive_fuses(config,&low,&high,error)) return 0;
     profile=mat_find_mcu_profile(config->mcu);
     *efuse = !profile->has_efuse ? 0xffu : profile->flash_bytes != 32768u ? 0xfeu :
-        (uint8_t)(0xf8u | (config->bod_mv == 0u ? 7u : config->bod_mv == 2700u ? 5u : 4u));
+        (uint8_t)((!strcmp(profile->name,"atmega328pb") ? 0xf0u : 0xf8u) |
+                  (config->bod_mv == 0u ? 7u : config->bod_mv == 2700u ? 5u : 4u));
+    /* PB CFD bit3 is active high: program it to 0 to disable clock-failure
+     * fallback, keeping the configured UART clock deterministic (DS40001906). */
     return 1;
 }
 
@@ -366,8 +383,8 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
     if (config->efuse != extended) return fail(error,"Raw extended fuse disagrees with boot/BOD policy: expected EF=%02X.",extended);
     if (config->lock != 0xefu)
         return fail(error, "Lock must be EF: boot SPM protected, reads and ISP open.");
-    if (!baud_allowed(config->rs485_baud))
-        return fail(error, "Unsupported RS-485 baud; choose one of the seven audited rates.");
+    if (!mat_baud_allowed(config->cpu_hz,config->rs485_baud))
+        return fail(error, "UART baud must be an exact normal-speed divisor of the selected CPU clock (UBRR 0..255).");
     if (!config->de_enabled && (config->de.port < 'A' || config->de.port > 'D' || config->de.bit > 7u))
         return fail(error,"Stored unused DE pin must still have port A..D and bit 0..7.");
     if ((config->de_enabled && !mat_pin_allowed(config->mcu, config->de)) || !mat_pin_allowed(config->mcu, config->led))
@@ -479,10 +496,6 @@ static int patch_word(uint8_t *output, uint16_t allowed_bits[MAT_MAX_BOOT_BYTES 
 static const mat_firmware_template *template_for(const mat_config *config,
                                                 const mat_mcu_profile *profile)
 {
-    if (profile->flash_bytes==32768u && metadata_revision(config,profile)==MAT_BOOT_REVISION_LEGACY_MODERN) {
-        if (config->de_enabled) return config->led_enabled ? &mat_template_legacy_m328_led : &mat_template_legacy_m328_none;
-        return config->led_enabled ? &mat_template_legacy_no_de_m328_led : &mat_template_legacy_no_de_m328_none;
-    }
     if (!config->de_enabled) {
         if (profile->has_efuse) {
             if(profile->flash_bytes==8192u) return config->led_enabled ? &mat_template_no_de_m88_led : &mat_template_no_de_m88_none;
@@ -572,7 +585,7 @@ int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t len
 int mat_generate_image(const mat_config *config, uint32_t device_id,
                         mat_image *image, mat_error *error)
 {
-    uint8_t metadata[6] = {4,0,8,0x95,0,0x40};
+    const uint8_t metadata[6] = {0xff,0xff,0xff,0xff,0xff,0xff};
     static const uint16_t id_old[4] = {0x55e6u,0x43f4u,0x4192u,0x48fau};
     static const uint16_t id_codes[4] = {0x50e0u,0x40f0u,0x4090u,0x40f0u};
     uint16_t de_old[3];
@@ -592,7 +605,6 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
     profile = mat_find_mcu_profile(config->mcu);
     if (device_id == 0u || device_id >= 0xffffffu)
         return fail(error, "Device ID must be 000001..FFFFFE; 000000 and FFFFFF are reserved.");
-    if (profile->flash_bytes == 16384u) memset(metadata, 0xff, sizeof(metadata));
     source = template_for(config, profile);
     mat_sha256_hex(source->bytes, profile->boot_bytes, digest);
     if (strcmp(digest, source->sha256) != 0)
@@ -690,7 +702,7 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
     for (index = source->code_bytes; !profile->has_efuse && index < 250u; ++index)
         if (boot[index] != 0xffu) return fail(error, "Unused boot padding was modified.");
     if (!profile->has_efuse && memcmp(boot + 250u, metadata, sizeof(metadata)) != 0)
-        return fail(error, "Boot metadata was modified.");
+        return fail(error, "Boot trailer/padding was modified.");
     /* ATmega8 has a 12-bit WORD PC. A one-word factory trampoline at word 0
      * wraps to this exact private entry point. It is not a general app API.
      * R2: CF9A -> 1F36 with a dedicated LED, CF99 -> 1F34 without LED.

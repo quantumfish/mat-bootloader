@@ -85,8 +85,8 @@ int main(void) {
      * lingering ATmega8 loop bound cannot pass the ATmega16 transaction. */
     for(i=0;i<image.flash_bytes;++i){reset(&e,&result,&image);e.corrupt_flash=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
     reset(&e,&result,&image);image.flash_bytes=0;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY);++cases;
-    {const char *modern[]={"atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p"};unsigned m;
-     for(m=0;m<6;++m){
+    {const char *modern[]={"atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};unsigned m;
+     for(m=0;m<sizeof(modern)/sizeof(*modern);++m){
         assert(mat_config_set_mcu(&config,modern[m],&error));request.config=config;
         assert(mat_generate_image(&config,0x123456,&image,&error));
         reset(&e,&result,&image);assert(factory_write_verify(&e,&state,&image)&&!strcmp(e.calls,"EWRLK"));++cases;
@@ -96,13 +96,13 @@ int main(void) {
             for(i=0;i<image.eeprom_bytes;++i){reset(&e,&result,&image);e.corrupt_eeprom=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
         }
         for(i=3;i<11;++i){reset(&e,&result,&image);e.corrupt_fuse=(int)i;
-            if(i<6)assert(!factory_write_verify(&e,&state,&image)&&result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));
+            if(i<6 || (m==6 && i==6))assert(!factory_write_verify(&e,&state,&image)&&result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));
             else assert(factory_write_verify(&e,&state,&image));
             ++cases;
         }
      }}
-    {const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p"};unsigned m,led;
-     for(m=0;m<10;++m)for(led=0;led<2;++led){
+    {const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};unsigned m,led;
+     for(m=0;m<sizeof(names)/sizeof(*names);++m)for(led=0;led<2;++led){
         mat_config_defaults(&config);assert(mat_config_set_mcu(&config,names[m],&error));
         assert(mat_config_set_de_enabled(&config,0,&error));config.led_enabled=(int)led;config.led.port=config.de.port;config.led.bit=config.de.bit;
         request.config=config;assert(mat_generate_image(&config,0x123456,&image,&error));

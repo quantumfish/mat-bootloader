@@ -15,18 +15,25 @@ try {
  $boottoolRoot=Join-Path $projectRoot '../boottool'
  if(Test-Path -LiteralPath (Join-Path $boottoolRoot 'include/mat_boottool.h')) {
   Copy-Item -LiteralPath (Join-Path $boottoolRoot 'include/mat_boottool.h') -Destination native/include/mat_boottool.h
-  foreach($coreName in @('config.c','firmware.c','sha256.c','ihex.c','templates.h','templates_m16.h','templates_modern.h','templates_no_de.h','templates_modern_legacy.h')) {
+  foreach($coreName in @('config.c','firmware.c','sha256.c','ihex.c','templates.h','templates_m16.h','templates_modern.h','templates_no_de.h')) {
    Copy-Item -LiteralPath (Join-Path $boottoolRoot "src/$coreName") -Destination (Join-Path 'native/core' $coreName)
   }
  }
  & $Compiler -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -shared -static-libgcc -I native/include native/profile_bridge.c native/core/config.c native/core/firmware.c native/core/sha256.c native/core/ihex.c -o build/mat_profile.dll
  if($LASTEXITCODE){throw 'Profile DLL compilation failed'}
+ & $Compiler -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -I native/include tools/make_clock_fixtures.c native/core/config.c native/core/firmware.c native/core/sha256.c native/core/ihex.c -o build/make_clock_fixtures.exe
+ if($LASTEXITCODE){throw 'Clock fixture builder compilation failed'}
+ New-Item -ItemType Directory -Force -Path build/clock-fixtures | Out-Null
+ & ./build/make_clock_fixtures.exe build/clock-fixtures
+ if($LASTEXITCODE){throw 'Clock profile fixture generation failed'}
  & $Python -m unittest discover -s tests -v
  if($LASTEXITCODE){throw 'Tests failed'}
  $profileDll=Join-Path $projectRoot 'build/mat_profile.dll'
  & $Python -m PyInstaller --noconfirm --onefile --console --noupx --name MAT_AppFlasher_x64 --distpath build/windows --workpath build/pyinstaller --specpath build --add-binary "$profileDll;." main.py
  if($LASTEXITCODE){throw 'Windows packaging failed'}
+ & $Python -m PyInstaller --noconfirm --onefile --console --noupx --name MAT_Guard24_avrdude_x64 --distpath build/windows --workpath build/pyinstaller-avrdude --specpath build --add-binary "$profileDll;." guard24_avrdude.py
+ if($LASTEXITCODE){throw 'Guard24 console packaging failed'}
  $appVersion=(& $Python -c 'from mat_flasher import __version__; print(__version__)').Trim()
- $receipt=[ordered]@{version=$appVersion;exe_sha256=(Get-FileHash -LiteralPath build/windows/MAT_AppFlasher_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant();profile_dll_sha256=(Get-FileHash -LiteralPath build/mat_profile.dll -Algorithm SHA256).Hash.ToLowerInvariant();compiler=(& $Compiler --version | Select-Object -First 1);tests_passed=$true;physical_programming_tested=$false}
+ $receipt=[ordered]@{version=$appVersion;exe_sha256=(Get-FileHash -LiteralPath build/windows/MAT_AppFlasher_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant();guard24_console_sha256=(Get-FileHash -LiteralPath build/windows/MAT_Guard24_avrdude_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant();profile_dll_sha256=(Get-FileHash -LiteralPath build/mat_profile.dll -Algorithm SHA256).Hash.ToLowerInvariant();compiler=(& $Compiler --version | Select-Object -First 1);tests_passed=$true;physical_programming_tested=$false}
  $receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath build/build-receipt.json -Encoding utf8
 } finally {Pop-Location}

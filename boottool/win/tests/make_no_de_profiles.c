@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 int main(int argc,char **argv){
-    const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p"};
+    const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
     mat_config c;mat_error error;unsigned n,led;char json[8192],path[2048];FILE *f;
     assert(argc==2);
     for(n=0;n<sizeof(names)/sizeof(*names);++n)for(led=0;led<2;++led){
@@ -14,5 +14,5 @@ int main(int argc,char **argv){
         assert(snprintf(path,sizeof(path),"%s/%s-led%u.json",argv[1],names[n],led)>0);
         f=fopen(path,"wb");assert(f&&fwrite(json,1,strlen(json),f)==strlen(json)&&!fclose(f));
     }
-    puts("PASS emitted20 no-DE profiles using the public profile setter; no hardware.");return 0;
+    puts("PASS emitted22 no-DE profiles using the public profile setter; no hardware.");return 0;
 }

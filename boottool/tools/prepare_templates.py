@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Reproduce pinned historical inputs and the current guard24 r2 source.
+"""Reproduce pinned historical inputs and the current guard24 r3 source.
 
 The unmodified limited encoder first reproduces seven preserved GNU SW248
 binaries and all 21 historical guard24 r1 images. It then assembles the authored
 firmware/guard24_hold.S, independently decodes every instruction, verifies the
-exact two-instruction source delta, and checks all 21 r2 fixtures, both complete
+exact two-instruction source delta, and checks all 21 r3 fixtures, both complete
 C templates/descriptors and their provenance. This is NOT a GNU AVR build,
 Windows execution, silicon qualification, or a complete AVR preprocessor.
 
 Default/--check and --emit-* are read-only. --write-generated explicitly writes
-only refs/holdbreak_r2 fixtures, src/templates.h and firmware-provenance.json;
+only refs/nometa_r3 fixtures, src/templates.h and firmware-provenance.json;
 it never changes refs/original, the frozen encoder, models, or current source.
 """
 import argparse
@@ -26,10 +26,10 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "refs/original"
 GUARD = FROZEN / "experiments/guard24_combined"
-CURRENT = ROOT / "refs/holdbreak_r2"
+CURRENT = ROOT / "refs/nometa_r3"
 CURRENT_SOURCE = ROOT / "firmware/guard24_hold.S"
-BOOT_VERSION = "mat-guard24-discovery01-id24-256-r2-holdbreak"
-SOURCE_SHA = "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
+BOOT_VERSION = "mat-guard24-discovery01-id24-256-r3-nometa"
+SOURCE_SHA = "f46af566ff4102b97a67fd3b41c1a1197fd59856c264607f33cfd6bf865caa9e"
 ORIGINAL_SOURCE_SHA = "3fe5dcf53d611cfcbe27b275fafc5587d778ed53812481d7177535f4e5a85910"
 PROFILES = ((True, 1, "led_PD3_high"), (True, 0, "led_PD3_low"), (False, 1, "led_none"))
 RATES = (9600, 19200, 38400, 57600, 115200, 230400, 460800)
@@ -58,11 +58,11 @@ ORIGINAL_BASES = {
 }
 BASES = {
     "led": {"profile": "led_PD3_high", "code_bytes": 250, "boot_enable": 7990,
-            "sha256": "0e7f44854d287d7e05a7eefab26d9f6c55efc1508c8038bb28158e28f9dfc9c6",
+            "sha256": "63082ea9971f61461f71f0b7f83d07b06bac38c871c2127600c59decbb490490",
             "baud_offset": 56, "id_offsets": [84, 86, 88, 104],
             "de_offsets": [2, 212, 222], "led_offsets": [38, 110, 112]},
     "none": {"profile": "led_none", "code_bytes": 244, "boot_enable": 7988,
-             "sha256": "2867455951562627b4707e956bb2ef2278649764fbc202db29336fd5f0d542b8",
+             "sha256": "19f5c6579256dd672cf59431af3518858152491c441f7eadd8b0477d79778f2b",
              "baud_offset": 54, "id_offsets": [82, 84, 86, 102],
              "de_offsets": [2, 206, 216], "led_offsets": []},
 }
@@ -83,6 +83,24 @@ def load_encoder():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def current_encoder():
+    """Adapt only the data tail and linker wrap symbol; frozen encoder stays intact."""
+    encoder = load_encoder()
+    parse = encoder.parse_source
+    def parse_current(*args, **kwargs):
+        names, symbols, instructions, size = parse(*args, **kwargs)
+        names["mat_application_wrap"] = symbols["mat_application_wrap"] = 0x2000
+        return names, symbols, instructions, size
+    encoder.parse_source = parse_current
+    assemble = encoder.assemble
+    def assemble_current(*args, **kwargs):
+        binary, symbols, code, size = assemble(*args, **kwargs)
+        symbols.pop("urboot_version", None)
+        return binary[:250] + b"\xff" * 6, symbols, code, size
+    encoder.assemble = assemble_current
+    return encoder
 
 
 def verify_originals(encoder, calibration):
@@ -137,10 +155,13 @@ def verify_current_contract(encoder, binary, symbols, code, size, rate, enabled,
             added += 1
         expected.append((op, args))
     assert removed == added == 1
+    expected = [(op, ["mat_application_wrap"] if op=="rjmp" and args==["urboot_version+6"] else args) for op,args in expected]
     assert expected == [(op, args) for _pc, op, args in new_instructions]
+    new_symbols.pop("urboot_version", None)
     assert new_symbols == symbols and size == new_size == old_size == (250 if enabled else 244)
     assert len(binary) == 256 and binary[size:250] == b"\xff" * (250 - size)
-    assert binary[250:] == bytes.fromhex("04 00 08 95 00 40")
+    assert binary[250:] == b"\xff" * 6
+    assert symbols["mat_application_wrap"] == 0x2000
     assert symbols["boot_enable"] == (0x1f36 if enabled else 0x1f34)
     assert symbols["uart_baud_value"] == old_symbols["uart_baud_value"] - 2
     assert symbols["select_start"] == old_symbols["select_start"]
@@ -178,7 +199,7 @@ def build_current(encoder, calibration):
                 "encoder_sha256": PINNED["refs/original/experiments/guard24_combined/assemble_local.py"],
                 "base_encoder_sha256": PINNED["refs/original/experiments/info256_combined/assemble_local.py"],
                 "calibration": calibration,
-                "code_bytes": size, "metadata_bytes": 6, "occupied_bytes": size + 6, "free_bytes": 250 - size,
+                "code_bytes": size, "metadata_bytes": 0, "occupied_bytes": size, "free_bytes": 256 - size,
                 "baud": rate, "identity": "123456", "identity_bits": 24, "binary_sha256": sha(binary),
                 "led_port": "D", "led_bit": 3, "active_level": active, "led_enabled": enabled,
                 "boot_enable": symbols["boot_enable"],
@@ -205,6 +226,12 @@ def build_current(encoder, calibration):
         assert [2, symbols["putch"] + 2 - 0x1f00, symbols["tx_wait"] + 4 - 0x1f00] == descriptor["de_offsets"]
         if name == "led":
             assert [symbols[label] - 0x1f00 for label in ("led_selected_off", "led_selected_on", "led_ddr_enable")] == descriptor["led_offsets"]
+    # Compare complete installed boot blocks, not just symbol offsets: only
+    # the six non-executable trailer bytes may differ from archived r2.
+    for build in builds:
+        old = ROOT / "refs/holdbreak_r2" / build["record"]["profile"] / f'baud_{build["record"]["baud"]}' / "program.bin"
+        assert build["binary"][:250] == old.read_bytes()[:250]
+        assert build["binary"][250:] == b"\xff" * 6
     return builds
 
 
@@ -212,7 +239,7 @@ def prepare():
     encoder = load_encoder()
     calibration = encoder.calibrate()
     verify_originals(encoder, calibration)
-    return calibration, build_current(encoder, calibration)
+    return calibration, build_current(current_encoder(), calibration)
 
 
 def check_fixtures(builds):
@@ -242,19 +269,20 @@ def manifest(calibration, artifacts):
         "new_gnu_avr_build": False,
         "hardware_access": False,
         "hardware_qualified": False,
-        "baseline_origin": "Authored r2 source, assembled by the unmodified historical limited encoder after reproducing seven GNU SW248 calibration binaries and all 21 original guard24 r1 images.",
+        "baseline_origin": "r3 preserves every r2 executable word; its former six-byte urclock tail is erased padding. Frozen limited encoder plus explicit data/symbol adapter; independent GNU verification is separate.",
+        "r3_tail_delta": {"from": "040008950040", "to": "ffffffffffff", "range": "1FFA..1FFF", "executable_words_changed": 0, "legacy_source": "firmware/guard24_hold_m8_r2.S"},
         "original_source_sha256": ORIGINAL_SOURCE_SHA,
         "immutable_inputs": PINNED,
         "historical_templates": ORIGINAL_BASES,
         "templates": BASES,
         "gnu_calibration": calibration,
         "reproduced_guard24_images": originals,
-        "current_guard24_r2_images": artifacts,
+        "current_guard24_r3_images": artifacts,
         "r2_instruction_delta": {
             "removed": "sbrc r2,PORF at mailbox_done; remaining resets now unconditionally enter park_high",
             "added": "wdr as the first instruction at break_wait_release",
             "verified": "For all 21 profiles, the full parsed instruction stream equals r1 with exactly these two edits; every decoded branch target is validated.",
-            "size": "Dedicated LED: 250 code + 6 metadata. No LED: 244 code + 6 padding + 6 metadata. Both images exactly 256 bytes.",
+            "size": "Dedicated LED: 250 code + 6 FF padding. No LED: 244 code + 12 FF padding. Both images exactly 256 bytes; no urclock metadata.",
             "unchanged": "park_low WDR, 22000-cycle continuous-LOW qualification, getch WDR, selected-session timeouts, Discovery01/SELECT separation, Flash guards, EEPROM access ordering",
             "tradeoffs": "BREAK admission also applies after non-mailbox WDT and BOR resets; a hypothetical permanently busy EEWE now waits indefinitely instead of timing out.",
         },
@@ -263,7 +291,7 @@ def manifest(calibration, artifacts):
             "baud": "One LDI immediate, normal 8N1 UART, F_CPU7372800 and seven exact divisors only.",
             "de": "Three SBI/CBI I/O-address/bit operands only; one instruction each; hardware reset latch LOW is retained.",
             "led": "Three dedicated GPIO instructions: off/on opcode polarity plus GPIO operands, DDR enable GPIO operands.",
-            "integrity": "Pinned r2 full-image SHA256 before patch; exact expected opcode words/masks; per-bit change whitelist and normalized full-image SHA256 after patch.",
+            "integrity": "Pinned r3 full-image SHA256 before patch; exact expected opcode words/masks; per-bit change whitelist and normalized full-image SHA256 after patch.",
             "factory_stub": "ATmega8 12-bit WORD-PC RJMP at byte0 to the exact r2 boot_enable; CF9A with dedicated LED (1F36), CF99 without (1F34). Not a general running-application API.",
         },
         "memory_contract": {
@@ -315,7 +343,7 @@ def render_arrays(binaries):
 
 
 def render_header(binaries):
-    prefix = """/* Current guard24 r2 images, generated by tools/prepare_templates.py.
+    prefix = """/* Current guard24 r3 no-metadata images, generated by tools/prepare_templates.py.
  * Source: firmware/guard24_hold.S; frozen r1 evidence remains untouched.
  * GPL-3.0; derived from the preserved MAT/Stefan Rueger urboot sources.
  * Locally encoded research images, NOT GNU- or hardware-qualified.
@@ -382,7 +410,7 @@ def main():
     group.add_argument("--check", action="store_true")
     group.add_argument("--emit-provenance", action="store_true")
     group.add_argument("--emit-template-data", action="store_true")
-    group.add_argument("--write-generated", action="store_true", help="Regenerate only current r2 fixtures, C templates and provenance; preserve all historical inputs.")
+    group.add_argument("--write-generated", action="store_true", help="Regenerate only current r3 fixtures, C templates and provenance; preserve all historical inputs.")
     args = parser.parse_args()
     calibration, builds = prepare()
     if args.write_generated:
@@ -399,8 +427,8 @@ def main():
     check_header()
     actual = json.loads((ROOT / "refs/firmware-provenance.json").read_text(encoding="utf-8"))
     assert actual == expected, "provenance manifest differs; inspect before regenerating"
-    action = "Regenerated current r2 artifacts only; historical inputs untouched." if args.write_generated else "No files written."
-    print("PASS templates: 11 immutable source/model hashes + current source pin; 7 preserved GNU calibrations; 21 unchanged r1 images; 21 current-source r2 images; exact two-instruction delta; both complete C templates; provenance. " + action + " No hardware access.")
+    action = "Regenerated current r3 artifacts only; historical inputs untouched." if args.write_generated else "No files written."
+    print("PASS templates: 11 immutable source/model hashes + current source pin; 7 preserved GNU calibrations; 21 unchanged r1 images; 21 current-source r3 images; exact two-instruction delta; both complete C templates; provenance. " + action + " No hardware access.")
 
 
 if __name__ == "__main__":

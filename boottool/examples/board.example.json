@@ -3,8 +3,8 @@
   "profile_name": "board.example.json",
   "mcu": "atmega8l",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r2-holdbreak",
-    "source_sha256": "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
+    "version": "mat-guard24-discovery01-id24-256-r3-nometa",
+    "source_sha256": "f46af566ff4102b97a67fd3b41c1a1197fd59856c264607f33cfd6bf865caa9e"
   },
   "clock": {
     "type": "external_crystal",

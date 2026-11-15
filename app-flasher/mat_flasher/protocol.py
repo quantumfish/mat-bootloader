@@ -13,10 +13,16 @@ class Device:
 
 DEVICES={
     'atmega8l':Device('atmega8l','ATmega8L',8192,0x1F00,64,0x4000,256),
-    'atmega16':Device('atmega16','ATmega16 / 16L / 16A',16384,0x3F00,128,0x8000,256),
-    'atmega88':Device('atmega88','ATmega88 / 88P',8192,0x1F00,64,0x8000,256),
-    'atmega168':Device('atmega168','ATmega168 / 168P',16384,0x3F00,128,0x8000,256),
-    'atmega328':Device('atmega328','ATmega328 / 328P',32768,0x7E00,128,0x8000,512),
+    'atmega16':Device('atmega16','ATmega16',16384,0x3F00,128,0x8000,256),
+    'atmega16l':Device('atmega16l','ATmega16L',16384,0x3F00,128,0x8000,256),
+    'atmega16a':Device('atmega16a','ATmega16A',16384,0x3F00,128,0x8000,256),
+    'atmega88':Device('atmega88','ATmega88',8192,0x1F00,64,0x8000,256),
+    'atmega88p':Device('atmega88p','ATmega88P',8192,0x1F00,64,0x8000,256),
+    'atmega168':Device('atmega168','ATmega168',16384,0x3F00,128,0x8000,256),
+    'atmega168p':Device('atmega168p','ATmega168P',16384,0x3F00,128,0x8000,256),
+    'atmega328':Device('atmega328','ATmega328',32768,0x7E00,128,0x8000,512),
+    'atmega328p':Device('atmega328p','ATmega328P',32768,0x7E00,128,0x8000,512),
+    'atmega328pb':Device('atmega328pb','ATmega328PB',32768,0x7E00,128,0x8000,512),
 }
 def device(mcu='atmega8l'):
     if isinstance(mcu,Device):
@@ -29,7 +35,39 @@ def device(mcu='atmega8l'):
 APP_SIZE=DEVICES['atmega8l'].app_size
 FLASH_SIZE=DEVICES['atmega8l'].flash_size
 PAGE_SIZE=DEVICES['atmega8l'].page_size
-BAUDS=(9600,19200,38400,57600,115200,230400,460800)
+BAUDS=(9600,19200,38400,57600,115200,230400,250000,460800)
+CLOCKS=(3686400,4000000,7372800,8000000,12000000,16000000,20000000)
+CLOCK_LABELS={hz:f'{hz/1000000:g} MHz' for hz in CLOCKS}
+
+def allowed_clocks(mcu='atmega8l'):
+    name=device(mcu).name
+    limit=8000000 if name in ('atmega8l','atmega16l') else 16000000 if name in ('atmega16','atmega16a') else 20000000
+    return tuple(hz for hz in CLOCKS if hz<=limit)
+
+def allowed_bauds(cpu_hz):
+    if cpu_hz not in CLOCKS:raise ValueError('Unsupported clock')
+    return tuple(baud for baud in BAUDS if cpu_hz%(16*baud)==0 and 0<=cpu_hz//(16*baud)-1<=255)
+
+def parse_clock(value):
+    """CLI clock in Hz; accept the L/UL suffix used by Arduino build.f_cpu."""
+    import re
+    if not re.fullmatch(r'[0-9]+(?:[uU]?[lL])?',str(value)):
+        raise ValueError('Clock must be an integer in Hz, optionally suffixed L or UL')
+    hz=int(str(value).rstrip('uUlL'))
+    if hz not in CLOCKS:raise ValueError('Supported clocks (Hz): '+', '.join(map(str,CLOCKS)))
+    return hz
+
+def resolve_clock(cpu_hz=None,baud=115200,mcu='atmega8l'):
+    # Existing scripts selected the Nano 16 MHz profile with -b250000 alone.
+    hz=(16000000 if baud==250000 else 7372800) if cpu_hz is None else parse_clock(cpu_hz)
+    if hz not in allowed_clocks(mcu):raise ValueError(f'{device(mcu).label} does not support the selected {hz/1000000:g} MHz clock')
+    return hz
+
+def validate_baud(baud,mcu='atmega8l',cpu_hz=None):
+    hz=resolve_clock(cpu_hz,baud,mcu)
+    if baud not in BAUDS:raise ValueError('Unsupported boot baud')
+    if baud not in allowed_bauds(hz):raise ValueError(f'{baud} baud has no exact normal-UART divisor at {hz/1000000:g} MHz')
+    return baud
 
 def crc8(data):
     value=0

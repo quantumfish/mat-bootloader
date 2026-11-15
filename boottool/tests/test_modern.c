@@ -5,8 +5,8 @@
 #include <string.h>
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"FAIL %s:%d %s: %s\n",__FILE__,__LINE__,#x,error.message);exit(1); } } while(0)
 int main(void) {
-    const char *names[]={"atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p"};
-    const uint8_t signatures[][3]={{30,147,10},{30,147,15},{30,148,6},{30,148,11},{30,149,20},{30,149,15}};
+    const char *names[]={"atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
+    const uint8_t signatures[][3]={{30,147,10},{30,147,15},{30,148,6},{30,148,11},{30,149,20},{30,149,15},{30,149,22}};
     const unsigned rates[]={9600,19200,38400,57600,115200,230400,460800};
     const unsigned bod[]={0,2700,4300};
     mat_config c,roundtrip;mat_image image;mat_error error={{0}};mat_boot_layout layout;
@@ -14,28 +14,28 @@ int main(void) {
     char json[MAT_MAX_JSON_BYTES],digest[65];
     for(i='A';i<='D';++i)for(j=0;j<8;++j)if(mat_pin_allowed("atmega88",(mat_pin){(char)i,j}))pins[n++]=(mat_pin){(char)i,j};
     CHECK(n==18);
-    for(k=0;k<6;++k) {
+    for(k=0;k<sizeof(names)/sizeof(*names);++k) {
         const mat_mcu_profile *p=mat_find_mcu_profile(names[k]);
         CHECK(p && p->flash_bytes==(k<2?8192u:k<4?16384u:32768u));
         CHECK(p->page_bytes==(k<2?64u:128u) && p->boot_bytes==(k<4?256u:512u));
-        CHECK(p->eeprom_bytes==(k<4?512u:1024u) && p->has_efuse && p->efuse_mask==7);
+        CHECK(p->eeprom_bytes==(k<4?512u:1024u) && p->has_efuse && p->efuse_mask==(k==6?15u:7u));
         CHECK(p->watchdog_fuse && p->info_address==0x8000 && !memcmp(p->signature,signatures[k],3));
         mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,names[k],&error));
-        CHECK(c.lfuse==0xf7 && c.hfuse==(k<4?0xcdu:0xceu) && c.efuse==(k<4?0xfeu:0xfdu));
+        CHECK(c.lfuse==(k==6?0xfdu:0xf7u) && c.hfuse==(k<4?0xcdu:0xceu) && c.efuse==(k<4?0xfeu:k==6?0xf5u:0xfdu));
         CHECK(!strcmp(mat_isp_pin_role(c.mcu,(mat_pin){'B',3}),"MOSI"));
         CHECK(!strcmp(mat_isp_pin_role(c.mcu,(mat_pin){'B',4}),"MISO"));
         CHECK(!strcmp(mat_isp_pin_role(c.mcu,(mat_pin){'B',5}),"SCK"));
         for(i=0;i<3;++i)for(j=0;j<2;++j) {
             c.bod_mv=bod[i];c.supply_mv=5000;c.eesave=j;
             CHECK(mat_derive_fuses(&c,&lf,&hf,&error) && mat_derive_efuse(&c,&ef,&error));
-            CHECK(lf==0xf7 && !(hf&0x30) && (hf&0xc0)==0xc0 && (!!(hf&8)==!j));
+            CHECK(lf==(k==6?0xfdu:0xf7u) && !(hf&0x30) && (hf&0xc0)==0xc0 && (!!(hf&8)==!j));
             CHECK((k<4?(hf&7):(ef&7))==(i==0?7u:i==1?5u:4u));
             CHECK((k<4?(ef&7):(hf&7))==6u);
         }
         c.bod_mv=1800;CHECK(!mat_derive_fuses(&c,&lf,&hf,&error));
         c.bod_mv=4300;c.supply_mv=3300;CHECK(!mat_derive_fuses(&c,&lf,&hf,&error));
         mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,names[k],&error));
-        c.crystal_full_swing=0;CHECK(mat_derive_fuses(&c,&lf,&hf,&error) && lf==0xff);
+        c.crystal_full_swing=0;CHECK(mat_derive_fuses(&c,&lf,&hf,&error) && lf==0xfd);
         strcpy(c.clock_type,"external_clock");strcpy(c.clock_startup,"6ck_65ms");
         CHECK(mat_derive_fuses(&c,&lf,&hf,&error) && lf==0xe0);
         mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,names[k],&error));
@@ -57,6 +57,6 @@ int main(void) {
             ++count;
         }
     }
-    printf("PASS modern portable core: %u baud/GPIO/LED configurations; 6 exact signatures, fuses/EF, geometry, layout, JSON and ID.\n",count);
+    printf("PASS modern portable core: %u baud/GPIO/LED configurations; 7 exact signatures, fuses/EF, geometry, layout, JSON and ID.\n",count);
     return 0;
 }

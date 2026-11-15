@@ -72,7 +72,7 @@ int main(void) {
     mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
     assert(g.config.supply_mv==3300&&g.config.bod_mv==2700);
     assert(g.config.de_enabled&&control(CTRL(&g,de))->enabled);
-    assert(control(CTRL(&g,mcu))->count==10);
+    assert(control(CTRL(&g,mcu))->count==11);
     assert(control(CTRL(&g,clock_startup))->count==1);
     assert(control(CTRL(&g,bod_mv))->count==2&&!has_key(CTRL(&g,bod_mv),2));
     assert(!CTRL(&g,template_source_sha256)&&!CTRL(&g,schema_version));
@@ -187,7 +187,7 @@ int main(void) {
     assert(!has_key(CTRL(&g,bod_mv),2));
     select_key(CTRL(&g,mcu),3);assert(change_mcu(&g,&error));
     assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega16a")&&c.supply_mv==3300);
-    for(i=4;i<10;++i){
+    for(i=4;i<COUNT(mcu_choices);++i){
         select_key(CTRL(&g,mcu),(LPARAM)i);assert(change_mcu(&g,&error));
         assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,mcu_choices[i].text));
         assert(mat_validate_config(&c,1,&error)&&mat_find_mcu_profile(c.mcu)->has_efuse);
@@ -246,7 +246,7 @@ int main(void) {
      * modes, personalize it and retain all512 bytes of factory verification. */
     {unsigned m,de,led,j;uint32_t id;mat_image image;mat_boot_layout layout;
      mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
-     for(m=8;m<10;++m)for(de=0;de<2;++de)for(led=0;led<2;++led){
+     for(m=8;m<COUNT(mcu_choices);++m)for(de=0;de<2;++de)for(led=0;led<2;++led){
         select_key(CTRL(&g,mcu),(LPARAM)m);assert(change_mcu(&g,&error));
         select_key(CTRL(&g,de_enabled),de?0:1);assert(change_mcu(&g,&error));
         control(CTRL(&g,led_enabled))->checked=(int)led;fake_set_text(CTRL(&g,led),L"D5");
@@ -261,6 +261,60 @@ int main(void) {
         assert(!mat_read_image_id(&c,image.flash,image.flash_bytes,&id,&error));
      }
     }
-    puts("PASS production form logic: ten MCU variants, contiguous328 DE/no-DE personalizing and reserved-tail verification, ISP consent, automatic fuses/voltage/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
+    /* Loading the Nano settings must not trap the MCU selector on 328P. */
+    {mat_config nano_config;uint8_t low,high,extended;unsigned m;
+     mat_config_defaults(&nano_config);assert(mat_config_set_mcu(&nano_config,"atmega328p",&error));
+     assert(mat_config_set_de_enabled(&nano_config,0,&error));
+     nano_config.cpu_hz=16000000u;nano_config.rs485_baud=250000u;
+     nano_config.supply_mv=5000u;nano_config.bod_mv=4300u;nano_config.crystal_full_swing=0;
+     nano_config.led=(mat_pin){'D',5};nano_config.led_enabled=1;nano_config.led_active_level=1;
+     assert(mat_derive_fuses(&nano_config,&low,&high,&error)&&mat_derive_efuse(&nano_config,&extended,&error));
+     nano_config.lfuse=low;nano_config.hfuse=high;nano_config.efuse=extended;
+     g.config=nano_config;g.accepted_pins=nano_config;g.shared_consent=0;display_config(&g);
+     assert(collect_config(&g,&c,&error)&&c.cpu_hz==16000000u&&c.rs485_baud==250000u);
+     select_key(CTRL(&g,mcu),8);assert(change_mcu(&g,&error));
+     assert(collect_config(&g,&c,&error)&&c.cpu_hz==16000000u&&c.rs485_baud==250000u);
+     select_key(CTRL(&g,mcu),9);assert(change_mcu(&g,&error));
+     assert(collect_config(&g,&c,&error)&&c.cpu_hz==16000000u&&c.rs485_baud==250000u);
+     select_key(CTRL(&g,mcu),10);assert(change_mcu(&g,&error));
+     assert(collect_config(&g,&c,&error)&&c.cpu_hz==16000000u&&c.rs485_baud==250000u&&c.efuse==0xf4);
+     assert(!c.crystal_full_swing&&!control(CTRL(&g,crystal_full_swing))->enabled);
+     nano_config=c;
+     for(m=0;m<8;++m){
+        g.config=nano_config;g.accepted_pins=nano_config;display_config(&g);
+        select_key(CTRL(&g,mcu),(LPARAM)m);assert(change_mcu(&g,&error));
+        assert(collect_config(&g,&c,&error)&&c.cpu_hz==((m==0||m==2)?7372800u:16000000u)&&c.rs485_baud==((m==0||m==2)?115200u:250000u));
+        assert(!c.de_enabled&&c.led.port=='D'&&c.led.bit==5&&c.supply_mv==5000u);
+        assert(control(CTRL(&g,cpu_hz))->keys[control(CTRL(&g,cpu_hz))->selected]==((m==0||m==2)?2:5));
+     }
+    }
+    /* Every visible clock and UART rate is filtered for the selected MCU/source. */
+    for(unsigned m=0;m<11;++m)for(unsigned source=0;source<2;++source){
+        mat_config_defaults(&g.config);g.config.supply_mv=5000;
+        assert(mat_config_set_mcu(&g.config,mcu_choices[m].text,&error));
+        if(source){strcpy(g.config.clock_type,"external_clock");strcpy(g.config.clock_startup,"6ck_65ms");g.config.crystal_full_swing=0;}
+        assert(mat_config_set_clock(&g.config,7372800,&error));display_config(&g);
+        for(unsigned frequency=0;frequency<7;++frequency){
+            unsigned hz=frequency_choices[frequency].value;
+            int allowed=mat_clock_allowed(g.config.mcu,hz)&&(m!=10||source||hz<=16000000u);
+            assert(has_key(CTRL(&g,cpu_hz),frequency)==allowed);
+            if(!allowed)continue;
+            select_key(CTRL(&g,cpu_hz),frequency);assert(change_clock(&g,&error));
+            assert(collect_config(&g,&c,&error)&&c.cpu_hz==hz&&c.supply_mv==5000);
+            for(unsigned baud=0;baud<COUNT(baud_choices);++baud)
+                assert(has_key(CTRL(&g,rs485_baud),baud)==mat_baud_allowed(hz,baud_choices[baud].value));
+        }
+    }
+    mat_config_defaults(&g.config);assert(mat_config_set_mcu(&g.config,"atmega328p",&error));display_config(&g);
+    select_key(CTRL(&g,cpu_hz),5);assert(!change_clock(&g,&error));
+    assert(g.config.cpu_hz==7372800&&g.config.supply_mv==3300);
+    fake_set_text(CTRL(&g,supply_mv),L"5000");select_key(CTRL(&g,cpu_hz),6);assert(change_clock(&g,&error));
+    assert(g.config.cpu_hz==20000000&&g.config.crystal_full_swing);
+    select_key(CTRL(&g,mcu),10);assert(change_mcu(&g,&error));
+    assert(g.config.cpu_hz==7372800&&!has_key(CTRL(&g,cpu_hz),6));
+    select_key(CTRL(&g,clock_type),1);assert(change_clock(&g,&error));assert(has_key(CTRL(&g,cpu_hz),6));
+    select_key(CTRL(&g,cpu_hz),6);assert(change_clock(&g,&error)&&g.config.cpu_hz==20000000);
+    select_key(CTRL(&g,clock_type),0);assert(change_clock(&g,&error)&&g.config.cpu_hz==7372800);
+    puts("PASS production form logic: seven clocks, exact UART/source/voltage filtering, all eleven MCU transitions, contiguous328 DE/no-DE personalizing and reserved-tail verification, ISP consent, automatic fuses/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
     return 0;
 }

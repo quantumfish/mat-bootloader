@@ -4,11 +4,11 @@
 #include <string.h>
 #define CHECK(x) do { if(!(x)){fprintf(stderr,"FAIL %d %s: %s\n",__LINE__,#x,e.message);exit(1);} } while(0)
 int main(void) {
-    const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p"};
+    const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
     const unsigned rates[]={9600,19200,38400,57600,115200,230400,460800};
     mat_config c,on,parsed;mat_image before,off,after;mat_error e={{0}};mat_boot_layout layout;
     unsigned k,p,b,r,level,count=0;uint32_t id;char json[MAT_MAX_JSON_BYTES];
-    for(k=0;k<10;++k) {
+    for(k=0;k<sizeof(names)/sizeof(*names);++k) {
         mat_config_defaults(&c);CHECK(c.de_enabled==1);CHECK(mat_config_set_mcu(&c,names[k],&e));on=c;
         CHECK(mat_generate_image(&c,0x123456,&before,&e));
         CHECK(mat_config_set_de_enabled(&c,0,&e));CHECK(!c.de_enabled);
@@ -41,6 +41,6 @@ int main(void) {
         }
     }
     mat_config_defaults(&c);CHECK(!mat_config_set_de_enabled(&c,2,&e));CHECK(c.de_enabled==1);
-    puts("PASS no-DE core: original DE-on bytes restored, mode provenance/layout/JSON, freed LED pin, ignored DE/ISP and 10 MCU profiles.");
+    puts("PASS no-DE core: original DE-on bytes restored, mode provenance/layout/JSON, freed LED pin, ignored DE/ISP and 11 MCU profiles.");
     printf("no-DE baud/LED/polarity configurations=%u\n",count);return 0;
 }

@@ -5,9 +5,14 @@ static HWND form_control(gui_state *g, size_t offset) {
 }
 #define CTRL(g,member) form_control((g),offsetof(mat_config,member))
 static int choice_allowed(const field_spec *f, const gui_choice *choice, const mat_config *config) {
+    if(f->offset==offsetof(mat_config,cpu_hz))
+        return mat_clock_allowed(config->mcu,choice->value) &&
+            (strcmp(config->mcu,"atmega328pb") || strcmp(config->clock_type,"external_crystal") || choice->value<=16000000u);
+    if(f->offset==offsetof(mat_config,rs485_baud)) return mat_baud_allowed(config->cpu_hz,choice->value);
     if(f->offset==offsetof(mat_config,bod_mv)) {
         mat_config trial; mat_error error; uint8_t low,high;
         mat_config_defaults(&trial); strcpy(trial.mcu,config->mcu);
+        if(!strcmp(config->mcu,"atmega328pb")) trial.crystal_full_swing=0;
         trial.supply_mv=config->supply_mv; trial.bod_mv=choice->value;
         return mat_derive_fuses(&trial,&low,&high,&error);
     }
@@ -129,8 +134,8 @@ static void refresh_dependencies(gui_state *g) {
     previous_bod=config.bod_mv;g->updating=1;
     for(i=0;i<FIELD_COUNT;++i) if(fields[i].offset==offsetof(mat_config,bod_mv)||fields[i].offset==offsetof(mat_config,clock_startup))
         populate_choice(g,i,&config);
-    if(!strcmp(config.clock_type,"external_clock")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
-    EnableWindow(CTRL(g,crystal_full_swing),!strcmp(config.clock_type,"external_crystal"));
+    if(!strcmp(config.clock_type,"external_clock") || !strcmp(config.mcu,"atmega328pb")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
+    EnableWindow(CTRL(g,crystal_full_swing),!strcmp(config.clock_type,"external_crystal") && strcmp(config.mcu,"atmega328pb"));
     if(!read_form(g,&config,&error,0)) {g->updating=0;return;}
     EnableWindow(CTRL(g,de),config.de_enabled);
     EnableWindow(CTRL(g,led),config.led_enabled);EnableWindow(CTRL(g,led_active_level),config.led_enabled);
@@ -168,6 +173,18 @@ static int change_mcu(gui_state *g,mat_error *error) {
     if(!confirm_isp_selection(g,&config)){display_config(g);return 1;}
     g->config=config;display_config(g);
     return 1;
+}
+static int change_clock(gui_state *g,mat_error *error) {
+    mat_config config;
+    if(!read_form(g,&config,error,1)){display_config(g);return 0;}
+    if(!strcmp(config.clock_type,"external_clock")) {
+        strcpy(config.clock_startup,"6ck_65ms");config.crystal_full_swing=0;
+    } else {
+        strcpy(config.clock_startup,"16k_65ms");
+        if(!strcmp(config.mcu,"atmega328pb") && config.cpu_hz>16000000u)config.cpu_hz=7372800u;
+    }
+    if(!mat_config_set_clock(&config,config.cpu_hz,error)){display_config(g);return 0;}
+    g->config=config;display_config(g);return 1;
 }
 static int collect_config(gui_state *g,mat_config *config,mat_error *error) {
     uint8_t low,high,extended;refresh_dependencies(g);

@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega8l-rs232.json",
   "mcu": "atmega8l",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r2-holdbreak-node",
-    "source_sha256": "ffa8d4dc46fd9bd817aaa5c105498158226d0f889cd2587c9fc9d6acd3c097ca"
+    "version": "mat-guard24-discovery01-id24-256-r3-nometa-node",
+    "source_sha256": "3969cf9b71d4741ad332031b61ce0925c5b521c7aa297baf2d36b2993f003d41"
   },
   "clock": {
     "type": "external_crystal",

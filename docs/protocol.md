@@ -1,6 +1,6 @@
 # Guard24 holdbreak — протокол ID24
 
-Эта спецификация описывает профиль `mat-guard24-discovery01-id24-256-r2-holdbreak` для ATmega8L и порты ATmega16/16L/16A, ATmega88/88P, ATmega168/168P, ATmega328/328P. Частота всех — 7,3728 МГц. Источники поведения — [AVR-реализация ATmega8](../boottool/firmware/guard24_hold.S), [ATmega16](../boottool/firmware/guard24_hold_m16.S), [ATmega88/168/328](../boottool/firmware/guard24_hold_modern.S) и [код хоста](../app-flasher/mat_flasher/protocol.py). Форматы прежних версий с ID32 и другими командами discovery отличаются.
+Эта спецификация описывает текущий профиль `mat-guard24-discovery01-id24-256-r3-nometa` для ATmega8L и порты ATmega16/16L/16A, ATmega88/88P, ATmega168/168P, ATmega328/328P/328PB. Host-профили 0.6.0 предлагают семь частот 3,6864–20 МГц в пределах MCU и только точные делители UART; [матрица частот](clocks.md). Формат протокола от этого не меняется. Источники поведения — [AVR-реализация ATmega8](../boottool/firmware/guard24_hold.S), [ATmega16](../boottool/firmware/guard24_hold_m16.S), [ATmega88/168/328](../boottool/firmware/guard24_hold_modern.S) и [код хоста](../app-flasher/mat_flasher/protocol.py). Форматы прежних версий с ID32 и другими командами discovery отличаются.
 
 | Параметр, адреса в байтах | ATmega8L | ATmega16 / L / A | ATmega88 / P | ATmega168 / P | ATmega328 / P |
 |---|---|---|---|---|---|

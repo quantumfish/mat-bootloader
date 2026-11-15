@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "exe_sha256": "f1471443edaf4db729e0135c8fbffc7e475913dd5032bdc510773d35074b4ddc",
+  "version": "0.6.0",
+  "mcu": "atmega328pb",
+  "id": "00F36C",
+  "backup_requested": false,
+  "automatic_retry": false,
+  "pattern_may_be_present": false,
+  "stages": [
+    {
+      "name": "01-auto-id-read",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-cmatguard24",
+        "-b250000",
+        "-xreset=prompt",
+        "-xbackup=none",
+        "-Pcntr440",
+        "-Uflash:r:-:r"
+      ],
+      "reset_under_break": true,
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "observed_flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727"
+    },
+    {
+      "name": "02-write-verify-read",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-cmatguard24",
+        "-b250000",
+        "-xreset=prompt",
+        "-xbackup=none",
+        "-xid=00F36C",
+        "-Pcntr440",
+        "-D",
+        "-A",
+        "-Uflash:w:<local>/known-test-pattern.hex:i",
+        "-Uflash:v:<local>/known-test-pattern.hex:i",
+        "-Uflash:r:-:r"
+      ],
+      "reset_under_break": true,
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "0b558a411b2d331eaeb27f7919438c3953e4d795a2ab50b4019ebe8ee9ab6a38",
+      "observed_flash_sha256": "0b558a411b2d331eaeb27f7919438c3953e4d795a2ab50b4019ebe8ee9ab6a38"
+    },
+    {
+      "name": "03-no-write",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-cmatguard24",
+        "-b250000",
+        "-xreset=prompt",
+        "-xbackup=none",
+        "-xid=00F36C",
+        "-Pcntr440",
+        "-n",
+        "-Uflash:w:<local>/bench_app.hex:i",
+        "-Uflash:r:-:r"
+      ],
+      "reset_under_break": true,
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "0b558a411b2d331eaeb27f7919438c3953e4d795a2ab50b4019ebe8ee9ab6a38",
+      "observed_flash_sha256": "0b558a411b2d331eaeb27f7919438c3953e4d795a2ab50b4019ebe8ee9ab6a38"
+    },
+    {
+      "name": "04-serial-restore-hex",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-cmatguard24",
+        "-b250000",
+        "-xreset=prompt",
+        "-xbackup=none",
+        "-xid=00F36C",
+        "-PCOM9",
+        "-D",
+        "-Uflash:w:<local>/bench_app.hex:i",
+        "-Uflash:v:<local>/bench_app.hex:i",
+        "-Uflash:r:-:i"
+      ],
+      "reset_under_break": true,
+      "exit_code": 0,
+      "stdout_bytes": 90124,
+      "stdout_sha256": "91fa9ee9311a5be9a6d76cc66bc237ff43eb416263d3c0ab791b48f47c7153c5",
+      "observed_flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727"
+    },
+    {
+      "name": "05-verify-mismatch",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-cmatguard24",
+        "-b250000",
+        "-xreset=prompt",
+        "-xbackup=none",
+        "-xid=00F36C",
+        "-PCOM9",
+        "-Uflash:v:<local>/known-test-pattern.hex:i"
+      ],
+      "reset_under_break": true,
+      "exit_code": 3,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "06-final-read",
+      "status": "PASS",
+      "command": [
+        "<local>/MAT_Guard24_avrdude_x64.exe",
+        "-pm328pb",
+        "-cmatguard24",
+        "-b250000",
+        "-xreset=prompt",
+        "-xbackup=none",
+        "-xid=00F36C",
+        "-PCOM9",
+        "-q",
+        "-Uflash:r:-:r"
+      ],
+      "reset_under_break": true,
+      "exit_code": 0,
+      "stdout_bytes": 32768,
+      "stdout_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+      "observed_flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727"
+    }
+  ],
+  "started_utc": "2026-11-15T10:37:59.898353+00:00",
+  "cntr_before": {
+    "status": {
+      "version": 39,
+      "baud": 250000,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 329
+  },
+  "application_reply": {
+    "version": 1,
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "request_counter": 1,
+    "uptime_ms": 701
+  },
+  "cntr_after": {
+    "status": {
+      "version": 39,
+      "baud": 250000,
+      "termination": false
+    },
+    "errors": {
+      "parity": "0",
+      "framing": "0",
+      "noise": "0",
+      "overrun": "0",
+      "overflow": "0",
+      "dma": "0"
+    },
+    "break_count": 388
+  },
+  "uart_error_deltas": {
+    "parity": 0,
+    "framing": 0,
+    "noise": 0,
+    "overrun": 0,
+    "overflow": 0,
+    "dma": 0
+  },
+  "final_application_running": true,
+  "flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+  "expected_eeprom_info": 1,
+  "finished_utc": "2026-11-15T10:38:29.478037+00:00",
+  "_provenance": {
+    "source_report": "NANO328P_2026-11-15/console-01/report.json",
+    "source_sha256": "ad6789f1a52e8440dcdaf59ee1f8e9e253ae2ac366e25c2ca1c24687a08456a2",
+    "publication_transform": "Removed local absolute paths, adapter UID and allocation bookkeeping; reduced CNTR telemetry to firmware, baud, termination, error counts and BREAK count."
+  }
+}

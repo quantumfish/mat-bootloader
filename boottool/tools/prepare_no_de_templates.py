@@ -9,7 +9,7 @@ import argparse,hashlib,json,re,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 FAMILIES={
- 'm8':('guard24_hold.S','atmega8',8192,0x1f00,64,'mat-guard24-discovery01-id24-256-r2-holdbreak-node'),
+ 'm8':('guard24_hold.S','atmega8',8192,0x1f00,64,'mat-guard24-discovery01-id24-256-r3-nometa-node'),
  'm16':('guard24_hold_m16.S','atmega16',16384,0x3f00,128,'mat-guard24-discovery01-id24-256-r2-holdbreak-m16-node'),
  'modern':('guard24_hold_modern.S',None,0,0,0,'mat-guard24-discovery01-id24-256-r5-modern-node')}
 DEVICES={'atmega8l':('m8','atmega8',8192,0x1f00,64),'atmega16':('m16','atmega16',16384,0x3f00,128),
@@ -52,7 +52,7 @@ def assemble(avr_bin,mcu,enabled=True,rate=115200,led=('D',3),active=1,identity=
     values=dict(F_CPU='7372800UL',BAUD_RATE=rate,UART2X=0,AUTOBAUD=0,START=boot,EEPROM=0,DUAL=0,VBL=0,FRILLS=0,PGMWRITEPAGE=0,BLINK=0,CHIP_ERASE=0,TEMPLATE=0,UARTNUM=0,WDTO='1S',MAILBOX_ENTRY=1,AUTOBAUD_TRAIN=0,MAT_STRICT_PAGE_LENGTH=1,MAT_WDTON_FUSE_PROGRAMMED=1,MAT_SOFTWARE_WATCHDOG_REQUIRED=1,MAT_DEVICE_ID=identity,MAT_DEVICE_CRC=crc,MAT_SOFTWARE_RX_GATING=1,MAT_DE_RE_TIED=1,MAT_LED_ENABLED=int(enabled),MAT_LED_PORT='PORT'+led[0],MAT_LED_DDR='DDR'+led[0],MAT_LED_BIT=led[1],MAT_LED_ACTIVE_HIGH=active)
     flags=['-mmcu='+target,'-Os','-nostartfiles','-nostdlib','-mrelax','-Wl,--relax',f'-Wl,--section-start=.text={boot:#x}']
     sections=['.text']
-    if family=='m8':flags+=['-Wl,--section-start=.version=0x1ffa'];sections+=['.version']
+    if family=='m8':flags+=['-Wl,--section-start=.boot_padding=0x1ffa'];sections+=['.boot_padding']
     elif family=='m16':flags+=['-Wl,--section-start=.boot_padding=0x3ffa'];sections+=['.boot_padding']
     else:
         flags+=[f'-Wl,--section-start=.wrap={flash:#x}']

@@ -4,11 +4,14 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
 from . import __version__
-from .protocol import BAUDS, DEVICES, load_image
+from .protocol import DEVICES, CLOCK_LABELS, allowed_clocks, allowed_bauds, load_image, validate_baud
 from .maintenance import Service
 from .transport import serial_ports, validate_port
 
-TRANSPORTS={"cntr440":"CNTR440 / RS-485","serial":"COM / RS-232 (BREAK)"}
+TRANSPORTS={"cntr440":"CNTR440 / RS-485","serial":"USB-UART / RS-232 (BREAK)"}
+ENTRY_ACTIVE="Загрузчик уже активен"
+ENTRY_MANUAL="RESET / питание с BREAK"
+ENTRY_DTR="Arduino USB: DTR + BREAK"
 
 
 class App:
@@ -18,15 +21,16 @@ class App:
         self.nodes=[]; self.operation=None; self.busy=False; self.connected=False; self.closing=False
         self.file=tk.StringVar(); self.baud=tk.StringVar(value='115200')
         self.mcu=tk.StringVar(value=DEVICES['atmega8l'].label)
+        self.clock=tk.StringVar(value=CLOCK_LABELS[7372800])
         self.transport=tk.StringVar(value=TRANSPORTS['cntr440']); self.port=tk.StringVar()
-        self.entry=tk.StringVar(value='RESET / питание с BREAK')
+        self.entry=tk.StringVar(value=ENTRY_MANUAL)
         self.status=tk.StringVar(value='Нажмите «Найти платы», затем перезапустите питание по подсказке окна.')
         self.result=tk.StringVar()
         root.title(f'MAT App Flasher {__version__} — UART')
-        root.geometry('880x850'); root.minsize(780,690)
+        root.geometry('880x890'); root.minsize(780,730)
         root.option_add('*Font','{Segoe UI} 11')
         outer=ttk.Frame(root,padding=16); outer.pack(fill='both',expand=True)
-        outer.columnconfigure(1,weight=1); outer.rowconfigure(11,weight=1)
+        outer.columnconfigure(1,weight=1); outer.rowconfigure(12,weight=1)
         ttk.Label(outer,text='Приложение').grid(row=0,column=0,sticky='w',pady=6)
         self.path=ttk.Entry(outer,textvariable=self.file,state='readonly')
         self.path.grid(row=0,column=1,sticky='ew',padx=10)
@@ -37,28 +41,33 @@ class App:
             values=[target.label for target in DEVICES.values()],state='readonly',width=26)
         self.mcu_choice.grid(row=1,column=1,sticky='w',padx=10)
         self.mcu_choice.bind('<<ComboboxSelected>>',self.change_mcu)
-        ttk.Label(outer,text='Подключение').grid(row=2,column=0,sticky='w',pady=6)
+        ttk.Label(outer,text='Частота тактирования').grid(row=2,column=0,sticky='w',pady=6)
+        self.clock_choice=ttk.Combobox(outer,textvariable=self.clock,
+            values=[CLOCK_LABELS[hz] for hz in allowed_clocks()],state='readonly',width=39)
+        self.clock_choice.grid(row=2,column=1,sticky='w',padx=10)
+        self.clock_choice.bind('<<ComboboxSelected>>',self.change_clock)
+        ttk.Label(outer,text='Подключение').grid(row=3,column=0,sticky='w',pady=6)
         self.transport_choice=ttk.Combobox(outer,textvariable=self.transport,values=list(TRANSPORTS.values()),state='readonly',width=26)
-        self.transport_choice.grid(row=2,column=1,columnspan=2,sticky='w',padx=10)
+        self.transport_choice.grid(row=3,column=1,columnspan=2,sticky='w',padx=10)
         self.transport_choice.bind('<<ComboboxSelected>>',self.change_transport)
-        ttk.Label(outer,text='COM-порт').grid(row=3,column=0,sticky='w',pady=6)
+        ttk.Label(outer,text='COM-порт').grid(row=4,column=0,sticky='w',pady=6)
         self.port_choice=ttk.Combobox(outer,textvariable=self.port,state='disabled',width=26)
-        self.port_choice.grid(row=3,column=1,sticky='w',padx=10)
+        self.port_choice.grid(row=4,column=1,sticky='w',padx=10)
         self.refresh=ttk.Button(outer,text='Обновить',command=self.refresh_ports,state='disabled')
-        self.refresh.grid(row=3,column=2)
-        ttk.Label(outer,text='Скорость загрузчика').grid(row=4,column=0,sticky='w',pady=6)
-        self.speed=ttk.Combobox(outer,textvariable=self.baud,values=BAUDS,state='readonly',width=14)
-        self.speed.grid(row=4,column=1,sticky='w',padx=10)
+        self.refresh.grid(row=4,column=2)
+        ttk.Label(outer,text='Скорость загрузчика').grid(row=5,column=0,sticky='w',pady=6)
+        self.speed=ttk.Combobox(outer,textvariable=self.baud,values=allowed_bauds(7372800),state='readonly',width=14)
+        self.speed.grid(row=5,column=1,sticky='w',padx=10)
         self.find=ttk.Button(outer,text='Найти платы',command=lambda:self.start('find'))
-        self.find.grid(row=4,column=2)
-        ttk.Label(outer,text='Вход в загрузчик').grid(row=5,column=0,sticky='w',pady=6)
-        self.entry_choice=ttk.Combobox(outer,textvariable=self.entry,values=['Загрузчик уже активен','RESET / питание с BREAK'],state='readonly')
-        self.entry_choice.grid(row=5,column=1,columnspan=2,sticky='ew',padx=(10,0))
-        ttk.Label(outer,text='Плата').grid(row=6,column=0,sticky='w',pady=6)
+        self.find.grid(row=5,column=2)
+        ttk.Label(outer,text='Вход в загрузчик').grid(row=6,column=0,sticky='w',pady=6)
+        self.entry_choice=ttk.Combobox(outer,textvariable=self.entry,values=[ENTRY_ACTIVE,ENTRY_MANUAL],state='readonly')
+        self.entry_choice.grid(row=6,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        ttk.Label(outer,text='Плата').grid(row=7,column=0,sticky='w',pady=6)
         self.targets=ttk.Combobox(outer,state='readonly')
-        self.targets.grid(row=6,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        self.targets.grid(row=7,column=1,columnspan=2,sticky='ew',padx=(10,0))
         self.targets.bind('<<ComboboxSelected>>',self.select_target)
-        buttons=ttk.Frame(outer); buttons.grid(row=7,column=0,columnspan=3,sticky='w',pady=14)
+        buttons=ttk.Frame(outer); buttons.grid(row=8,column=0,columnspan=3,sticky='w',pady=14)
         self.program=ttk.Button(buttons,text='Прошить и проверить',command=lambda:self.start('program'))
         self.program.pack(side='left')
         self.verify=ttk.Button(buttons,text='Проверить',command=lambda:self.start('verify'))
@@ -67,13 +76,13 @@ class App:
         self.release.pack(side='left',padx=(0,10))
         self.stop=ttk.Button(buttons,text='Отмена',command=self.cancel.set,state='disabled')
         self.stop.pack(side='left')
-        ttk.Label(outer,textvariable=self.result).grid(row=8,column=0,columnspan=3,sticky='w')
+        ttk.Label(outer,textvariable=self.result).grid(row=9,column=0,columnspan=3,sticky='w')
         self.bar=ttk.Progressbar(outer,maximum=100)
-        self.bar.grid(row=9,column=0,columnspan=3,sticky='ew',pady=8)
-        ttk.Label(outer,textvariable=self.status,wraplength=800).grid(row=10,column=0,columnspan=3,sticky='w',pady=(0,10))
+        self.bar.grid(row=10,column=0,columnspan=3,sticky='ew',pady=8)
+        ttk.Label(outer,textvariable=self.status,wraplength=800).grid(row=11,column=0,columnspan=3,sticky='w',pady=(0,10))
         self.log=tk.Text(outer,height=16,wrap='word',state='disabled')
-        self.log.grid(row=11,column=0,columnspan=3,sticky='nsew')
-        ttk.Label(outer,text='Выбранная плата мигает. После поиска, Program и Verify загрузчик остаётся активным.\n«Запустить приложение» или закрытие окна освобождает соединение.',wraplength=800).grid(row=12,column=0,columnspan=3,sticky='w',pady=(12,0))
+        self.log.grid(row=12,column=0,columnspan=3,sticky='nsew')
+        ttk.Label(outer,text='Выбранная плата мигает. После поиска, Program и Verify загрузчик остаётся активным.\n«Запустить приложение» или закрытие окна освобождает соединение.',wraplength=800).grid(row=13,column=0,columnspan=3,sticky='w',pady=(12,0))
         self.controls()
         root.protocol('WM_DELETE_WINDOW',self.close); root.after(60,self.poll)
 
@@ -89,7 +98,7 @@ class App:
             widget.configure(state='normal' if idle and self.connected and self.nodes else 'disabled')
         self.release.configure(state='normal' if idle and self.connected else 'disabled')
         self.targets.configure(state='readonly' if idle and self.connected and self.nodes else 'disabled')
-        for widget in (self.speed,self.entry_choice,self.mcu_choice,self.transport_choice):
+        for widget in (self.speed,self.entry_choice,self.mcu_choice,self.clock_choice,self.transport_choice):
             widget.configure(state='readonly' if idle and not self.connected else 'disabled')
         ports_enabled=idle and not self.connected and self.transport.get()==TRANSPORTS['serial']
         self.port_choice.configure(state='readonly' if ports_enabled else 'disabled')
@@ -111,7 +120,10 @@ class App:
             messagebox.showerror('COM-порты',str(exc),parent=self.root)
 
     def change_transport(self,event=None):
-        if self.chosen_transport()=='serial':self.refresh_ports()
+        serial=self.chosen_transport()=='serial'
+        self.entry_choice['values']=[ENTRY_ACTIVE,ENTRY_MANUAL,ENTRY_DTR] if serial else [ENTRY_ACTIVE,ENTRY_MANUAL]
+        if not serial and self.entry.get()==ENTRY_DTR:self.entry.set(ENTRY_MANUAL)
+        if serial:self.refresh_ports()
         self.result.set(''); self.controls()
         self.status.set('Выберите COM-порт с поддержкой BREAK.' if self.chosen_transport()=='serial' else 'CNTR440 будет найден автоматически.')
 
@@ -121,8 +133,32 @@ class App:
         raise ValueError('Выберите поддерживаемый микроконтроллер')
 
     def change_mcu(self,event=None):
+        values=[self.clock_label(hz) for hz in allowed_clocks(self.chosen_mcu())]
+        self.clock_choice['values']=values
+        if self.clock.get() not in values:self.clock.set(CLOCK_LABELS[7372800])
+        self.change_clock()
         self.file.set(''); self.result.set('')
         self.status.set('Выбран '+self.mcu.get()+'. Откройте приложение, собранное для этого MCU.')
+        if self.chosen_mcu()=='atmega328pb':
+            self.status.set('Выбран ATmega328PB. Нужна сборка приложения для PB; по UART тип кристалла не определяется.')
+
+    def clock_label(self,hz):
+        suffix=' (внешний тактовый сигнал)' if hz==20000000 and self.chosen_mcu()=='atmega328pb' else ''
+        return CLOCK_LABELS[hz]+suffix
+
+    def chosen_clock(self):
+        for hz in allowed_clocks(self.chosen_mcu()):
+            if self.clock_label(hz)==self.clock.get():return hz
+        raise ValueError('Выберите допустимую частоту тактирования')
+
+    def change_clock(self,event=None):
+        rates=allowed_bauds(self.chosen_clock());self.speed['values']=rates
+        if self.baud.get() not in tuple(map(str,rates)):
+            self.baud.set(str(115200 if 115200 in rates else rates[0]))
+        self.file.set('');self.result.set('')
+        self.status.set('Частота выбрана вручную; приложение должно быть собрано для той же частоты.')
+        if self.chosen_mcu()=='atmega328pb' and self.chosen_clock()==20000000:
+            self.status.set('ATmega328PB: 20 MHz требует внешнего тактового сигнала, не кварца. Источник по UART не измеряется.')
 
     def open_file(self):
         path=filedialog.askopenfilename(title='Приложение '+self.mcu.get(),filetypes=[('AVR firmware','*.hex *.bin'),('Все файлы','*.*')])
@@ -146,6 +182,7 @@ class App:
         identity=None
         try:
             transport=self.chosen_transport(); port=validate_port(self.port.get()) if transport=='serial' else None
+            cpu_hz=self.chosen_clock();validate_baud(int(self.baud.get()),self.chosen_mcu(),cpu_hz)
         except ValueError as exc:
             messagebox.showerror('Подключение',str(exc),parent=self.root); return
         if operation in ('program','verify','select'):
@@ -163,7 +200,8 @@ class App:
         if self.service is None:
             self.service=Service(self.events,self.cancel); self.worker=self.service.thread
         self.service.submit(operation,identity=identity,image_path=self.file.get(),baud=int(self.baud.get()),
-            entry=self.wait_for_reset if self.entry.get()!='Загрузчик уже активен' else None,mcu=self.chosen_mcu(),transport=transport,port=port)
+            entry=self.wait_for_reset if self.entry.get()==ENTRY_MANUAL else None,mcu=self.chosen_mcu(),transport=transport,port=port,
+            reset_dtr=self.entry.get()==ENTRY_DTR,cpu_hz=cpu_hz)
 
     def poll(self):
         try:

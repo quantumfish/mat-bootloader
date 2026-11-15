@@ -291,6 +291,11 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         wchar_t *path;
         if (g->updating) return 0;
         if(id>=1000u&&id<1000u+FIELD_COUNT&&HIWORD(wparam)==CBN_SELCHANGE&&
+           (fields[id-1000u].offset==offsetof(mat_config,cpu_hz)||fields[id-1000u].offset==offsetof(mat_config,clock_type))) {
+            if(!change_clock(g,&error))show_error(g,error.message);
+            return 0;
+        }
+        if(id>=1000u&&id<1000u+FIELD_COUNT&&HIWORD(wparam)==CBN_SELCHANGE&&
            fields[id-1000u].offset==offsetof(mat_config,mcu)) {
             if(!change_mcu(g,&error)){show_error(g,error.message);return 0;}
             begin_discovery(g,0);return 0;
@@ -340,15 +345,10 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         wcscpy(path, g->path);
         if(id==ID_SAVE && !*path) mat_win_utf8_to_wide(config.profile_name,path,MAT_PATH_CAP);
         if (choose_file(g, id == ID_SAVE, path)) {
-            int ok=1,migrated=0,upgraded=0;
+            int ok=1;
             if(id==ID_LOAD) {
                 ok=mat_win_read_config(path,&config,&error);
-                if(ok && !strcmp(config.bootloader_version,"mat-guard24-discovery01-id24-256-r1") &&
-                   !strcmp(config.template_source_sha256,"3fe5dcf53d611cfcbe27b275fafc5587d778ed53812481d7177535f4e5a85910")) {
-                    strcpy(config.bootloader_version,MAT_BOOT_VERSION);strcpy(config.template_source_sha256,MAT_SOURCE_SHA256);
-                    config.board_confirmed=0;config.shared_isp_pins_confirmed=0;migrated=1;
-                }
-                if(ok) ok=mat_config_upgrade_known_boot_metadata(&config,&upgraded,&error);
+                if(ok) ok=mat_config_upgrade_known_boot_metadata(&config,NULL,&error);
             }
             if(ok) ok=profile_from_path(path,&config,&error);
             if(ok) ok=mat_validate_config(&config,0,&error);
@@ -358,8 +358,6 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
             else if(ok>0) {
                 g->config=config;wcscpy(g->path,path);display_config(g);
                 if(id==ID_LOAD) {clear_detected_programmer(g,L"Programmer (automatic)\r\nChecking devices for the loaded profile...");PostMessageW(window,WM_MAT_SEARCH,0,0);}
-                if(migrated) append_log(g,L"Imported r1 settings into r2-holdbreak. Save JSON to keep the upgraded profile.");
-                if(upgraded) append_log(g,L"Recognized legacy profile upgraded to the current BootTool 0.5 bootloader; board settings preserved. Save JSON to keep the upgraded profile.");
                 SetWindowTextW(g->status,id==ID_LOAD?L"Configuration loaded; profile name follows its JSON file. No hardware accessed.":
                                                                    L"Configuration saved; profile name matches its JSON file.");
             }
@@ -455,7 +453,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.5.0 - AVR factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.6.0 - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;

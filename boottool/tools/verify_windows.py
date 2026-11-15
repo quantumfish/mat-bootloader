@@ -80,7 +80,7 @@ def main():
     run([sys.executable,'-B',ROOT/'tools/prepare_no_de_templates.py'],label='no-DE templates/provenance')
     run([sys.executable,'-B',ROOT/'tools/prepare_legacy_modern_templates.py'],label='immutable legacy modern templates/provenance')
     common=['-std=c11','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-Wformat=2','-I',ROOT/'include']
-    for name in ['test_config','test_util','test_identity','test_firmware','test_m16','test_modern','test_modern_revisions','test_no_de','test_usbasp_sck','test_usbasp_port']:
+    for name in ['test_config','test_util','test_identity','test_firmware','test_m16','test_modern','test_modern_revisions','test_m8_revisions','test_nano_clock','test_clocks','test_no_de','test_usbasp_sck','test_usbasp_port']:
         target=OUT/f'{name}.exe'
         run([args.compiler,*common,*CORE,ROOT/'tests'/f'{name}.c','-o',target],label=f'compile {name}')
         run([target],label=name)
@@ -121,11 +121,10 @@ def main():
         legacy=json.loads(json.dumps(c));legacy['bootloader'].update(version=version,source_sha256=sha)
         legacy_path=copy/f'{label}-legacy.json';legacy_path.write_text(json.dumps(legacy),encoding='utf-8')
         before_digest=digest(legacy_path)
-        result=cli(f'{label} recognized legacy profile upgrade',['validate','--config',legacy_path])
-        assert 'profile upgraded' in result.stderr
+        cli(f'{label} historical profile rejected',['validate','--config',legacy_path],3)
         prefix=copy/f'{label}-legacy-export'
-        cli(f'{label} upgraded profile exports current bytes',['generate-test','--config',legacy_path,'--id','123456','--output',prefix])
-        assert decode(Path(str(prefix)+'.flash.hex'))==expected_flash and digest(legacy_path)==before_digest
+        cli(f'{label} historical profile export rejected',['generate-test','--config',legacy_path,'--id','123456','--output',prefix],3)
+        assert digest(legacy_path)==before_digest and not Path(str(prefix)+'.flash.hex').exists()
         legacy['bootloader']['source_sha256']='0'*64;legacy_path.write_text(json.dumps(legacy),encoding='utf-8')
         cli(f'{label} unknown old provenance rejected',['validate','--config',legacy_path],3)
     cli('help',['--help'])
@@ -185,7 +184,7 @@ def main():
         cli(f'supply {supply} BOD {bod}', ['validate','--config',config_path],code)
     moved=copy/'MAT BootTool проверка.exe';moved.write_bytes(EXE.read_bytes())
     cli('EXE Unicode/spaces path',['validate','--config',config_path],executable=moved)
-    reference=ROOT/'build/gnu-r2'
+    reference=ROOT/'build/gnu-m8-r3'
     generated=[]
     for pin,level in [(3,0),(3,1),(5,1),(None,1)]:
         for baud in [9600,19200,38400,57600,115200,230400,460800]:
@@ -241,11 +240,15 @@ def main():
     for variant,base,size,boot,page,ee in [
         ('atmega88','atmega88',8192,0x1f00,64,512),('atmega88p','atmega88',8192,0x1f00,64,512),
         ('atmega168','atmega168',16384,0x3f00,128,512),('atmega168p','atmega168',16384,0x3f00,128,512),
-        ('atmega328','atmega328p',32768,0x7e00,128,1024),('atmega328p','atmega328p',32768,0x7e00,128,1024)]:
+        ('atmega328','atmega328p',32768,0x7e00,128,1024),('atmega328p','atmega328p',32768,0x7e00,128,1024),
+        ('atmega328pb','atmega328p',32768,0x7e00,128,1024)]:
         modern_config=json.loads(json.dumps(config));modern_config['mcu']=variant
         modern_config['bootloader'].update(version=modern['version'],source_sha256=modern['source_sha256'])
         modern_config['power'].update(supply_mv=3300,bod_mv=2700)
         modern_config['fuses'].update(lfuse=0xf7,hfuse=0xce if size==32768 else 0xcd,efuse=0xfd if size==32768 else 0xfe)
+        if variant=='atmega328pb':
+            modern_config['clock']['full_swing']=False
+            modern_config['fuses'].update(lfuse=0xfd,efuse=0xf5)
         modern_config['rs485']['baud']=115200
         for led in [True,False]:
             modern_config['led'].update(enabled=led,port='D',bit=3,active_level=1)
@@ -261,7 +264,7 @@ def main():
             assert len(flash)==size and flash[boot:]==bytes.fromhex(fixture['hex'])
             assert len(eeprom)==ee and eeprom==bytes([modern_config['rs485']['address']])+b'\xff'*(ee-1)
             if size==32768:verify_328_layout(flash,fixture['code_bytes'])
-            if size==32768 and led:
+            if size==32768 and led and variant!='atmega328pb':
                 legacy_upgrade(modern_config,flash,'mat-guard24-discovery01-id24-256-r3-modern',
                                'e63327123dccdb663ebb4c12e7b7c31825277a5718180bdacc05b015568397c0',variant)
             modern_generated.append({'mcu':variant,'led':led,'flash_bytes':size,'boot_bytes':size-boot,'code_bytes':fixture['code_bytes'],'boot_sha256':hashlib.sha256(flash[boot:]).hexdigest()})
@@ -272,7 +275,7 @@ def main():
     run([args.compiler,*common,*CORE,ROOT/'win/tests/make_no_de_profiles.c','-o',OUT/'make_no_de_profiles.exe'],label='compile no-DE configuration fixture producer')
     run([OUT/'make_no_de_profiles.exe',no_de_configs],label='generate no-DE configuration fixtures with public profile setter')
     no_de_generated=[]
-    aliases={'atmega16l':'atmega16','atmega16a':'atmega16','atmega88p':'atmega88','atmega168p':'atmega168','atmega328':'atmega328p'}
+    aliases={'atmega16l':'atmega16','atmega16a':'atmega16','atmega88p':'atmega88','atmega168p':'atmega168','atmega328':'atmega328p','atmega328pb':'atmega328p'}
     for no_de_path in sorted(no_de_configs.glob('*.json')):
         c=json.loads(no_de_path.read_text(encoding='utf-8'));assert c['rs485']['de']['enabled'] is False
         variant=c['mcu'];led=c['led']['enabled'];fixture=next(p for p in no_de_manifest['profiles'] if p['mcu']==aliases.get(variant,variant) and p['enabled']==led)
@@ -283,7 +286,7 @@ def main():
         cli(f'{variant} no-DE LED={led} Windows export',['generate-test','--config',no_de_path,'--id','123456','--output',prefix])
         flash=decode(Path(str(prefix)+'.flash.hex'));boot=fixture['boot_start']
         assert flash[boot:]==bytes.fromhex(fixture['hex'])
-        if variant in ('atmega328','atmega328p'):verify_328_layout(flash,fixture['code_bytes'])
+        if variant in ('atmega328','atmega328p','atmega328pb'):verify_328_layout(flash,fixture['code_bytes'])
         if variant in ('atmega328','atmega328p') and led:
             legacy_upgrade(c,flash,'mat-guard24-discovery01-id24-256-r4-modern-node',
                            '46cddbe9cf2706da17bae0d10155eabea5fe673ccd58fdfd875b6a1c61377f41',variant+'-node')
@@ -321,6 +324,7 @@ def main():
     report['no_de_windows_exports_matching_GNU']=no_de_generated
     report['shipped_example_exports']=examples
     if args.model:
+        run([sys.executable,'-B',ROOT/'tests/test_clock_models.py','--library',library],label='seven-clock bounded timing models',timeout=180)
         run([sys.executable,'-B',ROOT/'tests/test_firmware_model.py','--library',library],label='bounded AVR execution of Windows-generated bytes',timeout=900)
         model={'status':'PASS_R2_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1],
                'core_source_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in [*CORE,ROOT/'include/mat_boottool.h',ROOT/'src/templates.h',ROOT/'tests/test_firmware_model.py']}}

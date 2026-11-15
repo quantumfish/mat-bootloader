@@ -125,7 +125,7 @@ class Generator:
         assert bytes(generated.flash[2:BOOT]) == b"\xff" * (BOOT - 2)
         assert bytes(generated.eeprom) == bytes([bus_address]) + b"\xff" * 511
         assert generated.code_bytes == (250 if led else 244)
-        assert bytes(generated.flash[0x1ffa:]) == bytes.fromhex("04 00 08 95 00 40")
+        assert bytes(generated.flash[0x1ffa:]) == b"\xff" * 6
         if led is None:
             assert bytes(generated.flash[BOOT + 244:BOOT + 250]) == b"\xff" * 6
         self.count += 1
@@ -146,7 +146,7 @@ def decode_image(generated, encoder):
     """The source-independent binary decoder sees only PC and the raw word."""
     binary = bytes(generated.flash[BOOT:])
     profile = "led_PD3_high" if generated.code_bytes == 250 else "led_none"
-    folder = ROOT / "refs/holdbreak_r2" / profile / "baud_115200"
+    folder = ROOT / "refs/nometa_r3" / profile / "baud_115200"
     symbols = json.loads((folder / "symbol_addresses.json").read_text(encoding="utf-8"))
     code = {}
     for pc in (0, *range(BOOT, BOOT + generated.code_bytes, 2)):

@@ -83,7 +83,7 @@ done:
 int mat_win_cli(int argc, wchar_t **argv)
 {
     const wchar_t *command, *config_path = NULL, *id_text = NULL, *output = NULL;
-    int i, yes = 0, code, upgraded = 0;
+    int i, yes = 0, code;
     mat_config config;
     mat_error error;
     uint32_t id = 0;
@@ -154,8 +154,7 @@ int mat_win_cli(int argc, wchar_t **argv)
     } else if (yes || id_text || output) return cli_error(MAT_EXIT_USAGE, "Unexpected operation-specific options");
     if (id_text && !parse_id(id_text, &id)) return cli_error(MAT_EXIT_USAGE, "ID must contain 1 to 6 hexadecimal digits, without 0x prefix");
     if (!mat_win_read_config(config_path, &config, &error)) return cli_error(MAT_EXIT_CONFIG, error.message);
-    if (!mat_config_upgrade_known_boot_metadata(&config, &upgraded, &error)) return cli_error(MAT_EXIT_CONFIG, error.message);
-    if (upgraded) cli_progress(NULL,L"Recognized legacy profile upgraded to the current BootTool 0.5 bootloader; board settings preserved. The JSON file was not changed.");
+    if (!mat_config_upgrade_known_boot_metadata(&config, NULL, &error)) return cli_error(MAT_EXIT_CONFIG, error.message);
     if (!mat_validate_config(&config, 0, &error)) return cli_error(MAT_EXIT_CONFIG, error.message);
     if (!wcscmp(command, L"validate")) {
         mat_win_console_write(GetStdHandle(STD_OUTPUT_HANDLE), L"Configuration valid; no hardware or identity journal accessed.\r\n");

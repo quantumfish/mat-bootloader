@@ -8,9 +8,9 @@ import time
 
 from .engine import Session, discover, durable_write, ProtocolError
 from .profile import ProfileInspector
-from .protocol import device, load_image
+from .protocol import device, load_image, validate_baud, resolve_clock
 from .transport import HardwareLease, SerialTransport, cntr_state
-from .workflow import prepare_transport, transport_label, job_root
+from .workflow import prepare_transport, transport_label, job_root, validate_entry_mode
 
 
 class Blinker:
@@ -55,35 +55,37 @@ class Connection:
         self.cancel=cancel; self.progress=progress; self.log=log; self.notify=notify
         self.stack=None; self.io=None; self.adapter=None; self.inspect=None
         self.baud=None; self.blinker=None; self.nodes={}; self.boots={}
-        self.device=device()
+        self.device=device(); self.cpu_hz=None
         self.transport='cntr440'
 
     @property
     def connected(self):
         return self.io is not None
 
-    def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None):
-        target=device(mcu)
+    def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None,*,reset_dtr=False,cpu_hz=None):
+        validate_entry_mode(transport,entry,reset_dtr)
+        target=device(mcu);cpu_hz=resolve_clock(cpu_hz,baud,target);validate_baud(baud,target,cpu_hz)
         if self.connected:
-            if baud!=self.baud or target!=self.device or transport!=self.transport or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
-                raise RuntimeError('Сначала запустите приложение/освободите соединение для смены MCU, адаптера или скорости.')
+            if baud!=self.baud or target!=self.device or cpu_hz!=resolve_clock(self.cpu_hz,self.baud,self.device) or transport!=self.transport or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
+                raise RuntimeError('Сначала запустите приложение/освободите соединение для смены MCU, частоты, адаптера или скорости.')
             return
         adapter,state=prepare_transport(transport,port,uid)
-        inspect=ProfileInspector(target)
+        inspect=ProfileInspector(target,cpu_hz)
         stack=ExitStack()
         try:
             stack.enter_context(HardwareLease())
             io=stack.enter_context(SerialTransport(adapter['port'],baud,self.cancel,state['status']['termination'] if state else False))
             # Confirm the selected driver's BREAK support before publishing a live connection.
             io.set_break(True)
-            if entry:
-                entry()
+            if entry or reset_dtr:
+                if reset_dtr:io.reset_dtr()
+                else:entry()
                 io.pause(.100)
                 # Discovery/SELECT will release this held BREAK without a human gap.
             self.stack=stack; self.io=io; self.adapter=adapter; self.baud=baud; self.inspect=inspect; self.device=target
-            self.transport=transport
+            self.transport=transport; self.cpu_hz=cpu_hz
             self.blinker=Blinker(io,baud,inspect,mcu=target)
-            self.log(f"{target.label}; {transport_label(adapter)}, {baud} бод; соединение удерживается")
+            self.log(f"{target.label}, частота {cpu_hz/1000000:g} MHz; {transport_label(adapter)}, {baud} бод; соединение удерживается")
             self.notify('connection',True)
         except BaseException:
             stack.__exit__(*sys.exc_info())
@@ -118,7 +120,8 @@ class Connection:
             self.hold()
         return node
 
-    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None):
+    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None,*,reset_dtr=False,cpu_hz=None):
+        validate_entry_mode(transport,entry,reset_dtr)
         if operation=='release':
             self.release()
             return None
@@ -130,7 +133,7 @@ class Connection:
         if self.connected and (transport!=self.transport or (port and port!=self.adapter['port'])):
             raise RuntimeError('Сначала освободите соединение для смены транспорта или COM-порта.')
         image=load_image(image_path,target) if operation in ('program','verify') else None
-        self.open(baud,uid,entry,target,transport,port)
+        self.open(baud,uid,entry,target,transport,port,reset_dtr=reset_dtr,cpu_hz=cpu_hz)
         self.hold()
         try:
             if operation=='select':
@@ -148,7 +151,7 @@ class Connection:
             if operation=='program':
                 before=cntr_state(self.adapter['uid']) if self.transport=='cntr440' else None
                 job,report=session.flash(image,job_root(),str(image_path),self.progress,keep_boot=True,
-                                         transport_metadata={**self.adapter,'transport':self.transport,'baud':self.baud})
+                                         transport_metadata={**self.adapter,'transport':self.transport,'baud':self.baud,'cpu_hz':self.cpu_hz})
                 if before:
                     after=cntr_state(self.adapter['uid'])
                     durable_write(job/'transport-after.json',json.dumps(after,ensure_ascii=False,indent=2).encode('utf-8'))

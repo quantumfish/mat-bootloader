@@ -74,8 +74,8 @@ def main():
         original = config_path.read_bytes()
         config = json.loads(original)
         check(config["mcu"] == "atmega8l", "MCU canonical spelling")
-        check(config["bootloader"]["version"] == "mat-guard24-discovery01-id24-256-r2-holdbreak",
-              "Explicit r2 HOLD-BREAK profile version")
+        check(config["bootloader"]["version"] == "mat-guard24-discovery01-id24-256-r3-nometa",
+              "Explicit r3 no-metadata HOLD-BREAK profile version")
         check(config["bootloader"]["source_sha256"] ==
               hashlib.sha256((ROOT / "firmware/guard24_hold.S").read_bytes()).hexdigest(),
               "Profile pins the current source bytes")

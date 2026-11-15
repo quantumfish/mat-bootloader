@@ -1,0 +1,6 @@
+# Merge into platform.local.txt of the selected AVR core. Set the actual EXE path.
+# Existing AVRDUDE tools remain unchanged. Install a Guard24 bootloader first.
+tools.matguard24.cmd.path=C:/MAT/MAT_Guard24_avrdude_x64.exe
+tools.matguard24.upload.params.verbose=-v
+tools.matguard24.upload.params.quiet=-q
+tools.matguard24.upload.pattern="{cmd.path}" {upload.verbose} -p{build.mcu} -cmatguard24 "-P{serial.port}" -b{upload.speed} -D -xreset=dtr "-xclock={build.f_cpu}" "-Uflash:w:{build.path}/{build.project_name}.hex:i"
