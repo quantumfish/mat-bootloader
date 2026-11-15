@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega328p-rs232.json",
   "mcu": "atmega328p",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r4-modern-node",
-    "source_sha256": "46cddbe9cf2706da17bae0d10155eabea5fe673ccd58fdfd875b6a1c61377f41"
+    "version": "mat-guard24-discovery01-id24-256-r5-modern-node",
+    "source_sha256": "1234d50fcd5a09449a436e9a6ddcf6f0bf3bf293628efc249dc1bec6a660b0ab"
   },
   "clock": {
     "type": "external_crystal",

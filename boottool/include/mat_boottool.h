@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.4.0-dev"
+#define MAT_TOOL_VERSION "0.5.0"
 #define MAT_CONFIG_VERSION 1u
 #define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r2-holdbreak"
 #define MAT_SOURCE_SHA256 "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
@@ -99,6 +99,13 @@ void mat_config_defaults(mat_config *config);
 int mat_config_set_mcu(mat_config *config, const char *name, mat_error *error);
 /* Select pinned DE/no-DE template metadata, preserving the stored pin. */
 int mat_config_set_de_enabled(mat_config *config, int enabled, mat_error *error);
+#define MAT_BOOT_REVISION_CURRENT 0
+#define MAT_BOOT_REVISION_LEGACY_MODERN 1
+/* Explicit immutable r3/r4 compatibility for exact legacy image verification. */
+int mat_config_set_boot_revision(mat_config *config, int revision, mat_error *error);
+/* Upgrade only an exact known version/SHA pair; preserve every board setting.
+ * Parsing never performs this migration. upgraded may be NULL. */
+int mat_config_upgrade_known_boot_metadata(mat_config *config, int *upgraded, mat_error *error);
 int mat_config_parse(const char *json, size_t length, mat_config *config, mat_error *error);
 int mat_config_format(const mat_config *config, char *json, size_t capacity, mat_error *error);
 int mat_validate_config(const mat_config *config, int for_programming, mat_error *error);
@@ -113,6 +120,7 @@ typedef struct {
 } mat_boot_layout;
 int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layout, mat_error *error);
 int mat_get_boot_layout_ex(const char *mcu, int led_enabled, int de_enabled, mat_boot_layout *layout, mat_error *error);
+int mat_get_boot_layout_revision(const char *mcu, int led_enabled, int de_enabled, int revision, mat_boot_layout *layout, mat_error *error);
 int mat_generate_image(const mat_config *config, uint32_t device_id, mat_image *image, mat_error *error);
 int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t length, uint32_t *device_id, mat_error *error);
 uint8_t mat_crc8(const uint8_t *bytes, size_t length);

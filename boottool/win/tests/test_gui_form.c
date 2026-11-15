@@ -242,6 +242,25 @@ int main(void) {
      assert(mat_config_parse(json,strlen(json),&restored,&error)&&restored.de_enabled&&mat_validate_config(&restored,0,&error));
      g.config=restored;display_config(&g);assert(control(CTRL(&g,de))->enabled&&g.config.de_enabled);
     }
-    puts("PASS production form logic: ten MCU variants, DE/RE unused profile/pin roundtrip and ISP consent, automatic fuses/voltage/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
+    /* The real form must select the new contiguous328 template in both DE
+     * modes, personalize it and retain all512 bytes of factory verification. */
+    {unsigned m,de,led,j;uint32_t id;mat_image image;mat_boot_layout layout;
+     mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
+     for(m=8;m<10;++m)for(de=0;de<2;++de)for(led=0;led<2;++led){
+        select_key(CTRL(&g,mcu),(LPARAM)m);assert(change_mcu(&g,&error));
+        select_key(CTRL(&g,de_enabled),de?0:1);assert(change_mcu(&g,&error));
+        control(CTRL(&g,led_enabled))->checked=(int)led;fake_set_text(CTRL(&g,led),L"D5");
+        assert(collect_config(&g,&c,&error)&&c.de_enabled==(int)de&&c.led_enabled==(int)led);
+        assert(mat_get_boot_layout_ex(c.mcu,c.led_enabled,c.de_enabled,&layout,&error));
+        assert(layout.boot_bytes==512&&layout.code_bytes==(de?(led?256u:250u):(led?250u:244u)));
+        assert(mat_generate_image(&c,0x654321,&image,&error)&&image.boot_start==0x7e00&&image.boot_bytes==512);
+        for(j=0;j<image.code_bytes;j+=2)assert(image.flash[0x7e00+j]!=0xff||image.flash[0x7e01+j]!=0xff);
+        for(j=0x7e00+image.code_bytes;j<image.flash_bytes;++j)assert(image.flash[j]==0xff);
+        assert(mat_read_image_id(&c,image.flash,image.flash_bytes,&id,&error)&&id==0x654321);
+        image.flash[0x7e00+layout.id_offsets[0]]^=1;
+        assert(!mat_read_image_id(&c,image.flash,image.flash_bytes,&id,&error));
+     }
+    }
+    puts("PASS production form logic: ten MCU variants, contiguous328 DE/no-DE personalizing and reserved-tail verification, ISP consent, automatic fuses/voltage/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
     return 0;
 }

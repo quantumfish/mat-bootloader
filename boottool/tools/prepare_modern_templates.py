@@ -4,7 +4,7 @@ import argparse,hashlib,json,re,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'firmware/guard24_hold_modern.S'
-VERSION='mat-guard24-discovery01-id24-256-r3-modern'
+VERSION='mat-guard24-discovery01-id24-256-r5-modern'
 DEVICES={'atmega88':(8192,0x1f00,64,512),'atmega168':(16384,0x3f00,128,512),'atmega328p':(32768,0x7e00,128,1024)}
 def assemble(avr_bin,mcu,enabled=True,rate=115200,de=('D',2),led=('D',3),active=1,identity=0x123456,folder=None):
     family={"atmega88p":"atmega88","atmega168p":"atmega168","atmega328":"atmega328p"}.get(mcu,mcu)
@@ -16,7 +16,6 @@ def assemble(avr_bin,mcu,enabled=True,rate=115200,de=('D',2),led=('D',3),active=
         for _ in range(8):crc=((crc<<1)^(7 if crc&128 else 0))&255
     defs=dict(BAUD_RATE=rate,MAT_LED_ENABLED=int(enabled),MAT_LED_PORT='PORT'+led[0],MAT_LED_DDR='DDR'+led[0],MAT_LED_BIT=led[1],MAT_LED_ACTIVE_HIGH=active,MAT_DE_PORT='PORT'+de[0],MAT_DE_DDR='DDR'+de[0],MAT_DE_BIT=de[1],MAT_DEVICE_ID=hex(identity),MAT_DEVICE_CRC=hex(crc))
     cmd=[avr_bin/'avr-gcc.exe','-mmcu='+mcu,'-Os','-nostartfiles','-nostdlib','-mrelax','-Wl,--relax',f'-Wl,--section-start=.text={boot:#x}',f'-Wl,--section-start=.wrap={flash:#x}']
-    if flash==32768:cmd+=['-Wl,--section-start=.upper=0x7fa6']
     cmd += [f'-D{k}={v}' for k,v in defs.items()]+[SOURCE,'-o',folder/'program.elf'];run(cmd)
     run([avr_bin/'avr-objcopy.exe','-j','.text','-j','.upper','--gap-fill','0xff','--pad-to',hex(flash),'-O','binary',folder/'program.elf',folder/'program.bin'])
     data=(folder/'program.bin').read_bytes();assert len(data)==flash-boot

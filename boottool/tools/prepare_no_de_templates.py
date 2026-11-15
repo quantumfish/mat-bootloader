@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FAMILIES={
  'm8':('guard24_hold.S','atmega8',8192,0x1f00,64,'mat-guard24-discovery01-id24-256-r2-holdbreak-node'),
  'm16':('guard24_hold_m16.S','atmega16',16384,0x3f00,128,'mat-guard24-discovery01-id24-256-r2-holdbreak-m16-node'),
- 'modern':('guard24_hold_modern.S',None,0,0,0,'mat-guard24-discovery01-id24-256-r4-modern-node')}
+ 'modern':('guard24_hold_modern.S',None,0,0,0,'mat-guard24-discovery01-id24-256-r5-modern-node')}
 DEVICES={'atmega8l':('m8','atmega8',8192,0x1f00,64),'atmega16':('m16','atmega16',16384,0x3f00,128),
  'atmega88':('modern','atmega88',8192,0x1f00,64),'atmega168':('modern','atmega168',16384,0x3f00,128),
  'atmega328p':('modern','atmega328p',32768,0x7e00,128)}
@@ -56,7 +56,6 @@ def assemble(avr_bin,mcu,enabled=True,rate=115200,led=('D',3),active=1,identity=
     elif family=='m16':flags+=['-Wl,--section-start=.boot_padding=0x3ffa'];sections+=['.boot_padding']
     else:
         flags+=[f'-Wl,--section-start=.wrap={flash:#x}']
-        if flash==32768:flags+=['-Wl,--section-start=.upper=0x7fa6'];sections+=['.upper']
     run([avr_bin/'avr-gcc.exe',*flags,*[f'-D{k}={v}' for k,v in values.items()],source_path(family),'-o',folder/'program.elf'])
     options=[part for section in sections for part in ('-j',section)]
     run([avr_bin/'avr-objcopy.exe',*options,'--set-section-flags','.version=alloc,load','--set-section-flags','.boot_padding=alloc,load','--gap-fill','0xff','--pad-to',hex(flash),'-O','binary',folder/'program.elf',folder/'program.bin'])

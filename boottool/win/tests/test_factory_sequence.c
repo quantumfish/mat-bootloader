@@ -90,7 +90,7 @@ int main(void) {
         assert(mat_config_set_mcu(&config,modern[m],&error));request.config=config;
         assert(mat_generate_image(&config,0x123456,&image,&error));
         reset(&e,&result,&image);assert(factory_write_verify(&e,&state,&image)&&!strcmp(e.calls,"EWRLK"));++cases;
-        /* Every byte of each geometry, including the 328 sparse gap and upper EEPROM. */
+        /* Every byte of each geometry, including the entire 328 reserved boot tail and upper EEPROM. */
         if(!(m&1u)){
             for(i=0;i<image.flash_bytes;++i){reset(&e,&result,&image);e.corrupt_flash=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}
             for(i=0;i<image.eeprom_bytes;++i){reset(&e,&result,&image);e.corrupt_eeprom=(int)i;assert(!factory_write_verify(&e,&state,&image));assert(result.exit_code==MAT_EXIT_VERIFY&&!strcmp(e.calls,"EWR"));++cases;}

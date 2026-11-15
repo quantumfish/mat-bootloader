@@ -1,4 +1,4 @@
-MAT App Flasher 0.4.0 uses the GPL-3.0 MAT BootTool core, frozen ATmega8L guard24 r2
+MAT App Flasher 0.5.0 uses the GPL-3.0 MAT BootTool core, frozen ATmega8L guard24 r2
 templates, ATmega16/88/168/328 ports and optional no-DE variants, derived from preserved MAT / Stefan Rueger
 urboot sources.
 Corresponding profile sources are included in ../boottool.
@@ -11,6 +11,11 @@ Test fixtures use synthetic identity 123456 and contain no device backups.
 ATmega16 fixtures can be regenerated with tools/make_m16_fixtures.c linked
 against native/core/config.c, firmware.c and sha256.c with native/include.
 Modern fixtures use tools/make_modern_fixtures.c with the same core sources.
-No-DE fixtures use tools/make_no_de_fixtures.c; DE-enabled fixtures remain unchanged.
+No-DE fixtures use tools/make_no_de_fixtures.c. ATmega328 now uses contiguous
+256-byte DE/LED code at 0x7E00, within its unchanged 512-byte reserved boot section.
+The optional no-DE/LED variant uses 250 bytes. Earlier sparse ATmega328 profiles
+remain supported for exact verification; their *_sparse_* fixtures are preserved
+from App Flasher 0.4. Both generators accept --legacy [output_directory] to
+reproduce those five old fixtures using the explicitly selected legacy revision.
 Hardware qualification of the ATmega16/88/168/328 ports remains separate from offline tests.
 No-DE firmware variants and ordinary COM/RS-232 have not been tested on hardware.

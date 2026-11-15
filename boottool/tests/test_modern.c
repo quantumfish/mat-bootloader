@@ -52,7 +52,7 @@ int main(void) {
             CHECK(layout.boot_bytes==image.boot_bytes && layout.code_bytes==image.code_bytes);
             CHECK(layout.gpio_port_io[0]==255 && layout.gpio_port_io[1]==5 && layout.gpio_port_io[2]==8 && layout.gpio_port_io[3]==11);
             for(i=0;i<4;++i)CHECK(layout.id_offsets[i]+1<layout.boot_bytes);
-            if(k>=4)for(i=0x7ea6;i<0x7fa6;++i)CHECK(image.flash[i]==255);
+            if(k>=4)for(i=p->boot_start+image.code_bytes;i<p->flash_bytes;++i)CHECK(image.flash[i]==255);
             mat_sha256_hex(image.eeprom,image.eeprom_bytes,digest);CHECK(!strcmp(digest,image.eeprom_sha256));
             ++count;
         }

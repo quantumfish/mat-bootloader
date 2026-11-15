@@ -72,10 +72,10 @@ class Generator:
         c.rs485_baud=rate;c.led_enabled=led is not None;c.led_active_level=active;c.bus_address=37
         if led:c.led=Pin(led[0].encode(),led[1]);c.de=c.led  # Stored DE is deliberately the same pin.
         assert self.dll.mat_generate_image(C.byref(c),identity,C.byref(out),C.byref(e)),e.message
-        folder=ROOT/'build/gnu-no-de-model'/self.mcu/str(self.count)
+        folder=getattr(self.args,'output_root',ROOT/'build/gnu-no-de-model')/self.mcu/str(self.count)
         data,symbols,size=prepared.assemble(self.args.avr_bin,self.mcu,led is not None,rate,led or ('D',3),active,identity,folder)
         assert data==bytes(out.flash[self.boot:]) and out.code_bytes==size
-        spans=[(self.boot,size)] if self.flash!=32768 else [(self.boot,160),(0x7fa6,size-160)]
+        spans=[(self.boot,size)]
         code={pc:decode(self.encoder.base,pc,int.from_bytes(bytes(out.flash[pc:pc+2]),'little')) for start,n in spans for pc in range(start,start+n,2)}
         if out.factory_stub_bytes==4:
             assert bytes(out.flash[:2])==b'\x0c\x94';target=int.from_bytes(bytes(out.flash[2:4]),'little')*2

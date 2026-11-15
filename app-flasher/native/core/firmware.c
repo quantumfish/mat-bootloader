@@ -6,6 +6,7 @@
 #include "templates.h"
 #include "templates_m16.h"
 #include "templates_modern.h"
+#include "templates_modern_legacy.h"
 #include "templates_no_de.h"
 
 #include <stdarg.h>
@@ -72,6 +73,58 @@ static void mode_metadata(const mat_mcu_profile *profile, int de_enabled, const 
     else if (profile->has_efuse) {*version=MAT_BOOT_VERSION_NO_DE_MODERN;*sha=MAT_SOURCE_SHA256_NO_DE_MODERN;}
     else if (profile->flash_bytes==16384u) {*version=MAT_BOOT_VERSION_NO_DE_M16;*sha=MAT_SOURCE_SHA256_NO_DE_M16;}
     else {*version=MAT_BOOT_VERSION_NO_DE_M8;*sha=MAT_SOURCE_SHA256_NO_DE_M8;}
+}
+
+static int metadata_revision(const mat_config *config, const mat_mcu_profile *profile)
+{
+    const char *version,*sha;
+    mode_metadata(profile,config->de_enabled,&version,&sha);
+    if (!strcmp(config->bootloader_version,version) && !strcmp(config->template_source_sha256,sha))
+        return MAT_BOOT_REVISION_CURRENT;
+    if (profile->has_efuse) {
+        version=config->de_enabled ? MAT_BOOT_VERSION_MODERN_LEGACY : MAT_BOOT_VERSION_NO_DE_MODERN_LEGACY;
+        sha=config->de_enabled ? MAT_SOURCE_SHA256_MODERN_LEGACY : MAT_SOURCE_SHA256_NO_DE_MODERN_LEGACY;
+        if (!strcmp(config->bootloader_version,version) && !strcmp(config->template_source_sha256,sha))
+            return MAT_BOOT_REVISION_LEGACY_MODERN;
+    }
+    return -1;
+}
+
+int mat_config_set_boot_revision(mat_config *config, int revision, mat_error *error)
+{
+    const mat_mcu_profile *profile;
+    const char *version,*sha;
+    if (!config || !terminated(config->mcu,sizeof(config->mcu)) ||
+        !(profile=mat_find_mcu_profile(config->mcu)) || !boolean(config->de_enabled))
+        return fail(error,"Invalid boot revision configuration.");
+    if (revision==MAT_BOOT_REVISION_CURRENT) mode_metadata(profile,config->de_enabled,&version,&sha);
+    else if (revision==MAT_BOOT_REVISION_LEGACY_MODERN && profile->has_efuse) {
+        version=config->de_enabled ? MAT_BOOT_VERSION_MODERN_LEGACY : MAT_BOOT_VERSION_NO_DE_MODERN_LEGACY;
+        sha=config->de_enabled ? MAT_SOURCE_SHA256_MODERN_LEGACY : MAT_SOURCE_SHA256_NO_DE_MODERN_LEGACY;
+    } else return fail(error,"Boot revision is not available for this MCU.");
+    memset(config->bootloader_version,0,sizeof(config->bootloader_version));
+    memset(config->template_source_sha256,0,sizeof(config->template_source_sha256));
+    strcpy(config->bootloader_version,version);strcpy(config->template_source_sha256,sha);
+    clear_error(error);return 1;
+}
+
+int mat_config_upgrade_known_boot_metadata(mat_config *config, int *upgraded, mat_error *error)
+{
+    const mat_mcu_profile *profile;
+    int revision;
+    if (upgraded) *upgraded=0;
+    if (!config || !terminated(config->mcu,sizeof(config->mcu)) ||
+        !terminated(config->bootloader_version,sizeof(config->bootloader_version)) ||
+        !terminated(config->template_source_sha256,sizeof(config->template_source_sha256)) ||
+        !boolean(config->de_enabled) || !(profile=mat_find_mcu_profile(config->mcu)))
+        return fail(error,"Invalid boot metadata configuration.");
+    revision=metadata_revision(config,profile);
+    if (revision<0) return fail(error,"Unknown bootloader version/source SHA-256; automatic migration refused.");
+    if (revision==MAT_BOOT_REVISION_LEGACY_MODERN) {
+        if (!mat_config_set_boot_revision(config,MAT_BOOT_REVISION_CURRENT,error)) return 0;
+        if (upgraded) *upgraded=1;
+    }
+    clear_error(error);return 1;
 }
 
 int mat_config_set_de_enabled(mat_config *config, int enabled, mat_error *error)
@@ -274,7 +327,6 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
 {
     uint8_t low, high, extended;
     const mat_mcu_profile *profile;
-    const char *expected_version,*expected_sha;
     clear_error(error);
     if (!config) return fail(error, "Null configuration.");
     if (!boolean(for_programming)) return fail(error, "for_programming must be 0 or 1.");
@@ -299,9 +351,7 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
     if (!profile)
         return fail(error, "Unsupported MCU; choose a bundled ATmega8L/16/88/168/328 profile.");
     if (!boolean(config->de_enabled)) return fail(error,"DE enabled must be 0 or 1.");
-    mode_metadata(profile,config->de_enabled,&expected_version,&expected_sha);
-    if (strcmp(config->bootloader_version, expected_version) != 0 ||
-        strcmp(config->template_source_sha256, expected_sha) != 0)
+    if (metadata_revision(config,profile)<0)
         return fail(error, "Exact bootloader version and source SHA-256 must match the bundled guard24 profile.");
     if (!boolean(config->led_enabled) || !boolean(config->board_confirmed) ||
         !boolean(config->shared_isp_pins_confirmed) ||
@@ -429,6 +479,10 @@ static int patch_word(uint8_t *output, uint16_t allowed_bits[MAT_MAX_BOOT_BYTES 
 static const mat_firmware_template *template_for(const mat_config *config,
                                                 const mat_mcu_profile *profile)
 {
+    if (profile->flash_bytes==32768u && metadata_revision(config,profile)==MAT_BOOT_REVISION_LEGACY_MODERN) {
+        if (config->de_enabled) return config->led_enabled ? &mat_template_legacy_m328_led : &mat_template_legacy_m328_none;
+        return config->led_enabled ? &mat_template_legacy_no_de_m328_led : &mat_template_legacy_no_de_m328_none;
+    }
     if (!config->de_enabled) {
         if (profile->has_efuse) {
             if(profile->flash_bytes==8192u) return config->led_enabled ? &mat_template_no_de_m88_led : &mat_template_no_de_m88_none;
@@ -448,7 +502,7 @@ static const mat_firmware_template *template_for(const mat_config *config,
     return config->led_enabled ? &mat_template_led : &mat_template_none;
 }
 
-int mat_get_boot_layout_ex(const char *mcu, int led_enabled, int de_enabled, mat_boot_layout *layout, mat_error *error)
+int mat_get_boot_layout_revision(const char *mcu, int led_enabled, int de_enabled, int revision, mat_boot_layout *layout, mat_error *error)
 {
     mat_config config;
     const mat_mcu_profile *profile=mat_find_mcu_profile(mcu);
@@ -456,6 +510,8 @@ int mat_get_boot_layout_ex(const char *mcu, int led_enabled, int de_enabled, mat
     unsigned i;
     if (!profile || !layout || !boolean(led_enabled) || !boolean(de_enabled)) return fail(error,"Invalid boot layout request.");
     memset(&config,0,sizeof(config));config.led_enabled=led_enabled;config.de_enabled=de_enabled;
+    strcpy(config.mcu,mcu);
+    if (!mat_config_set_boot_revision(&config,revision,error)) return 0;
     source=template_for(&config,profile);
     memset(layout,0,sizeof(*layout));
     layout->boot_bytes=profile->boot_bytes;layout->code_bytes=source->code_bytes;
@@ -468,6 +524,11 @@ int mat_get_boot_layout_ex(const char *mcu, int led_enabled, int de_enabled, mat
         layout->gpio_ddr_io[i]=layout->gpio_port_io[i]==0xffu ? 0xffu : layout->gpio_port_io[i]-1u;
     }
     layout->led_enabled=led_enabled;layout->de_enabled=de_enabled;clear_error(error);return 1;
+}
+
+int mat_get_boot_layout_ex(const char *mcu, int led_enabled, int de_enabled, mat_boot_layout *layout, mat_error *error)
+{
+    return mat_get_boot_layout_revision(mcu,led_enabled,de_enabled,MAT_BOOT_REVISION_CURRENT,layout,error);
 }
 
 int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layout, mat_error *error)

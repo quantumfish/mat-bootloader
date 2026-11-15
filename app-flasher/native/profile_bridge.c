@@ -41,7 +41,7 @@ __declspec(dllexport) int inspect_flash_mcu(const char *mcu,const unsigned char 
     mat_config config;mat_error error;mat_image image;mat_boot_layout layout;uint32_t id;
     const mat_mcu_profile *target=mat_find_mcu_profile(mcu);
     const unsigned char *boot;
-    unsigned enabled,on,off,ddr;int de_enabled;char de_json[16];
+    unsigned enabled,on,off,ddr;int de_enabled,revision;char de_json[16];
     if(!out||!capacity)return 0;
     if(!target||!flash||length!=target->flash_bytes||capacity<512u) {
         snprintf(out,capacity,"Complete Flash and a supported MCU profile are required.");return 0;
@@ -51,9 +51,14 @@ __declspec(dllexport) int inspect_flash_mcu(const char *mcu,const unsigned char 
         snprintf(out,capacity,"%s",error.message);return 0;
     }
     config.rs485_baud=baud;boot=flash+target->boot_start;
+    /* Current profiles take precedence where old/current code is identical.
+     * The legacy revision is independently regenerated, never accepted by an
+     * opcode prefix or a partial comparison of the sparse boot section. */
+    for(revision=MAT_BOOT_REVISION_CURRENT;revision<=MAT_BOOT_REVISION_LEGACY_MODERN;++revision)
     for(de_enabled=1;de_enabled>=0;--de_enabled)for(enabled=0;enabled<=1;++enabled) {
         if(!mat_config_set_de_enabled(&config,de_enabled,&error))continue;
-        if(!mat_get_boot_layout_ex(mcu,(int)enabled,de_enabled,&layout,&error))continue;
+        if(!mat_config_set_boot_revision(&config,revision,&error))continue;
+        if(!mat_get_boot_layout_revision(mcu,(int)enabled,de_enabled,revision,&layout,&error))continue;
         if(layout.boot_bytes!=target->boot_bytes)continue;
         if(de_enabled && (layout.de_offset+2u>layout.boot_bytes||
            (word(boot,layout.de_offset)&0xff00u)!=0x9a00u||
@@ -75,9 +80,11 @@ __declspec(dllexport) int inspect_flash_mcu(const char *mcu,const unsigned char 
         snprintf(out,capacity,
             "{\"profile\":\"%s\",\"mcu\":\"%s\",\"id\":\"%06X\",\"baud\":%u,"
             "\"flash_bytes\":%u,\"boot_start\":%u,\"boot_bytes\":%u,\"code_bytes\":%u,\"page_bytes\":%u,\"info_address\":%u,"
+            "\"boot_layout\":\"%s\","
             "\"de_enabled\":%s,\"de\":%s,\"led_enabled\":%s,\"led\":\"P%c%u\",\"led_active_level\":%u}",
             config.bootloader_version,family_label(mcu),id,baud,
             target->flash_bytes,target->boot_start,target->boot_bytes,image.code_bytes,target->page_bytes,target->info_address,
+            target->flash_bytes==32768u&&revision==MAT_BOOT_REVISION_LEGACY_MODERN?"sparse":"contiguous",
             de_enabled?"true":"false",de_json,enabled?"true":"false",config.led.port,config.led.bit,config.led_active_level);
         return 1;
     }

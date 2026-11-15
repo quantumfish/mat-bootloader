@@ -2,7 +2,7 @@
 """Execute generated modern AVR words, independently compared with GNU builds.
 
 All three geometries, 64/128-byte pages, GPIO, discovery, reset/mailbox, BREAK,
-UART, EEPROM readiness, sparse328 boot protection and watchdog are exercised.
+UART, EEPROM readiness, contiguous328 boot protection and watchdog are exercised.
 This bounded software model is not silicon/analog/power-loss qualification.
 """
 import argparse
@@ -40,9 +40,10 @@ def decode(base,pc,word):
         register='r'+str((word>>4)&31)
         return ('ldd',[register,'Y+'+str(q)],None) if word&0x200==0 else ('std',['Y+'+str(q),register],None)
     if word & 0xfe08 == 0xfa00:return 'bst',['r'+str((word>>4)&31),str(word&7)],None
-    if word & 0xfc07 == 0xf406:
+    branch={0xf406:'brtc',0xf006:'brts',0xf402:'brpl'}
+    if word & 0xfc07 in branch:
         k=(word>>3)&127;k=k-128 if k&64 else k
-        return 'brtc',[f'.{k*2:+d}'],pc+2+2*k
+        return branch[word&0xfc07],[f'.{k*2:+d}'],pc+2+2*k
     return base.decode(pc,word)
 
 class Generator:
@@ -63,7 +64,7 @@ class Generator:
         assert bytes(out.flash_sha256).decode()==hashlib.sha256(bytes(out.flash)).hexdigest()
         data,symbols,size=prepare_modern_templates.assemble(self.avr_bin,self.mcu,led is not None,rate,de,led or ('D',3),active,identity,ROOT/'build/gnu-modern-model'/self.mcu/str(self.count))
         assert bytes(out.flash[geom.BOOT:])==data and out.code_bytes==size
-        spans=[(geom.BOOT,size)] if geom.FLASH_BYTES!=32768 else [(geom.BOOT,166),(0x7fa6,size-166)]
+        spans=[(geom.BOOT,size)]
         code={pc:decode(self.encoder.base,pc,int.from_bytes(bytes(out.flash[pc:pc+2]),'little')) for start,size in spans for pc in range(start,start+size,2)}
         if out.factory_stub_bytes==4:
             assert bytes(out.flash[:2])==b'\x0c\x94'  # JMP with high target bits zero
@@ -195,7 +196,7 @@ def run_family(args,mcu):
     assert bytes(m.flash[0x100:0x100+geom.PAGE_BYTES])==bytes([0x5a])*geom.PAGE_BYTES
     assert bytes(m.flash[:0x100])==original[:0x100] and bytes(m.flash[0x100+geom.PAGE_BYTES:])==original[0x100+geom.PAGE_BYTES:]
     checks['aborted_buffer_cleanup_and_page_alignment']=2
-    # Every reserved boot byte, including the sparse328 gap and physical end.
+    # Every reserved boot byte, including the erased328 tail and physical end.
     m=ready(baseline);select(m)
     for address in range(geom.BOOT,geom.FLASH_BYTES,256):
         exchange(m,bytes([3,address&255,address>>8,0,32]),b'\x20'+bytes(baseline[0].flash[address:address+256])+b'\x2e')

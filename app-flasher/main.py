@@ -15,7 +15,7 @@ def main():
         if not lease.acquire():return 0
         try:return gui()
         finally:lease.release()
-    parser=argparse.ArgumentParser(description='MAT guard24 r2 RS-485 application flasher '+__version__)
+    parser=argparse.ArgumentParser(description='MAT application flasher '+__version__+' (RS-485 / COM with BREAK)')
     from mat_flasher.protocol import DEVICES
     parser.add_argument('--mcu',choices=DEVICES,default='atmega8l',help='Target MCU family (default: atmega8l)')
     parser.add_argument('command',choices=['find','probe','program','verify','validate'])

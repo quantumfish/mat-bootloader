@@ -1,6 +1,8 @@
 /* GPL-3.0. MAT guard24 modern AVR port, 256 code bytes with LED.
  * ATmega88/168: 256-byte boot section. ATmega328: 512-byte boot section,
- * split executable sections total256; the gap is erased FF, never executable.
+ * all executable bytes are contiguous at the hardware boot start.
+ * ATmega328 READ reuses r24 after get_sync; WRITE counts 128 bytes in ZL
+ * then restores the aligned page address with AND. Other MCU code is unchanged.
  * Hardware qualification remains outstanding. Reset entry only; I=0 required.
  * The first RCALL invalidates both mailbox bytes at reset SP=RAMEND.
  * RXC->T distinguishes accepted traffic from initial reset BREAK qualification.
@@ -130,12 +132,19 @@ bad_command:
     lsr r25
     brne generic_command
     rcall getaddrlength
+#if FLASHEND != 0x7fff
     mov r20,r25
+#endif
     brcs read_command
 check_page_length:
     cpi r25,SPM_PAGESIZE
     brne bad_eop
+#if FLASHEND == 0x7fff
+    mov r20,r30                       ; retain original page-address bit 7
+    ldi r30,0                        ; buffer offsets 0 through 126
+#else
     andi r30,256-SPM_PAGESIZE
+#endif
     
 receive_page:
 fill_page:
@@ -146,9 +155,14 @@ fill_page:
     ldi r24,1
     rcall ub_spm
     subi r30,-2
+#if FLASHEND == 0x7fff
+    brpl receive_page                ; final offset 128 sets N
+    and r30,r20                       ; 0x80 & original ZL aligns the page
+#else
     subi r20,2
     brne receive_page
     subi r30,SPM_PAGESIZE
+#endif
     rcall get_sync
 writebufferX:
     cpi r31,(START >> 8)
@@ -177,7 +191,11 @@ read_loop:
     sbrs r31,7
     lpm r25,Z+
     rcall putch
+#if FLASHEND == 0x7fff
+    subi r24,1                       ; get_sync shifted length here
+#else
     subi r20,1
+#endif
     brne read_loop
     ret
 getaddrlength:
@@ -202,12 +220,14 @@ frame_error_abort:
 
 
 
-#if FLASHEND == 0x7fff
-.section .upper,"ax",@progbits
-#endif
 high_dispatch:
 rjmp_application:
+#if FLASHEND == 0x7fff
+    brts park
+    rjmp mat_application_wrap
+#else
     brtc mat_application_wrap
+#endif
 
 
 park:

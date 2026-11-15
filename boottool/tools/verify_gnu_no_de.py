@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tests'))
 from test_no_de_model import Generator,prepared
 def main():
     p=argparse.ArgumentParser();p.add_argument('--library',type=Path,required=True);p.add_argument('--avr-bin',type=Path,required=True);args=p.parse_args()
+    args.output_root=ROOT/'build/gnu-no-de-verification'
     rows=[]
     # Generator performs raw AVR-word decoding as well as the GNU byte comparison.
     for mcu in prepared.DEVICES:
