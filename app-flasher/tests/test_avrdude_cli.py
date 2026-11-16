@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from mat_flasher import avrdude_cli as cli
+from mat_flasher import transport,workflow
 from mat_flasher.engine import ProtocolError
 from test_modern import ModernIO,application
 
@@ -33,7 +34,10 @@ class ConsoleIO(ModernIO):
 
 class ConsoleTests(unittest.TestCase):
     def args(self,extra=()):
-        return cli.parser().parse_args(['-pm328pb','-carduino','-PCOM22','-b250000','-xid=123456',*extra])
+        # These existing protocol regressions exercise the explicit mode.
+        # Automatic negotiation has parser-state tests in test_auto_break.
+        mode=[] if any(option.startswith('-xbreak=') for option in extra) else ['-xbreak=native']
+        return cli.parser().parse_args(['-pm328pb','-carduino','-PCOM22','-b250000','-xid=123456',*mode,*extra])
     def environment(self,serial,folder):
         stack=ExitStack();self.addCleanup(stack.close)
         stack.enter_context(patch.object(cli,'HardwareLease'))
@@ -65,7 +69,7 @@ class ConsoleTests(unittest.TestCase):
         failures=[['-V'],['-F'],['-e'],['-Ueeprom:w:data.bin:r'],['-Ulfuse:r:-:r'],
                   ['-Uflash:w:data.bin:m'],['-xbackup=maybe'],['-xreset=unknown'],['-xid=0'],
                   ['-xid=FFFFFF'],['-xid=1234567'],['-xunknown=1'],['-xid=2'],['-b9601'],
-                  ['-Pcntr440','-xreset=dtr'],['-xtransport=cntr440'],['-punknown'],
+                  ['-xtransport=cntr440'],['-punknown'],
                   ['-Uflash:w:missing.bin:r']]
         for bad in failures:
             with self.subTest(bad=bad),patch.object(cli,'prepare_transport') as prepare,redirect_stderr(io.StringIO()):
@@ -126,6 +130,47 @@ class ConsoleTests(unittest.TestCase):
         self.assertEqual(serial.events[:3],[('break',True),('dtr',True),('pause',.100)])
         self.assertFalse(serial.writes);self.assertTrue(serial.closed)
 
+    def test_explicit_slow_zero_routes_without_changing_protocol_or_implicit_dtr(self):
+        serial=ConsoleIO();before=bytes(serial.flash)
+        with tempfile.TemporaryDirectory() as folder:
+            constructor=self.environment(serial,folder)
+            args=cli.prepare(self.args(['-cmatguard24','-xbreak=slow-zero','-Uflash:r:-:r']))
+            stdout,stderr=io.BytesIO(),io.StringIO()
+            self.assertEqual(cli.execute(args,stdout,stderr),0)
+            self.assertEqual(constructor.call_args.kwargs,{'break_mode':'slow-zero'})
+        self.assertEqual(stdout.getvalue(),before)
+        self.assertIn('break=slow-zero',stderr.getvalue())
+        self.assertFalse(any(event[0]=='dtr' for event in serial.events))
+        self.assertFalse(serial.writes)
+
+    def test_legacy_com_alias_keeps_read_verify_without_hid_and_only_explicit_arduino_reset(self):
+        for programmer in ('matguard24','arduino'):
+            with self.subTest(programmer=programmer),tempfile.TemporaryDirectory() as folder:
+                serial=ConsoleIO();constructor=self.environment(serial,folder)
+                args=cli.prepare(self.args(['-c'+programmer,'-Pcntr440','-xbreak=slow-zero','-Uflash:r:-:r']))
+                output,errors=io.BytesIO(),io.StringIO()
+                with patch.object(workflow,'cntr_devices',return_value=[{'port':'COM22','uid':'fixture'}]), \
+                     patch.object(transport,'cntr_state',side_effect=OSError('No HID interface')) as hid:
+                    self.assertEqual(cli.execute(args,output,errors),0)
+                    hid.assert_not_called()
+                self.assertEqual(output.getvalue(),bytes(serial.flash))
+                self.assertEqual(len(constructor.call_args.args),3)
+                self.assertEqual(constructor.call_args.kwargs,{'break_mode':'slow-zero'})
+                self.assertIn('deprecated',errors.getvalue())
+                self.assertEqual(sum(event[0]=='dtr' for event in serial.events),int(programmer=='arduino'))
+                self.assertFalse(serial.writes)
+
+    def test_slow_zero_console_prompt_requires_external_reset(self):
+        serial=ConsoleIO()
+        with tempfile.TemporaryDirectory() as folder:
+            self.environment(serial,folder)
+            args=cli.prepare(self.args(['-cmatguard24','-xbreak=slow-zero','-xreset=prompt']))
+            stdout,stderr=io.BytesIO(),io.StringIO()
+            self.assertEqual(cli.execute(args,stdout,stderr,prompt=lambda:None),0)
+        self.assertIn('Apply external RESET',stderr.getvalue())
+        self.assertIn('Power-on alone does not guarantee entry',stderr.getvalue())
+        self.assertNotIn('Reset/power-cycle',stderr.getvalue())
+
     def test_repeatable_write_verify_read_in_one_connection_without_backups(self):
         serial=ConsoleIO();boot=bytes(serial.flash[0x7e00:])
         with tempfile.TemporaryDirectory() as folder:
@@ -143,6 +188,7 @@ class ConsoleTests(unittest.TestCase):
             for name in ('request.json','preflight.json','result.json'):
                 report=json.loads((job/name).read_text(encoding='utf-8'));self.assertFalse(report['backup_retained'])
             self.assertEqual(report['status'],'programmed_and_verified');self.assertTrue(report['boot_unchanged'])
+            self.assertEqual(report['transport']['break_mode'],'native')
         self.assertEqual(sum(event[0]=='dtr' for event in serial.events),1);self.assertTrue(serial.closed)
 
     def test_default_backups_and_repeated_write_counts_are_per_job(self):

@@ -3,8 +3,8 @@
   "profile_name": "nano-atmega328p-16mhz-auto485-pd5.json",
   "mcu": "atmega328p",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r5-modern-node",
-    "source_sha256": "1234d50fcd5a09449a436e9a6ddcf6f0bf3bf293628efc249dc1bec6a660b0ab"
+    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-modern-node",
+    "source_sha256": "3c66c133acad7dd4bdd9cf609fceea8db09c5f3b4c1ed94aaf3666813f76262a"
   },
   "clock": {
     "type": "external_crystal",
@@ -34,7 +34,7 @@
   "fuses": {
     "eesave": false,
     "lfuse": 255,
-    "hfuse": 206,
+    "hfuse": 222,
     "efuse": 252,
     "lock": 239
   },

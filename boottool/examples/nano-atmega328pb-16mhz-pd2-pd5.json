@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "profile_name": "nano-atmega328pb-16mhz-pd2-pd5.json",
+  "mcu": "atmega328pb",
+  "bootloader": {
+    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-modern",
+    "source_sha256": "a55ef787decae580ffc999f82f844bb51e37e04771de27717fa21aada5ea37f7"
+  },
+  "clock": {
+    "type": "external_crystal",
+    "hz": 16000000,
+    "startup": "16k_65ms",
+    "full_swing": false
+  },
+  "power": {
+    "supply_mv": 5000,
+    "bod_mv": 4300
+  },
+  "rs485": {
+    "baud": 250000,
+    "de": {
+      "enabled": true,
+      "port": "D",
+      "bit": 2
+    },
+    "address": 1
+  },
+  "led": {
+    "enabled": true,
+    "port": "D",
+    "bit": 5,
+    "active_level": 1
+  },
+  "fuses": {
+    "eesave": false,
+    "lfuse": 255,
+    "hfuse": 222,
+    "efuse": 244,
+    "lock": 239
+  },
+  "safety": {
+    "board_confirmed": false,
+    "shared_isp_pins_confirmed": false
+  },
+  "programmer": {
+    "type": "usbasp",
+    "port": "usb",
+    "serial_baud": 19200,
+    "isp_sck_hz": 125000,
+    "arduino_variant": "classic",
+    "arduino_autoreset_disabled": false,
+    "usbasp_sck_mode": "auto"
+  }
+}

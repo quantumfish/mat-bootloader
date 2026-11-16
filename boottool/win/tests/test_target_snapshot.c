@@ -27,7 +27,7 @@ static int read_exact(engine *e,const wchar_t *name,void *data,DWORD length){
 }
 #include "../target_snapshot.h"
 int main(void){
-    const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
+    const char *names[]={"atmega8l","atmega8","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
     mat_win_request request;mat_error error;target_snapshot state;engine e;unsigned n,i,cases=0;
     mat_config_defaults(&request.config);
     for(n=0;n<sizeof(names)/sizeof(*names);++n){
@@ -43,6 +43,6 @@ int main(void){
         for(i=1;i<=(m->has_efuse?7u:6u);++i){memset(&e,0,sizeof(e));e.request=&request;e.missing=(int)i;
             assert(!snapshot(&e,L"before",&state)&&e.code==MAT_EXIT_PREFLIGHT);++cases;}
     }
-    printf("PASS complete preflight: %u cases, eleven exact signatures, full Flash/EEPROM, extended fuse only where supported, missing data and deterministic unused capacity; no hardware.\n",cases);
+    printf("PASS complete preflight: %u cases, twelve MCU profiles with exact signatures, full Flash/EEPROM, extended fuse only where supported, missing data and deterministic unused capacity; no hardware.\n",cases);
     return 0;
 }

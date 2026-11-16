@@ -12,10 +12,11 @@ typedef struct {
 } field_spec;
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 static const gui_choice mcu_choices[] = {
-    {L"ATmega8L", "atmega8l", 0}, {L"ATmega16 (4.5–5.5 V)", "atmega16", 0},
+    {L"ATmega8L (2.7–5.5 V)", "atmega8l", 0}, {L"ATmega8 (4.5–5.5 V)", "atmega8", 0},
+    {L"ATmega16 (4.5–5.5 V)", "atmega16", 0},
     {L"ATmega16L (2.7–5.5 V)", "atmega16l", 0}, {L"ATmega16A (2.7–5.5 V)", "atmega16a", 0},
-    {L"ATmega88 / 88A", "atmega88", 0}, {L"ATmega88P / 88PA", "atmega88p", 0},
-    {L"ATmega168 / 168A", "atmega168", 0}, {L"ATmega168P / 168PA", "atmega168p", 0},
+    {L"ATmega88", "atmega88", 0}, {L"ATmega88P", "atmega88p", 0},
+    {L"ATmega168", "atmega168", 0}, {L"ATmega168P", "atmega168p", 0},
     {L"ATmega328", "atmega328", 0}, {L"ATmega328P", "atmega328p", 0},
     {L"ATmega328PB", "atmega328pb", 0}};
 static const gui_choice clock_choices[] = {

@@ -1,0 +1,211 @@
+{
+  "status": "PASS",
+  "execution": "Python production source; not final EXE",
+  "break_mode": "slow-zero",
+  "port": "COM14",
+  "identity": "010012",
+  "programmer": "usb:002:010",
+  "source_sha256": {
+    "app-flasher\\mat_flasher\\__init__.py": "fb15a2d77d730ad33c69d423fb56d892e63ab13e7dce998bc3892b36db2bbf7b",
+    "app-flasher\\mat_flasher\\avrdude_cli.py": "c0714f94c5a0b8401a2f7e03f92ff8b82a4f3d7ce462c2053791362d8d32d12d",
+    "app-flasher\\mat_flasher\\cntr_hid.py": "186b04ddb1fede0aa830389c5a08d337aec0a4988a4269d8900f932f9fbcb5d2",
+    "app-flasher\\mat_flasher\\engine.py": "2f506c094c2e276cda809bd4f0f7459712cdac2ed745f5c00d2387d476482233",
+    "app-flasher\\mat_flasher\\gui.py": "0cb2f204995675c8d3c5a06aba054b1be34a8381c77fdbc42a4c39e004494604",
+    "app-flasher\\mat_flasher\\maintenance.py": "fa986f3ef7dddf338532bb5d1d28418839c4db76953f84432d8dbd22008813d5",
+    "app-flasher\\mat_flasher\\profile.py": "ec4ba1fa9bb5f955d289004cc0ce9e274fac6ef056b3b45c0c26602690504858",
+    "app-flasher\\mat_flasher\\protocol.py": "7f04177569585ff7d4c076aa4c1ab3d89b9732d50c748ae1d84c73ca36939d05",
+    "app-flasher\\mat_flasher\\singleton.py": "06a063bb6387fcbb8af49166885a35bf412c3f52e428f17687e687f0d8b4e808",
+    "app-flasher\\mat_flasher\\slow_break.py": "5e875c8a809f6dc7f978a7d3c42f90e77c453f6cec05a2f3d387d241d303a488",
+    "app-flasher\\mat_flasher\\transport.py": "9b377313bde42f18ca7b879883dc5712b55908c334c07060b6d9e8b06bfee884",
+    "app-flasher\\mat_flasher\\workflow.py": "2efef05d2b424a8127e26f3065024c21d1647b7465033fdc0ae288706709c559"
+  },
+  "stages": [
+    {
+      "name": "source-find-full-read",
+      "status": "PASS",
+      "info": {
+        "id": "010012",
+        "address": 1,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+          "mcu": "ATmega8L",
+          "id": "010012",
+          "baud": 115200,
+          "cpu_hz": 7372800,
+          "selected_mcu": "atmega8l",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 8192,
+          "boot_start": 7936,
+          "boot_bytes": 256,
+          "code_bytes": 254,
+          "page_bytes": 64,
+          "info_address": 16384,
+          "boot_layout": "contiguous",
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": true,
+          "de": "PD2",
+          "led_enabled": true,
+          "led": "PD5",
+          "led_active_level": 1
+        }
+      },
+      "initial": "factory",
+      "flash_sha256": "1a3d8b3e031cf0b25f1fbe2fc3948fd536ccf8f1684162e3e69961e7df115baf"
+    },
+    {
+      "name": "source-initial-hold",
+      "status": "PASS",
+      "seconds": 4,
+      "boot_unchanged": true
+    },
+    {
+      "name": "source-program-off-verify",
+      "status": "PASS",
+      "result": {
+        "status": "programmed_and_verified",
+        "id": "010012",
+        "mcu": "atmega8l",
+        "flash_bytes": 8192,
+        "boot_start": 7936,
+        "boot_bytes": 256,
+        "page_bytes": 64,
+        "source": "<repository>\\hardware\\wdt-m8\\build\\atmega8l-off\\wdt_fixture.hex",
+        "writes_attempted": 9,
+        "pages_verified": 9,
+        "boot_changed": false,
+        "backup_retained": false,
+        "transport": {
+          "transport": "serial",
+          "port": "COM14",
+          "break_mode": "slow-zero"
+        },
+        "info": {
+          "id": "010012",
+          "address": 1,
+          "profile": {
+            "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+            "mcu": "ATmega8L",
+            "id": "010012",
+            "baud": 115200,
+            "cpu_hz": 7372800,
+            "selected_mcu": "atmega8l",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 8192,
+            "boot_start": 7936,
+            "boot_bytes": 256,
+            "code_bytes": 254,
+            "page_bytes": 64,
+            "info_address": 16384,
+            "boot_layout": "contiguous",
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": true,
+            "de": "PD2",
+            "led_enabled": true,
+            "led": "PD5",
+            "led_active_level": 1
+          }
+        },
+        "eeprom_address": 1,
+        "flash_before_sha256": "1a3d8b3e031cf0b25f1fbe2fc3948fd536ccf8f1684162e3e69961e7df115baf",
+        "application_sha256": "fbcab10ba40ac8016696ebe99a4f4f93cd302f03bfbc001e4947ce05ee290d81",
+        "pages_skipped": 115,
+        "boot_unchanged": true,
+        "boot_retained": true,
+        "flash_after_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f"
+      },
+      "job": "<workspace>\\programming\\WDT_2026-11-16\\mat8l-slow-source-01\\jobs\\346b4311-9fbe-4613-84b3-1a14054f88c9"
+    },
+    {
+      "name": "source-verify-hold",
+      "status": "PASS",
+      "seconds": 4,
+      "boot_unchanged": true
+    },
+    {
+      "name": "source-watchdog-off-observation",
+      "status": "PASS",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 4,
+          "startup_wde": false,
+          "current_wde": false,
+          "service_wdt": false,
+          "request_counter": 1,
+          "uptime_ms": 1080,
+          "host_monotonic": 139471.3385808
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 4,
+          "startup_wde": false,
+          "current_wde": false,
+          "service_wdt": false,
+          "request_counter": 2,
+          "uptime_ms": 11585,
+          "host_monotonic": 139481.8475067
+        }
+      ],
+      "host_seconds": 10.508925900008762,
+      "application_seconds": 10.505
+    },
+    {
+      "name": "source-mailbox-reentry",
+      "status": "PASS",
+      "acknowledgement": {
+        "command": "b",
+        "boot_reset_flags": 8,
+        "application_mcucsr": 0,
+        "startup_wdtcr": 4,
+        "current_wdtcr": 4,
+        "startup_wde": false,
+        "current_wde": false,
+        "service_wdt": false,
+        "request_counter": 3,
+        "uptime_ms": 11590,
+        "host_monotonic": 139481.8514718
+      },
+      "boot_unchanged": true
+    }
+  ],
+  "boot_writes": false,
+  "fuse_writes": false,
+  "eeprom_writes": false,
+  "automatic_retry": false,
+  "original_memory_dumps_saved": false,
+  "started_utc": "2026-11-16T04:45:16.440083+00:00",
+  "final_application_running": true,
+  "final_application": "off",
+  "final_observer": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcucsr": 0,
+    "startup_wdtcr": 4,
+    "current_wdtcr": 4,
+    "startup_wde": false,
+    "current_wde": false,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 1075,
+    "host_monotonic": 139488.2412514
+  },
+  "final_flash_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+  "boot_unchanged": true,
+  "finished_utc": "2026-11-16T04:45:57.038745+00:00",
+  "original_report_sha256": "d9804f41fe331dab3a099e60e65236252d44e254aa1fc16a4a90df3df63b0fd3",
+  "local_paths_sanitized": true
+}

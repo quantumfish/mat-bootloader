@@ -12,6 +12,7 @@ class Device:
     boot_bytes: int
 
 DEVICES={
+    'atmega8':Device('atmega8','ATmega8',8192,0x1F00,64,0x4000,256),
     'atmega8l':Device('atmega8l','ATmega8L',8192,0x1F00,64,0x4000,256),
     'atmega16':Device('atmega16','ATmega16',16384,0x3F00,128,0x8000,256),
     'atmega16l':Device('atmega16l','ATmega16L',16384,0x3F00,128,0x8000,256),
@@ -41,7 +42,7 @@ CLOCK_LABELS={hz:f'{hz/1000000:g} MHz' for hz in CLOCKS}
 
 def allowed_clocks(mcu='atmega8l'):
     name=device(mcu).name
-    limit=8000000 if name in ('atmega8l','atmega16l') else 16000000 if name in ('atmega16','atmega16a') else 20000000
+    limit=8000000 if name in ('atmega8l','atmega16l') else 16000000 if name in ('atmega8','atmega16','atmega16a') else 20000000
     return tuple(hz for hz in CLOCKS if hz<=limit)
 
 def allowed_bauds(cpu_hz):

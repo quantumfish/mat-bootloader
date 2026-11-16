@@ -19,6 +19,8 @@ class NativeTests(unittest.TestCase):
             with self.assertRaises(ValueError):inspect(original,baud,identity)
     def fake(self):
         transport=SerialTransport.__new__(SerialTransport);transport.handle=1;transport.cancel=threading.Event();transport.check_clean=lambda **kwargs:None
+        transport._mode_lock=threading.RLock();transport._slow=None;transport._mode_error=None
+        transport.break_mode='native';transport._requested_break_mode='native';transport._native_controller=None
         return transport
     def test_m16_exact_profiles_gpio_and_mcu_mismatch(self):
         fixtures=Path(__file__).parent/'fixtures';inspect=ProfileInspector('atmega16')
@@ -33,7 +35,7 @@ class NativeTests(unittest.TestCase):
                 self.assertEqual(profile['led'],led);self.assertEqual(profile['led_active_level'],level)
             self.assertEqual(profile['flash_bytes'],16384);self.assertEqual(profile['boot_start'],0x3f00)
             self.assertEqual(profile['page_bytes'],128);self.assertEqual(profile['info_address'],0x8000)
-            self.assertEqual(original[0x3ffa:],b'\xff'*6)
+            self.assertEqual(original[0x3f00+profile['code_bytes']:],b'\xff'*(256-profile['code_bytes']))
             for pages in (2,4):
                 stale=bytearray(original);stale[0x3ffa:]=bytes([pages,0,8,0x95,0,0x40])
                 with self.assertRaises(ValueError):inspect(stale,baud,0x123456)

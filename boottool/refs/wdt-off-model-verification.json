@@ -1,0 +1,5074 @@
+{
+  "status": "PASS_WDT_OFF_STRICT_MODELS",
+  "hardware_access": false,
+  "strict_rx_oracle": true,
+  "source_sha256": {
+    "m8_de": "3d0eb5079169c5b523b496cc971ae43cf20b8719a733d9000e20c1d875406b0d",
+    "m8_node": "0d13e962a194180b42bb6bee4348411710d5dda652b265d829060780ede8bd96",
+    "m16_de": "344bc757e8a14fc5c97046209e73c3f6ac332cf10ad760b33d9ad7ae14cd9d7c",
+    "m16_node": "65c2363216081531db8453c3f19fc3a67a11cdbb5b17e63f1d137fe10142c676",
+    "modern_de": "a55ef787decae580ffc999f82f844bb51e37e04771de27717fa21aada5ea37f7",
+    "modern_node": "3c66c133acad7dd4bdd9cf609fceea8db09c5f3b4c1ed94aaf3666813f76262a"
+  },
+  "library_sha256": "7600a650369051a5dbccc3d4551c0c625b83da6d1e85c975ca454053dde2d0f3",
+  "cpu_models_patched": false,
+  "generated_matches_gnu": true,
+  "cases": [
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+      "boot_sha256": "4be669626e8fae05d36e554174a0674033cfacf626dc001b249016517af833c5",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "4be669626e8fae05d36e554174a0674033cfacf626dc001b249016517af833c5",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+        "full_page_matrix": true,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 85,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 124,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 9
+        },
+        "elapsed_seconds": 32.148
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "2a66170b17ac24c47ea0bb2c6decb2c56d971838b040f4a25ed7899b0c3af34e",
+      "boot_sha256": "bb676ba0a0ad0f84e1350c3547291fbea0fad4a7dbf083b61953506a4eb2cb06",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "bb676ba0a0ad0f84e1350c3547291fbea0fad4a7dbf083b61953506a4eb2cb06",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "2a66170b17ac24c47ea0bb2c6decb2c56d971838b040f4a25ed7899b0c3af34e",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.189
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "8bf605e121c6073dffafa187b20b615b989f1e45831a8ee5d67fa2b5b0b03d63",
+      "boot_sha256": "ee89321f81f0a9dc1ea1b51fda26c3b73498a4d79b7c6dabf1a0b9dca4d82c8a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "ee89321f81f0a9dc1ea1b51fda26c3b73498a4d79b7c6dabf1a0b9dca4d82c8a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 248,
+        "code_sha256": "8bf605e121c6073dffafa187b20b615b989f1e45831a8ee5d67fa2b5b0b03d63",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.803
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 242,
+      "code_sha256": "ff1a74e2460e1ca63a7879b1e822765c3d30e7edb6a123fa1478b2b153faf04d",
+      "boot_sha256": "1e86c2704b33a5d504629a39261b12ee2a2406816b5828e066360d6c767879b9",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "1e86c2704b33a5d504629a39261b12ee2a2406816b5828e066360d6c767879b9",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": false,
+        "led": null,
+        "code_bytes": 242,
+        "code_sha256": "ff1a74e2460e1ca63a7879b1e822765c3d30e7edb6a123fa1478b2b153faf04d",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.907
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+      "boot_sha256": "4be669626e8fae05d36e554174a0674033cfacf626dc001b249016517af833c5",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "4be669626e8fae05d36e554174a0674033cfacf626dc001b249016517af833c5",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8l",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.84
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "2a66170b17ac24c47ea0bb2c6decb2c56d971838b040f4a25ed7899b0c3af34e",
+      "boot_sha256": "bb676ba0a0ad0f84e1350c3547291fbea0fad4a7dbf083b61953506a4eb2cb06",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "bb676ba0a0ad0f84e1350c3547291fbea0fad4a7dbf083b61953506a4eb2cb06",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8l",
+        "de": true,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "2a66170b17ac24c47ea0bb2c6decb2c56d971838b040f4a25ed7899b0c3af34e",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.876
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "8bf605e121c6073dffafa187b20b615b989f1e45831a8ee5d67fa2b5b0b03d63",
+      "boot_sha256": "ee89321f81f0a9dc1ea1b51fda26c3b73498a4d79b7c6dabf1a0b9dca4d82c8a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "ee89321f81f0a9dc1ea1b51fda26c3b73498a4d79b7c6dabf1a0b9dca4d82c8a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8l",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 248,
+        "code_sha256": "8bf605e121c6073dffafa187b20b615b989f1e45831a8ee5d67fa2b5b0b03d63",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.063
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 242,
+      "code_sha256": "ff1a74e2460e1ca63a7879b1e822765c3d30e7edb6a123fa1478b2b153faf04d",
+      "boot_sha256": "1e86c2704b33a5d504629a39261b12ee2a2406816b5828e066360d6c767879b9",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "1e86c2704b33a5d504629a39261b12ee2a2406816b5828e066360d6c767879b9",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8l",
+        "de": false,
+        "led": null,
+        "code_bytes": 242,
+        "code_sha256": "ff1a74e2460e1ca63a7879b1e822765c3d30e7edb6a123fa1478b2b153faf04d",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.747
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+      "boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+        "full_page_matrix": true,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 149,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 126,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 9
+        },
+        "elapsed_seconds": 67.973
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+      "boot_sha256": "a2ceaa338f3fb486f811e7eb8dcebff4864aa6aadede168837d7864aaacb950e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "a2ceaa338f3fb486f811e7eb8dcebff4864aa6aadede168837d7864aaacb950e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": true,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.16
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+      "boot_sha256": "c3ad8af19a8feecd1f9ba180b887443207c3bf95d3bb8de92efab1f97a26404e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "c3ad8af19a8feecd1f9ba180b887443207c3bf95d3bb8de92efab1f97a26404e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 248,
+        "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.147
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 242,
+      "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+      "boot_sha256": "d1d56eef02e9f70832af54797ea0113c9353efd1b9df8f445adcc60c314797d1",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "d1d56eef02e9f70832af54797ea0113c9353efd1b9df8f445adcc60c314797d1",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": false,
+        "led": null,
+        "code_bytes": 242,
+        "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.089
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16l",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+      "boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16l",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.167
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16l",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+      "boot_sha256": "a2ceaa338f3fb486f811e7eb8dcebff4864aa6aadede168837d7864aaacb950e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "a2ceaa338f3fb486f811e7eb8dcebff4864aa6aadede168837d7864aaacb950e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16l",
+        "de": true,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.239
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16l",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+      "boot_sha256": "c3ad8af19a8feecd1f9ba180b887443207c3bf95d3bb8de92efab1f97a26404e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "c3ad8af19a8feecd1f9ba180b887443207c3bf95d3bb8de92efab1f97a26404e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16l",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 248,
+        "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.138
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16l",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 242,
+      "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+      "boot_sha256": "d1d56eef02e9f70832af54797ea0113c9353efd1b9df8f445adcc60c314797d1",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "d1d56eef02e9f70832af54797ea0113c9353efd1b9df8f445adcc60c314797d1",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16l",
+        "de": false,
+        "led": null,
+        "code_bytes": 242,
+        "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.025
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16a",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+      "boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16a",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.203
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16a",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+      "boot_sha256": "a2ceaa338f3fb486f811e7eb8dcebff4864aa6aadede168837d7864aaacb950e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "a2ceaa338f3fb486f811e7eb8dcebff4864aa6aadede168837d7864aaacb950e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16a",
+        "de": true,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.118
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16a",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+      "boot_sha256": "c3ad8af19a8feecd1f9ba180b887443207c3bf95d3bb8de92efab1f97a26404e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "c3ad8af19a8feecd1f9ba180b887443207c3bf95d3bb8de92efab1f97a26404e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16a",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 248,
+        "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.084
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16a",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 242,
+      "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+      "boot_sha256": "d1d56eef02e9f70832af54797ea0113c9353efd1b9df8f445adcc60c314797d1",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "d1d56eef02e9f70832af54797ea0113c9353efd1b9df8f445adcc60c314797d1",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16a",
+        "de": false,
+        "led": null,
+        "code_bytes": 242,
+        "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.082
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "boot_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+        "full_page_matrix": true,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 85,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 124,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 9
+        },
+        "elapsed_seconds": 34.969
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 252,
+      "code_sha256": "4b3918c9544ccf52784b125c5c958dc655eafceb087bf6b1d1607f3aaafa9ede",
+      "boot_sha256": "caf772c199bdc0faa049532eff81057cb4f889010c2f643e268776d217549338",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "caf772c199bdc0faa049532eff81057cb4f889010c2f643e268776d217549338",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88",
+        "de": true,
+        "led": null,
+        "code_bytes": 252,
+        "code_sha256": "4b3918c9544ccf52784b125c5c958dc655eafceb087bf6b1d1607f3aaafa9ede",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.224
+      },
+      "break_qualification_cycles": 22039
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "7de758b4731f33df0593c1d8320bf96ed3a61c312fe0285c6c788180bb1ae656",
+      "boot_sha256": "cee0c7beddc1832736793be79698ef5fbf2d685c09048125382b0bec444788b5",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "cee0c7beddc1832736793be79698ef5fbf2d685c09048125382b0bec444788b5",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "7de758b4731f33df0593c1d8320bf96ed3a61c312fe0285c6c788180bb1ae656",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.231
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "fa769413c8d2631d5db4a62c692c749340f10c0dd4af514ff0f90a454d2b74ad",
+      "boot_sha256": "6bd4a37e02085ac5d848e1a93e8d544ee9653cee877c5060babfee1f84d9d25e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "6bd4a37e02085ac5d848e1a93e8d544ee9653cee877c5060babfee1f84d9d25e",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88",
+        "de": false,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "fa769413c8d2631d5db4a62c692c749340f10c0dd4af514ff0f90a454d2b74ad",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.194
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega88p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "boot_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88p",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.486
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega88p",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 252,
+      "code_sha256": "4b3918c9544ccf52784b125c5c958dc655eafceb087bf6b1d1607f3aaafa9ede",
+      "boot_sha256": "caf772c199bdc0faa049532eff81057cb4f889010c2f643e268776d217549338",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "caf772c199bdc0faa049532eff81057cb4f889010c2f643e268776d217549338",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88p",
+        "de": true,
+        "led": null,
+        "code_bytes": 252,
+        "code_sha256": "4b3918c9544ccf52784b125c5c958dc655eafceb087bf6b1d1607f3aaafa9ede",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.25
+      },
+      "break_qualification_cycles": 22039
+    },
+    {
+      "mcu": "atmega88p",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "7de758b4731f33df0593c1d8320bf96ed3a61c312fe0285c6c788180bb1ae656",
+      "boot_sha256": "cee0c7beddc1832736793be79698ef5fbf2d685c09048125382b0bec444788b5",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "cee0c7beddc1832736793be79698ef5fbf2d685c09048125382b0bec444788b5",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88p",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "7de758b4731f33df0593c1d8320bf96ed3a61c312fe0285c6c788180bb1ae656",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.205
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega88p",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "fa769413c8d2631d5db4a62c692c749340f10c0dd4af514ff0f90a454d2b74ad",
+      "boot_sha256": "6bd4a37e02085ac5d848e1a93e8d544ee9653cee877c5060babfee1f84d9d25e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "6bd4a37e02085ac5d848e1a93e8d544ee9653cee877c5060babfee1f84d9d25e",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88p",
+        "de": false,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "fa769413c8d2631d5db4a62c692c749340f10c0dd4af514ff0f90a454d2b74ad",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.197
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "boot_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+        "full_page_matrix": true,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 149,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 126,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 9
+        },
+        "elapsed_seconds": 77.037
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 252,
+      "code_sha256": "93f5d3125ea4f6d8ab9dcf6cc4d7412057c7b8a8caaf4827dfb9723e83422600",
+      "boot_sha256": "9b239f9f73f233ccc06d90f8a6577bd964628b5516a3372047bc87bd3ae02b5d",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "9b239f9f73f233ccc06d90f8a6577bd964628b5516a3372047bc87bd3ae02b5d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168",
+        "de": true,
+        "led": null,
+        "code_bytes": 252,
+        "code_sha256": "93f5d3125ea4f6d8ab9dcf6cc4d7412057c7b8a8caaf4827dfb9723e83422600",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.712
+      },
+      "break_qualification_cycles": 22039
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "11a984a6a2a0a4deaf9ba457104fc5479daf5a0e717e7825b9f5ea0aa6df89e5",
+      "boot_sha256": "2ae45dccce97780bf867a4c5f9707103ff58fe047fc043794d32d0af57c9149a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "2ae45dccce97780bf867a4c5f9707103ff58fe047fc043794d32d0af57c9149a",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "11a984a6a2a0a4deaf9ba457104fc5479daf5a0e717e7825b9f5ea0aa6df89e5",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.651
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "b9699bb386631649363238f09e3bc3a4a515cb8e9b940ae438f9778f4e8a747a",
+      "boot_sha256": "d95a7d016cc6b4e759ffbc72b45ccbd0b83a6716bd4b35957ff04d4623d55077",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "d95a7d016cc6b4e759ffbc72b45ccbd0b83a6716bd4b35957ff04d4623d55077",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168",
+        "de": false,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "b9699bb386631649363238f09e3bc3a4a515cb8e9b940ae438f9778f4e8a747a",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.551
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega168p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "boot_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168p",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.733
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega168p",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 252,
+      "code_sha256": "93f5d3125ea4f6d8ab9dcf6cc4d7412057c7b8a8caaf4827dfb9723e83422600",
+      "boot_sha256": "9b239f9f73f233ccc06d90f8a6577bd964628b5516a3372047bc87bd3ae02b5d",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "9b239f9f73f233ccc06d90f8a6577bd964628b5516a3372047bc87bd3ae02b5d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168p",
+        "de": true,
+        "led": null,
+        "code_bytes": 252,
+        "code_sha256": "93f5d3125ea4f6d8ab9dcf6cc4d7412057c7b8a8caaf4827dfb9723e83422600",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.7
+      },
+      "break_qualification_cycles": 22039
+    },
+    {
+      "mcu": "atmega168p",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "11a984a6a2a0a4deaf9ba457104fc5479daf5a0e717e7825b9f5ea0aa6df89e5",
+      "boot_sha256": "2ae45dccce97780bf867a4c5f9707103ff58fe047fc043794d32d0af57c9149a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "2ae45dccce97780bf867a4c5f9707103ff58fe047fc043794d32d0af57c9149a",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168p",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "11a984a6a2a0a4deaf9ba457104fc5479daf5a0e717e7825b9f5ea0aa6df89e5",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.676
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega168p",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "b9699bb386631649363238f09e3bc3a4a515cb8e9b940ae438f9778f4e8a747a",
+      "boot_sha256": "d95a7d016cc6b4e759ffbc72b45ccbd0b83a6716bd4b35957ff04d4623d55077",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "d95a7d016cc6b4e759ffbc72b45ccbd0b83a6716bd4b35957ff04d4623d55077",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168p",
+        "de": false,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "b9699bb386631649363238f09e3bc3a4a515cb8e9b940ae438f9778f4e8a747a",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.566
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+      "boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.865
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 250,
+      "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+      "boot_sha256": "29b45834c19d78e30f7ee00df00bbb94fd94e9f0d931e1cdbf48d46c147c4d85",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "29b45834c19d78e30f7ee00df00bbb94fd94e9f0d931e1cdbf48d46c147c4d85",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.853
+      },
+      "break_qualification_cycles": 22039
+    },
+    {
+      "mcu": "atmega328",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+      "boot_sha256": "8a370c22e1d4b94beb27cea45c74dc61ce4b5bf3f6a06ce384c41e3fb39ccdfe",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "8a370c22e1d4b94beb27cea45c74dc61ce4b5bf3f6a06ce384c41e3fb39ccdfe",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.812
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+      "boot_sha256": "2f38f8e3734b0e2b36185cc518ba5fd098cf400fb8c4541f317ced7fce4cfdd8",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "2f38f8e3734b0e2b36185cc518ba5fd098cf400fb8c4541f317ced7fce4cfdd8",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328",
+        "de": false,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.751
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+      "boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328p",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+        "full_page_matrix": true,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 149,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 252,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 9
+        },
+        "elapsed_seconds": 128.997
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 250,
+      "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+      "boot_sha256": "29b45834c19d78e30f7ee00df00bbb94fd94e9f0d931e1cdbf48d46c147c4d85",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "29b45834c19d78e30f7ee00df00bbb94fd94e9f0d931e1cdbf48d46c147c4d85",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328p",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.822
+      },
+      "break_qualification_cycles": 22039
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+      "boot_sha256": "8a370c22e1d4b94beb27cea45c74dc61ce4b5bf3f6a06ce384c41e3fb39ccdfe",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "8a370c22e1d4b94beb27cea45c74dc61ce4b5bf3f6a06ce384c41e3fb39ccdfe",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328p",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 6.179
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+      "boot_sha256": "2f38f8e3734b0e2b36185cc518ba5fd098cf400fb8c4541f317ced7fce4cfdd8",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "2f38f8e3734b0e2b36185cc518ba5fd098cf400fb8c4541f317ced7fce4cfdd8",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328p",
+        "de": false,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.714
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+      "boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.932
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 250,
+      "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+      "boot_sha256": "29b45834c19d78e30f7ee00df00bbb94fd94e9f0d931e1cdbf48d46c147c4d85",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "29b45834c19d78e30f7ee00df00bbb94fd94e9f0d931e1cdbf48d46c147c4d85",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 6.172
+      },
+      "break_qualification_cycles": 22039
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+      "boot_sha256": "8a370c22e1d4b94beb27cea45c74dc61ce4b5bf3f6a06ce384c41e3fb39ccdfe",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "8a370c22e1d4b94beb27cea45c74dc61ce4b5bf3f6a06ce384c41e3fb39ccdfe",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.825
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": false,
+      "led": null,
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+      "boot_sha256": "2f38f8e3734b0e2b36185cc518ba5fd098cf400fb8c4541f317ced7fce4cfdd8",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "2f38f8e3734b0e2b36185cc518ba5fd098cf400fb8c4541f317ced7fce4cfdd8",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": false,
+        "led": null,
+        "code_bytes": 248,
+        "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.76
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "d07753e99884f4b5597a11d5bf9548e5dd06fe0f92217343c17cc21a885d04c1",
+      "boot_sha256": "43ceb75c4444b1cea27d2c132fed1ffea8ebcc0f7bd2c0ede2e27a18c1e828ce",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "43ceb75c4444b1cea27d2c132fed1ffea8ebcc0f7bd2c0ede2e27a18c1e828ce",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "d07753e99884f4b5597a11d5bf9548e5dd06fe0f92217343c17cc21a885d04c1",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.95
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "75021ff4e059ef84914870c6186d4b2219ad340f37f5fc263d5bbf6378631963",
+      "boot_sha256": "b99e4dcee268defd0f568b0fb11a73fa4c811c94fee018a09b94020ccd2c0617",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "b99e4dcee268defd0f568b0fb11a73fa4c811c94fee018a09b94020ccd2c0617",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 248,
+        "code_sha256": "75021ff4e059ef84914870c6186d4b2219ad340f37f5fc263d5bbf6378631963",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.909
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 9600,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "71ff9411db777d8249afcd182e849eeda9c7d9106e77e9d7e8dbde3e65aced5f",
+      "boot_sha256": "66b1c8a0afd3ae38f0449fc1c0e88c99def4ed1bfce1fcd362b5cf0d7b9c26c8",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "66b1c8a0afd3ae38f0449fc1c0e88c99def4ed1bfce1fcd362b5cf0d7b9c26c8",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 19200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "4d46356c95f22221dad19894bd5c7528e0591aab6d917c8b9bffe238a6ae0c0d",
+      "boot_sha256": "7cfa37d5f846034e69486be5b0017947eadeb7727993325fc96883b319630300",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "7cfa37d5f846034e69486be5b0017947eadeb7727993325fc96883b319630300",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 38400,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "495aa994dd7d1760ec325e5c876278891283dffcebce83bf2876236a17238adb",
+      "boot_sha256": "973f34e11eddfaf0823ae916d6b5319d7a3b8f00424f6fcdae6278e409a9a9a4",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "973f34e11eddfaf0823ae916d6b5319d7a3b8f00424f6fcdae6278e409a9a9a4",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 57600,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "00afaaebba374d7523f92ec9bbdcc785ac338b6f3e435d23d5821d4f5d5d1c2e",
+      "boot_sha256": "97547bd746b6b71d3384d61f10b42368491aaec496f4ea98d99af4e19b32544e",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "97547bd746b6b71d3384d61f10b42368491aaec496f4ea98d99af4e19b32544e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 230400,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "d97ab76ac52127766a797f23998cf5f638604099f9d8dccdf8217fc3d03cc5f8",
+      "boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 460800,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "b51fb819958a0361174fef1c542acf2576ef528857c590c00b1c812bc1bf8532",
+      "boot_sha256": "fb916837a4b6fa9dfb08cf23840214931981133ab595b0224b37722faba7f172",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "fb916837a4b6fa9dfb08cf23840214931981133ab595b0224b37722faba7f172",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "000001",
+      "code_bytes": 254,
+      "code_sha256": "7d9cd2b9a7ee5b5f8256824dadd82594ce32794efe30735b33e0b9dafca02dca",
+      "boot_sha256": "8055eba52c545b076b0a82d4ed4ac3904157553fdabca6b5e6fa259136400573",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "8055eba52c545b076b0a82d4ed4ac3904157553fdabca6b5e6fa259136400573",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "FFFFFE",
+      "code_bytes": 254,
+      "code_sha256": "0a7271b914752807d968eade89ffc4614d0a662af3a1f920b16623e6a67e0379",
+      "boot_sha256": "f3ecffb994254c1bffe9944207a67de94e139a9bf74fec59661402d8df0b70fd",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "f3ecffb994254c1bffe9944207a67de94e139a9bf74fec59661402d8df0b70fd",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "00F36C",
+      "code_bytes": 254,
+      "code_sha256": "29d2a4b9a4de1e42a512d03c9f4358b53dce4a29c703d1756d4ddf17661f0a13",
+      "boot_sha256": "0c6373e5f947f0d7b833610dec0a3fb647d7f0ab3ada7d52236120f63b35afe2",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "0c6373e5f947f0d7b833610dec0a3fb647d7f0ab3ada7d52236120f63b35afe2",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "a5de24f7e75e5310d9f9291228ab1a5d848b5ecdecd77ed0e711d29fdb1c7f01",
+      "boot_sha256": "5019f7c6c9d7d62401b7b6ad5e0f16ec00cdb633bc5d8eff1dff976612cd3a1d",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "5019f7c6c9d7d62401b7b6ad5e0f16ec00cdb633bc5d8eff1dff976612cd3a1d",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "a5de24f7e75e5310d9f9291228ab1a5d848b5ecdecd77ed0e711d29fdb1c7f01",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.306
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 248,
+      "code_sha256": "d37ca5f3a4d3f09a488ac2aa84ab4e55561fbca4037b8270356387bfe8b7aac3",
+      "boot_sha256": "425d06b21e7b4ac774c558145a253a288f04cabd0f0915edba40dd9b92196487",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "425d06b21e7b4ac774c558145a253a288f04cabd0f0915edba40dd9b92196487",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 248,
+        "code_sha256": "d37ca5f3a4d3f09a488ac2aa84ab4e55561fbca4037b8270356387bfe8b7aac3",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.076
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 9600,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "031183bfed9c1986620531e5d15473e58899b9cd6f26d13a74b6431b7d4de4fb",
+      "boot_sha256": "27974ee18fab9c88ef9da14ab85c5c1d1c273562ae7e0a8092e86e9f77488edd",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "27974ee18fab9c88ef9da14ab85c5c1d1c273562ae7e0a8092e86e9f77488edd",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 19200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "01d025ae1990b13dce395c9dcea8e8151c5ccd205600ffa8cc2412ab8d0f0519",
+      "boot_sha256": "48e75e8124874e804f93a0edf00289ffc6a9f47ff3e1ca288e2d839ba389c8b6",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "48e75e8124874e804f93a0edf00289ffc6a9f47ff3e1ca288e2d839ba389c8b6",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 38400,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "1b3964cb0c333a139be04123723236af2657509d475c2c37d6aa9507669c1fb7",
+      "boot_sha256": "4860e500954976257629d26f25cebbdeb77c0a5dfc0c3465efc92880b62fca0d",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "4860e500954976257629d26f25cebbdeb77c0a5dfc0c3465efc92880b62fca0d",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 57600,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "7f1800ed4f0dd8f226ea487df270dbb8a09ef3eddb0600ead1ce3d683e0e8808",
+      "boot_sha256": "a5fb78d3379216a4f8087b5c2bc8e3e28a241b9877f97a68bd228d1f81c6adfa",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "a5fb78d3379216a4f8087b5c2bc8e3e28a241b9877f97a68bd228d1f81c6adfa",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 230400,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "f8ae357ab80576a2ce2fb0536d7bdbd36bb5f9127c9b5e573eb64e4eba3ee1fb",
+      "boot_sha256": "4d0b431628379ae752b4026a847fdee4dbe4ef8e2120e9e119487a6052073d7f",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "4d0b431628379ae752b4026a847fdee4dbe4ef8e2120e9e119487a6052073d7f",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 460800,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "94f4c25348379b2cdd07e902ce3f60da951f5a2bb65168f88b04d08ad45a3a08",
+      "boot_sha256": "00f9e873bb5c700ff52385ebf8a3cddd653d740332d2b35334be233a0cd01b83",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "00f9e873bb5c700ff52385ebf8a3cddd653d740332d2b35334be233a0cd01b83",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "000001",
+      "code_bytes": 254,
+      "code_sha256": "699042c652a28622574a483deb5fca1b1d2f4a5f4d8a4a59e74780bc8ea4d33b",
+      "boot_sha256": "156eedd6d2efdac6104fcb9e0a0bb4e6bc3bd4f2cef0b09f447e3efda645887e",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "156eedd6d2efdac6104fcb9e0a0bb4e6bc3bd4f2cef0b09f447e3efda645887e",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "FFFFFE",
+      "code_bytes": 254,
+      "code_sha256": "766b9596d5d4a919eb9b190b642bd19fc62b9effa893a31d7b1c0e41a2c61000",
+      "boot_sha256": "193ef1bd9b209fb80f97753c8b40cbf8ae71aebceed013335c1eb0875a88254b",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "193ef1bd9b209fb80f97753c8b40cbf8ae71aebceed013335c1eb0875a88254b",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "00F36C",
+      "code_bytes": 254,
+      "code_sha256": "f910039f4c759e24ce96883e9840a207c293bb01695f6e8e239183b10597dbb3",
+      "boot_sha256": "e11c9ce3d76bd9a7c9211129587760ac279d0227adb1feb59aa3750e8f3b0064",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "e11c9ce3d76bd9a7c9211129587760ac279d0227adb1feb59aa3750e8f3b0064",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "f3612f7dc63d8749faf660e3d0231c7987134ce8d8482828df73a03b0a1986ad",
+      "boot_sha256": "f3612f7dc63d8749faf660e3d0231c7987134ce8d8482828df73a03b0a1986ad",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f3612f7dc63d8749faf660e3d0231c7987134ce8d8482828df73a03b0a1986ad",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "f3612f7dc63d8749faf660e3d0231c7987134ce8d8482828df73a03b0a1986ad",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.271
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "74aad6b131e1ff261222062742f141571bdec94c2fbe31ce5f4c05a70cd7a99a",
+      "boot_sha256": "95c433ca422e4e922e22f47d146e89879828ed89bc5db1f98304f7991740ca0c",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "95c433ca422e4e922e22f47d146e89879828ed89bc5db1f98304f7991740ca0c",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega88",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "74aad6b131e1ff261222062742f141571bdec94c2fbe31ce5f4c05a70cd7a99a",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.243
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 9600,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "e05cf5bd0fdf754cf74df049b39afb45029c4c8bde750c9c65fd997cb123a528",
+      "boot_sha256": "e05cf5bd0fdf754cf74df049b39afb45029c4c8bde750c9c65fd997cb123a528",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "e05cf5bd0fdf754cf74df049b39afb45029c4c8bde750c9c65fd997cb123a528",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 19200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "071001fa0db24578bf29df90917eab05f4eb3d5d7c6524fd5c8c89113b9db518",
+      "boot_sha256": "071001fa0db24578bf29df90917eab05f4eb3d5d7c6524fd5c8c89113b9db518",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "071001fa0db24578bf29df90917eab05f4eb3d5d7c6524fd5c8c89113b9db518",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 38400,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "b300d475287a99784636f611e60f9c057a31f495d0caa070acd996f23ae0b74e",
+      "boot_sha256": "b300d475287a99784636f611e60f9c057a31f495d0caa070acd996f23ae0b74e",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "b300d475287a99784636f611e60f9c057a31f495d0caa070acd996f23ae0b74e",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 57600,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "3561d64a54b0997873f56f8b05906178e268a7de08e0f5e77de6d3f8e0e5abd2",
+      "boot_sha256": "3561d64a54b0997873f56f8b05906178e268a7de08e0f5e77de6d3f8e0e5abd2",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "3561d64a54b0997873f56f8b05906178e268a7de08e0f5e77de6d3f8e0e5abd2",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 230400,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "77b5d0e83e77443629ce0d031fb6da64e12c81c013ea0ca438330b3e4b099035",
+      "boot_sha256": "77b5d0e83e77443629ce0d031fb6da64e12c81c013ea0ca438330b3e4b099035",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "77b5d0e83e77443629ce0d031fb6da64e12c81c013ea0ca438330b3e4b099035",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 460800,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "34fb5046ff46f5443ec6fc08054a80fde07049e37c88957c6dc161a0a8d5ecc9",
+      "boot_sha256": "34fb5046ff46f5443ec6fc08054a80fde07049e37c88957c6dc161a0a8d5ecc9",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "34fb5046ff46f5443ec6fc08054a80fde07049e37c88957c6dc161a0a8d5ecc9",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "000001",
+      "code_bytes": 256,
+      "code_sha256": "0e44c61e126f897066543fb7a7c115552b88767641de74742621b50ae1ffbf7f",
+      "boot_sha256": "0e44c61e126f897066543fb7a7c115552b88767641de74742621b50ae1ffbf7f",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "0e44c61e126f897066543fb7a7c115552b88767641de74742621b50ae1ffbf7f",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "FFFFFE",
+      "code_bytes": 256,
+      "code_sha256": "a84b737df038aa18b932e21fb8d87f10a7cea37e4509481202924dd8fbae8452",
+      "boot_sha256": "a84b737df038aa18b932e21fb8d87f10a7cea37e4509481202924dd8fbae8452",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "a84b737df038aa18b932e21fb8d87f10a7cea37e4509481202924dd8fbae8452",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "00F36C",
+      "code_bytes": 256,
+      "code_sha256": "0fe9697fdf88b932c5bfaf76b719455deee48fa781f858c2fb93b3f2de33bf8c",
+      "boot_sha256": "0fe9697fdf88b932c5bfaf76b719455deee48fa781f858c2fb93b3f2de33bf8c",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "0fe9697fdf88b932c5bfaf76b719455deee48fa781f858c2fb93b3f2de33bf8c",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "e26f4d04eabaf98d2ccca3347512d604a0a4042b31a3b6a179edf7783410a44d",
+      "boot_sha256": "e26f4d04eabaf98d2ccca3347512d604a0a4042b31a3b6a179edf7783410a44d",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "e26f4d04eabaf98d2ccca3347512d604a0a4042b31a3b6a179edf7783410a44d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "e26f4d04eabaf98d2ccca3347512d604a0a4042b31a3b6a179edf7783410a44d",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.759
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "0bf9b9df0edec3ef7b0d4211bdf6907f0c5bb7e414707df05e0ae0de9ba7c496",
+      "boot_sha256": "6af18065766eb343a3764a1bd55e08f286a0556abd18a2dad44c77d4f17add5e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "6af18065766eb343a3764a1bd55e08f286a0556abd18a2dad44c77d4f17add5e",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "model": {
+        "mcu": "atmega168",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "0bf9b9df0edec3ef7b0d4211bdf6907f0c5bb7e414707df05e0ae0de9ba7c496",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.751
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 9600,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "dc63a11b4b4895a7a9225fa7ea0ef2fa37336e54142689ab889a0067a272e9c9",
+      "boot_sha256": "dc63a11b4b4895a7a9225fa7ea0ef2fa37336e54142689ab889a0067a272e9c9",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "dc63a11b4b4895a7a9225fa7ea0ef2fa37336e54142689ab889a0067a272e9c9",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 19200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "733dd2b3a4f95db965d15ae66f08d4d56826ab9f2accca9a7e6e1015c740e28a",
+      "boot_sha256": "733dd2b3a4f95db965d15ae66f08d4d56826ab9f2accca9a7e6e1015c740e28a",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "733dd2b3a4f95db965d15ae66f08d4d56826ab9f2accca9a7e6e1015c740e28a",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 38400,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "8e13b57ade96b89a222291660f8dab5274da9e6a56b88e265c8fb684915e254d",
+      "boot_sha256": "8e13b57ade96b89a222291660f8dab5274da9e6a56b88e265c8fb684915e254d",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "8e13b57ade96b89a222291660f8dab5274da9e6a56b88e265c8fb684915e254d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 57600,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "1ea351a208f6c67ba695dbc95561a64afa9e66dca4b17fd4b9ac04470bae405d",
+      "boot_sha256": "1ea351a208f6c67ba695dbc95561a64afa9e66dca4b17fd4b9ac04470bae405d",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "1ea351a208f6c67ba695dbc95561a64afa9e66dca4b17fd4b9ac04470bae405d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 230400,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "e1da34fca8bb04fb8310f2cad1fafb78a318861b07c1700efaf4240914bc3966",
+      "boot_sha256": "e1da34fca8bb04fb8310f2cad1fafb78a318861b07c1700efaf4240914bc3966",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "e1da34fca8bb04fb8310f2cad1fafb78a318861b07c1700efaf4240914bc3966",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 460800,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "bcbd538fba48b4ee1ac7391c303b853c6a866402746101270a5b668f1167e411",
+      "boot_sha256": "bcbd538fba48b4ee1ac7391c303b853c6a866402746101270a5b668f1167e411",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "bcbd538fba48b4ee1ac7391c303b853c6a866402746101270a5b668f1167e411",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "000001",
+      "code_bytes": 256,
+      "code_sha256": "5f6e2db75718cbe972cde33b7583cdddaee621389649e05d1d6b56410ae2de14",
+      "boot_sha256": "5f6e2db75718cbe972cde33b7583cdddaee621389649e05d1d6b56410ae2de14",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "5f6e2db75718cbe972cde33b7583cdddaee621389649e05d1d6b56410ae2de14",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "FFFFFE",
+      "code_bytes": 256,
+      "code_sha256": "a52eb1cbb7182672f53a8881a991ed850f87dbaedb09fb1f7a558d39e1f6505a",
+      "boot_sha256": "a52eb1cbb7182672f53a8881a991ed850f87dbaedb09fb1f7a558d39e1f6505a",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "a52eb1cbb7182672f53a8881a991ed850f87dbaedb09fb1f7a558d39e1f6505a",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "00F36C",
+      "code_bytes": 256,
+      "code_sha256": "b525fdd4f6958596f59a1dab8cbe4b1769353304cfda62072cdc00d0086c5cc1",
+      "boot_sha256": "b525fdd4f6958596f59a1dab8cbe4b1769353304cfda62072cdc00d0086c5cc1",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "b525fdd4f6958596f59a1dab8cbe4b1769353304cfda62072cdc00d0086c5cc1",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "33295e2f308fd9c5eefe03ce83061e91109c1a18aceedd7c3843e9a560526cfd",
+      "boot_sha256": "36bbae1ecaf66eecda2ea1570b0fa89cc68cda62c0123aa92d516363994d4333",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "36bbae1ecaf66eecda2ea1570b0fa89cc68cda62c0123aa92d516363994d4333",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328p",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "33295e2f308fd9c5eefe03ce83061e91109c1a18aceedd7c3843e9a560526cfd",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 6.258
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "709da2f4f2511c58e82764ba5ba08385cef3e02a920534d61c6c3637c03debac",
+      "boot_sha256": "c2325bdf9aa314da852263fb8db39d32640514ea48b4e5d7846d4a540ff08541",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "c2325bdf9aa314da852263fb8db39d32640514ea48b4e5d7846d4a540ff08541",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328p",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "709da2f4f2511c58e82764ba5ba08385cef3e02a920534d61c6c3637c03debac",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.736
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 9600,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "7bb50d407b9dc44f158302bc6b8bc6ad52e351c2e09e557e2c29c2237e0bde3a",
+      "boot_sha256": "25762ccb1c64cd6c41bb620ff5cb9834a2d8ac887632fc6f9bc2324f9cf77cb5",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "25762ccb1c64cd6c41bb620ff5cb9834a2d8ac887632fc6f9bc2324f9cf77cb5",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 19200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "b813bbe2b129ac950bced23b6adb384abc4bea3b8e41214665a52da4f3b8ba68",
+      "boot_sha256": "f47fa90aca1c189bce7fd200b35803a0d0b39ded2b766cd5f602faa7ed79ca91",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "f47fa90aca1c189bce7fd200b35803a0d0b39ded2b766cd5f602faa7ed79ca91",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 38400,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "5a1edd5763991004544a1f5215833737dcf2157e92209a70989e5e6680aecd24",
+      "boot_sha256": "a4b7f40574b54d871e80840738991f9d79e133bcb64080575524ac6719809b5e",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "a4b7f40574b54d871e80840738991f9d79e133bcb64080575524ac6719809b5e",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 57600,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "a2e2eee465c1ef11fbcdab18f2b9c1f07bf77597fb3ab7ac508c33f61c6a18be",
+      "boot_sha256": "a7da2cbf8deec71462f9743c5ba6f0d7799d9aea9f61ab830b3e1eac0209ab49",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "a7da2cbf8deec71462f9743c5ba6f0d7799d9aea9f61ab830b3e1eac0209ab49",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 230400,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "1dcc060823b944e90b264c84338e5e1d78767f1ab883c523728b64ab93d400b6",
+      "boot_sha256": "50f3b3afb7607fc9d2b80d8355097fc3587ae2b619c36c50ccfb9b6e4f32d8f4",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "50f3b3afb7607fc9d2b80d8355097fc3587ae2b619c36c50ccfb9b6e4f32d8f4",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 460800,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "c276aafb70afef40629c36b2acb0fd66b305e6275ecb68f67a9a4f90e3117ea5",
+      "boot_sha256": "573b17fe1347bb1b811bd5b6652084cdc8ebd055ea19037cd345c668702f28ff",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "573b17fe1347bb1b811bd5b6652084cdc8ebd055ea19037cd345c668702f28ff",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "000001",
+      "code_bytes": 256,
+      "code_sha256": "5dfdba5f07e3659753d53943312a931b81e3ecf7ad5de8ac19dc0621fce78f1e",
+      "boot_sha256": "4e8d103137af9ee90506c1daf264c55af118b44c75a6006233e04d7bf912da0c",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "4e8d103137af9ee90506c1daf264c55af118b44c75a6006233e04d7bf912da0c",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "FFFFFE",
+      "code_bytes": 256,
+      "code_sha256": "95bd18fa3864b38cd709dccf58fd9094226f73e24810959318b6a5fc4a95f8cb",
+      "boot_sha256": "b036f03b0afe677852e434e4f968343164834556149457280dcbc3294948e564",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "b036f03b0afe677852e434e4f968343164834556149457280dcbc3294948e564",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "00F36C",
+      "code_bytes": 256,
+      "code_sha256": "2a43eeb42ff7087dbdabc3c56accc8c9bf90dc738c524ad2033fa1c1b8c4110e",
+      "boot_sha256": "60e8ad5c415b1e11a5f233cfeba266201f986a603e7f829feead1748377631ea",
+      "status": "PASS_GNU_NATIVE_EQUAL",
+      "native_boot_sha256": "60e8ad5c415b1e11a5f233cfeba266201f986a603e7f829feead1748377631ea",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "1dcc060823b944e90b264c84338e5e1d78767f1ab883c523728b64ab93d400b6",
+      "boot_sha256": "50f3b3afb7607fc9d2b80d8355097fc3587ae2b619c36c50ccfb9b6e4f32d8f4",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "50f3b3afb7607fc9d2b80d8355097fc3587ae2b619c36c50ccfb9b6e4f32d8f4",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "1dcc060823b944e90b264c84338e5e1d78767f1ab883c523728b64ab93d400b6",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.941
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 4000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "c276aafb70afef40629c36b2acb0fd66b305e6275ecb68f67a9a4f90e3117ea5",
+      "boot_sha256": "573b17fe1347bb1b811bd5b6652084cdc8ebd055ea19037cd345c668702f28ff",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "573b17fe1347bb1b811bd5b6652084cdc8ebd055ea19037cd345c668702f28ff",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "c276aafb70afef40629c36b2acb0fd66b305e6275ecb68f67a9a4f90e3117ea5",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.052
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 8000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "1dcc060823b944e90b264c84338e5e1d78767f1ab883c523728b64ab93d400b6",
+      "boot_sha256": "50f3b3afb7607fc9d2b80d8355097fc3587ae2b619c36c50ccfb9b6e4f32d8f4",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "50f3b3afb7607fc9d2b80d8355097fc3587ae2b619c36c50ccfb9b6e4f32d8f4",
+      "native_fuses": [
+        255,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "1dcc060823b944e90b264c84338e5e1d78767f1ab883c523728b64ab93d400b6",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.309
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 12000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "e8feb75b1ee7c3cd63e1f0517e075abd4b646debd41e3f2037bfd155edf0cb73",
+      "boot_sha256": "07d3e6a5c96a29515fa80277de7ba1a0a6ffc7d7c0c73a16d4ef0eda17fd5646",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "07d3e6a5c96a29515fa80277de7ba1a0a6ffc7d7c0c73a16d4ef0eda17fd5646",
+      "native_fuses": [
+        255,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "e8feb75b1ee7c3cd63e1f0517e075abd4b646debd41e3f2037bfd155edf0cb73",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.08
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 16000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+      "boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "859c613955158a8a8765e86697273778056200c8369a0ac89cddf860e6356624",
+      "native_fuses": [
+        255,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 6.202
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 20000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 256,
+      "code_sha256": "7567f97e4c2e39a985f7b52da858e94a2bd0eae3249624f4acaa2935dc0768e2",
+      "boot_sha256": "498204163e8b935b56792329ab56956de6c0644782b8a472f4ac416dc9f38c4e",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "498204163e8b935b56792329ab56956de6c0644782b8a472f4ac416dc9f38c4e",
+      "native_fuses": [
+        224,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "7567f97e4c2e39a985f7b52da858e94a2bd0eae3249624f4acaa2935dc0768e2",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 7.113
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "d97ab76ac52127766a797f23998cf5f638604099f9d8dccdf8217fc3d03cc5f8",
+      "boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8l",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "d97ab76ac52127766a797f23998cf5f638604099f9d8dccdf8217fc3d03cc5f8",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 2.703
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 8000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "d97ab76ac52127766a797f23998cf5f638604099f9d8dccdf8217fc3d03cc5f8",
+      "boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8l",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "d97ab76ac52127766a797f23998cf5f638604099f9d8dccdf8217fc3d03cc5f8",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 2.905
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "d97ab76ac52127766a797f23998cf5f638604099f9d8dccdf8217fc3d03cc5f8",
+      "boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f021403a1fb08f6555488b3dbc62d93f44a909bbabf80204daa89e9f875c8f8a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "d97ab76ac52127766a797f23998cf5f638604099f9d8dccdf8217fc3d03cc5f8",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 2.737
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 16000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+      "boot_sha256": "4be669626e8fae05d36e554174a0674033cfacf626dc001b249016517af833c5",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "4be669626e8fae05d36e554174a0674033cfacf626dc001b249016517af833c5",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 4.129
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "f8ae357ab80576a2ce2fb0536d7bdbd36bb5f9127c9b5e573eb64e4eba3ee1fb",
+      "boot_sha256": "4d0b431628379ae752b4026a847fdee4dbe4ef8e2120e9e119487a6052073d7f",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "4d0b431628379ae752b4026a847fdee4dbe4ef8e2120e9e119487a6052073d7f",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "f8ae357ab80576a2ce2fb0536d7bdbd36bb5f9127c9b5e573eb64e4eba3ee1fb",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.419
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": [
+        "D",
+        3
+      ],
+      "active": 1,
+      "cpu_hz": 16000000,
+      "baud": 250000,
+      "identity": "123456",
+      "code_bytes": 254,
+      "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+      "boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "6da44bf52213a94f21adf23edcb3ea2d2fc028fe11c9d249492cbdebf5f115fa",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 254,
+        "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.44
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        2
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "654321",
+      "code_bytes": 254,
+      "code_sha256": "c9a8561a1293018fb9c9f4ce56c3ce1ca79db83e8c28446f8d167f7a745ab5cf",
+      "boot_sha256": "5bf94b3d8dc3772696e05d22693ecdcecbe2201533ed769f02f083a9a3b09c1a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "5bf94b3d8dc3772696e05d22693ecdcecbe2201533ed769f02f083a9a3b09c1a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": [
+          "D",
+          2
+        ],
+        "code_bytes": 254,
+        "code_sha256": "c9a8561a1293018fb9c9f4ce56c3ce1ca79db83e8c28446f8d167f7a745ab5cf",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.923
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": [
+        "D",
+        2
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "654321",
+      "code_bytes": 254,
+      "code_sha256": "9b9d948c51613a8452d7e4c9686e72abd89e85956c196c868477bfb9b0e1729e",
+      "boot_sha256": "0a9271524813bcad73be640d83ff22b8e817c74fb5b02c7cfd73239654a6e7bc",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "0a9271524813bcad73be640d83ff22b8e817c74fb5b02c7cfd73239654a6e7bc",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": [
+          "D",
+          2
+        ],
+        "code_bytes": 254,
+        "code_sha256": "9b9d948c51613a8452d7e4c9686e72abd89e85956c196c868477bfb9b0e1729e",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.92
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": [
+        "D",
+        2
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "ABCD01",
+      "code_bytes": 248,
+      "code_sha256": "cf2a701daf4fcb33c96332842e49cb4ff4f359f39df07da857c52662f48cd6d9",
+      "boot_sha256": "4ac844e7a0a588a02c619ed722adc6ff57b98797cf747e07d7561ec587b7c6c6",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "4ac844e7a0a588a02c619ed722adc6ff57b98797cf747e07d7561ec587b7c6c6",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega8",
+        "de": false,
+        "led": [
+          "D",
+          2
+        ],
+        "code_bytes": 248,
+        "code_sha256": "cf2a701daf4fcb33c96332842e49cb4ff4f359f39df07da857c52662f48cd6d9",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 3.798
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega16a",
+      "de": true,
+      "led": [
+        "C",
+        6
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "654321",
+      "code_bytes": 254,
+      "code_sha256": "ef2f4b4d09bf1d5de98e2d07f745eda2f19c2055554888552a7706d7e320b738",
+      "boot_sha256": "db10f308404df1a4715da19d4b1f66aa54163241f8f469fba3838847f69a14f5",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "db10f308404df1a4715da19d4b1f66aa54163241f8f469fba3838847f69a14f5",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16a",
+        "de": true,
+        "led": [
+          "C",
+          6
+        ],
+        "code_bytes": 254,
+        "code_sha256": "ef2f4b4d09bf1d5de98e2d07f745eda2f19c2055554888552a7706d7e320b738",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.121
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16a",
+      "de": true,
+      "led": [
+        "C",
+        6
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "654321",
+      "code_bytes": 254,
+      "code_sha256": "3c0daeedfa0ad93eefa09b10c80b6fefc63e5e8ec833dc28b519737b8c06cf92",
+      "boot_sha256": "f1927844e79d7abf271204e6a94ea6f258aad3964d8687815011a32bdd26a2b3",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f1927844e79d7abf271204e6a94ea6f258aad3964d8687815011a32bdd26a2b3",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16a",
+        "de": true,
+        "led": [
+          "C",
+          6
+        ],
+        "code_bytes": 254,
+        "code_sha256": "3c0daeedfa0ad93eefa09b10c80b6fefc63e5e8ec833dc28b519737b8c06cf92",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.13
+      },
+      "break_qualification_cycles": 22032
+    },
+    {
+      "mcu": "atmega16a",
+      "de": false,
+      "led": [
+        "D",
+        2
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "ABCD01",
+      "code_bytes": 248,
+      "code_sha256": "ebd1a7d4e60a46cce54944acee7f0fc8cac10745f3828e34e6fc229110299dc6",
+      "boot_sha256": "b112593cff8c0d71fc0ec48a967d9151d6c251127bf6e0d4aee858b5a6ed013a",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "b112593cff8c0d71fc0ec48a967d9151d6c251127bf6e0d4aee858b5a6ed013a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "model": {
+        "mcu": "atmega16a",
+        "de": false,
+        "led": [
+          "D",
+          2
+        ],
+        "code_bytes": 248,
+        "code_sha256": "ebd1a7d4e60a46cce54944acee7f0fc8cac10745f3828e34e6fc229110299dc6",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.093
+      },
+      "break_qualification_cycles": 22030
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "B",
+        4
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "654321",
+      "code_bytes": 256,
+      "code_sha256": "1b8120e690d6384cd76831cbc2f4678b379a2cff138c8eda0b6c748bb4e39215",
+      "boot_sha256": "50b28d99bbfe6b2944650fd74f3fc16586eb8e7df495b166c116e6fa2e712914",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "50b28d99bbfe6b2944650fd74f3fc16586eb8e7df495b166c116e6fa2e712914",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "B",
+          4
+        ],
+        "code_bytes": 256,
+        "code_sha256": "1b8120e690d6384cd76831cbc2f4678b379a2cff138c8eda0b6c748bb4e39215",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.795
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "B",
+        4
+      ],
+      "active": 1,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "654321",
+      "code_bytes": 256,
+      "code_sha256": "c60c345ea07173c2e9864343854691605c72ea9c148b584092711f9e0a4beb57",
+      "boot_sha256": "2941c96e7c656fe9cf342d98da9f73a5eddff241501de933aab7052767efe97d",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "2941c96e7c656fe9cf342d98da9f73a5eddff241501de933aab7052767efe97d",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "B",
+          4
+        ],
+        "code_bytes": 256,
+        "code_sha256": "c60c345ea07173c2e9864343854691605c72ea9c148b584092711f9e0a4beb57",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.939
+      },
+      "break_qualification_cycles": 22041
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": false,
+      "led": [
+        "D",
+        2
+      ],
+      "active": 0,
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "ABCD01",
+      "code_bytes": 254,
+      "code_sha256": "e6bb83174a7af6173be524acea474d822667f9e84965cb2cb20e2e6c004c32ba",
+      "boot_sha256": "f1f31cf20bb33a5950e943823ae64c5aa54f602e3e36a7b6e2680baca3068caa",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "f1f31cf20bb33a5950e943823ae64c5aa54f602e3e36a7b6e2680baca3068caa",
+      "native_fuses": [
+        253,
+        222,
+        245,
+        239
+      ],
+      "model": {
+        "mcu": "atmega328pb",
+        "de": false,
+        "led": [
+          "D",
+          2
+        ],
+        "code_bytes": 254,
+        "code_sha256": "e6bb83174a7af6173be524acea474d822667f9e84965cb2cb20e2e6c004c32ba",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 5.754
+      },
+      "break_qualification_cycles": 22038
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": [
+        "D",
+        5
+      ],
+      "active": 1,
+      "cpu_hz": 16000000,
+      "baud": 250000,
+      "identity": "00F36C",
+      "code_bytes": 256,
+      "code_sha256": "a1a5362fda12e4f67785e4ee85992c45cb217f04eeb88df19b745bca956507b8",
+      "boot_sha256": "eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892",
+      "status": "PASS_STRICT_MODEL_AND_GNU_NATIVE",
+      "native_boot_sha256": "eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892",
+      "native_fuses": [
+        255,
+        222,
+        245,
+        239
+      ],
+      "matches_physically_tested_pb_code": true,
+      "model": {
+        "mcu": "atmega328pb",
+        "de": true,
+        "led": [
+          "D",
+          5
+        ],
+        "code_bytes": 256,
+        "code_sha256": "a1a5362fda12e4f67785e4ee85992c45cb217f04eeb88df19b745bca956507b8",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 6.069
+      },
+      "break_qualification_cycles": 22041
+    }
+  ],
+  "limitations": [
+    "Bounded instruction/peripheral models, not silicon or analog qualification.",
+    "Application WDT-off advances 3 seconds of peripheral time after PC=0, without executing a sketch.",
+    "BREAK hold induction executes actual finite five-cycle loops, not literal multi-second stepping.",
+    "Full page sweep uses explicit shorter SPM latency; boundary cases retain nominal 4.5ms."
+  ],
+  "resume": {
+    "checkpoint_sha256": "32ad360f393f3f0486206721264609d3b73dbd488aa7502351a7a3c49cb30b87",
+    "reason": "PB 20 MHz fixture initially selected external_clock but retained crystal startup/full-swing settings; the configurator correctly rejected it. Fixed fixture uses external_clock, 6ck_65ms, full_swing=0. ASM, native DLL, model logic and completed profiles are unchanged; all checkpoint images are independently regenerated and compared before retaining their model results.",
+    "completed_cases": 108,
+    "regenerated_and_compared_cases": 108,
+    "validation": "ASM/DLL SHA and every completed profile parameter, GNU code/boot SHA, native bytes and fuses must match; completed models retained only after these checks"
+  },
+  "elapsed_seconds": 106.43,
+  "images": 125,
+  "model_cases": 80,
+  "full_application_pages": 1052,
+  "total_application_page_checks": 1052,
+  "full_sweep_count": 5,
+  "full_sweep_pages": 752,
+  "full_application_pages_note": "Compatibility alias for total_application_page_checks; includes boundary repeats outside the exhaustive sweeps.",
+  "total_model_elapsed_seconds": 710.893,
+  "elapsed_seconds_scope": "Current process; resumed model durations are retained per case."
+}

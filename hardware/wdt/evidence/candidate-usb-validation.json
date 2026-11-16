@@ -1,0 +1,414 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-16T03:29:00.201859+00:00",
+  "stages": [
+    {
+      "name": "DTR-BREAK-discovery-select-read-info",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:04.141435+00:00",
+      "found": [
+        "00F36C"
+      ],
+      "info": {
+        "id": "00F36C",
+        "address": 1,
+        "profile": {
+          "mcu": "atmega328pb",
+          "silicon_identified": false,
+          "cpu_hz": 16000000,
+          "clock_measured": false,
+          "baud": 250000,
+          "code_bytes": 256,
+          "boot_bytes": 512,
+          "boot_start": 32256,
+          "de_enabled": true,
+          "de": "PD2",
+          "led": "PD5",
+          "led_active_level": 1,
+          "experimental_wdt_off": true,
+          "boot_sha256": "eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892",
+          "match_method": "exact 512-byte supplied candidate comparison"
+        }
+      },
+      "full_flash_sha256": "ac591aa38a5ed1560b6bdab4ac64e02be0e343b083f70d209695ad4f330674ad",
+      "boot_unchanged": true
+    },
+    {
+      "name": "held-BREAK-four-seconds-read",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:09.887324+00:00",
+      "seconds": 4.0,
+      "boot_unchanged": true,
+      "full_flash_sha256": "ac591aa38a5ed1560b6bdab4ac64e02be0e343b083f70d209695ad4f330674ad"
+    },
+    {
+      "name": "application-off-handoff-and-uptime",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:21.894244+00:00",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 1,
+          "uptime_ms": 768,
+          "host_monotonic": 134883.3250647,
+          "response_hex": "5733323801700800000000010000000003000062"
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 2,
+          "uptime_ms": 10692,
+          "host_monotonic": 134893.3132115,
+          "response_hex": "573332380170080000000002000000c429000061"
+        }
+      ],
+      "release_host_monotonic": 134881.3120837,
+      "same_com_handle": true,
+      "dtr_unchanged": true,
+      "independent_host_elapsed_seconds": 9.988146799994865,
+      "application_elapsed_seconds": 9.924,
+      "no_wdr_fixture_proof": true
+    },
+    {
+      "name": "mailbox-WDT-reentry",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:23.844270+00:00",
+      "acknowledgement": {
+        "command": "b",
+        "boot_reset_flags": 8,
+        "application_mcusr": 0,
+        "startup_wdtcsr": 0,
+        "current_wdtcsr": 0,
+        "service_wdt": false,
+        "request_counter": 3,
+        "uptime_ms": 10697,
+        "host_monotonic": 134893.3178669,
+        "response_hex": "573332380162080000000003000000c92900003b"
+      },
+      "dtr_reset_used": false,
+      "boot_unchanged": true,
+      "flash_sha256": "ac591aa38a5ed1560b6bdab4ac64e02be0e343b083f70d209695ad4f330674ad"
+    },
+    {
+      "name": "program-and-verify-service",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:29.358906+00:00",
+      "job": "<workspace>\\programming\\WDT_2026-11-16\\usb-test-01\\jobs\\b611e443-8db3-40d3-912b-48d8300eabc5",
+      "result": {
+        "status": "programmed_and_verified",
+        "id": "00F36C",
+        "mcu": "atmega328pb",
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "page_bytes": 128,
+        "source": "<workspace>\\programming\\WDT_2026-11-16\\fixture\\build-pb-service\\wdt_fixture.hex",
+        "writes_attempted": 5,
+        "pages_verified": 5,
+        "boot_changed": false,
+        "backup_retained": false,
+        "transport": {
+          "port": "COM27",
+          "baud": 250000,
+          "cpu_hz": 16000000,
+          "reset": "mailbox",
+          "experimental": true
+        },
+        "info": {
+          "id": "00F36C",
+          "address": 1,
+          "profile": {
+            "mcu": "atmega328pb",
+            "silicon_identified": false,
+            "cpu_hz": 16000000,
+            "clock_measured": false,
+            "baud": 250000,
+            "code_bytes": 256,
+            "boot_bytes": 512,
+            "boot_start": 32256,
+            "de_enabled": true,
+            "de": "PD2",
+            "led": "PD5",
+            "led_active_level": 1,
+            "experimental_wdt_off": true,
+            "boot_sha256": "eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892",
+            "match_method": "exact 512-byte supplied candidate comparison"
+          }
+        },
+        "eeprom_address": 1,
+        "flash_before_sha256": "ac591aa38a5ed1560b6bdab4ac64e02be0e343b083f70d209695ad4f330674ad",
+        "application_sha256": "cf0b0307ff963d762f9b1e5d0723ad8d2c01fd093254d22ceb41a64c344edf13",
+        "pages_skipped": 247,
+        "boot_unchanged": true,
+        "boot_retained": true,
+        "flash_after_sha256": "1b28b5c225060d8ebfd0bd18bd84a3aae3dd92671f6260751ee4701ba0d23f6d"
+      },
+      "before_after_dumps_absent": true,
+      "boot_unchanged": true
+    },
+    {
+      "name": "application-service-handoff-and-uptime",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:33.876703+00:00",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 14,
+          "service_wdt": true,
+          "request_counter": 1,
+          "uptime_ms": 772,
+          "host_monotonic": 134902.7993967,
+          "response_hex": "5733323801700800000e0101000000040300007d"
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 14,
+          "service_wdt": true,
+          "request_counter": 2,
+          "uptime_ms": 3252,
+          "host_monotonic": 134905.295334,
+          "response_hex": "5733323801700800000e0102000000b40c000097"
+        }
+      ],
+      "release_host_monotonic": 134900.7822461,
+      "same_com_handle": true,
+      "dtr_unchanged": true,
+      "independent_host_elapsed_seconds": 2.4959373000019696,
+      "application_elapsed_seconds": 2.48,
+      "no_wdr_fixture_proof": false
+    },
+    {
+      "name": "mailbox-WDT-reentry",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:35.827135+00:00",
+      "acknowledgement": {
+        "command": "b",
+        "boot_reset_flags": 8,
+        "application_mcusr": 0,
+        "startup_wdtcsr": 0,
+        "current_wdtcsr": 14,
+        "service_wdt": true,
+        "request_counter": 3,
+        "uptime_ms": 3257,
+        "host_monotonic": 134905.3004258,
+        "response_hex": "5733323801620800000e0103000000b90c0000cd"
+      },
+      "dtr_reset_used": false,
+      "boot_unchanged": true,
+      "flash_sha256": "1b28b5c225060d8ebfd0bd18bd84a3aae3dd92671f6260751ee4701ba0d23f6d"
+    },
+    {
+      "name": "program-and-verify-off",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:41.326830+00:00",
+      "job": "<workspace>\\programming\\WDT_2026-11-16\\usb-test-01\\jobs\\6fbc05eb-f580-4ef5-bae3-e16699f77a00",
+      "result": {
+        "status": "programmed_and_verified",
+        "id": "00F36C",
+        "mcu": "atmega328pb",
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "page_bytes": 128,
+        "source": "<workspace>\\programming\\WDT_2026-11-16\\fixture\\build-pb-off\\wdt_fixture.hex",
+        "writes_attempted": 5,
+        "pages_verified": 5,
+        "boot_changed": false,
+        "backup_retained": false,
+        "transport": {
+          "port": "COM27",
+          "baud": 250000,
+          "cpu_hz": 16000000,
+          "reset": "mailbox",
+          "experimental": true
+        },
+        "info": {
+          "id": "00F36C",
+          "address": 1,
+          "profile": {
+            "mcu": "atmega328pb",
+            "silicon_identified": false,
+            "cpu_hz": 16000000,
+            "clock_measured": false,
+            "baud": 250000,
+            "code_bytes": 256,
+            "boot_bytes": 512,
+            "boot_start": 32256,
+            "de_enabled": true,
+            "de": "PD2",
+            "led": "PD5",
+            "led_active_level": 1,
+            "experimental_wdt_off": true,
+            "boot_sha256": "eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892",
+            "match_method": "exact 512-byte supplied candidate comparison"
+          }
+        },
+        "eeprom_address": 1,
+        "flash_before_sha256": "1b28b5c225060d8ebfd0bd18bd84a3aae3dd92671f6260751ee4701ba0d23f6d",
+        "application_sha256": "3633f23c58fac42454f77484c32ceb9f5af982030534d55cd33e0f6e67d64c20",
+        "pages_skipped": 247,
+        "boot_unchanged": true,
+        "boot_retained": true,
+        "flash_after_sha256": "ac591aa38a5ed1560b6bdab4ac64e02be0e343b083f70d209695ad4f330674ad"
+      },
+      "before_after_dumps_absent": true,
+      "boot_unchanged": true
+    },
+    {
+      "name": "application-off-handoff-and-uptime",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:53.347292+00:00",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 1,
+          "uptime_ms": 771,
+          "host_monotonic": 134914.7665506,
+          "response_hex": "5733323801700800000000010000000303000058"
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 2,
+          "uptime_ms": 10706,
+          "host_monotonic": 134924.7655117,
+          "response_hex": "573332380170080000000002000000d229000072"
+        }
+      ],
+      "release_host_monotonic": 134912.7505016,
+      "same_com_handle": true,
+      "dtr_unchanged": true,
+      "independent_host_elapsed_seconds": 9.998961100005545,
+      "application_elapsed_seconds": 9.935,
+      "no_wdr_fixture_proof": true
+    }
+  ],
+  "events": [
+    {
+      "stage": "Чтение Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134875.5034181
+    },
+    {
+      "stage": "Чтение Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134881.302156
+    },
+    {
+      "stage": "Чтение Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134895.1990971
+    },
+    {
+      "stage": "Чтение Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134897.0465198
+    },
+    {
+      "stage": "Повторное чтение резервной копии",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134898.8750495
+    },
+    {
+      "stage": "Запись и проверка страниц",
+      "done": 5,
+      "total": 5,
+      "monotonic": 134899.0589696
+    },
+    {
+      "stage": "Итоговая проверка всей Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134900.7612903
+    },
+    {
+      "stage": "Чтение Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134907.1797406
+    },
+    {
+      "stage": "Чтение Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134909.0259707
+    },
+    {
+      "stage": "Повторное чтение резервной копии",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134910.8475904
+    },
+    {
+      "stage": "Запись и проверка страниц",
+      "done": 5,
+      "total": 5,
+      "monotonic": 134911.0326262
+    },
+    {
+      "stage": "Итоговая проверка всей Flash",
+      "done": 32768,
+      "total": 32768,
+      "monotonic": 134912.7280835
+    }
+  ],
+  "isp_used": false,
+  "boot_writes": false,
+  "fuse_writes": false,
+  "before_after_dumps_saved": false,
+  "automatic_retry": false,
+  "automatic_rollback": false,
+  "mcu": "atmega328pb",
+  "silicon_identified_by_this_test": false,
+  "port": "COM27",
+  "baud": 250000,
+  "cpu_hz": 16000000,
+  "clock_measured": false,
+  "identity": "00F36C",
+  "candidate_build": "<workspace>\\programming\\NANO328P_2026-11-15\\watchdog-research\\validation-2026-11-16\\extra\\atmega328pb-16000000-250000-de1-led1-active1-id00F36C",
+  "candidate_boot_sha256": "eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892",
+  "fixture_requires_prior_isp_install": true,
+  "initial_expected_application": "off",
+  "current_application": "off",
+  "serial_port_opens": 1,
+  "dtr_resets": 1,
+  "planned_application_writes": [
+    "service",
+    "off"
+  ],
+  "final_application_running": true,
+  "final_flash_sha256": "ac591aa38a5ed1560b6bdab4ac64e02be0e343b083f70d209695ad4f330674ad",
+  "boot_unchanged": true,
+  "finished_utc": "2026-11-16T03:29:53.353937+00:00",
+  "original_report_sha256": "5db8f73150f1560e8b7a8a1e5902b7d2a9be6a147ee2d3c4d60b3a2748bf91db",
+  "local_paths_sanitized": true
+}

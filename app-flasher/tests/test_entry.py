@@ -19,19 +19,16 @@ class EntryTests(unittest.TestCase):
         def entry():
             self.assertEqual(events,[('break',True)])
             events.append(('human_reset',None))
-        state={'mode':0,'status':{'version':39,'termination':False}}
-        with patch.object(workflow,'choose_adapter',return_value={'port':'COM9','uid':'fixture'}), \
-             patch.object(workflow,'cntr_state',return_value=state), \
-             patch.object(workflow,'ProfileInspector'), \
+        with patch.object(workflow,'ProfileInspector'), \
              patch.object(workflow,'HardwareLease'), \
              patch.object(workflow,'SerialTransport',return_value=io), \
              patch.object(workflow,'discover',return_value=[]) as discover:
             if cancelled:
                 with self.assertRaises(Cancelled):
-                    workflow.run('find',cancel=threading.Event(),entry=entry)
+                    workflow.run('find',port='COM9',cancel=threading.Event(),entry=entry)
                 discover.assert_not_called()
             else:
-                self.assertEqual(workflow.run('find',entry=entry),[])
+                self.assertEqual(workflow.run('find',port='COM9',entry=entry),[])
                 discover.assert_called_once()
         return events
 

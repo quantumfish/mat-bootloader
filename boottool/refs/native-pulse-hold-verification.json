@@ -1,0 +1,6700 @@
+{
+  "status": "PASS_WITH_SINGLE_PULSE_COUNTEREXAMPLE",
+  "hardware_access": false,
+  "production_modified": false,
+  "profiles": [
+    {
+      "mcu": "atmega8l",
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "bda1402de8ad7c4a6f72e197aa06c82031483541324de3500d05067f5acc65fc",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega8l",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "9ef909fdd363f7e8ab59c76f225a468b2b9298dc4a225351c18017588808260e",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega8l",
+      "cpu_hz": 8000000,
+      "baud": 250000,
+      "de": true,
+      "code_sha256": "bda1402de8ad7c4a6f72e197aa06c82031483541324de3500d05067f5acc65fc",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22335
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22335
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22335
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22335
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22335
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22335
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega8l",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": false,
+      "code_sha256": "d5ba879a5c559d8d8c41ba07f4db517a308757b65a4b9cf2b62201b8f21ef017",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "509f89303b1433479a54fb827391c87d52cb01da77a0d4dd3746598b487e1a23",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22005,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22336,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22336
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "c1aa88bfdcd0f939d5cc54775fbd9cdf26397773e52b4f1985c78741bff9c304",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 16000000,
+      "baud": 250000,
+      "de": true,
+      "code_sha256": "c1aa88bfdcd0f939d5cc54775fbd9cdf26397773e52b4f1985c78741bff9c304",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22656
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": false,
+      "code_sha256": "bed2d446ae519bb3bec982ede0ed1dc80fabb9a3499d81ee370759ad962aea49",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22657,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            22657
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "8da8bca298e1a5cc100f950353dbcb4c8cad92c400f4db345908aa4b92aee767",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "151b7a64ea272aa6d29a9774c7e363c340663641c14b61e9d6941fbcebf2490f",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "baud": 250000,
+      "de": true,
+      "code_sha256": "0d329d5c34affc04f0a50bf1f049d98dbb0770a74f7fa1f7f0d9b2ec0431a345",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": false,
+      "code_sha256": "3e206e6999a718b52b5124a713ef35101affa25d00f02ebaa32869677827e0e4",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "e3a384168e6b8ab193f56e69cb4c2483ddf6782ef3d0857226b967719c5dbfe3",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "01dee76aa0c92432528327e097329084763bc8ed6c1c02ba702dce8556cbdcba",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "baud": 250000,
+      "de": true,
+      "code_sha256": "f3653ca88b3a7d16dccd22d4b488eb43f336f7251626bb5f109abfbaa3efe349",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": false,
+      "code_sha256": "08bf562cca87f1b267e380ffce2a497ceb3661bded9b4019992e4c4b714a1ef3",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 3686400,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "5785585f2970c04f9ccf63980b4a4b71c4ea827cb4f4f277e8992599760632ff",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22346
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22346,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22349
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22348
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": true,
+      "code_sha256": "62c6fe9f266dc86dfcc3ca276d38eeb405579ae4dd4fc465637df6492654f84f",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22666,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22668
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22669
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "baud": 250000,
+      "de": true,
+      "code_sha256": "50c6cc005e6f5d1c4b90f2d97a215568b683440b3b6ad98c250fa6f1ed79ebdc",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22826,
+            22828
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            22826
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": false,
+      "code_sha256": "792e4e512018f83172d3a529baa945281b0140792cf1d0d7f55e60675dffecd7",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22667,
+            22667
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22011,
+            22670
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega8l",
+      "cpu_hz": 3686400,
+      "baud": 9600,
+      "de": true,
+      "code_sha256": "4aa9283fda7069d1e02106972bd5a95f540747a54114ceb9a95d8b229a6dba4a",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22012,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22012,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22012,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 3686400,
+      "baud": 9600,
+      "de": true,
+      "code_sha256": "5e775db855ffd4f5c62e012cf867cf669169112447a4fff398867bd37fcb2e7a",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22012,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22012,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22012,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25855,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22006,
+            25855
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 3686400,
+      "baud": 9600,
+      "de": true,
+      "code_sha256": "43b0743c5005517b71adbbceb74bfb1f2aa5ecb2f99ae95c0d5db83c4705d77f",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 3686400,
+      "baud": 9600,
+      "de": true,
+      "code_sha256": "1bf7295aed88babfc34609b1ba0a03c8e88778b429a7e12efbf1641f5ba25300",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 3686400,
+      "baud": 9600,
+      "de": true,
+      "code_sha256": "5557e8270f14ced9ea55e2ae915efb7020700aa0bc423633198919ab9c19934d",
+      "cases": [
+        {
+          "state": "unselected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "unselected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "selected",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "parked",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22016,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-upper",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "discovery-presence",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25866
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-partial",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            25866,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 70,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25869
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 100,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        },
+        {
+          "state": "write-bad-eop",
+          "high_ms": 200,
+          "pulses": 2,
+          "qualification_cycles": [
+            22010,
+            25868
+          ],
+          "no_tx_or_flash_write": true,
+          "select_after_series": true,
+          "status": "PASS"
+        }
+      ],
+      "single_pulse_then_high": {
+        "status": "EXPECTED_LOSS_OF_HOLD",
+        "watchdog_reset": true,
+        "application_wdt_off": true
+      },
+      "status": "PASS_PERIODIC_WITH_SINGLE_PULSE_COUNTEREXAMPLE"
+    }
+  ],
+  "low_ms": 10,
+  "high_ms": [
+    70,
+    100,
+    200
+  ],
+  "proof": "64 real stable hold/idle loop iterations before bounded event-free peripheral time advance; no CPU/register/PC repair.",
+  "limitations": [
+    "Short parser-reset/reSELECT oracle does not prove continuous physical BREAK.",
+    "Counterexample uses an ordinary app, not a factory trampoline that can hide watchdog reset.",
+    "Repeated pulses require bounded scheduling and actual LOW duration accepted by the selected MCU; physical driver/adapter behavior is not modeled.",
+    "Periodic pulses do not guarantee entry after power-on/brownout; explicit EXTRF/mailbox or existing boot session is required."
+  ],
+  "profiles_count": 25,
+  "session_cases": 525,
+  "modeled_pulses": 1050,
+  "single_pulse_counterexamples": 25,
+  "elapsed_seconds": 81.976
+}

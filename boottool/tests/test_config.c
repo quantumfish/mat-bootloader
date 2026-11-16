@@ -23,7 +23,7 @@ int main(void){
     assert(mat_config_format(&a,json,sizeof(json),&e));
     assert(mat_config_parse(json,strlen(json),&b,&e));assert(!memcmp(&a,&b,sizeof(a)));++tests;
     assert(!mat_config_format(&a,small,sizeof(small),&e));++tests;
-    assert(!a.board_confirmed && a.cpu_hz==7372800 && a.hfuse==0x8e && a.lfuse==0xbf && a.lock==0xef);++tests;
+    assert(!a.board_confirmed && a.cpu_hz==7372800 && a.hfuse==0xce && a.lfuse==0xbf && a.lock==0xef);++tests;
     assert(a.supply_mv==3300 && a.bod_mv==2700);++tests;
     assert(!strcmp(a.usbasp_sck_mode,"auto"));++tests;
     strcpy(work,json);replace_once(work,sizeof(work),",\n    \"usbasp_sck_mode\": \"auto\"","");

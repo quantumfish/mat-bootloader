@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from mat_flasher import transport as T, workflow, maintenance
-from mat_flasher.gui import App, TRANSPORTS, ENTRY_ACTIVE, ENTRY_MANUAL, ENTRY_DTR
+from mat_flasher.gui import App, ENTRY_ACTIVE, ENTRY_RESET, ENTRY_DTR
 import test_serial_transport as serial_tests
 
 
@@ -97,7 +97,7 @@ class DTREntryTests(unittest.TestCase):
         return io,events
 
     def test_invalid_combinations_fail_before_adapter_or_existing_port_access(self):
-        cases=[dict(reset_dtr=True),dict(transport='serial',reset_dtr=True,entry=lambda:None),
+        cases=[dict(transport='serial',reset_dtr=True,entry=lambda:None),
                dict(transport='serial',reset_dtr=1),dict(transport='serial',reset_dtr='yes')]
         for args in cases:
             with self.subTest(args=args),patch.object(workflow,'prepare_transport') as prepare,patch.object(maintenance,'prepare_transport') as other:
@@ -113,7 +113,7 @@ class DTREntryTests(unittest.TestCase):
         def discover(*args,**kwargs):
             self.assertEqual(events,[('break',True),('dtr',None),('pause',.100),('break',False),('pause',.005)])
             return []
-        with patch.object(workflow,'discover',side_effect=discover) as found,patch.object(workflow,'cntr_state') as hid:
+        with patch.object(workflow,'discover',side_effect=discover) as found,patch.object(T,'cntr_state') as hid:
             self.assertEqual(workflow.run('find',transport='serial',port='COM22',reset_dtr=True),[])
             found.assert_called_once();hid.assert_not_called()
         io.__exit__.assert_called_once();io.write.assert_not_called()
@@ -150,23 +150,23 @@ class DTREntryTests(unittest.TestCase):
 
 
 class DTRGUIChoices(unittest.TestCase):
-    def test_arduino_entry_is_serial_only_and_submits_no_manual_callback(self):
+    def test_arduino_entry_is_explicit_and_submits_no_manual_callback(self):
         root=tk.Tk();root.withdraw()
         try:
-            app=App(root)
-            self.assertEqual(app.entry.get(),ENTRY_MANUAL)
-            self.assertNotIn(ENTRY_DTR,app.entry_choice.cget('values'))
-            with patch('mat_flasher.gui.serial_ports',return_value=[{'port':'COM22'}]):
-                app.transport.set(TRANSPORTS['serial']);app.change_transport()
-            self.assertIn('USB-UART',app.transport.get())
-            self.assertEqual(tuple(app.entry_choice.cget('values')),(ENTRY_ACTIVE,ENTRY_MANUAL,ENTRY_DTR))
+            with patch('mat_flasher.gui.serial_ports',return_value=[{'port':'COM22','description':'Arduino Nano'}]):
+                app=App(root)
+            self.assertEqual(app.entry.get(),ENTRY_RESET)
+            self.assertEqual(tuple(app.entry_choice.cget('values')),(ENTRY_ACTIVE,ENTRY_RESET,ENTRY_DTR))
             app.entry.set(ENTRY_DTR)
             with patch('mat_flasher.gui.Service') as service:
                 app.start('find')
                 args=service.return_value.submit.call_args.kwargs
                 self.assertTrue(args['reset_dtr']);self.assertIsNone(args['entry'])
                 self.assertEqual((args['transport'],args['port']),('serial','COM22'))
-            app.busy=False;app.transport.set(TRANSPORTS['cntr440']);app.change_transport()
-            self.assertEqual(app.entry.get(),ENTRY_MANUAL)
-            self.assertNotIn(ENTRY_DTR,app.entry_choice.cget('values'))
+                self.assertEqual(args['break_mode'],'auto')
+            app.busy=False;app.entry.set(ENTRY_RESET)
+            with patch('mat_flasher.gui.Service'):
+                app.start('find')
+                args=service.return_value.submit.call_args.kwargs
+                self.assertFalse(args['reset_dtr']);self.assertIsNotNone(args['entry'])
         finally:root.destroy()

@@ -1,0 +1,1009 @@
+{
+  "status": "PASS",
+  "version": "0.7.0",
+  "mcu": "atmega8l",
+  "port": "COM14",
+  "cpu_hz": 7372800,
+  "baud": 115200,
+  "identity": "010012",
+  "programmer": "usb:002:010",
+  "stages": [
+    {
+      "name": "pinned-release-inputs",
+      "status": "PASS",
+      "factory_flash_sha256": "1a3d8b3e031cf0b25f1fbe2fc3948fd536ccf8f1684162e3e69961e7df115baf",
+      "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+      "code_sha256": "07cfd37dece38ac17b5448aba9eb17264c99f86cbe6d51470cee10bf48a67cb2",
+      "fixtures": {
+        "off": "86c4852f6f5f8d4a861f74af84814d0461c29cf42b2527f006ef9487f1730b56",
+        "service": "e3726a56e6ec79437d7ddc408ce3cb652bda0c13399310a633a0314cf01fb9ec"
+      }
+    },
+    {
+      "name": "console-initial-off-raw-read",
+      "status": "PASS",
+      "flash_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+      "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+      "boot_unchanged": true,
+      "stdout_bytes": 8192,
+      "stdout_saved": false,
+      "seconds": 2.691,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "child console prompt on stderr",
+        "seconds": 0.292
+      },
+      "jobs": []
+    },
+    {
+      "name": "console-write-off-verify-read",
+      "status": "PASS",
+      "flash_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+      "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+      "boot_unchanged": true,
+      "stdout_bytes": 8192,
+      "stdout_saved": false,
+      "seconds": 6.103,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "child console prompt on stderr",
+        "seconds": 0.284
+      },
+      "jobs": [
+        {
+          "path": "<LocalAppData>\\MAT\\AppFlasher\\jobs\\0ec12597-ff4a-4be8-b46f-f60a7cc709d0",
+          "result": {
+            "status": "programmed_and_verified",
+            "id": "010012",
+            "mcu": "atmega8l",
+            "flash_bytes": 8192,
+            "boot_start": 7936,
+            "boot_bytes": 256,
+            "page_bytes": 64,
+            "source": "<repository>\\hardware\\wdt-m8\\build\\atmega8l-off\\wdt_fixture.hex",
+            "writes_attempted": 0,
+            "pages_verified": 0,
+            "boot_changed": false,
+            "backup_retained": false,
+            "transport": {
+              "transport": "serial",
+              "port": "COM14",
+              "uid": null,
+              "break_mode": "slow-zero",
+              "baud": 115200,
+              "cpu_hz": 7372800,
+              "break_mode_requested": "auto",
+              "break_mode_effective": "slow-zero",
+              "break_qualification": {
+                "method": "sync-zero-park-select-v1",
+                "status": "confirmed",
+                "native_response": "202e",
+                "resolved_mode": "slow-zero",
+                "id": "010012",
+                "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+                "proof_elapsed_ms": 136.072,
+                "native_phase_elapsed_ms": 93.567,
+                "total_elapsed_ms": 229.64,
+                "guard_zero_sent": true,
+                "boot_rechecked": true
+              }
+            },
+            "info": {
+              "id": "010012",
+              "address": 1,
+              "profile": {
+                "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+                "mcu": "ATmega8L",
+                "id": "010012",
+                "baud": 115200,
+                "cpu_hz": 7372800,
+                "selected_mcu": "atmega8l",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 8192,
+                "boot_start": 7936,
+                "boot_bytes": 256,
+                "code_bytes": 254,
+                "page_bytes": 64,
+                "info_address": 16384,
+                "boot_layout": "contiguous",
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": true,
+                "de": "PD2",
+                "led_enabled": true,
+                "led": "PD5",
+                "led_active_level": 1
+              },
+              "break": {
+                "break_mode_requested": "auto",
+                "break_mode": "slow-zero",
+                "break_mode_effective": "slow-zero",
+                "break_qualification": {
+                  "method": "sync-zero-park-select-v1",
+                  "status": "confirmed",
+                  "native_response": "202e",
+                  "resolved_mode": "slow-zero",
+                  "id": "010012",
+                  "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+                  "proof_elapsed_ms": 136.072,
+                  "native_phase_elapsed_ms": 93.567,
+                  "total_elapsed_ms": 229.64,
+                  "guard_zero_sent": true,
+                  "boot_rechecked": true
+                }
+              }
+            },
+            "eeprom_address": 1,
+            "flash_before_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+            "application_sha256": "fbcab10ba40ac8016696ebe99a4f4f93cd302f03bfbc001e4947ce05ee290d81",
+            "pages_skipped": 124,
+            "boot_unchanged": true,
+            "boot_retained": true,
+            "flash_after_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f"
+          }
+        }
+      ]
+    },
+    {
+      "name": "gui-first-off-find-verify-hold",
+      "status": "PASS",
+      "info": {
+        "id": "010012",
+        "address": 1,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+          "mcu": "ATmega8L",
+          "id": "010012",
+          "baud": 115200,
+          "cpu_hz": 7372800,
+          "selected_mcu": "atmega8l",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 8192,
+          "boot_start": 7936,
+          "boot_bytes": 256,
+          "code_bytes": 254,
+          "page_bytes": 64,
+          "info_address": 16384,
+          "boot_layout": "contiguous",
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": true,
+          "de": "PD2",
+          "led_enabled": true,
+          "led": "PD5",
+          "led_active_level": 1
+        },
+        "break": {
+          "break_mode_requested": "auto",
+          "break_mode": "slow-zero",
+          "break_mode_effective": "slow-zero",
+          "break_qualification": {
+            "method": "sync-zero-park-select-v1",
+            "status": "confirmed",
+            "native_response": "202e",
+            "resolved_mode": "slow-zero",
+            "id": "010012",
+            "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+            "proof_elapsed_ms": 134.119,
+            "native_phase_elapsed_ms": 91.797,
+            "total_elapsed_ms": 225.916,
+            "guard_zero_sent": true,
+            "boot_rechecked": true
+          }
+        }
+      },
+      "held_seconds": 4,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "Connection.open entry callback after set_break(True)",
+        "seconds": 0.288
+      },
+      "boot_unchanged": true,
+      "break_evidence": {
+        "break_mode_requested": "auto",
+        "break_mode": "slow-zero",
+        "break_mode_effective": "slow-zero",
+        "break_qualification": {
+          "method": "sync-zero-park-select-v1",
+          "status": "confirmed",
+          "native_response": "202e",
+          "resolved_mode": "slow-zero",
+          "id": "010012",
+          "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+          "proof_elapsed_ms": 134.119,
+          "native_phase_elapsed_ms": 91.797,
+          "total_elapsed_ms": 225.916,
+          "guard_zero_sent": true,
+          "boot_rechecked": true
+        }
+      }
+    },
+    {
+      "name": "gui-first-off-application-observation",
+      "status": "PASS",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 4,
+          "startup_wde": false,
+          "current_wde": false,
+          "service_wdt": false,
+          "request_counter": 1,
+          "uptime_ms": 1085,
+          "host_monotonic": 144389.4369504
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 4,
+          "startup_wde": false,
+          "current_wde": false,
+          "service_wdt": false,
+          "request_counter": 2,
+          "uptime_ms": 11590,
+          "host_monotonic": 144399.9405971
+        }
+      ],
+      "host_seconds": 10.503646700002719,
+      "application_seconds": 10.505,
+      "same_com_handle": true,
+      "dtr_unchanged": true
+    },
+    {
+      "name": "gui-first-off-mailbox-reentry",
+      "status": "PASS",
+      "acknowledgement": {
+        "command": "b",
+        "boot_reset_flags": 8,
+        "application_mcucsr": 0,
+        "startup_wdtcr": 4,
+        "current_wdtcr": 4,
+        "startup_wde": false,
+        "current_wde": false,
+        "service_wdt": false,
+        "request_counter": 3,
+        "uptime_ms": 11595,
+        "host_monotonic": 144399.9447807
+      },
+      "info": {
+        "id": "010012",
+        "address": 1,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+          "mcu": "ATmega8L",
+          "id": "010012",
+          "baud": 115200,
+          "cpu_hz": 7372800,
+          "selected_mcu": "atmega8l",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 8192,
+          "boot_start": 7936,
+          "boot_bytes": 256,
+          "code_bytes": 254,
+          "page_bytes": 64,
+          "info_address": 16384,
+          "boot_layout": "contiguous",
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": true,
+          "de": "PD2",
+          "led_enabled": true,
+          "led": "PD5",
+          "led_active_level": 1
+        },
+        "break": {
+          "break_mode_requested": "auto",
+          "break_mode": "slow-zero",
+          "break_mode_effective": "slow-zero",
+          "break_qualification": {
+            "method": "sync-zero-park-select-v1",
+            "status": "confirmed",
+            "native_response": "202e",
+            "resolved_mode": "slow-zero",
+            "id": "010012",
+            "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+            "proof_elapsed_ms": 134.119,
+            "native_phase_elapsed_ms": 91.797,
+            "total_elapsed_ms": 225.916,
+            "guard_zero_sent": true,
+            "boot_rechecked": true
+          }
+        }
+      },
+      "boot_unchanged": true
+    },
+    {
+      "name": "console-write-service-verify-read",
+      "status": "PASS",
+      "flash_sha256": "581002fb4ae47fd2b9ddeb92466b3cc73db8451918cefc41542aae125479eee2",
+      "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+      "boot_unchanged": true,
+      "stdout_bytes": 8192,
+      "stdout_saved": false,
+      "seconds": 6.041,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "child console prompt on stderr",
+        "seconds": 0.292
+      },
+      "jobs": [
+        {
+          "path": "<LocalAppData>\\MAT\\AppFlasher\\jobs\\8ee87312-50dd-4ef5-989e-0be8d274f449",
+          "result": {
+            "status": "programmed_and_verified",
+            "id": "010012",
+            "mcu": "atmega8l",
+            "flash_bytes": 8192,
+            "boot_start": 7936,
+            "boot_bytes": 256,
+            "page_bytes": 64,
+            "source": "<repository>\\hardware\\wdt-m8\\build\\atmega8l-service\\wdt_fixture.hex",
+            "writes_attempted": 9,
+            "pages_verified": 9,
+            "boot_changed": false,
+            "backup_retained": false,
+            "transport": {
+              "transport": "serial",
+              "port": "COM14",
+              "uid": null,
+              "break_mode": "slow-zero",
+              "baud": 115200,
+              "cpu_hz": 7372800,
+              "break_mode_requested": "auto",
+              "break_mode_effective": "slow-zero",
+              "break_qualification": {
+                "method": "sync-zero-park-select-v1",
+                "status": "confirmed",
+                "native_response": "202e",
+                "resolved_mode": "slow-zero",
+                "id": "010012",
+                "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+                "proof_elapsed_ms": 134.404,
+                "native_phase_elapsed_ms": 90.909,
+                "total_elapsed_ms": 225.313,
+                "guard_zero_sent": true,
+                "boot_rechecked": true
+              }
+            },
+            "info": {
+              "id": "010012",
+              "address": 1,
+              "profile": {
+                "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+                "mcu": "ATmega8L",
+                "id": "010012",
+                "baud": 115200,
+                "cpu_hz": 7372800,
+                "selected_mcu": "atmega8l",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 8192,
+                "boot_start": 7936,
+                "boot_bytes": 256,
+                "code_bytes": 254,
+                "page_bytes": 64,
+                "info_address": 16384,
+                "boot_layout": "contiguous",
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": true,
+                "de": "PD2",
+                "led_enabled": true,
+                "led": "PD5",
+                "led_active_level": 1
+              },
+              "break": {
+                "break_mode_requested": "auto",
+                "break_mode": "slow-zero",
+                "break_mode_effective": "slow-zero",
+                "break_qualification": {
+                  "method": "sync-zero-park-select-v1",
+                  "status": "confirmed",
+                  "native_response": "202e",
+                  "resolved_mode": "slow-zero",
+                  "id": "010012",
+                  "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+                  "proof_elapsed_ms": 134.404,
+                  "native_phase_elapsed_ms": 90.909,
+                  "total_elapsed_ms": 225.313,
+                  "guard_zero_sent": true,
+                  "boot_rechecked": true
+                }
+              }
+            },
+            "eeprom_address": 1,
+            "flash_before_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+            "application_sha256": "fe9e787765b03873034d1c3646df593a1870c78b3db23dac4111eaa7ee5ee642",
+            "pages_skipped": 115,
+            "boot_unchanged": true,
+            "boot_retained": true,
+            "flash_after_sha256": "581002fb4ae47fd2b9ddeb92466b3cc73db8451918cefc41542aae125479eee2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "gui-service-find-verify-hold",
+      "status": "PASS",
+      "info": {
+        "id": "010012",
+        "address": 1,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+          "mcu": "ATmega8L",
+          "id": "010012",
+          "baud": 115200,
+          "cpu_hz": 7372800,
+          "selected_mcu": "atmega8l",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 8192,
+          "boot_start": 7936,
+          "boot_bytes": 256,
+          "code_bytes": 254,
+          "page_bytes": 64,
+          "info_address": 16384,
+          "boot_layout": "contiguous",
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": true,
+          "de": "PD2",
+          "led_enabled": true,
+          "led": "PD5",
+          "led_active_level": 1
+        },
+        "break": {
+          "break_mode_requested": "auto",
+          "break_mode": "slow-zero",
+          "break_mode_effective": "slow-zero",
+          "break_qualification": {
+            "method": "sync-zero-park-select-v1",
+            "status": "confirmed",
+            "native_response": "202e",
+            "resolved_mode": "slow-zero",
+            "id": "010012",
+            "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+            "proof_elapsed_ms": 149.632,
+            "native_phase_elapsed_ms": 76.635,
+            "total_elapsed_ms": 226.266,
+            "guard_zero_sent": true,
+            "boot_rechecked": true
+          }
+        }
+      },
+      "held_seconds": 4,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "Connection.open entry callback after set_break(True)",
+        "seconds": 0.286
+      },
+      "boot_unchanged": true,
+      "break_evidence": {
+        "break_mode_requested": "auto",
+        "break_mode": "slow-zero",
+        "break_mode_effective": "slow-zero",
+        "break_qualification": {
+          "method": "sync-zero-park-select-v1",
+          "status": "confirmed",
+          "native_response": "202e",
+          "resolved_mode": "slow-zero",
+          "id": "010012",
+          "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+          "proof_elapsed_ms": 149.632,
+          "native_phase_elapsed_ms": 76.635,
+          "total_elapsed_ms": 226.266,
+          "guard_zero_sent": true,
+          "boot_rechecked": true
+        }
+      }
+    },
+    {
+      "name": "gui-service-application-observation",
+      "status": "PASS",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 14,
+          "startup_wde": false,
+          "current_wde": true,
+          "service_wdt": true,
+          "request_counter": 1,
+          "uptime_ms": 1090,
+          "host_monotonic": 144424.0055566
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 14,
+          "startup_wde": false,
+          "current_wde": true,
+          "service_wdt": true,
+          "request_counter": 2,
+          "uptime_ms": 3595,
+          "host_monotonic": 144426.512342
+        }
+      ],
+      "host_seconds": 2.5067854000080843,
+      "application_seconds": 2.505,
+      "same_com_handle": true,
+      "dtr_unchanged": true
+    },
+    {
+      "name": "console-dry-run-off-no-write",
+      "status": "PASS",
+      "flash_sha256": "581002fb4ae47fd2b9ddeb92466b3cc73db8451918cefc41542aae125479eee2",
+      "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+      "boot_unchanged": true,
+      "stdout_bytes": 8192,
+      "stdout_saved": false,
+      "seconds": 2.768,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "child console prompt on stderr",
+        "seconds": 0.284
+      },
+      "jobs": []
+    },
+    {
+      "name": "console-intentional-mismatch",
+      "status": "PASS",
+      "exit_code": 3,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "child console prompt on stderr",
+        "seconds": 0.296
+      },
+      "seconds": 2.76
+    },
+    {
+      "name": "console-restore-off-verify-ihex-read",
+      "status": "PASS",
+      "flash_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+      "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+      "boot_unchanged": true,
+      "stdout_bytes": 22540,
+      "stdout_saved": false,
+      "seconds": 5.985,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "child console prompt on stderr",
+        "seconds": 0.298
+      },
+      "jobs": [
+        {
+          "path": "<LocalAppData>\\MAT\\AppFlasher\\jobs\\c227bea3-74f1-4905-9006-b42fe709e927",
+          "result": {
+            "status": "programmed_and_verified",
+            "id": "010012",
+            "mcu": "atmega8l",
+            "flash_bytes": 8192,
+            "boot_start": 7936,
+            "boot_bytes": 256,
+            "page_bytes": 64,
+            "source": "<repository>\\hardware\\wdt-m8\\build\\atmega8l-off\\wdt_fixture.hex",
+            "writes_attempted": 9,
+            "pages_verified": 9,
+            "boot_changed": false,
+            "backup_retained": false,
+            "transport": {
+              "transport": "serial",
+              "port": "COM14",
+              "uid": null,
+              "break_mode": "slow-zero",
+              "baud": 115200,
+              "cpu_hz": 7372800,
+              "break_mode_requested": "auto",
+              "break_mode_effective": "slow-zero",
+              "break_qualification": {
+                "method": "sync-zero-park-select-v1",
+                "status": "confirmed",
+                "native_response": "202e",
+                "resolved_mode": "slow-zero",
+                "id": "010012",
+                "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+                "proof_elapsed_ms": 147.224,
+                "native_phase_elapsed_ms": 76.637,
+                "total_elapsed_ms": 223.86,
+                "guard_zero_sent": true,
+                "boot_rechecked": true
+              }
+            },
+            "info": {
+              "id": "010012",
+              "address": 1,
+              "profile": {
+                "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+                "mcu": "ATmega8L",
+                "id": "010012",
+                "baud": 115200,
+                "cpu_hz": 7372800,
+                "selected_mcu": "atmega8l",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 8192,
+                "boot_start": 7936,
+                "boot_bytes": 256,
+                "code_bytes": 254,
+                "page_bytes": 64,
+                "info_address": 16384,
+                "boot_layout": "contiguous",
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": true,
+                "de": "PD2",
+                "led_enabled": true,
+                "led": "PD5",
+                "led_active_level": 1
+              },
+              "break": {
+                "break_mode_requested": "auto",
+                "break_mode": "slow-zero",
+                "break_mode_effective": "slow-zero",
+                "break_qualification": {
+                  "method": "sync-zero-park-select-v1",
+                  "status": "confirmed",
+                  "native_response": "202e",
+                  "resolved_mode": "slow-zero",
+                  "id": "010012",
+                  "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+                  "proof_elapsed_ms": 147.224,
+                  "native_phase_elapsed_ms": 76.637,
+                  "total_elapsed_ms": 223.86,
+                  "guard_zero_sent": true,
+                  "boot_rechecked": true
+                }
+              }
+            },
+            "eeprom_address": 1,
+            "flash_before_sha256": "581002fb4ae47fd2b9ddeb92466b3cc73db8451918cefc41542aae125479eee2",
+            "application_sha256": "fbcab10ba40ac8016696ebe99a4f4f93cd302f03bfbc001e4947ce05ee290d81",
+            "pages_skipped": 115,
+            "boot_unchanged": true,
+            "boot_retained": true,
+            "flash_after_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f"
+          }
+        }
+      ]
+    },
+    {
+      "name": "app-flasher-packaged-exe-verify",
+      "status": "PASS",
+      "result": {
+        "info": {
+          "id": "010012",
+          "address": 1,
+          "profile": {
+            "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+            "mcu": "ATmega8L",
+            "id": "010012",
+            "baud": 115200,
+            "cpu_hz": 7372800,
+            "selected_mcu": "atmega8l",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 8192,
+            "boot_start": 7936,
+            "boot_bytes": 256,
+            "code_bytes": 254,
+            "page_bytes": 64,
+            "info_address": 16384,
+            "boot_layout": "contiguous",
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": true,
+            "de": "PD2",
+            "led_enabled": true,
+            "led": "PD5",
+            "led_active_level": 1
+          },
+          "break": {
+            "break_mode_requested": "auto",
+            "break_mode": "slow-zero",
+            "break_mode_effective": "slow-zero",
+            "break_qualification": {
+              "method": "sync-zero-park-select-v1",
+              "status": "confirmed",
+              "native_response": "202e",
+              "resolved_mode": "slow-zero",
+              "id": "010012",
+              "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+              "proof_elapsed_ms": 132.848,
+              "native_phase_elapsed_ms": 76.772,
+              "total_elapsed_ms": 209.62,
+              "guard_zero_sent": true,
+              "boot_rechecked": true
+            }
+          }
+        },
+        "flash_bytes": 8192
+      },
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "child app prompt on stdout",
+        "seconds": 0.297
+      },
+      "seconds": 2.867
+    },
+    {
+      "name": "gui-final-off-find-verify-hold",
+      "status": "PASS",
+      "info": {
+        "id": "010012",
+        "address": 1,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+          "mcu": "ATmega8L",
+          "id": "010012",
+          "baud": 115200,
+          "cpu_hz": 7372800,
+          "selected_mcu": "atmega8l",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 8192,
+          "boot_start": 7936,
+          "boot_bytes": 256,
+          "code_bytes": 254,
+          "page_bytes": 64,
+          "info_address": 16384,
+          "boot_layout": "contiguous",
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": true,
+          "de": "PD2",
+          "led_enabled": true,
+          "led": "PD5",
+          "led_active_level": 1
+        },
+        "break": {
+          "break_mode_requested": "auto",
+          "break_mode": "slow-zero",
+          "break_mode_effective": "slow-zero",
+          "break_qualification": {
+            "method": "sync-zero-park-select-v1",
+            "status": "confirmed",
+            "native_response": "202e",
+            "resolved_mode": "slow-zero",
+            "id": "010012",
+            "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+            "proof_elapsed_ms": 134.789,
+            "native_phase_elapsed_ms": 77.644,
+            "total_elapsed_ms": 212.434,
+            "guard_zero_sent": true,
+            "boot_rechecked": true
+          }
+        }
+      },
+      "held_seconds": 4,
+      "reset": {
+        "signature": "1E9307",
+        "port": "usb:002:010",
+        "read_only": true,
+        "break_context": "Connection.open entry callback after set_break(True)",
+        "seconds": 0.292
+      },
+      "boot_unchanged": true,
+      "break_evidence": {
+        "break_mode_requested": "auto",
+        "break_mode": "slow-zero",
+        "break_mode_effective": "slow-zero",
+        "break_qualification": {
+          "method": "sync-zero-park-select-v1",
+          "status": "confirmed",
+          "native_response": "202e",
+          "resolved_mode": "slow-zero",
+          "id": "010012",
+          "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+          "proof_elapsed_ms": 134.789,
+          "native_phase_elapsed_ms": 77.644,
+          "total_elapsed_ms": 212.434,
+          "guard_zero_sent": true,
+          "boot_rechecked": true
+        }
+      }
+    },
+    {
+      "name": "gui-final-off-application-observation",
+      "status": "PASS",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 4,
+          "startup_wde": false,
+          "current_wde": false,
+          "service_wdt": false,
+          "request_counter": 1,
+          "uptime_ms": 1080,
+          "host_monotonic": 144455.6434795
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcucsr": 0,
+          "startup_wdtcr": 4,
+          "current_wdtcr": 4,
+          "startup_wde": false,
+          "current_wde": false,
+          "service_wdt": false,
+          "request_counter": 2,
+          "uptime_ms": 11590,
+          "host_monotonic": 144466.1544926
+        }
+      ],
+      "host_seconds": 10.511013100011041,
+      "application_seconds": 10.51,
+      "same_com_handle": true,
+      "dtr_unchanged": true
+    },
+    {
+      "name": "gui-final-off-mailbox-reentry",
+      "status": "PASS",
+      "acknowledgement": {
+        "command": "b",
+        "boot_reset_flags": 8,
+        "application_mcucsr": 0,
+        "startup_wdtcr": 4,
+        "current_wdtcr": 4,
+        "startup_wde": false,
+        "current_wde": false,
+        "service_wdt": false,
+        "request_counter": 3,
+        "uptime_ms": 11595,
+        "host_monotonic": 144466.15879
+      },
+      "info": {
+        "id": "010012",
+        "address": 1,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+          "mcu": "ATmega8L",
+          "id": "010012",
+          "baud": 115200,
+          "cpu_hz": 7372800,
+          "selected_mcu": "atmega8l",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 8192,
+          "boot_start": 7936,
+          "boot_bytes": 256,
+          "code_bytes": 254,
+          "page_bytes": 64,
+          "info_address": 16384,
+          "boot_layout": "contiguous",
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": true,
+          "de": "PD2",
+          "led_enabled": true,
+          "led": "PD5",
+          "led_active_level": 1
+        },
+        "break": {
+          "break_mode_requested": "auto",
+          "break_mode": "slow-zero",
+          "break_mode_effective": "slow-zero",
+          "break_qualification": {
+            "method": "sync-zero-park-select-v1",
+            "status": "confirmed",
+            "native_response": "202e",
+            "resolved_mode": "slow-zero",
+            "id": "010012",
+            "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+            "proof_elapsed_ms": 134.789,
+            "native_phase_elapsed_ms": 77.644,
+            "total_elapsed_ms": 212.434,
+            "guard_zero_sent": true,
+            "boot_rechecked": true
+          }
+        }
+      },
+      "boot_unchanged": true
+    }
+  ],
+  "initial_application": "off",
+  "break_mode": "slow-zero",
+  "break_mode_requested": "auto",
+  "started_utc": "2026-11-16T06:07:14.697447+00:00",
+  "boot_writes": false,
+  "fuse_writes": false,
+  "eeprom_writes": false,
+  "automatic_retry": false,
+  "original_memory_dumps_saved": false,
+  "flash_stdout_retained": false,
+  "reset_dtr_used": false,
+  "known_factory_job": "<LocalAppData>\\MAT\\BootTool\\jobs\\{A708B23B-DC6E-4C81-BE73-CD1A7EAB51C8}",
+  "expected_factory_fuses": [
+    "BF",
+    "CE",
+    "EF"
+  ],
+  "expected_eeprom_sha256": "c12ed693a77ddf44a7a4c912f93c6ad2378b57b2c02f722169e7f432795dcfae",
+  "eeprom_full_read_by_this_test": false,
+  "artifact_sha256": {
+    "MAT_BootTool_x64.exe": "bc2f7cbee8a25e7bca12c79b7c76fd4a3d0d817d18fea349cd42e3997c347296",
+    "MAT_AppFlasher_x64.exe": "8a31ae0c5fd8934bb777772a26dfd56a55dd6c0912da2bbb95c356f69dc3f1cc",
+    "MAT_Guard24_avrdude_x64.exe": "b01b8d9df7f32b2efc1bb6982bb31d53018a7f5cc93e7454609768b2cb851060",
+    "mat_profile.dll": "73c67f08fb15934d2acab4d6da2ed3488a32e849163108428e4c2f85b0e780fa"
+  },
+  "gui_visual_tested": false,
+  "final_application_running": true,
+  "final_application": "off",
+  "final_flash_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+  "final_application_sha256": "fbcab10ba40ac8016696ebe99a4f4f93cd302f03bfbc001e4947ce05ee290d81",
+  "final_boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+  "boot_unchanged": true,
+  "final_observer": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcucsr": 0,
+    "startup_wdtcr": 4,
+    "current_wdtcr": 4,
+    "startup_wde": false,
+    "current_wde": false,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 1085,
+    "host_monotonic": 144469.4825162
+  },
+  "finished_utc": "2026-11-16T06:08:58.295534+00:00",
+  "original_report_sha256": "b8848e5ac960fa55f0eb05cdd814eab1ddae54808d4c375db93c0a950b099afb",
+  "original_harness_sha256": "7402939b7e06d07bc92c5d6a5285f3ae75150d3e628cc243b2404823fce51470",
+  "portable_harness_sha256": "e073897f12f3ff2592eb88bfa17870d69d7db2e38d53530340003cf268cc3632",
+  "known_factory_fixtures_sha256": {
+    "expected-factory-010012.flash.bin": "1a3d8b3e031cf0b25f1fbe2fc3948fd536ccf8f1684162e3e69961e7df115baf",
+    "expected-factory-010012.eeprom.bin": "c12ed693a77ddf44a7a4c912f93c6ad2378b57b2c02f722169e7f432795dcfae"
+  },
+  "local_paths_sanitized": true,
+  "portable_harness_scope": "Source checkout; path/input adaptation only; see WINDOWS_BENCH.md"
+}

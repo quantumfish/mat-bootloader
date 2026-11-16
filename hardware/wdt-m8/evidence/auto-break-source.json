@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "target": "mat",
+  "settings": {
+    "port": "COM14",
+    "mcu": "atmega8l",
+    "baud": 115200,
+    "cpu_hz": 7372800,
+    "reset_dtr": false
+  },
+  "identity": "010012",
+  "hardware_access": true,
+  "flash_writes": false,
+  "eeprom_writes": false,
+  "fuse_writes": false,
+  "automatic_retry": false,
+  "started_utc": "2026-11-16T06:04:33.882534+00:00",
+  "source_sha256": {
+    "app-flasher\\mat_flasher\\avrdude_cli.py": "d3781a94ce5d80ae5b254a3eeb40a5281c47a8e3ee8920168c00862c870120a7",
+    "app-flasher\\mat_flasher\\cntr_hid.py": "186b04ddb1fede0aa830389c5a08d337aec0a4988a4269d8900f932f9fbcb5d2",
+    "app-flasher\\mat_flasher\\engine.py": "b95835c419d5b109d3ea6b881c5efad8bb3c231b7bf153150569252e3dadf870",
+    "app-flasher\\mat_flasher\\gui.py": "30fb25058c4b7b7ca41b8063dfea82cce0696b8329049c050d64eb28e77ec4e6",
+    "app-flasher\\mat_flasher\\maintenance.py": "5e87a75965687888a7b07b2e461d67c81608182bc17b3bf90098289c56a53b9c",
+    "app-flasher\\mat_flasher\\native_break.py": "1c450a1d3d961631c4db61b583962aa19e281a9d306a8f7a06331d24e1d64f1d",
+    "app-flasher\\mat_flasher\\profile.py": "ec4ba1fa9bb5f955d289004cc0ce9e274fac6ef056b3b45c0c26602690504858",
+    "app-flasher\\mat_flasher\\protocol.py": "7f04177569585ff7d4c076aa4c1ab3d89b9732d50c748ae1d84c73ca36939d05",
+    "app-flasher\\mat_flasher\\singleton.py": "06a063bb6387fcbb8af49166885a35bf412c3f52e428f17687e687f0d8b4e808",
+    "app-flasher\\mat_flasher\\slow_break.py": "6f29197d003f7db6339f3b97f7c66a5603b8ee79b8c7e6a976d45afccf03053f",
+    "app-flasher\\mat_flasher\\transport.py": "6702f84bb0bce9f7c759127fd30fe186e4412fb07642aaaefeb1a42af412f79c",
+    "app-flasher\\mat_flasher\\workflow.py": "6de82a334d0815b84d7c31fec2a53d14ab73f632841802386fdd1096d9290592",
+    "app-flasher\\mat_flasher\\__init__.py": "fb15a2d77d730ad33c69d423fb56d892e63ab13e7dce998bc3892b36db2bbf7b"
+  },
+  "isp_reset": {
+    "exit_code": 0,
+    "signature": "1e9307"
+  },
+  "break": {
+    "break_mode_requested": "auto",
+    "break_mode": "slow-zero",
+    "break_mode_effective": "slow-zero",
+    "break_qualification": {
+      "method": "sync-zero-park-select-v1",
+      "status": "confirmed",
+      "native_response": "202e",
+      "resolved_mode": "slow-zero",
+      "id": "010012",
+      "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+      "proof_elapsed_ms": 149.959,
+      "native_phase_elapsed_ms": 77.048,
+      "total_elapsed_ms": 227.007,
+      "guard_zero_sent": true,
+      "boot_rechecked": true
+    }
+  },
+  "info": {
+    "id": "010012",
+    "address": 1,
+    "profile": {
+      "profile": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+      "mcu": "ATmega8L",
+      "id": "010012",
+      "baud": 115200,
+      "cpu_hz": 7372800,
+      "selected_mcu": "atmega8l",
+      "silicon_identified": false,
+      "clock_measured": false,
+      "flash_bytes": 8192,
+      "boot_start": 7936,
+      "boot_bytes": 256,
+      "code_bytes": 254,
+      "page_bytes": 64,
+      "info_address": 16384,
+      "boot_layout": "contiguous",
+      "watchdog_on_in_boot": true,
+      "watchdog_on_at_application": false,
+      "watchdog_fuse_checked": false,
+      "wdton_must_be_unprogrammed": true,
+      "de_enabled": true,
+      "de": "PD2",
+      "led_enabled": true,
+      "led": "PD5",
+      "led_active_level": 1
+    },
+    "break": {
+      "break_mode_requested": "auto",
+      "break_mode": "slow-zero",
+      "break_mode_effective": "slow-zero",
+      "break_qualification": {
+        "method": "sync-zero-park-select-v1",
+        "status": "confirmed",
+        "native_response": "202e",
+        "resolved_mode": "slow-zero",
+        "id": "010012",
+        "boot_sha256": "4b60a8d68a0e97cf074d68ad5bae94a36451e93a54a2ae0f76475e141040aa2e",
+        "proof_elapsed_ms": 149.959,
+        "native_phase_elapsed_ms": 77.048,
+        "total_elapsed_ms": 227.007,
+        "guard_zero_sent": true,
+        "boot_rechecked": true
+      }
+    }
+  },
+  "flash_sha256": "9a90001c67344fb9fc06e70d288670724fbbde7182a42b8ab846675e274fc63f",
+  "held_seconds": 4,
+  "qualification_reused": true
+}

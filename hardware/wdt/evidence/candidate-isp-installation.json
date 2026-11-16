@@ -1,0 +1,42 @@
+{
+  "status": "PASS_INSTALLED_AND_VERIFIED",
+  "started_utc": "2026-11-16T03:27:32.005094+00:00",
+  "mcu": "atmega328pb",
+  "id": "00F36C",
+  "port": "COM27",
+  "code_bytes": 256,
+  "original_backup_saved": false,
+  "hardware_write_started": true,
+  "automatic_retry": false,
+  "automatic_rollback": false,
+  "intended_fuses": {
+    "lfuse": "ff",
+    "hfuse": "de",
+    "efuse": "f4",
+    "lock": "ef"
+  },
+  "candidate_flash_sha256": "ac591aa38a5ed1560b6bdab4ac64e02be0e343b083f70d209695ad4f330674ad",
+  "candidate_boot_sha256": "eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892",
+  "preflight_flash_sha256": "ba70435d65f846e629fa51310500e2096b9ac3ba8e9f662ecbbab52a06bf1727",
+  "preflight": {
+    "signature": "1e9516",
+    "lfuse": "ff",
+    "hfuse": "ce",
+    "efuse": "f4",
+    "lock": "ef"
+  },
+  "eeprom_sha256": "5446826e1ded6249879d44afb1ec661b904fb2cd71e9d721a7abfffb3e0837da",
+  "after": {
+    "signature": "1e9516",
+    "lfuse": "ff",
+    "hfuse": "de",
+    "efuse": "f4",
+    "lock": "ef"
+  },
+  "eeprom_unchanged": true,
+  "fuse_changed_only": "HFUSE bit4 WDTON: 0 -> 1",
+  "application": "PB off-observer fixture",
+  "completed_utc": "2026-11-16T03:28:34.545868+00:00",
+  "original_report_sha256": "7d70e13db13259b46b395628235272def2d4897752a69bc794bd7882921ed969",
+  "local_paths_sanitized": true
+}

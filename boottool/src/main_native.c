@@ -11,7 +11,7 @@
 
 static void usage(void) {
     puts("MAT BootTool " MAT_TOOL_VERSION " - offline reference CLI (NO hardware access)\n"
-         "  default-config --out FILE [--mcu atmega8l|atmega16[l/a]|atmega88[p]|atmega168[p]|atmega328[p/pb]]\n"
+         "  default-config --out FILE [--mcu atmega8|atmega8l|atmega16[l/a]|atmega88[p]|atmega168[p]|atmega328[p/pb]]\n"
          "  validate --config FILE\n"
          "  plan --config FILE\n"
          "  generate-test --config FILE --id HEX --out NEW_DIRECTORY\n"
@@ -63,6 +63,7 @@ static void plan(const mat_config *c) {
     printf("Flash: %u bytes; factory %u-byte jump at 0000; boot at %04X..%04X, page %u; INFO %04X\n",
            profile->flash_bytes,profile->flash_bytes==8192u?2u:4u,profile->boot_start,profile->flash_bytes-1u,profile->page_bytes,profile->info_address);
     printf("EEPROM: %u bytes; address at 000; remaining bytes FF, regardless of EESAVE\n",profile->eeprom_bytes);
+    puts("Watchdog: enabled in boot; disabled before application; application may enable its own WDT.");
     puts(
          "Identity: floor((UTC-2026-11-01T00:00:00Z)/20s) modulo 2^24\n"
          "Reserved 000000/FFFFFF and already-reserved full slots wait; no future IDs\n"

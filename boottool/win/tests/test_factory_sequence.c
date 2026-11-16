@@ -101,7 +101,7 @@ int main(void) {
             ++cases;
         }
      }}
-    {const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};unsigned m,led;
+    {const char *names[]={"atmega8l","atmega8","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};unsigned m,led;
      for(m=0;m<sizeof(names)/sizeof(*names);++m)for(led=0;led<2;++led){
         mat_config_defaults(&config);assert(mat_config_set_mcu(&config,names[m],&error));
         assert(mat_config_set_de_enabled(&config,0,&error));config.led_enabled=(int)led;config.led.port=config.de.port;config.led.bit=config.de.bit;

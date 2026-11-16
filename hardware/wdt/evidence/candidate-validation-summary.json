@@ -1,0 +1,147 @@
+{
+  "status": "PASS_OFFLINE_ALL_SUPPORTED_AND_PHYSICAL_328PB",
+  "completed_utc": "2026-11-16T03:31:53.476395+00:00",
+  "logical_gui_targets": [
+    "atmega8l",
+    "atmega16",
+    "atmega16l",
+    "atmega16a",
+    "atmega88",
+    "atmega88p",
+    "atmega168",
+    "atmega168p",
+    "atmega328",
+    "atmega328p",
+    "atmega328pb"
+  ],
+  "additional_silicon_code_alias": "ATmega8 uses the same compiled register/instruction family as ATmega8L; current GUI canonical target remains ATmega8L",
+  "code_bytes_full_de_led": {
+    "classic_8_16": 254,
+    "modern_88_168_328": 256
+  },
+  "hardware_mcu": "ATmega328PB",
+  "hardware_signature": "1E9516",
+  "clock_hz": 16000000,
+  "identity": "00F36C",
+  "port": "COM27",
+  "baud": 250000,
+  "boot_de_pin": "PD2",
+  "led": "PD5",
+  "hardware_transport": "Nano CH340 USB; external RS-485 module was not part of this run",
+  "no_wdr_application_observations": [
+    {
+      "name": "application-off-handoff-and-uptime",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:21.894244+00:00",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 1,
+          "uptime_ms": 768,
+          "host_monotonic": 134883.3250647,
+          "response_hex": "5733323801700800000000010000000003000062"
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 2,
+          "uptime_ms": 10692,
+          "host_monotonic": 134893.3132115,
+          "response_hex": "573332380170080000000002000000c429000061"
+        }
+      ],
+      "release_host_monotonic": 134881.3120837,
+      "same_com_handle": true,
+      "dtr_unchanged": true,
+      "independent_host_elapsed_seconds": 9.988146799994865,
+      "application_elapsed_seconds": 9.924,
+      "no_wdr_fixture_proof": true
+    },
+    {
+      "name": "application-off-handoff-and-uptime",
+      "status": "PASS",
+      "utc": "2026-11-16T03:29:53.347292+00:00",
+      "observations": [
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 1,
+          "uptime_ms": 771,
+          "host_monotonic": 134914.7665506,
+          "response_hex": "5733323801700800000000010000000303000058"
+        },
+        {
+          "command": "p",
+          "boot_reset_flags": 8,
+          "application_mcusr": 0,
+          "startup_wdtcsr": 0,
+          "current_wdtcsr": 0,
+          "service_wdt": false,
+          "request_counter": 2,
+          "uptime_ms": 10706,
+          "host_monotonic": 134924.7655117,
+          "response_hex": "573332380170080000000002000000d229000072"
+        }
+      ],
+      "release_host_monotonic": 134912.7505016,
+      "same_com_handle": true,
+      "dtr_unchanged": true,
+      "independent_host_elapsed_seconds": 9.998961100005545,
+      "application_elapsed_seconds": 9.935,
+      "no_wdr_fixture_proof": true
+    }
+  ],
+  "held_break_seconds": 4,
+  "mailbox_reentries": 2,
+  "application_write_verify_operations": 2,
+  "pages_verified": 10,
+  "fuses": {
+    "signature": "1e9516",
+    "lfuse": "ff",
+    "hfuse": "de",
+    "efuse": "f4",
+    "lock": "ef"
+  },
+  "eeprom_unchanged": true,
+  "final_application": "PB off-observer, 740 code bytes; running, watchdog disabled",
+  "published_windows_apps_updated": false,
+  "published_release": "0.6.0",
+  "published_apps_recognize_experimental_candidate": false,
+  "source_repository_modified": false,
+  "original_backups_saved": false,
+  "evidence": [
+    {
+      "path": "<workspace>\\programming\\NANO328P_2026-11-15\\watchdog-research\\validation-2026-11-16\\recommended-candidates.json",
+      "sha256": "f7b7bbf0f4cfb92546a8deb04465c16dd984b027b81931b4d7b6cebeeac4c16f"
+    },
+    {
+      "path": "<workspace>\\programming\\WDT_2026-11-16\\install-01\\report.json",
+      "sha256": "7d70e13db13259b46b395628235272def2d4897752a69bc794bd7882921ed969"
+    },
+    {
+      "path": "<workspace>\\programming\\WDT_2026-11-16\\usb-test-01\\report.json",
+      "sha256": "5db8f73150f1560e8b7a8a1e5902b7d2a9be6a147ee2d3c4d60b3a2748bf91db"
+    }
+  ],
+  "limitations": [
+    "Only ATmega328PB physically tested in this series; other supported families have GNU/instruction-model evidence.",
+    "GPIO-DE was executed on PD2 but physical RS-485 direction control was not electrically measured.",
+    "WDTON must be unprogrammed where present; no software can override forced-on fuse.",
+    "Experimental firmware is not yet integrated into published Windows apps."
+  ],
+  "original_report_sha256": "5572d9d9dc40c121672b170d2a638aaa440b56af06131ea090bcdba47c44a30f",
+  "local_paths_sanitized": true
+}

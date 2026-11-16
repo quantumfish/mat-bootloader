@@ -29,7 +29,7 @@ class ATmega328PBTests(unittest.TestCase):
         self.assertEqual((target.flash_size,target.app_size,target.page_size,target.boot_bytes,target.info_address),
                          (32768,0x7e00,128,512,0x8000))
         self.assertEqual(validate_baud(250000,target),250000)
-        with patch('sys.argv',['flasher','--mcu','atmega328pb','find','--baud','250000']), \
+        with patch('sys.argv',['flasher','--mcu','atmega328pb','find','--baud','250000','--port','COM22']), \
              patch.object(workflow,'run',return_value=[]) as run,redirect_stdout(io.StringIO()):
             self.assertEqual(flasher_main.main(),0)
             self.assertEqual(run.call_args.kwargs['mcu'],'atmega328pb')
@@ -47,7 +47,7 @@ class ATmega328PBTests(unittest.TestCase):
                 self.assertEqual((profile['mcu'],profile['selected_mcu']),('ATmega328PB','atmega328pb'))
                 self.assertIs(profile['silicon_identified'],False)
                 self.assertEqual((profile['cpu_hz'],profile['baud']),(16000000,250000))
-                self.assertEqual(profile['code_bytes'],256 if de else 250)
+                self.assertEqual(profile['code_bytes'],256 if de else 254)
                 self.assertEqual(profile['boot_layout'],'contiguous')
                 self.assertEqual(profile['de_enabled'],de)
                 self.assertEqual((profile['led'],profile['led_active_level']),('PD5',1))

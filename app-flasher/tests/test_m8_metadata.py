@@ -1,4 +1,4 @@
-"""Current m8 FF-tail images only; historical metadata is a rejection fixture."""
+"""Current m8 WDT-off images only; historical metadata is a rejection fixture."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -14,21 +14,23 @@ def fixture(legacy,de,led):
     return (FIXTURES/f'm8_{"metadata" if legacy else "fftail"}_de{de}_led{led}_123456.flash.bin').read_bytes()
 
 class M8MetadataTests(unittest.TestCase):
-    def test_only_six_tail_bytes_change_for_every_de_led_mode(self):
+    def test_wdt_off_code_and_ff_padding_for_every_de_led_mode(self):
         inspect=ProfileInspector(M8)
         for de in (0,1):
             for led in (0,1):
                 with self.subTest(de=de,led=led):
                     old=fixture(True,de,led);new=fixture(False,de,led)
-                    self.assertEqual(old[:-6],new[:-6])
+                    self.assertNotEqual(old[M8.app_size:],new[M8.app_size:])
                     self.assertEqual(old[-6:],bytes.fromhex('040008950040'))
-                    self.assertEqual(new[-6:],b'\xff'*6)
                     with self.assertRaises(ValueError):inspect(old,115200,0x123456)
                     profile=inspect(new,115200,0x123456)
-                    self.assertIn('nometa',profile['profile'])
+                    self.assertIn('wdt-off',profile['profile'])
+                    self.assertFalse(profile['watchdog_on_at_application'])
+                    self.assertTrue(profile['wdton_must_be_unprogrammed'])
                     self.assertEqual(profile['de_enabled'],bool(de));self.assertEqual(profile['led_enabled'],bool(led))
                     self.assertEqual(profile['boot_bytes'],256)
-                    self.assertEqual(profile['code_bytes'],238+6*de+6*led)
+                    self.assertEqual(profile['code_bytes'],242+6*de+6*led)
+                    self.assertEqual(new[M8.app_size+profile['code_bytes']:],b'\xff'*(256-profile['code_bytes']))
                     if led:self.assertEqual((profile['led'],profile['led_active_level']),('PD5',1) if de else ('PD2',0))
 
     def test_current_mutations_and_historical_variants_are_rejected(self):

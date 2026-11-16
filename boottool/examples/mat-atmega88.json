@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega88.json",
   "mcu": "atmega88",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r5-modern",
-    "source_sha256": "8a8d8c7aeb314f8e5e25a230c641b432c8ecae0163e300f70f0d08b43c67b9fe"
+    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-modern",
+    "source_sha256": "a55ef787decae580ffc999f82f844bb51e37e04771de27717fa21aada5ea37f7"
   },
   "clock": {
     "type": "external_crystal",
@@ -12,11 +12,35 @@
     "startup": "16k_65ms",
     "full_swing": true
   },
-  "power": {"supply_mv": 3300, "bod_mv": 2700},
-  "rs485": {"baud": 115200, "de": {"port": "D", "bit": 2}, "address": 1},
-  "led": {"enabled": true, "port": "D", "bit": 5, "active_level": 1},
-  "fuses": {"eesave": false, "lfuse": 247, "hfuse": 205, "efuse": 254, "lock": 239},
-  "safety": {"board_confirmed": false, "shared_isp_pins_confirmed": false},
+  "power": {
+    "supply_mv": 3300,
+    "bod_mv": 2700
+  },
+  "rs485": {
+    "baud": 115200,
+    "de": {
+      "port": "D",
+      "bit": 2
+    },
+    "address": 1
+  },
+  "led": {
+    "enabled": true,
+    "port": "D",
+    "bit": 5,
+    "active_level": 1
+  },
+  "fuses": {
+    "eesave": false,
+    "lfuse": 247,
+    "hfuse": 221,
+    "efuse": 254,
+    "lock": 239
+  },
+  "safety": {
+    "board_confirmed": false,
+    "shared_isp_pins_confirmed": false
+  },
   "programmer": {
     "type": "usbasp",
     "port": "usb",

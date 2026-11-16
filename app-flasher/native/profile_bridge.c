@@ -20,6 +20,7 @@ static const char *family_label(const char *mcu)
     if(!strncmp(mcu,"atmega168",9u))return "ATmega168";
     if(!strncmp(mcu,"atmega88",8u))return "ATmega88";
     if(!strncmp(mcu,"atmega16",8u))return "ATmega16";
+    if(!strcmp(mcu,"atmega8"))return "ATmega8";
     return "ATmega8L";
 }
 
@@ -106,10 +107,13 @@ __declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned c
             "\"selected_mcu\":\"%s\",\"silicon_identified\":false,\"clock_measured\":false,"
             "\"flash_bytes\":%u,\"boot_start\":%u,\"boot_bytes\":%u,\"code_bytes\":%u,\"page_bytes\":%u,\"info_address\":%u,"
             "\"boot_layout\":\"%s\","
+            "\"watchdog_on_in_boot\":true,\"watchdog_on_at_application\":false,"
+            "\"watchdog_fuse_checked\":false,\"wdton_must_be_unprogrammed\":%s,"
             "\"de_enabled\":%s,\"de\":%s,\"led_enabled\":%s,\"led\":\"P%c%u\",\"led_active_level\":%u}",
             config.bootloader_version,family_label(mcu),id,baud,config.cpu_hz,mcu,
             target->flash_bytes,target->boot_start,target->boot_bytes,image.code_bytes,target->page_bytes,target->info_address,
             "contiguous",
+            target->watchdog_fuse?"true":"false",
             de_enabled?"true":"false",de_json,enabled?"true":"false",config.led.port,config.led.bit,config.led_active_level);
         if(written<0||(unsigned)written>=capacity) {
             snprintf(out,capacity,"Profile output buffer is too small.");return 0;

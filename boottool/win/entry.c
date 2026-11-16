@@ -98,7 +98,7 @@ int mat_win_cli(int argc, wchar_t **argv)
             L"plan --config FILE\r\n"
             L"find-programmer [--mcu MCU] (first matching target, no writes)\r\n"
             L"list-programmers [--mcu MCU] (identify programmers and check selected MCU signatures, no writes)\r\n"
-            L"MCU: atmega8l, atmega16/16l/16a, atmega88/88p, atmega168/168p, atmega328/328p\r\n"
+            L"MCU: atmega8/8l, atmega16/16l/16a, atmega88/88p, atmega168/168p, atmega328/328p/328pb\r\n"
             L"probe --config FILE (read-only preflight, no ID reservation)\r\n"
             L"generate-test --config FILE --id HEX6 --output PREFIX\r\n"
             L"program --config FILE --yes-erase\r\n"
@@ -171,6 +171,7 @@ int mat_win_cli(int argc, wchar_t **argv)
             L"Target %ls; Flash %u bytes; boot %u bytes at 0x%04X; page %u bytes; EEPROM %u bytes\r\n"
             L"Clock %lu Hz; serial %u baud; %ls; EEPROM[0]=%u\r\n"
             L"Derived/config-checked fuses LF=%02X HF=%02X%ls; final lock EF\r\n"
+            L"Watchdog: enabled in boot; disabled before application; application may enable its own WDT.\r\n"
             L"Read-only preflight -> actual UTC ID reservation -> chip erase -> full memories\r\n"
             L"-> supported extended fuse -> HF fuse -> LF/clock fuse -> full readback -> lock EF -> lock readback\r\n"
             L"Existing application/data are REPLACED, not restored. Program includes mandatory full Verify.\r\n",

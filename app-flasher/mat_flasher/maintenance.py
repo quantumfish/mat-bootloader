@@ -1,16 +1,15 @@
 """A single worker owns COM and keeps the boot group alive between GUI actions."""
 from contextlib import ExitStack
-import json
 import queue
 import sys
 import threading
 import time
 
-from .engine import Session, discover, durable_write, ProtocolError
+from .engine import Session, discover, ProtocolError
 from .profile import ProfileInspector
 from .protocol import device, load_image, validate_baud, resolve_clock
-from .transport import HardwareLease, SerialTransport, cntr_state
-from .workflow import prepare_transport, transport_label, job_root, validate_entry_mode
+from .transport import HardwareLease, SerialTransport
+from .workflow import prepare_transport, transport_label, job_root, validate_entry_mode, validate_break_mode
 
 
 class Blinker:
@@ -56,25 +55,27 @@ class Connection:
         self.stack=None; self.io=None; self.adapter=None; self.inspect=None
         self.baud=None; self.blinker=None; self.nodes={}; self.boots={}
         self.device=device(); self.cpu_hz=None
-        self.transport='cntr440'
+        self.transport='serial'
+        self.break_mode='auto'
 
     @property
     def connected(self):
         return self.io is not None
 
-    def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None,*,reset_dtr=False,cpu_hz=None):
+    def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto'):
+        validate_break_mode(transport,break_mode)
         validate_entry_mode(transport,entry,reset_dtr)
         target=device(mcu);cpu_hz=resolve_clock(cpu_hz,baud,target);validate_baud(baud,target,cpu_hz)
         if self.connected:
-            if baud!=self.baud or target!=self.device or cpu_hz!=resolve_clock(self.cpu_hz,self.baud,self.device) or transport!=self.transport or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
-                raise RuntimeError('Сначала запустите приложение/освободите соединение для смены MCU, частоты, адаптера или скорости.')
+            if baud!=self.baud or target!=self.device or cpu_hz!=resolve_clock(self.cpu_hz,self.baud,self.device) or transport!=self.transport or break_mode!=self.break_mode or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
+                raise RuntimeError('Сначала запустите приложение/освободите соединение для смены MCU, частоты, адаптера, скорости или режима BREAK.')
             return
-        adapter,state=prepare_transport(transport,port,uid)
+        adapter,_=prepare_transport(transport,port,uid,break_mode=break_mode)
         inspect=ProfileInspector(target,cpu_hz)
         stack=ExitStack()
         try:
             stack.enter_context(HardwareLease())
-            io=stack.enter_context(SerialTransport(adapter['port'],baud,self.cancel,state['status']['termination'] if state else False))
+            io=stack.enter_context(SerialTransport(adapter['port'],baud,self.cancel,break_mode=break_mode))
             # Confirm the selected driver's BREAK support before publishing a live connection.
             io.set_break(True)
             if entry or reset_dtr:
@@ -83,12 +84,19 @@ class Connection:
                 io.pause(.100)
                 # Discovery/SELECT will release this held BREAK without a human gap.
             self.stack=stack; self.io=io; self.adapter=adapter; self.baud=baud; self.inspect=inspect; self.device=target
-            self.transport=transport; self.cpu_hz=cpu_hz
+            self.transport=transport; self.cpu_hz=cpu_hz; self.break_mode=break_mode
             self.blinker=Blinker(io,baud,inspect,mcu=target)
             self.log(f"{target.label}, частота {cpu_hz/1000000:g} MHz; {transport_label(adapter)}, {baud} бод; соединение удерживается")
             self.notify('connection',True)
         except BaseException:
-            stack.__exit__(*sys.exc_info())
+            error=sys.exc_info()
+            try:stack.__exit__(*error)
+            finally:
+                self.stack=None;self.io=None;self.blinker=None
+                self.nodes={};self.boots={}
+                # Preserve the original exception if a UI/log callback fails.
+                try:self.notify('connection',False)
+                except Exception:pass
             raise
 
     def hold(self):
@@ -120,44 +128,39 @@ class Connection:
             self.hold()
         return node
 
-    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l',transport='cntr440',port=None,*,reset_dtr=False,cpu_hz=None):
+    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto'):
+        validate_break_mode(transport,break_mode)
         validate_entry_mode(transport,entry,reset_dtr)
         if operation=='release':
             self.release()
             return None
-        if self.connected:
-            self.hold()
+        if self.connected and break_mode!=self.break_mode:
+            raise RuntimeError('Сначала освободите соединение для смены режима BREAK.')
         target=device(mcu)
         if self.connected and target!=self.device:
             raise RuntimeError('Сначала освободите соединение для смены MCU.')
         if self.connected and (transport!=self.transport or (port and port!=self.adapter['port'])):
             raise RuntimeError('Сначала освободите соединение для смены транспорта или COM-порта.')
-        image=load_image(image_path,target) if operation in ('program','verify') else None
-        self.open(baud,uid,entry,target,transport,port,reset_dtr=reset_dtr,cpu_hz=cpu_hz)
-        self.hold()
         try:
+            if self.connected:self.hold()
+            image=load_image(image_path,target) if operation in ('program','verify') else None
+            self.open(baud,uid,entry,target,transport,port,reset_dtr=reset_dtr,cpu_hz=cpu_hz,break_mode=break_mode)
+            self.hold()
             if operation=='select':
                 return self.select(identity)
             if operation=='find':
                 self.nodes={}; self.boots={}
                 for value in discover(self.io,progress=self.progress):
-                    info,flash=Session(self.io,value,self.baud,self.inspect,mcu=self.device).probe(self.progress)
+                    info,flash=Session(self.io,value,self.baud,self.inspect,mcu=self.device,log=self.log).probe(self.progress)
                     self.nodes[value]=info; self.boots[value]=flash[self.device.app_size:]
                 self.log(f'Найдено плат: {len(self.nodes)}. Загрузчики остаются активны.')
                 return list(self.nodes.values())
             if identity not in self.nodes:
                 raise RuntimeError('Сначала найдите и выберите плату в этом сеансе.')
-            session=Session(self.io,identity,self.baud,self.inspect,mcu=self.device)
+            session=Session(self.io,identity,self.baud,self.inspect,mcu=self.device,log=self.log)
             if operation=='program':
-                before=cntr_state(self.adapter['uid']) if self.transport=='cntr440' else None
                 job,report=session.flash(image,job_root(),str(image_path),self.progress,keep_boot=True,
-                                         transport_metadata={**self.adapter,'transport':self.transport,'baud':self.baud,'cpu_hz':self.cpu_hz})
-                if before:
-                    after=cntr_state(self.adapter['uid'])
-                    durable_write(job/'transport-after.json',json.dumps(after,ensure_ascii=False,indent=2).encode('utf-8'))
-                    for key in ('parity','framing','noise','overrun','overflow','dma'):
-                        if int(after['errors'][key])!=int(before['errors'][key]):
-                            raise RuntimeError(f'Счётчик CNTR440 {key} изменился; проверьте журнал {job}')
+                                         transport_metadata={**self.adapter,'transport':self.transport,'baud':self.baud,'cpu_hz':self.cpu_hz,'break_mode':self.break_mode})
                 self.log(f'Приложение записано и проверено. ID {identity:06X}; загрузчик ожидает.')
                 self.log(f'Резервная копия и журнал: {job}')
                 result={'job':str(job),**report}
@@ -173,6 +176,12 @@ class Connection:
             self.select(identity)
             return result
         except BaseException:
+            if self.io and getattr(self.io,'requested_break_mode',None)=='auto' and self.io.break_qualification is None:
+                # A failed candidate cannot safely hold the bus for later GUI
+                # operations. Closing also joins any provisional slow worker.
+                try:self.release()
+                except Exception as cleanup:self.log('Ошибка закрытия COM после неподтверждённого BREAK: '+str(cleanup))
+                raise
             try:self.hold()
             except Exception as cleanup:self.log('Не удалось удержать BREAK после ошибки: '+str(cleanup))
             raise

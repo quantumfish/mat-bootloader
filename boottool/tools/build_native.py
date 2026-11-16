@@ -70,11 +70,7 @@ def main():
     # A failed rerun must not leave an earlier PASS as its apparent result.
     save_report(report)
     report["commands"].append(run(cc + ["--version"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_templates.py", "--check"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_m16_templates.py"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_modern_templates.py"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_legacy_modern_templates.py"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_no_de_templates.py"]))
+    report["commands"].append(run([sys.executable, "-B", ROOT / "tools" / "prepare_wdt_templates.py", "--check"]))
     report["commands"].append(run(cc + common + ["-O2"] + CORE +
                                   [ROOT / "src" / "main_native.c", "-o", BUILD / "mat_boottool_native"]))
     report["commands"].append(run(cc + common + ["-O2", "-shared", "-fPIC"] + CORE +
@@ -99,19 +95,13 @@ def main():
     report["commands"].append(run([BUILD / "test_quote"], env=env))
     report["commands"].append(run([BUILD / "mat_boottool_native", "--help"]))
     report["commands"].append(run([sys.executable, ROOT / "tests" / "test_cli.py"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_firmware_model.py",
-                                  "--library", BUILD / "libmatboottool.so"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_m16_model.py",
-                                  "--library", BUILD / "libmatboottool.so"]))
-    report["commands"].append(run([sys.executable, "-B", ROOT / "tests" / "test_clock_models.py",
-                                  "--library", BUILD / "libmatboottool.so"]))
     if args.avr_bin:
-        report["commands"].append(run([sys.executable, ROOT/"tools/prepare_legacy_modern_templates.py", "--avr-bin", args.avr_bin]))
-        report["commands"].append(run([sys.executable, ROOT/"tools/verify_gnu_modern.py", "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin]))
-        report["commands"].append(run([sys.executable, ROOT/"tests/test_modern_model.py", "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin]))
-    if args.avr_bin:
-        report["commands"].append(run([sys.executable, ROOT/"tests/test_no_de_model.py", "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin]))
-        report["commands"].append(run([sys.executable, ROOT/"tests/test_m328_counters.py", "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin]))
+        report["commands"].append(run([sys.executable, "-B", ROOT/"tests/test_wdt_models.py",
+            "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin, "--full",
+            "--output", BUILD/"wdt-model-verification.json"]))
+        report["commands"].append(run([sys.executable, "-B", ROOT/"tests/test_wdt_factory.py",
+            "--library", BUILD/"libmatboottool.so", "--avr-bin", args.avr_bin,
+            "--output", BUILD/"wdt-factory-verification.json"]))
     report["source_sha256"] = {
         str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
         for folder in ("src", "include", "tests", "tools", "win", "refs", "firmware")

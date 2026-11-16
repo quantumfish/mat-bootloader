@@ -57,12 +57,12 @@ static void check_image(const mat_config *config, uint32_t id, const mat_image *
     const uint8_t *boot = image->flash + MAT_BOOT_START;
     const uint8_t *base = config->led_enabled ? mat_template_led_bytes : mat_template_none_bytes;
     const char *base_hash = config->led_enabled ? mat_template_led.sha256 : mat_template_none.sha256;
-    unsigned id0 = config->led_enabled ? 0x54u : 0x52u;
-    unsigned crc_offset = config->led_enabled ? 0x68u : 0x66u;
-    unsigned baud_offset = config->led_enabled ? 0x38u : 0x36u;
-    unsigned hold_offset = config->led_enabled ? 0x40u : 0x3eu;
-    unsigned de_on = config->led_enabled ? 0xd4u : 0xceu;
-    unsigned de_off = config->led_enabled ? 0xdeu : 0xd8u;
+    unsigned id0 = config->led_enabled ? 0x58u : 0x56u;
+    unsigned crc_offset = config->led_enabled ? 0x6cu : 0x6au;
+    unsigned baud_offset = config->led_enabled ? 0x3cu : 0x3au;
+    unsigned hold_offset = config->led_enabled ? 0x44u : 0x42u;
+    unsigned de_on = config->led_enabled ? 0xd8u : 0xd2u;
+    unsigned de_off = config->led_enabled ? 0xe2u : 0xdcu;
     unsigned index, divisor = 7372800u / 16u / config->rs485_baud - 1u;
     uint16_t allowed[128] = {0};
     uint8_t normalized[256], identity[3];
@@ -72,16 +72,16 @@ static void check_image(const mat_config *config, uint32_t id, const mat_image *
     identity[2] = (uint8_t)(id >> 16);
     CHECK(image->device_id == id);
     CHECK(image->identity_crc == crc_reference(identity, sizeof(identity)));
-    CHECK(image->code_bytes == (config->led_enabled ? 250u : 244u));
-    CHECK(image->boot_enable_address == (config->led_enabled ? 0x1f36u : 0x1f34u));
-    CHECK(image->factory_stub_word == (config->led_enabled ? 0xcf9au : 0xcf99u));
+    CHECK(image->code_bytes == (config->led_enabled ? 254u : 248u));
+    CHECK(image->boot_enable_address == (config->led_enabled ? 0x1f3au : 0x1f38u));
+    CHECK(image->factory_stub_word == (config->led_enabled ? 0xcf9cu : 0xcf9bu));
     CHECK(word_at(image->flash, 0) == image->factory_stub_word);
     CHECK((((unsigned)image->factory_stub_word + 1u) & 0xfffu) * 2u == image->boot_enable_address);
     CHECK(word_at(boot, image->boot_enable_address - MAT_BOOT_START) == 0xbf2du);
-    /* r2's sole instruction exchange is independently checked as raw words:
+    /* BREAK dispatch and timed WDT-off are independently checked as raw words:
      * unconditional reset-to-detector branch, new wait WDR, preserved PARK WDR.
      * Both EEWE=0 and RX HIGH are still required; RJMP returns to the WDR. */
-    CHECK(word_at(boot, 0x20u) == (config->led_enabled ? 0xc004u : 0xc003u));
+    CHECK(word_at(boot, 0x24u) == (config->led_enabled ? 0xc004u : 0xc003u));
     CHECK(word_at(boot, hold_offset) == 0x95a8u);
     CHECK(word_at(boot, hold_offset + 2u) == 0x9be1u);
     CHECK(word_at(boot, hold_offset + 4u) == 0x9b80u);
@@ -108,11 +108,11 @@ static void check_image(const mat_config *config, uint32_t id, const mat_image *
     bit_instruction(boot, de_off, 0u, port_io(config->de.port), config->de.bit);
     allowed[1] = allowed[de_on / 2u] = allowed[de_off / 2u] = 255u;
     if (config->led_enabled) {
-        bit_instruction(boot, 0x26u, !config->led_active_level, port_io(config->led.port), config->led.bit);
-        bit_instruction(boot, 0x6eu, config->led_active_level, port_io(config->led.port), config->led.bit);
-        bit_instruction(boot, 0x70u, 1u, port_io(config->led.port) - 1u, config->led.bit);
-        allowed[0x26u / 2u] = allowed[0x6eu / 2u] = 0x02ffu;
-        allowed[0x70u / 2u] = 255u;
+        bit_instruction(boot, 0x2au, !config->led_active_level, port_io(config->led.port), config->led.bit);
+        bit_instruction(boot, 0x72u, config->led_active_level, port_io(config->led.port), config->led.bit);
+        bit_instruction(boot, 0x74u, 1u, port_io(config->led.port) - 1u, config->led.bit);
+        allowed[0x2au / 2u] = allowed[0x72u / 2u] = 0x02ffu;
+        allowed[0x74u / 2u] = 255u;
     }
     memcpy(normalized, boot, sizeof(normalized));
     for (index = 0; index < 256u; index += 2u) {
@@ -124,8 +124,7 @@ static void check_image(const mat_config *config, uint32_t id, const mat_image *
     }
     mat_sha256_hex(normalized, sizeof(normalized), digest);
     CHECK(strcmp(digest, base_hash) == 0);
-    CHECK(memcmp(boot + 250u, "\xff\xff\xff\xff\xff\xff", 6u) == 0);
-    for (index = image->code_bytes; index < 250u; ++index) CHECK(boot[index] == 0xffu);
+    for (index = image->code_bytes; index < 256u; ++index) CHECK(boot[index] == 0xffu);
     mat_sha256_hex(image->flash, image->flash_bytes, digest);
     CHECK(strcmp(digest, image->flash_sha256) == 0);
     mat_sha256_hex(image->eeprom, image->eeprom_bytes, digest);
@@ -161,8 +160,8 @@ static void fuse_tests(void)
             if (clock && swing) { CHECK(!mat_derive_fuses(&c, &low, &high, &error)); continue; }
             CHECK(mat_derive_fuses(&c, &low, &high, &error));
             CHECK(low == (clock ? external_low[bod] : crystal_low[bod]));
-            CHECK(high == (0x86u | (swing ? 0u : 0x10u) | (save ? 0u : 8u)));
-            CHECK((high & 0xe7u) == 0x86u);
+            CHECK(high == (0xc6u | (swing ? 0u : 0x10u) | (save ? 0u : 8u)));
+            CHECK((high & 0xe7u) == 0xc6u);
             c.lfuse = low; c.hfuse = high;
             CHECK(mat_validate_config(&c, 0, &error));
             for (bit = 0; bit < 8u; ++bit) {

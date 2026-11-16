@@ -6,7 +6,7 @@ import threading
 import unittest
 from unittest.mock import MagicMock,patch
 
-from mat_flasher import maintenance,workflow
+from mat_flasher import maintenance,workflow,transport
 from mat_flasher.engine import Session
 from mat_flasher.maintenance import Connection,Blinker
 from mat_flasher.profile import ProfileInspector
@@ -65,7 +65,7 @@ class NoDETests(unittest.TestCase):
         for led in (False,True):
             with self.subTest(led=led),tempfile.TemporaryDirectory() as folder:
                 connection,io=self.connection(led);path=Path(folder)/'app.bin';path.write_bytes(application(io.target))
-                with patch.object(maintenance,'cntr_state') as hid,patch.object(workflow,'cntr_state') as other_hid,patch.object(maintenance,'job_root',return_value=Path(folder)/'jobs'):
+                with patch.object(transport,'cntr_state') as hid,patch.object(maintenance,'job_root',return_value=Path(folder)/'jobs'):
                     result=connection.execute('program',0x123456,path,mcu='atmega328',transport='serial',port='COM22')
                     count=len(io.writes);self.assertGreater(count,0)
                     for _ in range(2):
@@ -74,7 +74,7 @@ class NoDETests(unittest.TestCase):
                     self.assertEqual(len(io.writes),count);self.assertTrue(connection.connected)
                     self.assertEqual(result['transport']['port'],'COM22')
                     self.assertFalse((Path(result['job'])/'transport-after.json').exists())
-                    hid.assert_not_called();other_hid.assert_not_called()
+                    hid.assert_not_called()
                     connection.stack.close.assert_not_called()
 
     def test_disconnect_keeps_original_write_error_and_retained_transport(self):

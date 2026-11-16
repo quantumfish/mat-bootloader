@@ -74,10 +74,10 @@ def main():
         original = config_path.read_bytes()
         config = json.loads(original)
         check(config["mcu"] == "atmega8l", "MCU canonical spelling")
-        check(config["bootloader"]["version"] == "mat-guard24-discovery01-id24-256-r3-nometa",
-              "Explicit r3 no-metadata HOLD-BREAK profile version")
+        check(config["bootloader"]["version"] == "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
+              "Explicit current WDT-off profile version")
         check(config["bootloader"]["source_sha256"] ==
-              hashlib.sha256((ROOT / "firmware/guard24_hold.S").read_bytes()).hexdigest(),
+              hashlib.sha256((ROOT / "firmware/guard24_wdt_off_m8_de.S").read_bytes()).hexdigest(),
               "Profile pins the current source bytes")
         check(config["safety"]["board_confirmed"] is False, "No implicit board approval")
         output = run("validate", "--config", config_path)
@@ -117,7 +117,7 @@ def main():
                   "Test image never claimed as production provisioning")
             check(manifest["test_id_hex"] == f"{identity:06X}", "Test ID")
             check(manifest["id_crc8"] == crc8(identity.to_bytes(3, "little")), "ID CRC independent calculation")
-            check(manifest["boot_code_bytes"] == (250 if enabled else 244), "Boot budget")
+            check(manifest["boot_code_bytes"] == (254 if enabled else 248), "Boot budget")
             word = int.from_bytes(flash[:2], "little")
             displacement = word & 0xFFF
             if displacement & 0x800:
@@ -125,10 +125,10 @@ def main():
             destination_word = (1 + displacement) & 0xFFF
             check(word >> 12 == 0xC and destination_word * 2 == manifest["boot_enable_address"],
                   "AVR 12-bit PC factory jump")
-            check(word == (0xCF9A if enabled else 0xCF99), "r2 profile-specific factory stub")
-            check(manifest["boot_enable_address"] == (0x1F36 if enabled else 0x1F34),
+            check(word == (0xCF9C if enabled else 0xCF9B), "WDT-off profile-specific factory stub")
+            check(manifest["boot_enable_address"] == (0x1F3A if enabled else 0x1F38),
                   "Factory stub does not target the previous profile's instruction")
-            wait = 0x40 if enabled else 0x3E
+            wait = 0x44 if enabled else 0x42
             check(boot[wait:wait + 8] == bytes.fromhex("a8 95 e1 9b 80 9b fc cf"),
                   "Export retains WDR and both readiness conditions")
             check(json.loads((destination / "config.json").read_text()) == profile, "Exported config round trip")

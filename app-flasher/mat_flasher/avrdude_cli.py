@@ -11,12 +11,13 @@ from . import __version__
 from .engine import Session,discover
 from .profile import ProfileInspector
 from .protocol import device,validate_baud,validate_image,resolve_clock
-from .transport import HardwareLease,SerialTransport,Cancelled,cntr_state,validate_port
-from .workflow import prepare_transport,job_root,transport_label
+from .transport import HardwareLease,SerialTransport,Cancelled,validate_port
+from .workflow import prepare_transport,job_root,transport_label,validate_break_mode
 
 PARTS={}
 for canonical,aliases in {
-    'atmega8l':('m8','m8l','atmega8','atmega8l'),
+    'atmega8':('m8','atmega8'),
+    'atmega8l':('m8l','atmega8l'),
     'atmega16':('m16','atmega16'),
     'atmega16l':('m16l','atmega16l'),
     'atmega16a':('m16a','atmega16a'),
@@ -42,6 +43,8 @@ class MemoryOperation:
 
 def memory_operation(value):
     fields=value.split(':',2)
+    if fields[0]=='eeprom':
+        raise ValueError('Guard24 has no EEPROM read/write/verify command; INFO is only a snapshot of EEPROM[0]. Use AVRDUDE with an ISP programmer for EEPROM.')
     if len(fields)!=3 or fields[0]!='flash' or fields[1] not in ('w','r','v'):
         raise ValueError('-U requires flash:w|r|v:filename[:i|r|a]; other memories are unsupported')
     operation,path=fields[1:]
@@ -95,14 +98,14 @@ def encode_hex(data):
 def parser():
     result=argparse.ArgumentParser(prog='MAT_Guard24_avrdude_x64',allow_abbrev=False,
         description='Guard24 console '+__version__+'; AVRDUDE argument subset, application Flash only.',
-        epilog='Guard24 does not read ISP signatures or fuses. -c arduino is a Guard24 alias, not STK500. See AVRDUDE_COMPAT.md.')
+        epilog='Guard24 has no EEPROM read/write commands and does not read ISP signatures or fuses. -c arduino is a Guard24 alias, not STK500. See AVRDUDE_COMPAT.md.')
     result.add_argument('--version',action='version',version='MAT Guard24 '+__version__)
     result.add_argument('-p',metavar='PART',required=True)
     result.add_argument('-c',default='matguard24',choices=('matguard24','arduino'),help='arduino defaults to DTR reset on ordinary COM')
-    result.add_argument('-P',metavar='COMn|cntr440',required=True)
+    result.add_argument('-P',metavar='COMn',required=True,help='Selected COM port, e.g. COM3')
     result.add_argument('-b',type=int,default=115200,metavar='BAUD')
     result.add_argument('-U',action='append',default=[],metavar='flash:OP:FILE:FORMAT')
-    result.add_argument('-x',action='append',default=[],metavar='KEY=VALUE',help='id=HEX, clock=HZ (Arduino L suffix accepted), reset=dtr|none|prompt, transport=serial|cntr440, uid=..., backup=full|none')
+    result.add_argument('-x',action='append',default=[],metavar='KEY=VALUE',help='id=HEX, clock=HZ (Arduino L suffix accepted), reset=dtr|none|prompt, break=auto|native|slow-zero (default auto checks actual behavior before programming; auto/slow-zero manual entry requires external RESET, power-on is not guaranteed), backup=full|none')
     result.add_argument('-C',action='append',default=[],metavar='CONFIG',help='Arduino compatibility placeholder; config is NOT read')
     result.add_argument('-D',action='store_true',help='No chip erase (always true); bootloader erases written application pages')
     result.add_argument('-A',action='store_true',help='Keep all FF bytes (always true for full Flash reads and application replacement)')
@@ -124,7 +127,7 @@ def prepare(arguments,stdin=None):
     for option in arguments.x:
         if '=' not in option:raise ValueError('-x requires KEY=VALUE')
         key,value=option.split('=',1)
-        if key not in ('id','clock','reset','transport','uid','backup') or not value or key in extras:
+        if key not in ('id','clock','reset','break','transport','uid','backup') or not value or key in extras:
             raise ValueError('Unknown, empty or duplicate -x option: '+key)
         extras[key]=value
     arguments.cpu_hz=resolve_clock(extras.get('clock'),arguments.b,arguments.target)
@@ -142,9 +145,10 @@ def prepare(arguments,stdin=None):
     elif arguments.transport=='cntr440':
         if arguments.P.lower()!='cntr440':raise ValueError('CNTR440 selection requires -P cntr440; optional -x uid=...')
     else:raise ValueError('transport must be serial or cntr440')
-    arguments.reset=extras.get('reset','dtr' if arguments.c=='arduino' and arguments.transport=='serial' else 'none')
+    arguments.break_mode=extras.get('break','auto')
+    validate_break_mode(arguments.transport,arguments.break_mode)
+    arguments.reset=extras.get('reset','dtr' if arguments.c=='arduino' else 'none')
     if arguments.reset not in ('dtr','none','prompt'):raise ValueError('reset must be dtr, none or prompt')
-    if arguments.reset=='dtr' and arguments.transport!='serial':raise ValueError('DTR reset applies only to ordinary COM')
     arguments.retain_backup=extras.get('backup','full')=='full'
     if extras.get('backup','full') not in ('full','none'):raise ValueError('backup must be full or none')
     arguments.operations=[memory_operation(value) for value in arguments.U]
@@ -196,14 +200,17 @@ def execute(args,stdout=None,stderr=None,prompt=None):
     for config in args.C:log('-C is accepted for Arduino compatibility; configuration is not read: '+config,True)
     log(f'Selected {args.target.label}, clock {args.cpu_hz} Hz; Guard24 cannot measure the ISP signature or board clock.')
     if args.c=='arduino':log('-c arduino uses Guard24, not STK500.')
-    adapter,before=prepare_transport(args.transport,args.port,args.uid)
+    validate_break_mode(args.transport,args.break_mode)
+    if args.transport=='cntr440':log('-P cntr440 is deprecated; it only selects a COM port by VID/PID/UID. Prefer -P COMn.',True)
+    adapter,_=prepare_transport(args.transport,args.port,args.uid,break_mode=args.break_mode)
     inspect=ProfileInspector(args.target,args.cpu_hz)
-    log(f'{transport_label(adapter)}, {args.b} baud, reset={args.reset}')
-    with HardwareLease(),SerialTransport(adapter['port'],args.b,threading.Event(),before['status']['termination'] if before else False) as io:
+    log(f'{transport_label(adapter)}, {args.b} baud, reset={args.reset}, break={args.break_mode}')
+    with HardwareLease(),SerialTransport(adapter['port'],args.b,threading.Event(),break_mode=args.break_mode) as io:
         io.set_break(True)
         if args.reset=='dtr':io.reset_dtr();io.pause(.100)
         elif args.reset=='prompt':
-            log('BREAK held. Reset/power-cycle the target, then press Enter.',True)
+            log('300-baud zero stream active. Apply external RESET to the target, then press Enter. Power-on alone does not guarantee entry.'
+                if args.break_mode in ('auto','slow-zero') else 'BREAK held. Reset/power-cycle the target, then press Enter.',True)
             if prompt is not None:prompt()
             elif not sys.stdin.readline():raise RuntimeError('reset=prompt received EOF before confirmation')
             io.pause(.100)
@@ -214,7 +221,7 @@ def execute(args,stdout=None,stderr=None,prompt=None):
             if len(identities)!=1:
                 raise RuntimeError('Expected exactly one Guard24 ID; found '+str(len(identities))+': '+', '.join(f'{value:06X}' for value in identities)+'. Select -x id=HEX.')
             identity=identities[0]
-        session=Session(io,identity,args.b,inspect,mcu=args.target)
+        session=Session(io,identity,args.b,inspect,mcu=args.target,log=log)
         flash=None
         # WRITE already performs two complete reads and exact profile checking.
         # Avoid an extra full read, particularly costly on 32 KiB at 9600 baud.
@@ -227,9 +234,9 @@ def execute(args,stdout=None,stderr=None,prompt=None):
                 if args.n:
                     log('Read-only -n: validated application; WRITE skipped.',True)
                     continue
-                session=Session(io,identity,args.b,inspect,mcu=args.target)
+                session=Session(io,identity,args.b,inspect,mcu=args.target,log=log)
                 job,report=session.flash(operation.data,job_root(),operation.path,progress,keep_boot=True,
-                    transport_metadata={**adapter,'baud':args.b,'cpu_hz':args.cpu_hz},retain_backup=args.retain_backup)
+                    transport_metadata={**adapter,'baud':args.b,'cpu_hz':args.cpu_hz,'break_mode':args.break_mode},retain_backup=args.retain_backup)
                 log(f'Application programmed and verified ({report["pages_verified"]} pages); job: {job}')
                 # All later operations re-read the actual device, not the input file.
                 flash=None
@@ -245,11 +252,6 @@ def execute(args,stdout=None,stderr=None,prompt=None):
                     if operation.path=='-':stdout.write(output);stdout.flush()
                     else:Path(operation.path).write_bytes(output)
                     log(f'Read complete Flash: {len(flash)} bytes')
-        if before:
-            after=cntr_state(adapter['uid'])
-            for key in ('parity','framing','noise','overrun','overflow','dma'):
-                if int(after['errors'][key])!=int(before['errors'][key]):
-                    raise RuntimeError('CNTR440 error counter changed: '+key)
         # A finite console invocation releases BREAK when COM closes, then WDT
         # starts the application. GUI maintenance has its independent hold policy.
     return 0

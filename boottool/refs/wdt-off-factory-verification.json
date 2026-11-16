@@ -1,0 +1,492 @@
+{
+  "status": "PASS_FACTORY_TRAMPOLINES",
+  "hardware_access": false,
+  "cpu_models_patched": false,
+  "library_sha256": "7600a650369051a5dbccc3d4551c0c625b83da6d1e85c975ca454053dde2d0f3",
+  "cases": [
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "2a66170b17ac24c47ea0bb2c6decb2c56d971838b040f4a25ed7899b0c3af34e",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": true,
+      "code_bytes": 248,
+      "code_sha256": "8bf605e121c6073dffafa187b20b615b989f1e45831a8ee5d67fa2b5b0b03d63",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": false,
+      "code_bytes": 242,
+      "code_sha256": "ff1a74e2460e1ca63a7879b1e822765c3d30e7edb6a123fa1478b2b153faf04d",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "703f865e8ee91c704ca20b1b728553f1654ad8dcff58d69c32cc6187fe600d70",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "2a66170b17ac24c47ea0bb2c6decb2c56d971838b040f4a25ed7899b0c3af34e",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "led": true,
+      "code_bytes": 248,
+      "code_sha256": "8bf605e121c6073dffafa187b20b615b989f1e45831a8ee5d67fa2b5b0b03d63",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "led": false,
+      "code_bytes": 242,
+      "code_sha256": "ff1a74e2460e1ca63a7879b1e822765c3d30e7edb6a123fa1478b2b153faf04d",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "led": true,
+      "code_bytes": 248,
+      "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "led": false,
+      "code_bytes": 242,
+      "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16l",
+      "de": true,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16l",
+      "de": true,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16l",
+      "de": false,
+      "led": true,
+      "code_bytes": 248,
+      "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16l",
+      "de": false,
+      "led": false,
+      "code_bytes": 242,
+      "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16a",
+      "de": true,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "4e9bb025c2b9c392f24d977014d5bdd67ca87cb1e420bdd5605ccc983b6a3399",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16a",
+      "de": true,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "06ec79462a2c5dedb3c9893749500cd257a97dd5d4b1b8566ec0e4bb2338d4f6",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16a",
+      "de": false,
+      "led": true,
+      "code_bytes": 248,
+      "code_sha256": "6e3bb3c8b5e79e686c2107ca7cdf7be0954e9a04dd30a9e7b649cd68f459db86",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16a",
+      "de": false,
+      "led": false,
+      "code_bytes": 242,
+      "code_sha256": "331eed02998b378b433ba0abbdc960470e3dd5565177349ed555b2fdcac29486",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "code_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": false,
+      "code_bytes": 252,
+      "code_sha256": "4b3918c9544ccf52784b125c5c958dc655eafceb087bf6b1d1607f3aaafa9ede",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "7de758b4731f33df0593c1d8320bf96ed3a61c312fe0285c6c788180bb1ae656",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "fa769413c8d2631d5db4a62c692c749340f10c0dd4af514ff0f90a454d2b74ad",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88p",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "code_sha256": "e7ead6dc484a338279216378444f916aa8407a3909a24192e29d4a33b138da0d",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88p",
+      "de": true,
+      "led": false,
+      "code_bytes": 252,
+      "code_sha256": "4b3918c9544ccf52784b125c5c958dc655eafceb087bf6b1d1607f3aaafa9ede",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88p",
+      "de": false,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "7de758b4731f33df0593c1d8320bf96ed3a61c312fe0285c6c788180bb1ae656",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88p",
+      "de": false,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "fa769413c8d2631d5db4a62c692c749340f10c0dd4af514ff0f90a454d2b74ad",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "code_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": false,
+      "code_bytes": 252,
+      "code_sha256": "93f5d3125ea4f6d8ab9dcf6cc4d7412057c7b8a8caaf4827dfb9723e83422600",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "11a984a6a2a0a4deaf9ba457104fc5479daf5a0e717e7825b9f5ea0aa6df89e5",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "b9699bb386631649363238f09e3bc3a4a515cb8e9b940ae438f9778f4e8a747a",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168p",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "code_sha256": "f17ba3e428ddb485d5a4c19177470469813827a1e22b852b204de06e3c0e60ab",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168p",
+      "de": true,
+      "led": false,
+      "code_bytes": 252,
+      "code_sha256": "93f5d3125ea4f6d8ab9dcf6cc4d7412057c7b8a8caaf4827dfb9723e83422600",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168p",
+      "de": false,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "11a984a6a2a0a4deaf9ba457104fc5479daf5a0e717e7825b9f5ea0aa6df89e5",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168p",
+      "de": false,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "b9699bb386631649363238f09e3bc3a4a515cb8e9b940ae438f9778f4e8a747a",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328",
+      "de": false,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328",
+      "de": false,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "code_sha256": "9c6c5ef6c46dcfe7d8dbf89e2bd7c341bacc481cefbaa9b694d01716adc9a107",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "864de8f256f6ef48d191be0845e1681b4199a84ecd8d3e843298ce9a48f95705",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": false,
+      "led": true,
+      "code_bytes": 254,
+      "code_sha256": "b4520f4f237f9c37202839a4742fa8b4566074a6e4f89cf4d09fa72ef34da464",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328pb",
+      "de": false,
+      "led": false,
+      "code_bytes": 248,
+      "code_sha256": "aea08146a1e57f0a9ce7776a603519c5b1b2a3f1d9a1eeffc91b9d7e7f9036bc",
+      "reset_cases": 48,
+      "executed_factory_handoffs": 20,
+      "status": "PASS"
+    }
+  ],
+  "images": 48,
+  "reset_cases": 2304,
+  "executed_factory_handoffs": 960,
+  "elapsed_seconds": 34.404
+}

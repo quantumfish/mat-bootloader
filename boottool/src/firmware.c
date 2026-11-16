@@ -1,4 +1,4 @@
-/* GPL-3.0. Offline guard24 r2 operand customizer and ATmega8L validation.
+/* GPL-3.0. Offline Guard24 WDT-off operand customizer and MCU validation.
  * No device, process, file, environment, or clock access occurs in this file.
  * Fuse basis: Atmel-2486AA-ATmega8_L, tables 4/5/12/15/82/85..88.
  */
@@ -38,6 +38,8 @@ static int boolean(int value) { return value == 0 || value == 1; }
 const mat_mcu_profile *mat_find_mcu_profile(const char *name)
 {
     static const mat_mcu_profile profiles[] = {
+        {"atmega8", "m8", {0x1e,0x93,0x07}, 8192u,0x1f00u,64u,512u,0x4000u,
+         MAT_BOOT_VERSION,MAT_SOURCE_SHA256,4500u,1,256u,0,0},
         {"atmega8l", "m8", {0x1e,0x93,0x07}, 8192u,0x1f00u,64u,512u,0x4000u,
          MAT_BOOT_VERSION,MAT_SOURCE_SHA256,2700u,1,256u,0,0},
         {"atmega16", "m16", {0x1e,0x94,0x03}, 16384u,0x3f00u,128u,512u,0x8000u,
@@ -149,12 +151,12 @@ static int same_pin(mat_pin left, mat_pin right)
 const char *mat_isp_pin_role(const char *mcu, mat_pin pin)
 {
     /* Keep MCU-specific ISP mapping here, shared by the validator and GUI. */
-    if (mat_find_mcu_profile(mcu) && (!strcmp(mcu, "atmega8l") || mat_find_mcu_profile(mcu)->has_efuse) && pin.port == 'B') {
+    if (mat_find_mcu_profile(mcu) && (mat_find_mcu_profile(mcu)->flash_bytes == 8192u || mat_find_mcu_profile(mcu)->has_efuse) && pin.port == 'B') {
         if (pin.bit == 3u) return "MOSI";
         if (pin.bit == 4u) return "MISO";
         if (pin.bit == 5u) return "SCK";
     }
-    if (mat_find_mcu_profile(mcu) && !mat_find_mcu_profile(mcu)->has_efuse && strcmp(mcu, "atmega8l") && pin.port == 'B') {
+    if (mat_find_mcu_profile(mcu) && !mat_find_mcu_profile(mcu)->has_efuse && mat_find_mcu_profile(mcu)->flash_bytes == 16384u && pin.port == 'B') {
         if (pin.bit == 5u) return "MOSI";
         if (pin.bit == 6u) return "MISO";
         if (pin.bit == 7u) return "SCK";
@@ -277,9 +279,9 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
             low = 0xe0u;
         } else return fail(error,"Clock type must be external_crystal or external_clock.");
         bod = config->bod_mv == 0u ? 7u : config->bod_mv == 2700u ? 5u : 4u;
-        /* RSTDISBL/DWEN off, SPI enabled, WDTON programmed. 88/168 keep
+        /* RSTDISBL/DWEN off, SPI enabled, WDTON unprogrammed. 88/168 keep
          * BOD in HF and BOOTSZ/BOOTRST in EF; 328 reverses those groups. */
-        high = 0xc0u | (config->eesave ? 0u : 8u) | (profile->flash_bytes == 32768u ? 6u : bod);
+        high = 0xd0u | (config->eesave ? 0u : 8u) | (profile->flash_bytes == 32768u ? 6u : bod);
         *lfuse = (uint8_t)low; *hfuse = (uint8_t)high;
         return 1;
     }
@@ -297,7 +299,7 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
         if (strcmp(config->clock_startup, "16k_65ms") != 0)
             return fail(error, "external_crystal requires startup preset 16k_65ms.");
         if (config->cpu_hz>8000000u && !config->crystal_full_swing)
-            return fail(error,"ATmega16/16A crystals above 8 MHz require full_swing=true (CKOPT=0).");
+            return fail(error,"Classic ATmega crystals above 8 MHz require full_swing=true (CKOPT=0).");
         /* CKSEL3:1=111 (3..8 MHz), CKSEL0=1, SUT=11. */
         low = 0x3fu;
     } else if (strcmp(config->clock_type, "external_clock") == 0) {
@@ -313,12 +315,12 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
     /* BODLEVEL=1 selects nominal 2.7 V; BODEN=0 enables BOD. */
     if (config->bod_mv == 0u) low |= 0xc0u;
     else if (config->bod_mv == 2700u) low |= 0x80u;
-    /* RSTDISBL=1, WDTON=0, SPIEN=0, BOOTSZ=11, BOOTRST=0.
+    /* ATmega8: RSTDISBL=1, WDTON=1, SPIEN=0, BOOTSZ=11, BOOTRST=0.
      * CKOPT=0 only for the explicitly requested full-swing crystal mode.
      */
     /* ATmega16/L/A has OCDEN/JTAGEN in bits7/6, not RSTDISBL/WDTON.
      * Both debug interfaces are disabled; software enables WDE at boot entry. */
-    high = profile->watchdog_fuse ? 0x86u : 0xc6u;
+    high = 0xc6u;
     if (!config->crystal_full_swing) high |= 0x10u;
     if (!config->eesave) high |= 0x08u;
     *lfuse = (uint8_t)low;
@@ -366,7 +368,7 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
     if (!config->profile_name[0]) return fail(error, "Profile name must not be empty.");
     profile = mat_find_mcu_profile(config->mcu);
     if (!profile)
-        return fail(error, "Unsupported MCU; choose a bundled ATmega8L/16/88/168/328 profile.");
+        return fail(error, "Unsupported MCU; choose a bundled ATmega8/8L/16/88/168/328 profile.");
     if (!boolean(config->de_enabled)) return fail(error,"DE enabled must be 0 or 1.");
     if (metadata_revision(config,profile)<0)
         return fail(error, "Exact bootloader version and source SHA-256 must match the bundled guard24 profile.");
@@ -565,8 +567,9 @@ int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t len
         return fail(error, "A complete Flash readback is required to read the device ID.");
     source = template_for(config, profile);
     boot = flash + profile->boot_start;
-    if (!profile->has_efuse && memcmp(boot + 250u, source->bytes + 250u, 6u))
-        return fail(error, "Bootloader trailer does not match the selected MCU profile; cannot read its ID.");
+    for (i = source->code_bytes; i < profile->boot_bytes; ++i)
+        if (boot[i] != 0xffu)
+            return fail(error, "Bootloader padding does not match the selected MCU profile; cannot read its ID.");
     for (i = 0; i < 4u; ++i) {
         uint16_t word = read_word(boot, source->id_offsets[i]);
         if ((word & 0xf0f0u) != opcodes[i])
@@ -585,7 +588,6 @@ int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t len
 int mat_generate_image(const mat_config *config, uint32_t device_id,
                         mat_image *image, mat_error *error)
 {
-    const uint8_t metadata[6] = {0xff,0xff,0xff,0xff,0xff,0xff};
     static const uint16_t id_old[4] = {0x55e6u,0x43f4u,0x4192u,0x48fau};
     static const uint16_t id_codes[4] = {0x50e0u,0x40f0u,0x4090u,0x40f0u};
     uint16_t de_old[3];
@@ -609,17 +611,18 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
     mat_sha256_hex(source->bytes, profile->boot_bytes, digest);
     if (strcmp(digest, source->sha256) != 0)
         return fail(error, "Embedded boot template SHA-256 mismatch.");
-    if (config->de_enabled && !profile->has_efuse && (source->code_bytes != (config->led_enabled ? 250u : 244u) ||
-        memcmp(source->bytes + 250u, metadata, sizeof(metadata)) != 0 ||
-        source->boot_enable != profile->boot_start + (config->led_enabled ? 0x36u : 0x34u) ||
+    if (!source->code_bytes || source->code_bytes > 256u || (source->code_bytes & 1u) ||
+        source->boot_enable < profile->boot_start ||
+        source->boot_enable >= profile->boot_start + source->code_bytes)
+        return fail(error, "Embedded WDT-off layout is outside the 256-byte code budget.");
+    if (config->de_enabled && !profile->has_efuse && (source->code_bytes != (config->led_enabled ? 254u : 248u) ||
+        source->boot_enable != profile->boot_start + (config->led_enabled ? 0x3au : 0x38u) ||
         read_word(source->bytes, source->boot_enable - profile->boot_start) != 0xbf2du ||
-        /* R2 has an unconditional reset BREAK dispatch and a separate WDR
-         * at the accepted-entry wait. Reject stale r1 templates/descriptors
-         * even if their own internally consistent hash was bundled by mistake.
-         */
-        read_word(source->bytes, 0x20u) != (config->led_enabled ? 0xc004u : 0xc003u) ||
+        /* Current classic code retains unconditional BREAK entry and WDR
+         * during accepted entry, with four bytes for timed WDT disable. */
+        read_word(source->bytes, 0x24u) != (config->led_enabled ? 0xc004u : 0xc003u) ||
         read_word(source->bytes, source->boot_enable - profile->boot_start + 10u) != 0x95a8u))
-        return fail(error, "Embedded r2 layout/boot_enable/hold-BREAK contract mismatch.");
+        return fail(error, "Embedded WDT-off layout/boot_enable/hold-BREAK contract mismatch.");
     memset(&result, 0, sizeof(result));
     memset(result.flash, 0xff, sizeof(result.flash));
     memset(result.eeprom, 0xff, sizeof(result.eeprom));
@@ -665,7 +668,7 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
                         bit_word(1u, port - 1u, config->led.bit), 0x00ffu, error)) return 0;
     }
     /* Independently restrict every changed bit, restore only authorized words,
-     * then hash the whole image back to the pinned r2 provenance checksum.
+     * then hash the whole image back to the pinned current provenance checksum.
      */
     memcpy(normalized, boot, profile->boot_bytes);
     for (index = 0; index < profile->boot_bytes; index += 2u) {
@@ -699,13 +702,11 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
                 return fail(error, "Post-patch LED instruction decode failed.");
         }
     }
-    for (index = source->code_bytes; !profile->has_efuse && index < 250u; ++index)
+    for (index = source->code_bytes; index < profile->boot_bytes; ++index)
         if (boot[index] != 0xffu) return fail(error, "Unused boot padding was modified.");
-    if (!profile->has_efuse && memcmp(boot + 250u, metadata, sizeof(metadata)) != 0)
-        return fail(error, "Boot trailer/padding was modified.");
     /* ATmega8 has a 12-bit WORD PC. A one-word factory trampoline at word 0
      * wraps to this exact private entry point. It is not a general app API.
-     * R2: CF9A -> 1F36 with a dedicated LED, CF99 -> 1F34 without LED.
+     * Current m8 DE: CF9C -> 1F3A with LED, CF9B -> 1F38 without LED.
      */
     if (profile->flash_bytes == 8192u) {
         displacement = (int)(source->boot_enable / 2u) - 1 - 4096;

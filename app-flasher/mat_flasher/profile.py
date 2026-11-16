@@ -27,6 +27,12 @@ class ProfileInspector:
             raise ValueError('Profile DLL selected MCU contract mismatch')
         if result.get('cpu_hz')!=hz or result.get('clock_measured') is not False:
             raise ValueError('Profile DLL selected clock contract mismatch')
+        if (result.get('watchdog_on_in_boot') is not True or
+                result.get('watchdog_on_at_application') is not False or
+                result.get('watchdog_fuse_checked') is not False or
+                result.get('wdton_must_be_unprogrammed') is not
+                (self.device.name not in ('atmega16','atmega16l','atmega16a'))):
+            raise ValueError('Profile DLL watchdog handoff contract mismatch')
         # Refuse a stale DLL before any programming; geometry must agree end to end.
         for key,value in (('flash_bytes',self.device.flash_size),('boot_start',self.device.app_size),
                           ('page_bytes',self.device.page_size),('info_address',self.device.info_address),

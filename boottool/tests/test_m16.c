@@ -29,7 +29,7 @@ int main(void) {
         CHECK(mat_generate_image(&c,0x123456,&image,&error));
         CHECK(image.flash_bytes==16384 && image.eeprom_bytes==512 && image.factory_stub_bytes==4);
         CHECK(word(image.flash,0)==0x940c && word(image.flash,2)==image.boot_enable_address/2u);
-        CHECK(image.boot_enable_address==0x3f36);
+        CHECK(image.boot_enable_address==0x3f3a);
         CHECK(mat_read_image_id(&c,image.flash,image.flash_bytes,&identity,&error) && identity==0x123456);
         CHECK(!mat_read_image_id(&c,image.flash,8192,&identity,&error));
         c.supply_mv=i?2699:4499; CHECK(!mat_derive_fuses(&c,&lf,&hf,&error));
@@ -59,14 +59,14 @@ int main(void) {
         c.rs485_baud=rates[rate];c.de=pins[de];c.led_enabled=led<n;c.led_active_level=level;
         c.led=led<n?pins[led]:(mat_pin){'D',3};
         CHECK(mat_generate_image(&c,0x123456,&image,&error));
-        CHECK(image.code_bytes==(led<n?250u:244u));
+        CHECK(image.code_bytes==(led<n?254u:248u));
         for(i=4;i<image.boot_start;++i)CHECK(image.flash[i]==255);
-        CHECK(!memcmp(image.flash+0x3ffa,"\xff\xff\xff\xff\xff\xff",6));
+        for(i=image.boot_start+image.code_bytes;i<image.flash_bytes;++i)CHECK(image.flash[i]==255);
         CHECK(mat_read_image_id(&c,image.flash,16384,&identity,&error) && identity==0x123456);
         ++count;
     }
     mat_config_defaults(&c);CHECK(mat_generate_image(&c,0x123456,&image,&error));
-    CHECK(image.flash_bytes==8192 && image.factory_stub_bytes==2 && word(image.flash,0)==0xcf9a);
+    CHECK(image.flash_bytes==8192 && image.factory_stub_bytes==2 && word(image.flash,0)==0xcf9c);
     CHECK(!memcmp(image.flash+0x1f00,mat_template_led_bytes,256));
     printf("PASS ATmega16 portable core: %u baud/GPIO/LED configurations, all voltage variants, fuses, full image/ID and ATmega8 compatibility.\n",count);
     return 0;

@@ -48,13 +48,13 @@ int main(void)
     CHECK(7372800u/(16u*115200u)-1u==3u);
     for(i=0;i<sizeof(mcu)/sizeof(*mcu);++i)for(de=0;de<2;++de)for(led=0;led<2;++led) {
         config=nano(mcu[i],(int)de,(int)led);
-        CHECK(config.lfuse==0xff && config.hfuse==0xce && config.efuse==(i==2?0xf4u:0xfcu) && config.lock==0xef);
+        CHECK(config.lfuse==0xff && config.hfuse==0xde && config.efuse==(i==2?0xf4u:0xfcu) && config.lock==0xef);
         CHECK(mat_generate_image(&config,0x123456,&image,&error));
         reference=config;reference.cpu_hz=7372800u;reference.rs485_baud=115200u;
         derive(&reference);
         CHECK(mat_generate_image(&reference,0x123456,&original,&error));
         CHECK(image.flash_bytes==32768u && image.boot_start==0x7e00u && image.boot_bytes==512u);
-        CHECK(image.code_bytes==(de?(led?256u:250u):(led?250u:244u)));
+        CHECK(image.code_bytes==(de?(led?256u:250u):(led?254u:248u)));
         CHECK(image.code_bytes==original.code_bytes);
         CHECK(!memcmp(image.flash,original.flash,sizeof(image.flash)));
         CHECK(!memcmp(image.eeprom,original.eeprom,sizeof(image.eeprom)));
@@ -138,7 +138,7 @@ int main(void)
     CHECK(!strcmp(parsed.mcu,"atmega328p") && parsed.cpu_hz==16000000u && parsed.rs485_baud==250000u);
     CHECK(parsed.supply_mv==5000u && parsed.bod_mv==4300u && !parsed.crystal_full_swing);
     CHECK(!parsed.de_enabled && parsed.led_enabled && parsed.led.port=='D' && parsed.led.bit==5 && parsed.led_active_level==1);
-    CHECK(parsed.lfuse==0xff && parsed.hfuse==0xce && parsed.efuse==0xfc && parsed.lock==0xef);
+    CHECK(parsed.lfuse==0xff && parsed.hfuse==0xde && parsed.efuse==0xfc && parsed.lock==0xef);
     CHECK(mat_generate_image(&parsed,0x123456,&image,&error));
     CHECK(mat_generate_image(&config,0x123456,&original,&error));
     CHECK(!memcmp(image.flash,original.flash,sizeof(image.flash)));

@@ -1,0 +1,1626 @@
+{
+  "status": "PASS_WITH_REQUIRED_PRECONDITIONS",
+  "hardware_access": false,
+  "production_modified": false,
+  "profiles": [
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "baud": 115200,
+      "code_sha256": "9ef909fdd363f7e8ab59c76f225a468b2b9298dc4a225351c18017588808260e",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.23396809895833,
+          "boot_read_sha256": "074d732ff1b36f978c2babaedcb8db3e5e48cbc4d005c6acb3d44983411adf7b"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.41761610243056
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.41761610243056,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.23342556423611,
+          "boot_read_sha256": "074d732ff1b36f978c2babaedcb8db3e5e48cbc4d005c6acb3d44983411adf7b"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "baud": 9600,
+      "code_sha256": "85524570a479d88bb1a3e49b57adac7c8345dc00428084c7e15a16e58ed817ae",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.14369032118056,
+          "boot_read_sha256": "d9b04e02332bb179cfe557b337652ff729e5a113b85421dc64fc60938925721a"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.40199110243056
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.40199110243056,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.14382595486111,
+          "boot_read_sha256": "d9b04e02332bb179cfe557b337652ff729e5a113b85421dc64fc60938925721a"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "baud": 115200,
+      "code_sha256": "d5ba879a5c559d8d8c41ba07f4db517a308757b65a4b9cf2b62201b8f21ef017",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.23396809895833,
+          "boot_read_sha256": "2d17d84e7ea9c83f2005c7bb0299856b1dd3236c3af1a3aa34d1da404912b646"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.41775173611111
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.41775173611111,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.23342556423611,
+          "boot_read_sha256": "2d17d84e7ea9c83f2005c7bb0299856b1dd3236c3af1a3aa34d1da404912b646"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "baud": 9600,
+      "code_sha256": "b6213d172e957cfc4cb2829a27e4303f458baf035a6b8408347194f36a01d6b4",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.14369032118056,
+          "boot_read_sha256": "420c457987427a6c6e531881f97dac0e828c7646d520c0ff28aefcf1cc5c771a"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.40171983506944
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.40171983506944,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.14382595486111,
+          "boot_read_sha256": "420c457987427a6c6e531881f97dac0e828c7646d520c0ff28aefcf1cc5c771a"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "baud": 115200,
+      "code_sha256": "c1aa88bfdcd0f939d5cc54775fbd9cdf26397773e52b4f1985c78741bff9c304",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.23396809895833,
+          "boot_read_sha256": "7c152c659156d662b77049149301e38674b7ea3b9411cb6cf237bc13676e3cf8"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.41761610243056
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.41761610243056,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.23342556423611,
+          "boot_read_sha256": "7c152c659156d662b77049149301e38674b7ea3b9411cb6cf237bc13676e3cf8"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "baud": 9600,
+      "code_sha256": "908a64d4381820b376821466ddd02ed41cb600d6b2f4880b15c66f25e328f52d",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.14369032118056,
+          "boot_read_sha256": "5c4f68123e41dbf740b22dca6cc24c94676965e3f9e6b46b92e012f314554e0a"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.40199110243056
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.40199110243056,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.14382595486111,
+          "boot_read_sha256": "5c4f68123e41dbf740b22dca6cc24c94676965e3f9e6b46b92e012f314554e0a"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "baud": 115200,
+      "code_sha256": "bed2d446ae519bb3bec982ede0ed1dc80fabb9a3499d81ee370759ad962aea49",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.23396809895833,
+          "boot_read_sha256": "291b07fb20f1de9091f0e5eacd508f6e6985a3c7b13bf4bd022e54314fc9ee38"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.41775173611111
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.41775173611111,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.23342556423611,
+          "boot_read_sha256": "291b07fb20f1de9091f0e5eacd508f6e6985a3c7b13bf4bd022e54314fc9ee38"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "baud": 9600,
+      "code_sha256": "8bd06689f37b8ee88844c3938fba58d8978edf74238378df6f898247a06f4bde",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.14369032118056,
+          "boot_read_sha256": "4d04be212fcd7a7d6e7ac67ad33f762890267e35f5febce4a0e63e25c2d6ccdd"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.40171983506944
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.40171983506944,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.14382595486111,
+          "boot_read_sha256": "4d04be212fcd7a7d6e7ac67ad33f762890267e35f5febce4a0e63e25c2d6ccdd"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "baud": 115200,
+      "code_sha256": "151b7a64ea272aa6d29a9774c7e363c340663641c14b61e9d6941fbcebf2490f",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.26923285590277,
+          "boot_read_sha256": "151b7a64ea272aa6d29a9774c7e363c340663641c14b61e9d6941fbcebf2490f"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.45233832465277
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.45233832465277,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.26991102430554,
+          "boot_read_sha256": "151b7a64ea272aa6d29a9774c7e363c340663641c14b61e9d6941fbcebf2490f"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "baud": 9600,
+      "code_sha256": "b1fa89bc44f0cc208b7eae8adc7ddf043ec43e635207384aca96f900a245c5b7",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.178955078125,
+          "boot_read_sha256": "b1fa89bc44f0cc208b7eae8adc7ddf043ec43e635207384aca96f900a245c5b7"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.41962348090277
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.41962348090277,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.17963324652777,
+          "boot_read_sha256": "b1fa89bc44f0cc208b7eae8adc7ddf043ec43e635207384aca96f900a245c5b7"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "baud": 115200,
+      "code_sha256": "3e206e6999a718b52b5124a713ef35101affa25d00f02ebaa32869677827e0e4",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.26923285590277,
+          "boot_read_sha256": "e7fd2b2cbae51088405577aecd431429b6a7214b0bc0e53db9fccb28d78f041a"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.45260959201389
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.45260959201389,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.26991102430554,
+          "boot_read_sha256": "e7fd2b2cbae51088405577aecd431429b6a7214b0bc0e53db9fccb28d78f041a"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "baud": 9600,
+      "code_sha256": "2860b3fa85ad6db80c551fd6eed160f80c8d9302e5395c6e6eb4ef2290ab0bc6",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.178955078125,
+          "boot_read_sha256": "e96e54ca27773682f34919dec970398cf3aa745e6c2d95019d1f4356a471c031"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.41989474826389
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.41989474826389,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.17963324652777,
+          "boot_read_sha256": "e96e54ca27773682f34919dec970398cf3aa745e6c2d95019d1f4356a471c031"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "baud": 115200,
+      "code_sha256": "01dee76aa0c92432528327e097329084763bc8ed6c1c02ba702dce8556cbdcba",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.26923285590277,
+          "boot_read_sha256": "01dee76aa0c92432528327e097329084763bc8ed6c1c02ba702dce8556cbdcba"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.45233832465277
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.45233832465277,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.26991102430554,
+          "boot_read_sha256": "01dee76aa0c92432528327e097329084763bc8ed6c1c02ba702dce8556cbdcba"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "baud": 9600,
+      "code_sha256": "3b5ec0e1c71ed42cde2a80655a89b97f09bc192fc1f791578b28c692e045cb86",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.178955078125,
+          "boot_read_sha256": "3b5ec0e1c71ed42cde2a80655a89b97f09bc192fc1f791578b28c692e045cb86"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.41962348090277
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.41962348090277,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.17963324652777,
+          "boot_read_sha256": "3b5ec0e1c71ed42cde2a80655a89b97f09bc192fc1f791578b28c692e045cb86"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "baud": 115200,
+      "code_sha256": "08bf562cca87f1b267e380ffce2a497ceb3661bded9b4019992e4c4b714a1ef3",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.26923285590277,
+          "boot_read_sha256": "003359a1fdfd92c851aad93738505b5c271c79505db4301b6497b17b8152f07a"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.45260959201389
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.45260959201389,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.26991102430554,
+          "boot_read_sha256": "003359a1fdfd92c851aad93738505b5c271c79505db4301b6497b17b8152f07a"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "baud": 9600,
+      "code_sha256": "0b5c3e9caff77ffdffb4ff13b19296ce7b0b820f6713fe01fd03cc24d428ef75",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.178955078125,
+          "boot_read_sha256": "a3daca68b63723d165e8c828230c3389b614b633d22975b2886767f56fef99a9"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.41989474826389
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.41989474826389,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.17963324652777,
+          "boot_read_sha256": "a3daca68b63723d165e8c828230c3389b614b633d22975b2886767f56fef99a9"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "baud": 115200,
+      "code_sha256": "62c6fe9f266dc86dfcc3ca276d38eeb405579ae4dd4fc465637df6492654f84f",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.26923285590277,
+          "boot_read_sha256": "c7f752dea84af5d806689f69a32d81745b1ddf3d0b51fdf9f5f944101715080b"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.45233832465277
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.45233832465277,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.26991102430554,
+          "boot_read_sha256": "c7f752dea84af5d806689f69a32d81745b1ddf3d0b51fdf9f5f944101715080b"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "baud": 9600,
+      "code_sha256": "3b548585aa26f4e0099a0957bebdd6285ceb3d43093d82acd1061eb638b37caf",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.178955078125,
+          "boot_read_sha256": "508ce22b1f7f68289b84f8e39e1126d70dbfc0afb8c0cd5de7eac888cf38b1e5"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.41962348090277
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.41962348090277,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.17963324652777,
+          "boot_read_sha256": "508ce22b1f7f68289b84f8e39e1126d70dbfc0afb8c0cd5de7eac888cf38b1e5"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "baud": 115200,
+      "code_sha256": "792e4e512018f83172d3a529baa945281b0140792cf1d0d7f55e60675dffecd7",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 65.26936848958333,
+          "boot_read_sha256": "90edc61833be9539e508fcbf88119b34d15ed7df8d112f0873cf0bb7ea67e586"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 90.45260959201389
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 90.45260959201389,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 165.26936848958334,
+          "boot_read_sha256": "90edc61833be9539e508fcbf88119b34d15ed7df8d112f0873cf0bb7ea67e586"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "baud": 9600,
+      "code_sha256": "e7b4aac705aca64654650bf95f869e16f58999aef8e25bc176d5cc7eeb199a3e",
+      "cases": [
+        {
+          "mode": "native",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 67.17909071180556,
+          "boot_read_sha256": "f9f5697ba5ee696f1d0d7b28cdc6fa4b1d8c85520411bab159590a894853ea47"
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": false,
+          "result": "UNSUPPORTED",
+          "negative_actual": "202e",
+          "negative_ms": 94.41989474826389
+        },
+        {
+          "mode": "native",
+          "works": false,
+          "lost_ack": true,
+          "result": "REJECTED_LOST_ACK",
+          "negative_actual": "202e",
+          "host_negative_lost": true,
+          "negative_ms": 94.41989474826389,
+          "boot_read_sha256": null
+        },
+        {
+          "mode": "slow-zero",
+          "works": true,
+          "lost_ack": false,
+          "result": "SUPPORTED",
+          "negative_actual": "",
+          "host_negative_lost": false,
+          "negative_ms": 167.17909071180554,
+          "boot_read_sha256": "f9f5697ba5ee696f1d0d7b28cdc6fa4b1d8c85520411bab159590a894853ea47"
+        }
+      ],
+      "other_nodes": {
+        "known_parked_other_node_silent": true,
+        "unselected_probe_and_guard_silent": true
+      },
+      "unknown_write": {
+        "status": "EXPECTED_UNSAFE_COUNTEREXAMPLE",
+        "missing_payload_bytes": 1,
+        "sync_became_last_payload_byte_and_eop": true,
+        "erase_write_observed": true
+      }
+    }
+  ],
+  "id_guards": [
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": true,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega8l",
+      "de": false,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "identity": "00E102",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "000001",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "FFFFFE",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "010012",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "002030",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "010000",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "120003",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "00FA02",
+      "status": "PASS"
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "identity": "00E102",
+      "status": "PASS"
+    }
+  ],
+  "required_preconditions": [
+    "Known boot image and a fresh acknowledged selected SYNC.",
+    "Other nodes PARK after a previous working common BREAK and addressed SELECT; arbitrary pending WRITE states are forbidden.",
+    "Transmit guard00 and drain it before the second candidate BREAK.",
+    "Silence alone never qualifies: second candidate BREAK, positive SELECT ACK and exact boot READ are mandatory.",
+    "Native decision handshake bounded below200ms from fresh baseline ACK; partial/extra bytes and deadline misses fail closed."
+  ],
+  "uart": "SYNC3020; native firstLOW25ms/release5ms, noACK35ms, guard00/drain<=50ms+settle5ms, secondLOW25ms/release5ms, SELECT(ID24+CRC+3020).",
+  "limitations": [
+    "Bounded instruction/peripheral model; no OS/driver/analog qualification.",
+    "Counterexamples intentionally execute model WRITE to prove an unsafe precondition; no hardware is opened.",
+    "ID independence of guard comes from selected opcode00 taking bad_command/PARK before any ID comparison; adversarial ID cases exercise boundaries."
+  ],
+  "profiles_count": 20,
+  "oracle_cases": 80,
+  "adversarial_id_guard_cases": 80,
+  "elapsed_seconds": 175.355
+}

@@ -77,7 +77,7 @@ def shell_checks(exe: Path) -> dict:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding='utf-8')
-    parser=argparse.ArgumentParser()
+    parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--build-dir',type=Path,default=Path('build/windows'))
     parser.add_argument('--dependency-cache',type=Path,required=True)
@@ -87,88 +87,76 @@ def main() -> None:
     exe=build/'MAT_BootTool_x64.exe'
     receipt=json.loads((build/'build-receipt.json').read_text(encoding='utf-8-sig'))
     tests=json.loads((VERIFY/'windows-verification.json').read_text(encoding='utf-8'))
+    assert receipt['version']=='0.7.0'
     assert sha(exe)==receipt['exe_sha256']==tests['exe_sha256']
     assert tests['status']=='PASS_WINDOWS_CORE_AND_CLI_OFFLINE'
     model=json.loads((VERIFY/'firmware-model-verification.json').read_text(encoding='utf-8'))
-    assert model['status']=='PASS_R2_FIRMWARE_MODEL_WINDOWS' and model['command']['exit_code']==0
+    assert model['status']=='PASS_WDT_OFF_FIRMWARE_MODEL_WINDOWS' and model['command']['exit_code']==0
     for name,digest in model['core_source_sha256'].items():assert sha(ROOT/name)==digest
+    gnu=json.loads((VERIFY/'wdt-model-verification.json').read_text(encoding='utf-8'))
+    assert gnu['status']=='PASS_WDT_OFF_STRICT_MODELS' and gnu['generated_matches_gnu']
+    assert gnu['strict_rx_oracle'] and gnu['full_application_pages']>0
+    factory=json.loads((VERIFY/'wdt-factory-verification.json').read_text(encoding='utf-8'))
+    assert factory['status']=='PASS_FACTORY_TRAMPOLINES' and factory['images']==48
+    assert gnu['library_sha256']==factory['library_sha256']==sha(VERIFY/'matboottool_core.dll')
+    full_sweeps=[row['model']['checks']['application_pages_write_read'] for row in gnu['cases']
+                 if row.get('model',{}).get('checks',{}).get('application_pages_write_read',0)>4]
+    assert len(full_sweeps)==5 and sum(full_sweeps)==752
+    assert len({row['mcu'] for row in gnu['cases']})==12
+    provenance=json.loads((ROOT/'refs/wdt-off-provenance.json').read_text(encoding='utf-8'))
+    for key,value in provenance['sources'].items():
+        assert sha(ROOT/value['path'])==value['sha256']==gnu['source_sha256'][key]
     assert any(c['label']=='production form logic (in-memory controls, no desktop input)' and c['exit_code']==0 for c in tests['commands'])
-    gnu=json.loads((ROOT/'build/gnu-r2/gnu-verification.json').read_text(encoding='utf-8'))
-    assert gnu['status']=='PASS_INDEPENDENT_GNU_R2' and len(gnu['images'])==28
-
     shell_checks(exe)
     destination.mkdir(parents=True)
     for n in ['examples','reports','licenses','source']:(destination/n).mkdir()
     shutil.copy2(exe,destination/exe.name)
+    shutil.copy2(ROOT/'README_RU.md',destination/'README_RU.md')
+    for profile in sorted((ROOT/'examples').glob('*.json')):shutil.copy2(profile,destination/'examples'/profile.name)
     for source,target in [(ROOT/'LICENSE','licenses/MAT_BootTool_GPL-3.0.txt'),
                           (ROOT/'NOTICE.txt','licenses/NOTICE.txt'),
-                          (ROOT/'docs/windows-0.1.8.ru.txt','README_RU.txt'),
-                          (ROOT/'examples/board.example.json','examples/board.example.json'),
                           (args.dependency_cache/'w64devkit-2.11.0/w64devkit/COPYING.MinGW-w64-runtime.txt','licenses/COPYING.MinGW-w64-runtime.txt')]:
         shutil.copy2(source,destination/target)
-    with tarfile.open(ROOT/'backend/sources/avrdude-8.1.tar.gz') as t:
-        for n in ['COPYING','AUTHORS']:
-            (destination/'licenses'/('AVRDUDE-'+n+'.txt')).write_bytes(t.extractfile('avrdude-8.1/'+n).read())
-    with tarfile.open(ROOT/'backend/sources/libusb-1.0.28.tar.bz2') as t:
-        (destination/'licenses/libusb-COPYING.txt').write_bytes(t.extractfile('libusb-1.0.28/COPYING').read())
-    paths=[build/'build-receipt.json',ROOT/'windows-final-build.log',ROOT/'win/backend.lock.json',ROOT/'win/discovery.lock.json',ROOT/'backend-sck2-build.log',
-           ROOT/'backend/build-inputs.json',ROOT/'backend/backend-sck2-build-receipt.json',ROOT/'backend/local-input-pins.json',
-           ROOT.parent/'source_archive_verification.json',ROOT.parent/'integration-merge.json',
-           ROOT/'build/gnu-r2/gnu-verification.json',*sorted(VERIFY.glob('*.json'))]
-    for path in paths:shutil.copy2(path,destination/'reports'/path.name)
-    gui=json.loads((VERIFY/'gui-runtime-verification.json').read_text(encoding='utf-8'))
-    summary={'version':'0.1.8-dev','platform':'Windows x64','bootloader':'mat-guard24-discovery01-id24-256-r2-holdbreak',
-             'bootloader_source_sha256':'e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b',
-             'exe_sha256':sha(exe),'core_cli_pass':True,'firmware_model_pass':True,
-             'cli_cases':len(tests['cli_cases']),'independent_GNU_images':len(gnu['images']),
-             'form_logic_in_memory_pass':True,'gui_startup_accessibility_pass':gui.get('startup_accessibility_pass',False),
-             'gui_mouse_keyboard_pass':gui['mouse_keyboard_tested'],
-             'visual_rendering_verified':gui['visual_rendering_verified'],
-             'r2_physical_programming_tested':False,'production_qualification':False,
-             'single_instance_cross_process_pass':any(c['label']=='single instance cross-process lease and activation policy' and c['exit_code']==0 for c in tests['commands']),
-             'parallel_threads_test_pass':any(c['label']=='test_parallel_discovery' and c['exit_code']==0 for c in tests['commands']),
-             'serial_hint_test_pass':any(c['label']=='test_serial_cache' and c['exit_code']==0 for c in tests['commands']),
-             'quick_discovery_previous_version_seconds':json.loads((VERIFY/'programmer-quick-discovery-hardware.json').read_text(encoding='utf-8'))['elapsed_seconds'],
-             'changes':['Parallel COM identity probing with sequential ISP checks and cooperative cancellation/join',
-                        'Fast 115200/19200 pass, immediate framed reply parsing, extended Arduino/baud fallback',
-                        'Validated per-user serial hint and per-port timings',
-                        'Explicit right-column status when programmers are identified but no selected MCU responds',
-                        'COM-port Win32 errors retained in GUI summary/log and CLI stderr',
-                        'Immediate MCU check per candidate and stop at first match; explicit full search in split-button menu',
-                        'Programmed ID shown in right column only after successful Program+Verify',
-                        'Removed all seven manual programmer controls; automatic device/MCU summary and detected configuration only',
-                        'Single GUI instance; repeat launch activates/restores the existing window or its modal dialog',
-                        'Automatic USBasp/STK500v2/STK500v1/ArduinoISP identity and baud detection',
-                        'Read-only selected-MCU signature check on each identified programmer; unique matching target auto-selected',
-                        'Numeric USBasp bus/device matching including padded selectors and bus-prefix collision rejection',
-                        'Narrower form; removed Board/Shared checkboxes, permanent ISP line and manual Verify ID',
-                        'Modal shared-ISP assignment confirmation; ID readback with CRC for standalone Verify',
-                        'Mandatory Program+Verify and stage progress; retained r2 firmware and USBasp auto/software/legacy'],
-             'hardware_discovery':json.loads((VERIFY/'parallel-discovery-hardware.json').read_text(encoding='utf-8'))}
+    with tarfile.open(ROOT/'backend/sources/avrdude-8.1.tar.gz') as archive:
+        for name in ['COPYING','AUTHORS']:
+            (destination/'licenses'/('AVRDUDE-'+name+'.txt')).write_bytes(archive.extractfile('avrdude-8.1/'+name).read())
+    with tarfile.open(ROOT/'backend/sources/libusb-1.0.28.tar.bz2') as archive:
+        (destination/'licenses/libusb-COPYING.txt').write_bytes(archive.extractfile('libusb-1.0.28/COPYING').read())
+    reports=[build/'build-receipt.json',ROOT/'win/backend.lock.json',ROOT/'win/discovery.lock.json',
+             ROOT/'refs/wdt-off-provenance.json',*[VERIFY/name for name in (
+                 'windows-verification.json','firmware-model-verification.json',
+                 'wdt-model-verification.json','wdt-factory-verification.json','windows-shell-verification.json')]]
+    for report in reports:shutil.copy2(report,destination/'reports'/report.name)
+    summary={'version':'0.7.0','platform':'Windows x64','exe_sha256':sha(exe),
+             'watchdog_enabled_in_boot':True,'watchdog_disabled_before_application':True,
+             'wdton_unprogrammed_required_where_present':True,'core_cli_pass':True,
+             'cli_cases':len(tests['cli_cases']),'independent_GNU_images':gnu['images'],
+             'strict_AVR_model_cases':gnu['model_cases'],
+             'application_page_write_read_checks':gnu['full_application_pages'],
+             'full_sweeps':len(full_sweeps),'full_sweep_pages':sum(full_sweeps),
+             'factory_trampoline_images':factory['images'],'factory_reset_cases':factory['reset_cases'],
+             'form_logic_in_memory_pass':True,'hardware_access_by_packager':False,
+             'limitations':['Offline checks do not imply GUI visual or physical qualification. See repository hardware/wdt reports.']}
     write_json(destination/'reports/verification-summary.json',summary)
-    source_zip=destination/'source/MAT_BootTool_source_windows.zip'; manifest={}
-    with zipfile.ZipFile(source_zip,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+    source_zip=destination/'source/MAT_BootTool_source_windows.zip';manifest={}
+    with zipfile.ZipFile(source_zip,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for path in sorted(ROOT.rglob('*')):
             rel=path.relative_to(ROOT)
-            if not path.is_file() or rel.parts[0]=='build' or any(n in {'__pycache__','.git'} for n in rel.parts):continue
-            name=rel.as_posix()
-            if name=='package-manifest.json':name='upstream-package-manifest.json'
-            z.write(path,'MAT_BootTool/'+name);manifest[name]=sha(path)
-        z.writestr('MAT_BootTool/source-manifest.json',json.dumps(manifest,indent=2)+'\n')
-    with zipfile.ZipFile(source_zip) as z:
-        assert z.testzip() is None
-        for n,h in manifest.items():assert hashlib.sha256(z.read('MAT_BootTool/'+n)).hexdigest()==h
-        assert 'MAT_BootTool/refs/original/experiments/discovery_ultra_audit/build/baud_9600/program.bin' in z.namelist()
-    shutil.copy2(source_zip,destination.parent/(destination.name+'_SOURCE.zip'))
-    sums={p.relative_to(destination).as_posix():sha(p) for p in sorted(destination.rglob('*')) if p.is_file()}
+            if not path.is_file() or path.is_relative_to(destination) or rel.parts[0]=='build' or any(n in {'__pycache__','.git'} for n in rel.parts):continue
+            name=rel.as_posix();archive.write(path,'MAT_BootTool/'+name);manifest[name]=sha(path)
+        archive.writestr('MAT_BootTool/source-manifest.json',json.dumps(manifest,indent=2)+'\n')
+    with zipfile.ZipFile(source_zip) as archive:
+        assert archive.testzip() is None
+        for name,digest in manifest.items():assert hashlib.sha256(archive.read('MAT_BootTool/'+name)).hexdigest()==digest
+    sums={path.relative_to(destination).as_posix():sha(path) for path in sorted(destination.rglob('*')) if path.is_file()}
     write_json(destination/'SHA256SUMS.json',sums)
     final=destination.parent/(destination.name+'.zip')
-    with zipfile.ZipFile(final,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for p in sorted(destination.rglob('*')):
-            if p.is_file():z.write(p,destination.name+'/'+p.relative_to(destination).as_posix())
-    with zipfile.ZipFile(final) as z:
-        assert z.testzip() is None
-        for n,h in sums.items():assert hashlib.sha256(z.read(destination.name+'/'+n)).hexdigest()==h
+    with zipfile.ZipFile(final,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+        for path in sorted(destination.rglob('*')):
+            if path.is_file():archive.write(path,destination.name+'/'+path.relative_to(destination).as_posix())
+    with zipfile.ZipFile(final) as archive:
+        assert archive.testzip() is None
+        for name,digest in sums.items():assert hashlib.sha256(archive.read(destination.name+'/'+name)).hexdigest()==digest
     check=subprocess.run([str(destination/exe.name),'validate','--config',str(destination/'examples/board.example.json')],capture_output=True,timeout=15)
     assert check.returncode==0 and b'Configuration valid' in check.stdout
     delivery={'status':'PASS_BUILD_TESTS_PACKAGE','exe':str(destination/exe.name),'exe_sha256':sha(exe),

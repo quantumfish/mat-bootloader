@@ -4,10 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.6.0"
+#define MAT_TOOL_VERSION "0.7.0"
 #define MAT_CONFIG_VERSION 1u
-#define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r3-nometa"
-#define MAT_SOURCE_SHA256 "f46af566ff4102b97a67fd3b41c1a1197fd59856c264607f33cfd6bf865caa9e"
+#define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r6-wdt-off-m8"
+#define MAT_SOURCE_SHA256 "3d0eb5079169c5b523b496cc971ae43cf20b8719a733d9000e20c1d875406b0d"
 #define MAT_FLASH_BYTES 8192u
 #define MAT_MAX_FLASH_BYTES 32768u
 #define MAT_MAX_EEPROM_BYTES 1024u
@@ -94,7 +94,7 @@ typedef struct {
 /* These functions are read-only with respect to hardware and files. */
 void mat_config_defaults(mat_config *config);
 /* Change profile atomically, preserve compatible settings and derive fuses.
- * A plain ATmega16 requires >=4.5 V; selecting it raises a lower nominal supply
+ * A plain ATmega8/16 requires >=4.5 V; selecting it raises a lower nominal supply
  * to 5 V. ATmega16L/A retain their distinct voltage ratings in the profile. */
 int mat_config_set_mcu(mat_config *config, const char *name, mat_error *error);
 /* Explicit clock whitelist and MCU speed grade; does not measure clock/power.

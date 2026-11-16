@@ -58,7 +58,7 @@ void mat_config_defaults(mat_config *c) {
     c->rs485_baud = 115200; c->de_enabled=1; c->de.port = 'D'; c->de.bit = 2;
     c->led_enabled = 1; c->led.port = 'D'; c->led.bit = 3; c->led_active_level = 1;
     c->bus_address = 1;
-    c->eesave = 0; c->lfuse = 0xbf; c->hfuse = 0x8e; c->lock = 0xef; c->efuse = 0xff;
+    c->eesave = 0; c->lfuse = 0xbf; c->hfuse = 0xce; c->lock = 0xef; c->efuse = 0xff;
     c->board_confirmed = 0; c->shared_isp_pins_confirmed = 0;
     strcpy(c->programmer, "usbasp"); strcpy(c->programmer_port, "usb");
     c->programmer_baud = 19200; c->isp_sck_hz = 125000;

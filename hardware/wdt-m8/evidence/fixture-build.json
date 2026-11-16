@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "toolchain": "avr-gcc.exe (GCC) 16.1.0",
+  "sources_sha256": {
+    "capture.S": "5bc2547f55e9fa2132d834538b301ed588a9fff16df4a29778c964c9e7da4152",
+    "wdt_fixture.c": "c95ff233be8a739a69a97666098dac1926a81afb805e04db18fc79532fae53f3",
+    "request_boot.S": "791f940f1d8a693bedccbf796d7ff065dc4e76847238ae8adffaed0332298ab8",
+    "protocol.py": "ec915c07e30283f2e0e608674dd612f38baa5be693209821f285b0a876ede41e",
+    "build.py": "c91f0204f1e549c1d8cb65f57f5b65074f6514f6ba83c42186d9d99dcf5a3d1e"
+  },
+  "variants": [
+    {
+      "mcu": "atmega8l",
+      "compiler_mcu": "atmega8",
+      "mode": "off",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": "PD2",
+      "led": "PD5",
+      "led_active_level": 1,
+      "vectors_bytes": 38,
+      "capture_before_crt": true,
+      "capture_instructions": [
+        "  26:\t20 92 6a 00 \tsts\t0x006A, r2\t; 0x80006a <boot_reset_flags>",
+        "  2a:\t84 b7       \tin\tr24, 0x34\t; 52",
+        "  2c:\t80 93 69 00 \tsts\t0x0069, r24\t; 0x800069 <application_mcucsr>",
+        "  30:\t81 b5       \tin\tr24, 0x21\t; 33",
+        "  32:\t80 93 68 00 \tsts\t0x0068, r24\t; 0x800068 <startup_wdtcr>"
+      ],
+      "capture_addresses": {
+        "boot_reset_flags": 8388714,
+        "application_mcucsr": 8388713,
+        "startup_wdtcr": 8388712
+      },
+      "crt_bss_end": 8388712,
+      "snapshots_survive_bss_clear": true,
+      "stack": 1117,
+      "mailbox": [
+        1118,
+        1119
+      ],
+      "sram_bytes_reserved": 2,
+      "application_limit": 7936,
+      "code_bytes": 570,
+      "hex_sha256": "86c4852f6f5f8d4a861f74af84814d0461c29cf42b2527f006ef9487f1730b56",
+      "bin_sha256": "636accfbd87f7df9d4e27defe4c085a71538e569b173528350b8e40717f24828",
+      "wdr_instructions": 1,
+      "watchdog_register_writes": 2,
+      "normal_execution_has_no_wdr_or_wdt_write": true,
+      "helper_call_count": 1,
+      "helper_call_guard": [
+        " 208:\tfe cf       \trjmp\t.-4      \t; 0x206 <.L13>",
+        " 20a:\t92 98       \tcbi\t0x12, 2\t; 18",
+        " 20c:\t48 e1       \tldi\tr20, 0x18\t; 24",
+        " 20e:\t4a b9       \tout\t0x0a, r20\t; 10",
+        " 210:\t82 36       \tcpi\tr24, 0x62\t; 98",
+        " 212:\t09 f0       \tbreq\t.+2      \t; 0x216 <L0^A+0x2>",
+        " 214:\t4d cf       \trjmp\t.-358    \t; 0xb0 <.L2>",
+        " 216:\t02 d0       \trcall\t.+4      \t; 0x21c <mat_boot_request>"
+      ],
+      "timer": {
+        "number": 1,
+        "prescaler": 8,
+        "ctc": true,
+        "ocr1a": 4607,
+        "tick_ms": 5
+      },
+      "wdt_off_expected_raw": 4,
+      "wdt_off_mask": 8
+    },
+    {
+      "mcu": "atmega8l",
+      "compiler_mcu": "atmega8",
+      "mode": "service",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "de": "PD2",
+      "led": "PD5",
+      "led_active_level": 1,
+      "vectors_bytes": 38,
+      "capture_before_crt": true,
+      "capture_instructions": [
+        "  26:\t20 92 6a 00 \tsts\t0x006A, r2\t; 0x80006a <boot_reset_flags>",
+        "  2a:\t84 b7       \tin\tr24, 0x34\t; 52",
+        "  2c:\t80 93 69 00 \tsts\t0x0069, r24\t; 0x800069 <application_mcucsr>",
+        "  30:\t81 b5       \tin\tr24, 0x21\t; 33",
+        "  32:\t80 93 68 00 \tsts\t0x0068, r24\t; 0x800068 <startup_wdtcr>"
+      ],
+      "capture_addresses": {
+        "boot_reset_flags": 8388714,
+        "application_mcucsr": 8388713,
+        "startup_wdtcr": 8388712
+      },
+      "crt_bss_end": 8388712,
+      "snapshots_survive_bss_clear": true,
+      "stack": 1117,
+      "mailbox": [
+        1118,
+        1119
+      ],
+      "sram_bytes_reserved": 2,
+      "application_limit": 7936,
+      "code_bytes": 590,
+      "hex_sha256": "e3726a56e6ec79437d7ddc408ce3cb652bda0c13399310a633a0314cf01fb9ec",
+      "bin_sha256": "59141438ea34228a2532984b88f4e59b21a3ade1705ed80e600601601498c022",
+      "wdr_instructions": 3,
+      "watchdog_register_writes": 4,
+      "normal_execution_has_no_wdr_or_wdt_write": false,
+      "helper_call_count": 1,
+      "helper_call_guard": [
+        " 21c:\tfe cf       \trjmp\t.-4      \t; 0x21a <.L13>",
+        " 21e:\t92 98       \tcbi\t0x12, 2\t; 18",
+        " 220:\t48 e1       \tldi\tr20, 0x18\t; 24",
+        " 222:\t4a b9       \tout\t0x0a, r20\t; 10",
+        " 224:\t82 36       \tcpi\tr24, 0x62\t; 98",
+        " 226:\t09 f0       \tbreq\t.+2      \t; 0x22a <L0^A+0x2>",
+        " 228:\t4b cf       \trjmp\t.-362    \t; 0xc0 <.L2>",
+        " 22a:\t02 d0       \trcall\t.+4      \t; 0x230 <mat_boot_request>"
+      ],
+      "timer": {
+        "number": 1,
+        "prescaler": 8,
+        "ctc": true,
+        "ocr1a": 4607,
+        "tick_ms": 5
+      },
+      "wdt_off_expected_raw": 4,
+      "wdt_off_mask": 8
+    }
+  ]
+}

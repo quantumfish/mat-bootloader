@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega168p-rs232.json",
   "mcu": "atmega168p",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r5-modern-node",
-    "source_sha256": "1234d50fcd5a09449a436e9a6ddcf6f0bf3bf293628efc249dc1bec6a660b0ab"
+    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-modern-node",
+    "source_sha256": "3c66c133acad7dd4bdd9cf609fceea8db09c5f3b4c1ed94aaf3666813f76262a"
   },
   "clock": {
     "type": "external_crystal",
@@ -12,11 +12,36 @@
     "startup": "16k_65ms",
     "full_swing": true
   },
-  "power": {"supply_mv": 3300, "bod_mv": 2700},
-  "rs485": {"baud": 115200, "de": {"enabled": false, "port": "D", "bit": 2}, "address": 1},
-  "led": {"enabled": true, "port": "D", "bit": 5, "active_level": 1},
-  "fuses": {"eesave": false, "lfuse": 247, "hfuse": 205, "efuse": 254, "lock": 239},
-  "safety": {"board_confirmed": false, "shared_isp_pins_confirmed": false},
+  "power": {
+    "supply_mv": 3300,
+    "bod_mv": 2700
+  },
+  "rs485": {
+    "baud": 115200,
+    "de": {
+      "enabled": false,
+      "port": "D",
+      "bit": 2
+    },
+    "address": 1
+  },
+  "led": {
+    "enabled": true,
+    "port": "D",
+    "bit": 5,
+    "active_level": 1
+  },
+  "fuses": {
+    "eesave": false,
+    "lfuse": 247,
+    "hfuse": 221,
+    "efuse": 254,
+    "lock": 239
+  },
+  "safety": {
+    "board_confirmed": false,
+    "shared_isp_pins_confirmed": false
+  },
   "programmer": {
     "type": "usbasp",
     "port": "usb",

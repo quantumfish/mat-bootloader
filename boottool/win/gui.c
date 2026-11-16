@@ -249,6 +249,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         SendMessageW(g->log, WM_SETFONT, (WPARAM)g->font, TRUE);
         enable_controls(g, 1); display_config(g);
         append_log(g, L"Select the exact MCU variant. Factory install replaces the whole application and EEPROM. Verify compares the factory image, not later application firmware.");
+        append_log(g, L"Watchdog runs in the bootloader and is disabled before the application starts. The application may enable its own watchdog.");
 
         return 0;
     }
@@ -453,7 +454,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.6.0 - AVR factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.7.0 - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;

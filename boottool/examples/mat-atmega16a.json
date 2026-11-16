@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega16a.json",
   "mcu": "atmega16a",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r2-holdbreak-m16",
-    "source_sha256": "ddd2e456df5809958ad8748b5fa596b811d7b4758c063d58e3e8bfded50d5c2b"
+    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-m16",
+    "source_sha256": "344bc757e8a14fc5c97046209e73c3f6ac332cf10ad760b33d9ad7ae14cd9d7c"
   },
   "clock": {
     "type": "external_crystal",

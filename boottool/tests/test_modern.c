@@ -21,14 +21,14 @@ int main(void) {
         CHECK(p->eeprom_bytes==(k<4?512u:1024u) && p->has_efuse && p->efuse_mask==(k==6?15u:7u));
         CHECK(p->watchdog_fuse && p->info_address==0x8000 && !memcmp(p->signature,signatures[k],3));
         mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,names[k],&error));
-        CHECK(c.lfuse==(k==6?0xfdu:0xf7u) && c.hfuse==(k<4?0xcdu:0xceu) && c.efuse==(k<4?0xfeu:k==6?0xf5u:0xfdu));
+        CHECK(c.lfuse==(k==6?0xfdu:0xf7u) && c.hfuse==(k<4?0xddu:0xdeu) && c.efuse==(k<4?0xfeu:k==6?0xf5u:0xfdu));
         CHECK(!strcmp(mat_isp_pin_role(c.mcu,(mat_pin){'B',3}),"MOSI"));
         CHECK(!strcmp(mat_isp_pin_role(c.mcu,(mat_pin){'B',4}),"MISO"));
         CHECK(!strcmp(mat_isp_pin_role(c.mcu,(mat_pin){'B',5}),"SCK"));
         for(i=0;i<3;++i)for(j=0;j<2;++j) {
             c.bod_mv=bod[i];c.supply_mv=5000;c.eesave=j;
             CHECK(mat_derive_fuses(&c,&lf,&hf,&error) && mat_derive_efuse(&c,&ef,&error));
-            CHECK(lf==(k==6?0xfdu:0xf7u) && !(hf&0x30) && (hf&0xc0)==0xc0 && (!!(hf&8)==!j));
+            CHECK(lf==(k==6?0xfdu:0xf7u) && !(hf&0x20) && (hf&0x10) && (hf&0xc0)==0xc0 && (!!(hf&8)==!j));
             CHECK((k<4?(hf&7):(ef&7))==(i==0?7u:i==1?5u:4u));
             CHECK((k<4?(ef&7):(hf&7))==6u);
         }
@@ -46,7 +46,7 @@ int main(void) {
             if(de==led)continue;
             c.rs485_baud=rates[rate];c.de=pins[de];c.led_enabled=led<n;c.led_active_level=level;c.led=led<n?pins[led]:(mat_pin){'D',3};
             CHECK(mat_generate_image(&c,0x123456,&image,&error));
-            CHECK(image.code_bytes==(led<n?256u:250u) && image.boot_bytes==p->boot_bytes);
+            CHECK(image.code_bytes==(led<n?256u:(k<4?252u:250u)) && image.boot_bytes==p->boot_bytes);
             CHECK(mat_read_image_id(&c,image.flash,image.flash_bytes,&id,&error) && id==0x123456);
             CHECK(mat_get_boot_layout(c.mcu,c.led_enabled,&layout,&error));
             CHECK(layout.boot_bytes==image.boot_bytes && layout.code_bytes==image.code_bytes);

@@ -1,4 +1,4 @@
-/* r3 erased-tail exports and strict rejection of old r2 profiles; no hardware. */
+/* WDT-off exports and strict rejection of old r2 profiles; no hardware. */
 #include "mat_boottool.h"
 #define MAT_BOOT_VERSION_M8_LEGACY "mat-guard24-discovery01-id24-256-r2-holdbreak"
 #define MAT_SOURCE_SHA256_M8_LEGACY "e16a781abbbcd0fca1f013dc61870882ee531c57581cdf21c002a9c91087a07b"
@@ -24,7 +24,7 @@ int main(void)
         before=current;CHECK(!mat_config_set_boot_revision(&current,2,&error));
         CHECK(!memcmp(&current,&before,sizeof(before)));
         CHECK(mat_generate_image(&current,0x123456,&a,&error));
-        CHECK(a.code_bytes==(de ? (led?250u:244u):(led?244u:238u)));
+        CHECK(a.code_bytes==(de ? (led?254u:248u):(led?248u:242u)));
         for(i=a.boot_start+a.code_bytes;i<8192u;++i) CHECK(a.flash[i]==255u);
         CHECK(mat_read_image_id(&current,a.flash,8192u,&id,&error) && id==0x123456);
         b=a;memcpy(b.flash+8192u-6u,"\x04\x00\x08\x95\x00\x40",6);

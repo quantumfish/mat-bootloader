@@ -7,10 +7,12 @@ from . import __version__
 from .protocol import DEVICES, CLOCK_LABELS, allowed_clocks, allowed_bauds, load_image, validate_baud
 from .maintenance import Service
 from .transport import serial_ports, validate_port
+from .workflow import validate_break_mode
 
-TRANSPORTS={"cntr440":"CNTR440 / RS-485","serial":"USB-UART / RS-232 (BREAK)"}
+BREAK_MODES={"auto":"Автоматически","native":"Обычный BREAK","slow-zero":"BREAK через 00 на 300 бод"}
 ENTRY_ACTIVE="Загрузчик уже активен"
 ENTRY_MANUAL="RESET / питание с BREAK"
+ENTRY_RESET="Аппаратный RESET с BREAK"
 ENTRY_DTR="Arduino USB: DTR + BREAK"
 
 
@@ -22,9 +24,10 @@ class App:
         self.file=tk.StringVar(); self.baud=tk.StringVar(value='115200')
         self.mcu=tk.StringVar(value=DEVICES['atmega8l'].label)
         self.clock=tk.StringVar(value=CLOCK_LABELS[7372800])
-        self.transport=tk.StringVar(value=TRANSPORTS['cntr440']); self.port=tk.StringVar()
-        self.entry=tk.StringVar(value=ENTRY_MANUAL)
-        self.status=tk.StringVar(value='Нажмите «Найти платы», затем перезапустите питание по подсказке окна.')
+        self.port=tk.StringVar(); self.port_names={}
+        self.break_mode=tk.StringVar(value=BREAK_MODES['auto']); self.advanced_visible=False
+        self.entry=tk.StringVar(value=ENTRY_RESET)
+        self.status=tk.StringVar(value='Выберите COM-порт и нажмите «Найти платы».')
         self.result=tk.StringVar()
         root.title(f'MAT App Flasher {__version__} — UART')
         root.geometry('880x890'); root.minsize(780,730)
@@ -46,23 +49,30 @@ class App:
             values=[CLOCK_LABELS[hz] for hz in allowed_clocks()],state='readonly',width=39)
         self.clock_choice.grid(row=2,column=1,sticky='w',padx=10)
         self.clock_choice.bind('<<ComboboxSelected>>',self.change_clock)
-        ttk.Label(outer,text='Подключение').grid(row=3,column=0,sticky='w',pady=6)
-        self.transport_choice=ttk.Combobox(outer,textvariable=self.transport,values=list(TRANSPORTS.values()),state='readonly',width=26)
-        self.transport_choice.grid(row=3,column=1,columnspan=2,sticky='w',padx=10)
-        self.transport_choice.bind('<<ComboboxSelected>>',self.change_transport)
-        ttk.Label(outer,text='COM-порт').grid(row=4,column=0,sticky='w',pady=6)
-        self.port_choice=ttk.Combobox(outer,textvariable=self.port,state='disabled',width=26)
-        self.port_choice.grid(row=4,column=1,sticky='w',padx=10)
-        self.refresh=ttk.Button(outer,text='Обновить',command=self.refresh_ports,state='disabled')
-        self.refresh.grid(row=4,column=2)
-        ttk.Label(outer,text='Скорость загрузчика').grid(row=5,column=0,sticky='w',pady=6)
-        self.speed=ttk.Combobox(outer,textvariable=self.baud,values=allowed_bauds(7372800),state='readonly',width=14)
-        self.speed.grid(row=5,column=1,sticky='w',padx=10)
+        ttk.Label(outer,text='COM-порт').grid(row=3,column=0,sticky='w',pady=6)
+        self.port_choice=ttk.Combobox(outer,textvariable=self.port,state='readonly',width=48)
+        self.port_choice.grid(row=3,column=1,sticky='ew',padx=10)
+        self.refresh=ttk.Button(outer,text='Обновить',command=self.refresh_ports)
+        self.refresh.grid(row=3,column=2)
+        ttk.Label(outer,text='Скорость загрузчика').grid(row=4,column=0,sticky='w',pady=6)
+        speed_controls=ttk.Frame(outer); speed_controls.grid(row=4,column=1,sticky='w',padx=10)
+        self.speed=ttk.Combobox(speed_controls,textvariable=self.baud,values=allowed_bauds(7372800),state='readonly',width=14)
+        self.speed.pack(side='left')
+        self.advanced=ttk.Button(speed_controls,text='Дополнительно…',command=self.toggle_advanced)
+        self.advanced.pack(side='left',padx=(16,0))
         self.find=ttk.Button(outer,text='Найти платы',command=lambda:self.start('find'))
-        self.find.grid(row=5,column=2)
-        ttk.Label(outer,text='Вход в загрузчик').grid(row=6,column=0,sticky='w',pady=6)
-        self.entry_choice=ttk.Combobox(outer,textvariable=self.entry,values=[ENTRY_ACTIVE,ENTRY_MANUAL],state='readonly')
-        self.entry_choice.grid(row=6,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        self.find.grid(row=4,column=2)
+        ttk.Label(outer,text='Вход в загрузчик').grid(row=5,column=0,sticky='w',pady=6)
+        self.entry_choice=ttk.Combobox(outer,textvariable=self.entry,values=[ENTRY_ACTIVE,ENTRY_RESET,ENTRY_DTR],state='readonly')
+        self.entry_choice.grid(row=5,column=1,columnspan=2,sticky='ew',padx=(10,0))
+        self.advanced_panel=ttk.Frame(outer,padding=(0,4))
+        self.advanced_panel.grid(row=6,column=0,columnspan=3,sticky='ew')
+        self.break_label=ttk.Label(self.advanced_panel,text='Режим BREAK')
+        self.break_label.grid(row=0,column=0,sticky='w',pady=6)
+        self.break_choice=ttk.Combobox(self.advanced_panel,textvariable=self.break_mode,values=list(BREAK_MODES.values()),state='readonly',width=31)
+        self.break_choice.grid(row=0,column=1,sticky='w',padx=10)
+        self.break_choice.bind('<<ComboboxSelected>>',self.change_break_mode)
+        self.advanced_panel.grid_remove()
         ttk.Label(outer,text='Плата').grid(row=7,column=0,sticky='w',pady=6)
         self.targets=ttk.Combobox(outer,state='readonly')
         self.targets.grid(row=7,column=1,columnspan=2,sticky='ew',padx=(10,0))
@@ -83,7 +93,7 @@ class App:
         self.log=tk.Text(outer,height=16,wrap='word',state='disabled')
         self.log.grid(row=12,column=0,columnspan=3,sticky='nsew')
         ttk.Label(outer,text='Выбранная плата мигает. После поиска, Program и Verify загрузчик остаётся активным.\n«Запустить приложение» или закрытие окна освобождает соединение.',wraplength=800).grid(row=13,column=0,columnspan=3,sticky='w',pady=(12,0))
-        self.controls()
+        self.refresh_entry_modes(); self.refresh_ports(); self.controls()
         root.protocol('WM_DELETE_WINDOW',self.close); root.after(60,self.poll)
 
     def log_line(self,text):
@@ -98,34 +108,65 @@ class App:
             widget.configure(state='normal' if idle and self.connected and self.nodes else 'disabled')
         self.release.configure(state='normal' if idle and self.connected else 'disabled')
         self.targets.configure(state='readonly' if idle and self.connected and self.nodes else 'disabled')
-        for widget in (self.speed,self.entry_choice,self.mcu_choice,self.clock_choice,self.transport_choice):
+        for widget in (self.speed,self.entry_choice,self.mcu_choice,self.clock_choice):
             widget.configure(state='readonly' if idle and not self.connected else 'disabled')
-        ports_enabled=idle and not self.connected and self.transport.get()==TRANSPORTS['serial']
+        ports_enabled=idle and not self.connected
         self.port_choice.configure(state='readonly' if ports_enabled else 'disabled')
         self.refresh.configure(state='normal' if ports_enabled else 'disabled')
+        self.break_choice.configure(state='readonly' if ports_enabled else 'disabled')
+        self.advanced.configure(state='disabled' if self.closing else 'normal')
         self.stop.configure(state='normal' if self.busy and not self.closing else 'disabled')
 
-    def chosen_transport(self):
-        for name,label in TRANSPORTS.items():
-            if label==self.transport.get():return name
-        raise ValueError('Выберите способ подключения')
+    def toggle_advanced(self):
+        self.advanced_visible=not self.advanced_visible
+        if self.advanced_visible:self.advanced_panel.grid()
+        else:self.advanced_panel.grid_remove()
+        self.advanced.configure(text='Скрыть настройки' if self.advanced_visible else 'Дополнительно…')
+
+    def chosen_port(self):
+        port=self.port_names.get(self.port.get())
+        if port is None:raise ValueError('Выберите COM-порт из списка.')
+        return validate_port(port)
+
+    def chosen_break_mode(self):
+        for name,label in BREAK_MODES.items():
+            if label==self.break_mode.get():return name
+        raise ValueError('Выберите режим BREAK')
 
     def refresh_ports(self):
-        if self.connected or self.busy:return
+        if self.connected or self.busy or self.closing:return
         try:
-            ports=[item['port'] for item in serial_ports()]
-            self.port_choice['values']=ports
-            if self.port.get() not in ports:self.port.set(ports[0] if len(ports)==1 else '')
+            selected=self.port_names.get(self.port.get())
+            ports={}; usb_ports=[]
+            for item in serial_ports():
+                port=validate_port(item['port'])
+                description=(item.get('description') or '').strip()
+                label=f'{port} — {description}' if description and description!=port else port
+                ports[label]=port
+                if item.get('usb') is True:usb_ports.append(label)
+            self.port_names=ports
+            self.port_choice['values']=list(ports)
+            current=next((label for label,port in ports.items() if port==selected),'')
+            automatic=usb_ports[0] if len(usb_ports)==1 else (next(iter(ports)) if len(ports)==1 else '')
+            self.port.set(current or automatic)
+            if self.port.get():self.status.set(f'Выбран {self.port.get()}. Нажмите «Найти платы».')
+            elif ports:self.status.set('Найдено несколько COM-портов. Выберите порт по описанию и нажмите «Найти платы».')
+            else:self.status.set('COM-порты не найдены. Подключите адаптер и нажмите «Обновить».')
         except Exception as exc:
             messagebox.showerror('COM-порты',str(exc),parent=self.root)
 
-    def change_transport(self,event=None):
-        serial=self.chosen_transport()=='serial'
-        self.entry_choice['values']=[ENTRY_ACTIVE,ENTRY_MANUAL,ENTRY_DTR] if serial else [ENTRY_ACTIVE,ENTRY_MANUAL]
-        if not serial and self.entry.get()==ENTRY_DTR:self.entry.set(ENTRY_MANUAL)
-        if serial:self.refresh_ports()
-        self.result.set(''); self.controls()
-        self.status.set('Выберите COM-порт с поддержкой BREAK.' if self.chosen_transport()=='serial' else 'CNTR440 будет найден автоматически.')
+    def refresh_entry_modes(self):
+        manual=ENTRY_MANUAL if self.chosen_break_mode()=='native' else ENTRY_RESET
+        self.entry_choice['values']=[ENTRY_ACTIVE,manual,ENTRY_DTR]
+        if self.entry.get() in (ENTRY_MANUAL,ENTRY_RESET):
+            self.entry.set(manual)
+
+    def change_break_mode(self,event=None):
+        self.refresh_entry_modes();self.result.set('');self.controls()
+        mode=self.chosen_break_mode()
+        self.status.set('Режим связи будет выбран по ответу платы.' if mode=='auto' else
+                        'Для ручного входа подайте аппаратный RESET. Включение питания не гарантирует вход в режиме 00 на 300 бод.'
+                        if mode=='slow-zero' else 'Выбран обычный BREAK.')
 
     def chosen_mcu(self):
         for name,target in DEVICES.items():
@@ -181,7 +222,8 @@ class App:
         if self.busy or self.closing: return
         identity=None
         try:
-            transport=self.chosen_transport(); port=validate_port(self.port.get()) if transport=='serial' else None
+            port=self.chosen_port()
+            break_mode=self.chosen_break_mode();validate_break_mode('serial',break_mode)
             cpu_hz=self.chosen_clock();validate_baud(int(self.baud.get()),self.chosen_mcu(),cpu_hz)
         except ValueError as exc:
             messagebox.showerror('Подключение',str(exc),parent=self.root); return
@@ -196,12 +238,13 @@ class App:
             self.nodes=[]; self.targets['values']=[]; self.targets.set('')
         self.busy=True; self.operation=operation
         if operation!='select': self.result.set(''); self.bar['value']=0
-        self.status.set('Операция выполняется…'); self.controls()
+        self.status.set('Определяем режим связи…' if operation=='find' and break_mode=='auto' and not self.connected else 'Операция выполняется…')
+        self.controls()
         if self.service is None:
             self.service=Service(self.events,self.cancel); self.worker=self.service.thread
         self.service.submit(operation,identity=identity,image_path=self.file.get(),baud=int(self.baud.get()),
-            entry=self.wait_for_reset if self.entry.get()==ENTRY_MANUAL else None,mcu=self.chosen_mcu(),transport=transport,port=port,
-            reset_dtr=self.entry.get()==ENTRY_DTR,cpu_hz=cpu_hz)
+            entry=self.wait_for_reset if self.entry.get() in (ENTRY_MANUAL,ENTRY_RESET) else None,mcu=self.chosen_mcu(),transport='serial',port=port,
+            reset_dtr=self.entry.get()==ENTRY_DTR,cpu_hz=cpu_hz,break_mode=break_mode)
 
     def poll(self):
         try:
@@ -209,8 +252,15 @@ class App:
                 kind,value=self.events.get_nowait()
                 if self.closing: continue
                 if kind=='entry':
-                    self.status.set('BREAK удерживается. Теперь перезапустите питание платы или подайте RESET.')
-                    if not messagebox.askokcancel('BREAK удерживается','BREAK уже включён. Теперь:\n\n1. Выключите и включите питание платы или подайте RESET.\n2. После включения платы нажмите OK.\n\nСброс питания ДО этого окна не переводит работающее приложение в загрузчик.\nЕсли программатор тоже питает плату, нужен сброс на всех источниках питания либо RESET.',parent=self.root):
+                    mode=self.chosen_break_mode(); slow=mode=='slow-zero'
+                    self.status.set('Подайте аппаратный RESET платы для определения режима связи.' if mode=='auto' else
+                                    '00 на 300 бод передаются. Теперь подайте аппаратный RESET платы.' if slow else
+                                    'BREAK удерживается. Теперь перезапустите питание платы или подайте RESET.')
+                    title='BREAK удерживается' if mode=='native' else 'Подайте RESET'
+                    prompt=('Для подключения платы:\n\n1. Подайте аппаратный RESET платы.\n2. После сброса нажмите OK.\n\nВключение питания само по себе не гарантирует вход.' if mode=='auto' else
+                            'Поток 00 на 300 бод уже включён. Теперь:\n\n1. Подайте аппаратный RESET платы.\n2. После сброса нажмите OK.\n\nВключение питания само по себе не гарантирует вход в этом режиме.' if slow else
+                            'BREAK уже включён. Теперь:\n\n1. Выключите и включите питание платы или подайте RESET.\n2. После включения платы нажмите OK.\n\nСброс питания ДО этого окна не переводит работающее приложение в загрузчик.\nЕсли программатор тоже питает плату, нужен сброс на всех источниках питания либо RESET.')
+                    if not messagebox.askokcancel(title,prompt,parent=self.root):
                         self.cancel.set()
                     self.entry_ready.set()
                 elif kind=='connection':
@@ -236,7 +286,9 @@ class App:
     def done(self,operation,result,error):
         self.busy=False; self.controls()
         if error:
-            self.status.set('Операция остановлена. Соединение не освобождается; автоматического повтора/отката нет.')
+            self.status.set('Операция остановлена. '+
+                            ('Соединение сохраняется; автоматического повтора/отката нет.' if self.connected else
+                             'Соединение закрыто. Повторите поиск; автоматического повтора/отката нет.'))
             self.log_line(error); messagebox.showerror('MAT App Flasher',error,parent=self.root); return
         if operation=='find':
             self.nodes=result
@@ -252,7 +304,7 @@ class App:
             self.status.set(f"ID {result['id']} выбран; {suffix}. Загрузчик ожидает.")
         elif operation=='release':
             self.nodes=[]; self.targets['values']=[]; self.targets.set(''); self.controls()
-            self.status.set('Соединение освобождено. Приложение запускается по watchdog загрузчика.')
+            self.status.set('Соединение освобождено. Приложение запускается с выключенным watchdog.')
         else:
             self.bar['value']=100
             self.status.set('Приложение записано и проверено; загрузчик ожидает.' if operation=='program' else 'Приложение совпадает с образом; загрузчик ожидает.')

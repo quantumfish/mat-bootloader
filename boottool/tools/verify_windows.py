@@ -55,10 +55,9 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy();env['PATH']=str(args.compiler.parent)+os.pathsep+env['PATH']
     report={'status':'INCOMPLETE','hardware_access':False,'sanitizers':False,
-            'bounded_models_requested':args.model,'modern_model_requested':bool(args.model and args.avr_bin),
-            'modern_execution_model':{'status':'NOT_RUN'},
-            'no_de_execution_model':{'status':'NOT_RUN'},
-            'm328_counter_execution_model':{'status':'NOT_RUN'},
+            'bounded_models_requested':args.model,'wdt_off_models_requested':bool(args.model and args.avr_bin),
+            'wdt_off_execution_model':{'status':'NOT_RUN'},
+            'wdt_off_factory_model':{'status':'NOT_RUN'},
             'compiler':str(args.compiler),'commands':[],'cli_cases':[]}
     path=OUT/'windows-verification.json'
     def save():path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -74,11 +73,7 @@ def main():
         return r
     save()
     run([args.compiler,'--version'],label='compiler version')
-    run([sys.executable,'-B',ROOT/'tools/prepare_templates.py','--check'],label='frozen templates/provenance')
-    run([sys.executable,'-B',ROOT/'tools/prepare_m16_templates.py'],label='ATmega16 templates/provenance')
-    run([sys.executable,'-B',ROOT/'tools/prepare_modern_templates.py'],label='modern templates/provenance')
-    run([sys.executable,'-B',ROOT/'tools/prepare_no_de_templates.py'],label='no-DE templates/provenance')
-    run([sys.executable,'-B',ROOT/'tools/prepare_legacy_modern_templates.py'],label='immutable legacy modern templates/provenance')
+    run([sys.executable,'-B',ROOT/'tools/prepare_wdt_templates.py','--check'],label='current WDT-off templates/provenance')
     common=['-std=c11','-O2','-Wall','-Wextra','-Wpedantic','-Werror','-Wformat=2','-I',ROOT/'include']
     for name in ['test_config','test_util','test_identity','test_firmware','test_m16','test_modern','test_modern_revisions','test_m8_revisions','test_nano_clock','test_clocks','test_no_de','test_usbasp_sck','test_usbasp_port']:
         target=OUT/f'{name}.exe'
@@ -184,7 +179,6 @@ def main():
         cli(f'supply {supply} BOD {bod}', ['validate','--config',config_path],code)
     moved=copy/'MAT BootTool проверка.exe';moved.write_bytes(EXE.read_bytes())
     cli('EXE Unicode/spaces path',['validate','--config',config_path],executable=moved)
-    reference=ROOT/'build/gnu-m8-r3'
     generated=[]
     for pin,level in [(3,0),(3,1),(5,1),(None,1)]:
         for baud in [9600,19200,38400,57600,115200,230400,460800]:
@@ -194,11 +188,10 @@ def main():
             prefix=copy/f'образ_D{pin}_{level}_{baud}'
             cli(f'generate D{pin}/{level}/{baud}',['generate-test','--config',config_path,'--id','123456','--output',prefix])
             flash=decode(Path(str(prefix)+'.flash.hex'));eeprom=decode(Path(str(prefix)+'.eeprom.hex'))
-            assert len(flash)==8192 and flash[:2]==bytes.fromhex('9acf' if pin is not None else '99cf') and flash[2:0x1f00]==b'\xff'*(0x1f00-2)
+            assert len(flash)==8192 and flash[:2]==bytes.fromhex('9ccf' if pin is not None else '9bcf') and flash[2:0x1f00]==b'\xff'*(0x1f00-2)
             assert eeprom==bytes([config['rs485']['address']])+b'\xff'*511
-            profile=f'led_PD{pin}_{"high" if level else "low"}' if pin is not None else 'led_none'
-            expected=reference/profile/f'baud_{baud}/program.bin'
-            assert flash[0x1f00:]==expected.read_bytes(),f'Windows generator vs real GNU mismatch: {prefix}'
+            code_bytes=254 if pin is not None else 248
+            assert flash[0x1f00+code_bytes:]==b'\xff'*(256-code_bytes)
             generated.append({'pin':f'PD{pin}','active_level':level,'baud':baud,
                               'boot_sha256':hashlib.sha256(flash[0x1f00:]).hexdigest()})
     before_files={s:digest(Path(str(prefix)+s)) for s in ['.flash.hex','.eeprom.hex']}
@@ -226,8 +219,8 @@ def main():
             cli(f'{variant} LED={led} Windows export',['generate-test','--config',m16_path,'--id','123456','--output',m16_prefix])
             flash=decode(Path(str(m16_prefix)+'.flash.hex'));eeprom=decode(Path(str(m16_prefix)+'.eeprom.hex'))
             assert len(flash)==16384 and len(flash[0x3f00:])==256
-            assert flash[0x3ffa:]==b'\xff'*6,'ATmega16 boot tail is free padding, without legacy urboot metadata'
-            assert flash[:2]==bytes.fromhex('0c94') and int.from_bytes(flash[2:4],'little')*2==(0x3f36 if led else 0x3f34)
+            assert flash[0x3f00+(254 if led else 248):]==b'\xff'*(2 if led else 8)
+            assert flash[:2]==bytes.fromhex('0c94') and int.from_bytes(flash[2:4],'little')*2==(0x3f3a if led else 0x3f38)
             assert flash[4:0x3f00]==b'\xff'*(0x3f00-4)
             assert eeprom==bytes([m16_config['rs485']['address']])+b'\xff'*511
             m16_generated.append({'mcu':variant,'led':led,'flash_bytes':len(flash),'boot_sha256':hashlib.sha256(flash[0x3f00:]).hexdigest()})
@@ -245,7 +238,7 @@ def main():
         modern_config=json.loads(json.dumps(config));modern_config['mcu']=variant
         modern_config['bootloader'].update(version=modern['version'],source_sha256=modern['source_sha256'])
         modern_config['power'].update(supply_mv=3300,bod_mv=2700)
-        modern_config['fuses'].update(lfuse=0xf7,hfuse=0xce if size==32768 else 0xcd,efuse=0xfd if size==32768 else 0xfe)
+        modern_config['fuses'].update(lfuse=0xf7,hfuse=0xde if size==32768 else 0xdd,efuse=0xfd if size==32768 else 0xfe)
         if variant=='atmega328pb':
             modern_config['clock']['full_swing']=False
             modern_config['fuses'].update(lfuse=0xfd,efuse=0xf5)
@@ -275,7 +268,7 @@ def main():
     run([args.compiler,*common,*CORE,ROOT/'win/tests/make_no_de_profiles.c','-o',OUT/'make_no_de_profiles.exe'],label='compile no-DE configuration fixture producer')
     run([OUT/'make_no_de_profiles.exe',no_de_configs],label='generate no-DE configuration fixtures with public profile setter')
     no_de_generated=[]
-    aliases={'atmega16l':'atmega16','atmega16a':'atmega16','atmega88p':'atmega88','atmega168p':'atmega168','atmega328':'atmega328p','atmega328pb':'atmega328p'}
+    aliases={'atmega8l':'atmega8','atmega16l':'atmega16','atmega16a':'atmega16','atmega88p':'atmega88','atmega168p':'atmega168','atmega328':'atmega328p','atmega328pb':'atmega328p'}
     for no_de_path in sorted(no_de_configs.glob('*.json')):
         c=json.loads(no_de_path.read_text(encoding='utf-8'));assert c['rs485']['de']['enabled'] is False
         variant=c['mcu'];led=c['led']['enabled'];fixture=next(p for p in no_de_manifest['profiles'] if p['mcu']==aliases.get(variant,variant) and p['enabled']==led)
@@ -312,32 +305,28 @@ def main():
         assert eeprom==bytes([c['rs485']['address']])+b'\xff'*(len(eeprom)-1)
         if size==32768:
             de=c['rs485']['de'].get('enabled',True);led=c['led']['enabled']
-            verify_328_layout(flash,(256 if led else 250) if de else (250 if led else 244))
+            verify_328_layout(flash,(256 if led else 250) if de else (254 if led else 248))
         examples.append({'path':example_path.relative_to(ROOT).as_posix(),'mcu':variant,
                          'flash_sha256':hashlib.sha256(flash).hexdigest()})
     after=snapshot();assert before==after,'Offline/unconfirmed commands touched jobs or production identity journal'
     report['offline_filesystem_snapshot_before']=before
     report['offline_filesystem_snapshot_after']=after
-    report['generated_images_matching_independent_GNU']=generated
+    report['m8_windows_exports']=generated
     report['m16_windows_exports']=m16_generated
     report['modern_windows_exports_matching_GNU']=modern_generated
     report['no_de_windows_exports_matching_GNU']=no_de_generated
     report['shipped_example_exports']=examples
     if args.model:
-        run([sys.executable,'-B',ROOT/'tests/test_clock_models.py','--library',library],label='seven-clock bounded timing models',timeout=180)
-        run([sys.executable,'-B',ROOT/'tests/test_firmware_model.py','--library',library],label='bounded AVR execution of Windows-generated bytes',timeout=900)
-        model={'status':'PASS_R2_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1],
-               'core_source_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in [*CORE,ROOT/'include/mat_boottool.h',ROOT/'src/templates.h',ROOT/'tests/test_firmware_model.py']}}
+        if not args.avr_bin:raise ValueError('--model requires --avr-bin for current WDT-off instruction/GNU checks')
+        run([sys.executable,'-B',ROOT/'tests/test_wdt_models.py','--library',library,'--avr-bin',args.avr_bin,
+             '--full','--output',OUT/'wdt-model-verification.json'],label='WDT-off independent GNU and AVR execution models',timeout=3600)
+        model={'status':'PASS_WDT_OFF_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1],
+               'core_source_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in [*CORE,ROOT/'include/mat_boottool.h',*sorted((ROOT/'src').glob('templates*.h')),ROOT/'tests/test_wdt_models.py']}}
         (OUT/'firmware-model-verification.json').write_text(json.dumps(model,indent=2)+'\n',encoding='utf-8')
-        run([sys.executable,'-B',ROOT/'tests/test_m16_model.py','--library',library],label='bounded ATmega16 execution of Windows-generated bytes',timeout=900)
-        report['m16_execution_model']={'status':'PASS_M16_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1]}
-        if args.avr_bin:
-            run([sys.executable,'-B',ROOT/'tests/test_modern_model.py','--library',library,'--avr-bin',args.avr_bin],label='bounded modern AVR execution of Windows-generated bytes',timeout=900)
-            report['modern_execution_model']={'status':'PASS_MODERN_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1]}
-            run([sys.executable,'-B',ROOT/'tests/test_no_de_model.py','--library',library,'--avr-bin',args.avr_bin],label='bounded no-DE AVR execution of Windows-generated bytes',timeout=900)
-            report['no_de_execution_model']={'status':'PASS_NO_DE_FIRMWARE_MODEL_WINDOWS','command':report['commands'][-1]}
-            run([sys.executable,'-B',ROOT/'tests/test_m328_counters.py','--library',library,'--avr-bin',args.avr_bin],label='ATmega328 read lengths and unaligned WRITE counters of Windows-generated bytes',timeout=900)
-            report['m328_counter_execution_model']={'status':'PASS_M328_COUNTER_MODEL_WINDOWS','command':report['commands'][-1]}
+        report['wdt_off_execution_model']=model
+        run([sys.executable,'-B',ROOT/'tests/test_wdt_factory.py','--library',library,'--avr-bin',args.avr_bin,
+             '--output',OUT/'wdt-factory-verification.json'],label='WDT-off factory trampoline reentry models',timeout=900)
+        report['wdt_off_factory_model']={'status':'PASS','command':report['commands'][-1]}
     report.update(status='PASS_WINDOWS_CORE_AND_CLI_OFFLINE' ,exe_sha256=digest(EXE),
                   physical_ISP_tested=False,gui_runtime_tested=False)
     save();print('REPORT',path,flush=True)

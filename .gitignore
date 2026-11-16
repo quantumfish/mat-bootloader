@@ -1,5 +1,6 @@
 /boottool/build/
 /app-flasher/build/
+/hardware/wdt/build/
 __pycache__/
 *.pyc
 .venv/

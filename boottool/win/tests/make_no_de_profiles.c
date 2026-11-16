@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 int main(int argc,char **argv){
-    const char *names[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
+    const char *names[]={"atmega8l","atmega8","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
     mat_config c;mat_error error;unsigned n,led;char json[8192],path[2048];FILE *f;
     assert(argc==2);
     for(n=0;n<sizeof(names)/sizeof(*names);++n)for(led=0;led<2;++led){

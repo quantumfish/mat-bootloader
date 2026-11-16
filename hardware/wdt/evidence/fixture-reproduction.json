@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "hardware_access": false,
+  "toolchain": "avr-gcc.exe (GCC) 16.1.0",
+  "variants": [
+    {
+      "mcu": "atmega328p",
+      "mode": "off",
+      "vectors_bytes": 104,
+      "code_bytes": 664,
+      "hex_sha256": "8c87f5992fa8637717648b5fc7ff9370bc9cb77b0966815b6c56ed3a2986d0ef",
+      "bin_sha256": "e97f69e6417e32c09e79af4d1a8144d50ae582b584c6c1578559ce5dd49d6664",
+      "capture_before_crt": true,
+      "normal_execution_has_no_wdr_or_wdt_write": true
+    },
+    {
+      "mcu": "atmega328p",
+      "mode": "service",
+      "vectors_bytes": 104,
+      "code_bytes": 688,
+      "hex_sha256": "0c6656a4d6f7ba6b8c5471183b5ff1b62428fe3875e0e3f24fee83fc2876b201",
+      "bin_sha256": "da4f7df7b5a133c304ca70c4a2c386308e9e51bdedb268c7d8648740526afbd4",
+      "capture_before_crt": true,
+      "normal_execution_has_no_wdr_or_wdt_write": false
+    },
+    {
+      "mcu": "atmega328pb",
+      "mode": "off",
+      "vectors_bytes": 180,
+      "code_bytes": 740,
+      "hex_sha256": "b7b36ee2bd632a69d1b0602394532e2a31dc0890161a0dbcc38bdaec1bbacfe1",
+      "bin_sha256": "8076f769ded3fa178ce368184a544e63da049c603cd53455dced40a3deeac581",
+      "capture_before_crt": true,
+      "normal_execution_has_no_wdr_or_wdt_write": true
+    },
+    {
+      "mcu": "atmega328pb",
+      "mode": "service",
+      "vectors_bytes": 180,
+      "code_bytes": 764,
+      "hex_sha256": "371d332a17be5893ab7ffb30efb46ee13d5ec8a1d615dde841292bdbd4cef44e",
+      "bin_sha256": "f65fa05d04637479d5d52cba84e964c8e85daf2b120f6979c2b40e0261f71bdc",
+      "capture_before_crt": true,
+      "normal_execution_has_no_wdr_or_wdt_write": false
+    }
+  ]
+}

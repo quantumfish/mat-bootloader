@@ -6,14 +6,16 @@
 static mat_error error;
 #define CHECK(x) do { if(!(x)){fprintf(stderr,"FAIL line %d: %s: %s\n",__LINE__,#x,error.message);exit(1);} }while(0)
 int main(void) {
-    const char *mcus[]={"atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
+    const char *mcus[]={"atmega8l","atmega8","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
     const unsigned hz[]={3686400,4000000,7372800,8000000,12000000,16000000,20000000};
     const unsigned rates[]={9600,19200,38400,57600,115200,230400,250000,460800};
     unsigned m,f,s,b,de,images=0,negative=0,clock_cases=0;
     mat_config c,before,bad,reference;mat_image image,original;uint8_t low,high,extended;
-    for(m=0;m<11;++m)for(f=0;f<7;++f)for(s=0;s<3;++s){
-        unsigned limit=(m==0||m==2)?8000000u:m<4?16000000u:20000000u;
-        int clock_ok=hz[f]<=limit,osc_ok=!(s==2&&m==10)&&!(s==1&&hz[f]>(m<4?8000000u:16000000u));
+    for(m=0;m<sizeof(mcus)/sizeof(*mcus);++m)for(f=0;f<7;++f)for(s=0;s<3;++s){
+        const mat_mcu_profile *profile=mat_find_mcu_profile(mcus[m]);
+        int low_grade=!strcmp(mcus[m],"atmega8l")||!strcmp(mcus[m],"atmega16l");
+        unsigned limit=low_grade?8000000u:profile->has_efuse?20000000u:16000000u;
+        int clock_ok=hz[f]<=limit,osc_ok=!(s==2&&!strcmp(mcus[m],"atmega328pb"))&&!(s==1&&hz[f]>(profile->has_efuse?16000000u:8000000u));
         CHECK(mat_clock_allowed(mcus[m],hz[f])==clock_ok);
         mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,mcus[m],&error));
         c.supply_mv=5000;c.bod_mv=0;c.cpu_hz=hz[f];c.crystal_full_swing=s==2;
@@ -21,7 +23,10 @@ int main(void) {
         CHECK(mat_derive_fuses(&c,&low,&high,&error)==(clock_ok&&osc_ok));++clock_cases;
         if(!(clock_ok&&osc_ok)){++negative;continue;}
         CHECK(mat_derive_efuse(&c,&extended,&error));c.lfuse=low;c.hfuse=high;c.efuse=extended;
-        if(m>=4) CHECK(low==(!s?0xe0u:s==2?0xf7u:hz[f]<8000000u?0xfdu:0xffu));
+        /* The application may disable/re-enable WDT: hardware WDTON must be 1.
+         * ATmega16/L/A has no WDTON; bit6 is JTAGEN and remains disabled. */
+        CHECK(!profile->watchdog_fuse || (high & (profile->has_efuse?0x10u:0x40u)));
+        if(profile->has_efuse) CHECK(low==(!s?0xe0u:s==2?0xf7u:hz[f]<8000000u?0xfdu:0xffu));
         else {CHECK(low==(!s?0xe0u:0xffu));CHECK(((high&0x10u)==0)==(s==2));}
         for(b=0;b<8;++b){
             int exact=hz[f]%(16u*rates[b])==0u&&hz[f]/(16u*rates[b])<=256u;
@@ -35,7 +40,7 @@ int main(void) {
             }
         }
         bad=c;bad.supply_mv=4499u;bad.bod_mv=0;
-        CHECK(mat_derive_fuses(&bad,&low,&high,&error)==(hz[f]<=8000000u&&m!=1));
+        CHECK(mat_derive_fuses(&bad,&low,&high,&error)==(hz[f]<=8000000u&&profile->minimum_supply_mv<=4499u));
         bad=c;bad.supply_mv=5501u;CHECK(!mat_derive_fuses(&bad,&low,&high,&error));
     }
     CHECK(!mat_clock_allowed("ATmega328P",16000000)&&!mat_clock_allowed("atmega328p",1000000));
@@ -49,17 +54,23 @@ int main(void) {
     before=c;CHECK(!mat_config_set_clock(&c,20000000,&error)&&!memcmp(&c,&before,sizeof(c)));
     strcpy(c.clock_type,"external_clock");strcpy(c.clock_startup,"6ck_65ms");
     CHECK(mat_config_set_clock(&c,20000000,&error)&&c.cpu_hz==20000000&&c.lfuse==0xe0);
-    for(m=0;m<11;++m){
+    for(m=0;m<sizeof(mcus)/sizeof(*mcus);++m){
         mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,"atmega328pb",&error));c.supply_mv=5000;
         CHECK(mat_config_set_clock(&c,16000000,&error));CHECK(mat_config_set_mcu(&c,mcus[m],&error));
-        CHECK(c.cpu_hz==((m==0||m==2)?7372800u:16000000u));CHECK(mat_validate_config(&c,0,&error));
+        CHECK(c.cpu_hz==((!strcmp(mcus[m],"atmega8l")||!strcmp(mcus[m],"atmega16l"))?7372800u:16000000u));CHECK(mat_validate_config(&c,0,&error));
     }
-    /* The physically qualified Nano factory bytes/fuses are unchanged. */
+    /* WDT-off Nano uses WDTON unprogrammed; equal UART divisors keep code identical. */
     mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,"atmega328pb",&error));c.supply_mv=5000;c.bod_mv=4300;
     c.led=(mat_pin){'D',5};CHECK(mat_config_set_de_enabled(&c,0,&error));CHECK(mat_config_set_clock(&c,16000000,&error));
-    CHECK(c.lfuse==0xff&&c.hfuse==0xce&&c.efuse==0xf4);CHECK(mat_generate_image(&c,0x123456,&image,&error));
+    CHECK(c.lfuse==0xff&&c.hfuse==0xde&&c.efuse==0xf4);CHECK(mat_generate_image(&c,0x123456,&image,&error));
     reference=c;CHECK(mat_config_set_clock(&reference,7372800,&error));CHECK(reference.rs485_baud==115200);
     CHECK(mat_generate_image(&reference,0x123456,&original,&error));CHECK(!memcmp(image.flash,original.flash,sizeof(image.flash)));
+    /* Independent byte pin of the WDT-off image already measured on Nano PB. */
+    CHECK(mat_config_set_de_enabled(&c,1,&error));CHECK(mat_generate_image(&c,0x00f36c,&image,&error));
+    {char digest[65];mat_sha256_hex(image.flash+image.boot_start,256,digest);
+     CHECK(!strcmp(digest,"a1a5362fda12e4f67785e4ee85992c45cb217f04eeb88df19b745bca956507b8"));
+     mat_sha256_hex(image.flash+image.boot_start,512,digest);
+     CHECK(!strcmp(digest,"eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892"));}
     printf("PASS clock matrix: %u MCU/frequency/source cases, %u generated exact-baud DE/no-DE images, %u rejected combinations; voltage/CKSEL/source limits, atomic changes, PB16 byte equivalence.\n",clock_cases,images,negative);
     return 0;
 }

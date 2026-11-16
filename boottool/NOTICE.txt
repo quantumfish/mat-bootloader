@@ -1,3 +1,14 @@
+MAT BootTool 0.7.0, Windows x64, 2026-11-16.
+Current sources: firmware/guard24_wdt_off_*.S (six family/direction variants).
+All supported MCU profiles enable watchdog in boot and disable it before
+application handoff. WDTON is unprogrammed where that fuse exists. Code remains
+within 256 bytes; ATmega328/P/PB reserve a 512-byte hardware boot section.
+The Windows EXE embeds AVRDUDE 8.1-mat-sck2. Its sources, modifications,
+licenses and provenance remain in backend/. Current GNU and instruction-model
+evidence uses refs/wdt-off-provenance.json and tests/test_wdt_*.py; physical
+Nano ATmega328PB evidence is separate in repository hardware/wdt/.
+The notices below record historical source checkpoints, not current behavior.
+
 MAT BootTool 0.4.0-dev, Windows x64, 2026-11-14.
 Optional DE/RE GPIO mode added for all supported MCU profiles.
 USART-only derivatives preserve RX gating, FIFO flushing and BREAK.

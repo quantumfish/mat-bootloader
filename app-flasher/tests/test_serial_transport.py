@@ -14,7 +14,7 @@ from mat_flasher.maintenance import Connection
 
 
 class SerialDriverTests(unittest.TestCase):
-    def driver(self,termination=False):
+    def driver(self,termination=None,*,inherited_rts=2,break_mode='native'):
         stack=ExitStack();self.addCleanup(stack.close)
         self.calls={name:MagicMock(return_value=True) for name in ('ReadFile','WriteFile','ClearCommError','SetCommBreak','ClearCommBreak')}
         self.close=stack.enter_context(patch.object(T.H,'close'))
@@ -24,7 +24,7 @@ class SerialDriverTests(unittest.TestCase):
             dcb=C.cast(ptr,C.POINTER(T.S.DCB)).contents
             for field in ('fNull','fErrorChar','fOutxCtsFlow','fOutxDsrFlow','fDsrSensitivity','fOutX','fInX','fParity'):
                 setattr(dcb,field,1)
-            dcb.fDtrControl=2;dcb.fRtsControl=2
+            dcb.fDtrControl=2;dcb.fRtsControl=inherited_rts
             return True
         def capture(handle,ptr):
             dcb=C.cast(ptr,C.POINTER(T.S.DCB)).contents
@@ -33,7 +33,75 @@ class SerialDriverTests(unittest.TestCase):
         stack.enter_context(patch.object(T.S,'GetCommState',side_effect=dirty))
         stack.enter_context(patch.object(T.S,'SetCommState',side_effect=capture))
         stack.enter_context(patch.object(T.S,'SetCommTimeouts',return_value=True))
-        return T.SerialTransport('COM17',115200,threading.Event(),termination)
+        return T.SerialTransport('COM17',115200,threading.Event(),termination,break_mode=break_mode)
+
+    def test_auto_starts_unresolved_and_changes_without_reopening_or_reset(self):
+        io=self.driver(inherited_rts=1,break_mode='auto')
+        self.assertEqual(io.break_metadata(),dict(break_mode_requested='auto',break_mode=None,
+            break_mode_effective='slow-zero',break_qualification=None))
+        controller=io._slow
+        io.configure_break_mode('native')
+        self.assertIsNone(io._slow);self.assertFalse(io.break_held)
+        self.assertIs(io._holder,io._native_controller)
+        with patch.object(io._native_controller,'check',side_effect=RuntimeError('native hold interrupted')):
+            with self.assertRaisesRegex(RuntimeError,'native hold interrupted'):io.write(b'\x30\x20')
+        self.calls['WriteFile'].assert_not_called()
+        io.configure_break_mode('slow-zero')
+        self.assertIs(io._slow,controller)
+        self.assertEqual(io.requested_break_mode,'auto')
+        self.assertEqual(io.baud,115200);self.assertFalse(io.dtr_asserted)
+        self.assertEqual(self.dcb['fRtsControl'],1)
+        self.create.assert_called_once();self.close.assert_not_called()
+        with self.assertRaises(AttributeError):io.requested_break_mode='native'
+        evidence={'outcome':'native-ignored','proof':{'same_boot':True}}
+        io.confirm_break_mode(evidence);evidence['proof']['same_boot']=False
+        self.assertTrue(io.break_qualification['proof']['same_boot'])
+        metadata=io.break_metadata();metadata['break_qualification']['proof']['same_boot']=False
+        self.assertEqual(io.break_metadata()['break_mode'],'slow-zero')
+        self.assertTrue(io.break_qualification['proof']['same_boot'])
+        with self.assertRaises(RuntimeError):io.configure_break_mode('native')
+        with self.assertRaises(RuntimeError):io.confirm_break_mode({'again':True})
+        io.close()
+
+    def test_auto_never_changes_mode_after_failed_cleanup(self):
+        io=self.driver(break_mode='auto');io.configure_break_mode('native')
+        self.calls['ClearCommBreak'].return_value=False
+        with self.assertRaisesRegex(RuntimeError,'ClearCommBreak'):io.configure_break_mode('slow-zero')
+        self.assertEqual(io.break_mode,'native');self.assertIsNone(io.break_qualification)
+        with self.assertRaisesRegex(RuntimeError,'соединение недействительно'):io.write(b'\x30\x20')
+        self.calls['WriteFile'].assert_not_called()
+        with self.assertRaisesRegex(RuntimeError,'соединение недействительно'):io.set_break(True)
+        self.calls['SetCommBreak'].assert_not_called()
+        with self.assertRaises(RuntimeError):io.confirm_break_mode({'invalid':True})
+        io.close(suppress_errors=True)
+
+    def test_auto_requires_worker_restored_and_clean_input_before_switch(self):
+        for fault in ('stop','baud','input'):
+            with self.subTest(fault=fault):
+                io=self.driver(break_mode='auto')
+                with patch.object(io._slow,'stop') as stop,patch.object(io,'check_clean') as clean:
+                    if fault=='stop':stop.side_effect=RuntimeError('worker timeout')
+                    if fault=='baud':io._slow.restored=False
+                    if fault=='input':clean.side_effect=RuntimeError('late input')
+                    with self.assertRaises(RuntimeError):io.configure_break_mode('native')
+                    self.assertEqual(io.break_mode,'slow-zero')
+                    with self.assertRaises(RuntimeError):io.write(b'\x30\x20')
+                self.calls['WriteFile'].assert_not_called();io.close(suppress_errors=True)
+
+    def test_explicit_mode_is_reported_without_claiming_a_probe(self):
+        io=self.driver()
+        self.assertEqual(io.break_metadata(),dict(break_mode_requested='native',break_mode='native',
+            break_mode_effective='native',break_qualification=None))
+        with self.assertRaises(RuntimeError):io.configure_break_mode('slow-zero')
+        io.close()
+
+    def test_output_drain_checks_deadline_even_when_driver_finally_reports_empty(self):
+        io=self.driver()
+        with patch.object(io,'_status',return_value=SimpleNamespace(cbOutQue=0)),patch.object(T.time,'monotonic',side_effect=[0,.2]):
+            with self.assertRaises(TimeoutError):io.drain_output(.05)
+        with patch.object(io,'_status',side_effect=[SimpleNamespace(cbOutQue=1),SimpleNamespace(cbOutQue=0)]),patch.object(io,'pause') as pause:
+            io.drain_output(.05);pause.assert_called_once_with(.001)
+        io.close()
 
     def test_binary_dcb_clears_inherited_filtering_and_modem_handshake(self):
         io=self.driver()
@@ -46,9 +114,21 @@ class SerialDriverTests(unittest.TestCase):
         self.assertEqual(self.calls['ClearCommBreak'].call_count,2)
         self.close.assert_called_once_with(7);self.assertIsNone(io.handle)
 
-    def test_cntr_termination_remains_opt_in(self):
+    def test_explicit_rts_override_remains_available(self):
         io=self.driver(True);self.assertEqual(self.dcb['fRtsControl'],1)
         self.assertEqual(self.dcb['fDtrControl'],0);io.close()
+
+    def test_static_rts_is_preserved_across_open_and_baud_changes(self):
+        for inherited in (0,1,2,3):
+            with self.subTest(inherited=inherited):
+                io=self.driver(inherited_rts=inherited)
+                expected=inherited if inherited in (0,1) else 0
+                self.assertEqual(self.dcb['fRtsControl'],expected)
+                for baud in (300,115200):
+                    io._change_baud(baud)
+                    self.assertEqual(self.dcb['BaudRate'],baud)
+                    self.assertEqual(self.dcb['fRtsControl'],expected)
+                io.close()
 
     def test_unsupported_break_is_reported_and_handle_closes(self):
         io=self.driver();self.calls['SetCommBreak'].return_value=False
@@ -80,32 +160,28 @@ class SerialDriverTests(unittest.TestCase):
         io.close()
 
     def test_port_listing_never_opens_or_probes_ports(self):
-        ports=[SimpleNamespace(device='COM22',description='B'),SimpleNamespace(device='COM3',description='A'),SimpleNamespace(device='LPT1',description='printer')]
+        ports=[SimpleNamespace(device='COM22',description='B',vid=0x403,pid=0x6001),SimpleNamespace(device='COM3',description='A'),SimpleNamespace(device='LPT1',description='printer')]
         with patch.object(T.list_ports,'comports',return_value=ports),patch.object(T.H,'create') as create:
-            self.assertEqual(T.serial_ports(),[{'port':'COM3','description':'A'},{'port':'COM22','description':'B'}])
+            self.assertEqual(T.serial_ports(),[{'port':'COM3','description':'A','usb':False},{'port':'COM22','description':'B','usb':True}])
             create.assert_not_called()
 
 
 class TransportRoutingTests(unittest.TestCase):
     def test_plain_com_preflight_never_uses_cntr_hid(self):
-        with patch.object(workflow,'choose_adapter') as choose,patch.object(workflow,'cntr_state') as hid:
-            adapter,state=workflow.prepare_transport('serial','COM22')
-            self.assertEqual(adapter,{'transport':'serial','port':'COM22','uid':None});self.assertIsNone(state)
+        with patch.object(workflow,'choose_adapter') as choose,patch.object(T,'cntr_state') as hid:
+            adapter,state=workflow.prepare_transport(port='COM22')
+            self.assertEqual(adapter,{'transport':'serial','port':'COM22','uid':None,'break_mode':'auto'});self.assertIsNone(state)
             choose.assert_not_called();hid.assert_not_called()
             for port in (None,'','COM0','COM3;anything','\\\\.\\COM3'):
                 with self.assertRaises(ValueError):workflow.prepare_transport('serial',port)
             with self.assertRaises(ValueError):workflow.prepare_transport('serial','COM22','uid')
             with self.assertRaises(ValueError):workflow.prepare_transport('cntr440','COM22')
 
-    def test_cntr_preflight_retains_version_mode_and_termination(self):
-        with patch.object(workflow,'choose_adapter',return_value={'port':'COM8','uid':'fixture'}),patch.object(workflow,'cntr_state') as hid:
-            hid.return_value={'mode':0,'status':{'version':39,'termination':True}}
-            adapter,state=workflow.prepare_transport()
-            self.assertEqual(adapter['transport'],'cntr440');self.assertTrue(state['status']['termination'])
-            hid.return_value={'mode':1,'status':{'version':39}}
-            with self.assertRaisesRegex(RuntimeError,'CAN'):workflow.prepare_transport()
-            hid.return_value={'mode':0,'status':{'version':38}}
-            with self.assertRaisesRegex(RuntimeError,'v39'):workflow.prepare_transport()
+    def test_legacy_com_alias_has_no_version_mode_or_hid_dependency(self):
+        with patch.object(workflow,'choose_adapter',return_value={'port':'COM8','uid':'fixture'}) as choose,patch.object(T,'cntr_state',side_effect=OSError('HID unavailable')) as hid:
+            adapter,state=workflow.prepare_transport('cntr440',break_mode='slow-zero')
+            self.assertEqual(adapter['port'],'COM8');self.assertEqual(adapter['break_mode'],'slow-zero')
+            self.assertIsNone(state);choose.assert_called_once_with(None);hid.assert_not_called()
 
     def test_cli_serial_entry_holds_break_through_reset_and_closes_on_cancel(self):
         for cancelled in (False,True):
@@ -117,12 +193,12 @@ class TransportRoutingTests(unittest.TestCase):
                     events.append(('pause',delay))
                     if cancelled:raise T.Cancelled('cancel')
                 io.pause.side_effect=pause
-                with patch.object(workflow,'cntr_state') as hid,patch.object(workflow,'choose_adapter') as choose,patch.object(workflow,'HardwareLease'),patch.object(workflow,'ProfileInspector'),patch.object(workflow,'SerialTransport',return_value=io) as serial,patch.object(workflow,'discover',return_value=[]) as discover:
+                with patch.object(T,'cntr_state') as hid,patch.object(workflow,'choose_adapter') as choose,patch.object(workflow,'HardwareLease'),patch.object(workflow,'ProfileInspector'),patch.object(workflow,'SerialTransport',return_value=io) as serial,patch.object(workflow,'discover',return_value=[]) as discover:
                     if cancelled:
                         with self.assertRaises(T.Cancelled):workflow.run('find',entry=entry,transport='serial',port='COM22')
                         discover.assert_not_called()
                     else:self.assertEqual(workflow.run('find',entry=entry,transport='serial',port='COM22'),[])
-                    self.assertEqual(serial.call_args.args[0],'COM22');self.assertFalse(serial.call_args.args[3])
+                    self.assertEqual(serial.call_args.args[0],'COM22');self.assertEqual(len(serial.call_args.args),3)
                     choose.assert_not_called();hid.assert_not_called();io.__exit__.assert_called_once()
                 self.assertEqual(events[:4],[('break',True),('reset',None),('pause',.1),('break',False)])
 
@@ -132,7 +208,7 @@ class TransportRoutingTests(unittest.TestCase):
                 connection=Connection(threading.Event(),lambda *args:None,lambda *args:None)
                 io=MagicMock();io.__enter__.return_value=io
                 if failed:io.set_break.side_effect=RuntimeError('SetCommBreak unsupported')
-                with patch.object(maintenance,'HardwareLease'),patch.object(maintenance,'ProfileInspector'),patch.object(maintenance,'SerialTransport',return_value=io),patch.object(workflow,'cntr_state') as hid:
+                with patch.object(maintenance,'HardwareLease'),patch.object(maintenance,'ProfileInspector'),patch.object(maintenance,'SerialTransport',return_value=io),patch.object(T,'cntr_state') as hid:
                     if failed:
                         with self.assertRaisesRegex(RuntimeError,'SetCommBreak'):connection.open(115200,transport='serial',port='COM22')
                         self.assertFalse(connection.connected);io.__exit__.assert_called_once()

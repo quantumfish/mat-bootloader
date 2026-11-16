@@ -82,11 +82,11 @@ class ClockProfiles(unittest.TestCase):
             self.assertEqual(result['cpu_hz'],hz);self.assertFalse(result['clock_measured'])
 
     def test_both_clis_propagate_clock_and_exact_part_names(self):
-        with patch('sys.argv',['flasher','--mcu','atmega16l','--clock','8000000','find','--baud','250000']),patch.object(workflow,'run',return_value=[]) as run,redirect_stdout(io.StringIO()):
+        with patch('sys.argv',['flasher','--mcu','atmega16l','--clock','8000000','find','--baud','250000','--port','COM22']),patch.object(workflow,'run',return_value=[]) as run,redirect_stdout(io.StringIO()):
             self.assertEqual(main.main(),0)
             self.assertEqual(run.call_args.kwargs['cpu_hz'],8000000)
             self.assertEqual(run.call_args.kwargs['mcu'],'atmega16l')
-        for part in ('m16l','m16a','m88p','m168p','m328p','m328pb'):
+        for part in ('m8','m8l','m16l','m16a','m88p','m168p','m328p','m328pb'):
             args=cli.prepare(cli.parser().parse_args(['-p'+part,'-PCOM22','-b250000','-xclock=8000000UL']))
             self.assertEqual(args.target.name,'atmega'+part[1:]);self.assertEqual(args.cpu_hz,8000000)
         for extra in ('clock=7372800','clock=16000000Lx','clock=-1','clock=20.0'):
@@ -95,3 +95,5 @@ class ClockProfiles(unittest.TestCase):
                 transport.assert_not_called()
         self.assertEqual(parse_clock('3686400L'),3686400)
         self.assertEqual(validate_baud(250000,'atmega8l',8000000),250000)
+        self.assertEqual(validate_baud(250000,'atmega8',16000000),250000)
+        self.assertNotIn(20000000,allowed_clocks('atmega8'))

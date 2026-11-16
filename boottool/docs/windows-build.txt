@@ -1,182 +1,36 @@
-Current Windows release: 0.6.0. See ../README_RU.md and
-../../docs/release-0.6.0.md for the supported MCUs, builds and verification.
-The pinned backend payload, its sources and build recipe are supplied in
-deps/ and backend/. Historical notes follow: statements below about missing
-Windows tools, absent payloads, ATmega8L-only scope and strict no-legacy
-operation describe the original upstream source checkpoint, not release 0.6.
+MAT BootTool 0.7.0 — Windows x64 build and offline verification
 
-MAT BootTool Windows implementation - source/build status
-========================================================
+Run from the boottool directory. Dependencies: Python3, MinGW-w64 gcc/windres/
+objdump, the pinned deps/avrdude.exe + avrdude.conf and USB discovery payload.
+The source repository includes reviewed backend lock manifests. No automatic
+network download or compiler installation occurs during the build.
 
-This source implements one C/Win32 EXE with a GUI and CLI, sharing the same
-validation, image generator and ISP engine. No compiled new EXE is supplied by
-this source package. The current development environment has no MinGW, Wine,
-AVRDUDE or AVR GCC. No real programmer or target has been accessed.
+  python tools/prepare_wdt_templates.py --check
+  powershell -File tools/build_windows.ps1 -Compiler C:\toolchain\gcc.exe -Windres C:\toolchain\windres.exe -Objdump C:\toolchain\objdump.exe -OutputDirectory build/windows
+  python tools/verify_windows.py --compiler C:\toolchain\gcc.exe --model --avr-bin C:\avr-gcc\bin
 
-Target release scope: Windows 10/11 x64; ATmega8L only; classic USBasp or a
-prepared ArduinoISP programmer. This is a clean FACTORY BOOTLOADER INSTALLER,
-not the old RS-485 application uploader. All Flash and EEPROM are replaced.
+Optional independent template regeneration:
+  python tools/prepare_wdt_templates.py --avr-bin C:\avr-gcc\bin --write-generated
 
-Version 0.1.1-dev generates only the exact r2-holdbreak boot profile. It uses
-the revised factory stub and template operand offsets; r1 version/source pins
-are rejected. The firmware now waits indefinitely for a held BREAK to end,
-feeding WDT. That change does NOT add RS-485 transport or a Continue button
-to this ISP tool. The manual power-on flow is a requirement for the future
-application uploader, described in application-upload-scenarios.md.
+Verification covers the portable core, real production form handlers with
+in-memory controls, factory erase/write/readback/lock order, serial discovery,
+cache and single-instance policy, CLI exit codes, paths, profiles and exports.
+The cache test creates then removes a disposable HKCU key. No test in this
+workflow opens a programmer or COM port. Windows GUI visual checks and hardware
+reports are separate; do not infer them from a successful compiler exit.
 
-Reproducible build inputs
--------------------------
-1. Obtain a reviewed official AVRDUDE 8.1 Windows x64 release from
-   https://github.com/avrdudes/avrdude/releases/tag/v8.1
-   Check provenance, release/source information, licences and dependencies.
-   Do not silently substitute an arbitrary executable from PATH.
-2. Place the reviewed static-dependency avrdude.exe and matching avrdude.conf
-   in boot_tool/deps/. These files are deliberately not downloaded by the
-   build script, and are not present in the source-only package.
-3. Independently review their SHA-256 values and record them in
-   win/backend.lock.json. Empty pins are intentional: the build FAILS until
-   a reviewed, exact payload is available. Calculating a hash alone does not
-   authenticate a downloaded executable.
-4. Preserve AVRDUDE and bundled dependency licences/source distribution
-   obligations in the release package. Do not release without this review.
-5. Use an already installed Windows x64 MinGW-w64 GCC, windres and objdump.
-   Run:
-     powershell -NoProfile -File tools/build_windows.ps1
-   Tool executable paths can be supplied via -Compiler, -Windres, -Objdump.
-   The script installs nothing and has no hardware side effects.
-6. The generated EXE is build/windows/MAT_BootTool_x64.exe. The receipt records
-   compilation only, not runtime/hardware success. Unexpected non-system PE
-   imports fail the build: do not weaken the check to hide missing DLLs.
+The --model run uses tests/test_wdt_models.py and current WDT-off templates only.
+It compares native personalized bytes with GNU AVR, validates WDT state at boot
+and application handoff, and exercises all supported geometries/modes, GPIO,
+IDs, exact UART rates and clocks. Full models test every application page and
+framing errors at every input byte. See build/windows/verification/*.json.
 
-The embedded backend EXE/config are SHA-256 checked before extraction. Each job
-uses a newly created directory under LocalAppData/MAT/BootTool/jobs with a
-protected current-user/SYSTEM ACL. Reparse-point directories are refused.
-The backend is launched by an absolute CreateProcessW path, never a shell.
-All backend data-file arguments are ASCII filenames in its private working
-directory; wrapper configuration/output paths use Unicode Windows APIs.
-Only ordinary local paths are supported: UNC/device namespaces, alternate
-streams and DOS device names are rejected BEFORE opening a file handle, so an
-offline configuration command cannot accidentally open a COM device.
-The exact config, expected image, readback, backups and logs are retained.
-No user-supplied AVRDUDE options, -F or -V are accepted.
-A machine-wide provisioning mutex covers the ENTIRE programmer transaction,
-including preflight, waiting for an ID, erase, writes, verification and locks.
-A second GUI/CLI invocation refuses to interleave commands on the same target.
-This coordinates MAT BootTool instances, not unrelated programming software.
-The expected manifest stores full UTC slot/cycle as well as the cyclic low ID.
-Cancellation during identity persistence is reported as uncertain/possibly
-consumed when the allocator cannot confirm a successful return.
+Do not run the historical prepare_templates.py/prepare_m16_templates.py/
+prepare_modern_templates.py/prepare_no_de_templates.py commands for a current
+release: they are retained only to reproduce earlier firmware checkpoints.
+Current sources are firmware/guard24_wdt_off_*.S and refs/wdt-off-provenance.json.
 
-Standalone means one distributed application EXE with the pinned backend
-embedded. It does NOT mean that Windows USB/COM drivers are unnecessary.
-Driver installation is a separate, explicitly approved operator action.
-Normal operation never installs drivers or changes the environment.
-
-GUI / CLI behavior
-------------------
-No arguments or --gui opens the GUI. Other arguments invoke CLI only: no
-message boxes, hidden prompts or implicit GUI fallback. The EXE uses the
-console PE subsystem to retain normal shell waiting and exit-code behavior;
-GUI startup detaches from the console, so Explorer may briefly show a console.
-It never hides another process's console window.
-
-Commands:
-  MAT_BootTool_x64.exe validate --config board.json
-  MAT_BootTool_x64.exe plan --config board.json
-  MAT_BootTool_x64.exe generate-test --config board.json --id 123456 --output test
-  MAT_BootTool_x64.exe program --config board.json --yes-erase
-  MAT_BootTool_x64.exe verify --config board.json --id 123456
-
-validate, plan and generate-test are entirely offline: no programmer, backend
-or identity journal is opened. generate-test writes new .flash.hex and
-.eeprom.hex files; it never reserves a production ID. Those test IDs must not
-be treated as globally assigned production identities.
-
-verify requires an explicitly supplied expected ID. It compares the ENTIRE
-factory Flash image, including stub and bootloader, all 512 EEPROM bytes,
-derived fuses and lock bits. A later-installed application deliberately makes
-this factory-image verification fail. The GUI fills expected ID after program.
-
-Both interfaces edit/load/save the same UTF-8 JSON schema. Derived fuses and
-fixed MCU/template metadata are displayed read-only, not arbitrary hex knobs.
-GUI validates on save and recomputes fuses from board settings. Unknown config
-fields/types and unsupported wiring are rejected by the shared core.
-
-Programmer limitations and safety
----------------------------------
-USBasp: exactly one present, classic VID 16C0/PID 05DC USBasp is accepted.
-Known legacy/composite or ambiguous devices are refused, not auto-selected.
-Requested SCK is sent explicitly; an AVRDUDE warning/error that the firmware
-cannot set SCK is fatal. This first release does not implement a silent
-slow-jumper fallback. Different USBasp firmware/driver variants require tests.
-
-Arduino as ISP: the correct ArduinoISP sketch must already be installed.
-classic -> stk500v1, native_usb -> arduino (Arduino's official variant mapping).
-The COM baud must match the sketch; the ordinary default is 19200. This is NOT
-the target RS-485 baud. For native_usb, 1200 baud is forbidden because it is a
-special bootloader/reset trigger on common native-USB Arduino boards.
-SPI SCK is configured in the sketch; the UI value is
-informational and no -B command is claimed to change it. Classic auto-reset
-suppression is an operator-confirmed precondition. Voltage/power, target reset
-wiring and hardware SPI pin mapping must be physically checked.
-
-Only ATmega8-family signature 1E 93 07 is accepted. Signature cannot establish
-whether the package is the L speed/voltage grade: the board declaration and
-physical marking remain the operator's responsibility.
-
-Programming sequence:
-  - Validate confirmed board and explicit complete-erasure consent.
-  - Read signature, full Flash, full EEPROM and fuse/lock bytes. Any read
-    protection, driver, clock or size error stops before ID reservation/erase.
-    General lock bits must explicitly read unprogrammed: (lock & 3) == 3;
-    a successful backend exit alone is not accepted as proof of readable Flash.
-  - Reserve a production identity durably from actual UTC (shared machine-wide
-    journal); save expected image/config. A reserved identity is never reclaimed.
-  - Explicit chip erase, then write all 8192 Flash bytes and all 512 EEPROM
-    bytes including FF (old EESAVE does not leave stale EEPROM contents).
-  - Write high fuse, then low/clock fuse LAST. Reconnect and read every byte
-    and fuse back; compare exact binary sizes and data, not stdout claims.
-  - Only after that verification, write lock EF. Re-read and check implemented
-    bits: (lock & 0x3F) == 0x2F.
-
-Cancel / Ctrl+C stops future steps AFTER the current backend command finishes.
-A per-command timeout is 180 seconds; timeout or an internal capture/log
-failure terminates the backend process and makes target state uncertain.
-Output capture is bounded to 1 MiB per command. No automatic retries, erase
-fallback, restore or rollback are performed by the wrapper after a failed
-command. The pinned backend retains its own protocol/handshake behavior.
-Do not disconnect the target
-during a current operation. The OS can still terminate a closed console or
-powered-down PC; this is not an atomic transaction or power-failure guarantee.
-
-Required Windows validation before calling this production-ready
-----------------------------------------------------------------
-- Build with warnings as errors; inspect all PE imports and payload pins.
-- --help, malformed args, duplicate options, bad JSON and unsupported fields.
-- CLI never opens popups; correct exit codes in cmd, .cmd and PowerShell.
-- Unicode/spaces in source tree, EXE, config and output paths; stdout/stderr
-  file redirection and pipelines; no inherited-handle leaks.
-- GUI load/save, every field, derived fuses, responsive worker/cancel, refusal
-  to close an active worker, ordinary-user permissions and journal denial.
-- Inject GetMessageW failure and Ctrl+C-handler registration failure: neither
-  may start/abandon a worker with freed context or report an internal failure
-  as success. These branches have source-level guards, not Windows test proof.
-- Offline CLI commands must not enumerate USB/COM or touch the ID journal.
-- Instrumented fake backend/fault injection: every exit code, partial output,
-  timeout, SCK rejection, truncated/wrong readback, nonmatching signature,
-  process start failure, full logging disk, cancellation at every boundary.
-- Confirm no writes before consent/preflight/reservation; no lock write before
-  complete successful readback; no next step after cancellation/failure.
-- Standalone machine with no compiler, Python or Arduino IDE installed.
-- Physical tests with USBasp and ArduinoISP: fresh and previously fused chips,
-  old EESAVE, differing clock fuses, both LED polarities, all supported pins,
-  multiple USBasp devices, unsupported firmware, unplug/reset/power-loss cases.
-- Independent readback of all 8192 Flash / 512 EEPROM / fuse / lock bytes.
-
-None of the Windows runtime or physical tests above are claimed to have been
-performed in the source-only development environment.
-
-The isolated portable CreateProcess argument-quoting implementation was tested
-on native Linux GCC with ASan/UBSan: 20,055 golden, randomized round-trip and
-capacity-boundary checks passed. This is NOT Windows compilation, actual CRT
-parsing execution, GUI testing, backend execution or programmer testing.
+All current profiles require WDTON unprogrammed where the fuse exists. The
+bootloader enables its own watchdog and disables it before application entry.
+The application can enable and service its own watchdog. ATmega16/L/A has no
+WDTON fuse. See ../README_RU.md for the 12 MCUs, clocks and default board profiles.
