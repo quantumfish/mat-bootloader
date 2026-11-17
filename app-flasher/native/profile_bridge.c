@@ -107,6 +107,7 @@ __declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned c
             "\"selected_mcu\":\"%s\",\"silicon_identified\":false,\"clock_measured\":false,"
             "\"flash_bytes\":%u,\"boot_start\":%u,\"boot_bytes\":%u,\"code_bytes\":%u,\"page_bytes\":%u,\"info_address\":%u,"
             "\"boot_layout\":\"%s\","
+            "\"power_entry_supported\":true,\"entry_zero_baud\":600,"
             "\"watchdog_on_in_boot\":true,\"watchdog_on_at_application\":false,"
             "\"watchdog_fuse_checked\":false,\"wdton_must_be_unprogrammed\":%s,"
             "\"de_enabled\":%s,\"de\":%s,\"led_enabled\":%s,\"led\":\"P%c%u\",\"led_active_level\":%u}",

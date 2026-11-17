@@ -27,7 +27,7 @@ class NanoTests(unittest.TestCase):
                 self.assertEqual((profile['cpu_hz'],profile['baud']),(16000000,250000))
                 self.assertEqual((profile['boot_start'],profile['boot_bytes']),(0x7e00,512))
                 self.assertEqual(profile['boot_layout'],'contiguous')
-                self.assertEqual(profile['code_bytes'],256 if de else 254)
+                self.assertEqual(profile['code_bytes'],256 if de else 250)
                 self.assertEqual(profile['de_enabled'],de)
                 self.assertEqual(profile['de'],'PD2' if de else None)
                 self.assertEqual((profile['led'],profile['led_active_level']),('PD5',1))

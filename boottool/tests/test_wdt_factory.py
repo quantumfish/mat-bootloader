@@ -61,9 +61,9 @@ def main():
                                 handoffs+=1
                                 assert not machine.io[0x21]&0x48 and machine.wd_period==float('inf')
                             machine.step()
-                            assert machine.cycles<500,'Factory trampoline failed to return to discovery'
+                            assert machine.cycles<row['cpu_hz']//5,'Factory trampoline failed to return to discovery'
                         assert machine.wd_period==row['cpu_hz'] and machine.io[0x21]&8
-                        assert machine.r[1]==0 and machine.uart_baud==row['rate']
+                        assert machine.r[machine.zero_register]==0 and machine.uart_baud==row['rate']
                         v.select(machine)
                         assert machine.led_on==bool(enabled)
                         reset_cases+=1

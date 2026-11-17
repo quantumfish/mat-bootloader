@@ -1,11 +1,12 @@
-/* GPL-3.0. MAT Guard24 WDT-off modern/node, release 0.7.
+/* Initial BREAK window, continuous 256-byte budget; GPL-3.0.
+ * Silicon evidence: hardware/power-entry. See provenance for exact code hashes. */
+/* GPL-3.0. MAT Guard24 WDT-off modern/de, release 0.8.
  * Derived from Stefan Rueger urboot and the preserved MAT Guard24 sources.
  * WDT is enabled at 1 second in the loader and disabled on application handoff.
  * WDTON must be unprogrammed (1), where present. Interrupts remain disabled.
  * No urclock metadata. Full DE/LED code stays within 256 bytes.
- * Modern DE uses Y=0x27 for WDTCSR and Y=0x88 for the UART.
- * On 88/168 with DE+LED, the receive tail ends at physical Flash end;
- * its last BRTS parks T=1, while T=0 reaches the application by PC wrap.
+ * Y=0x28 before entry, Y=0x88 for the UART; X supplies the initial window.
+ * A bounded initial RX window accepts 600-baud zeros before application entry.
  * See tools/prepare_wdt_templates.py and refs/wdt-off-provenance.json.
  */
 #include <avr/io.h>
@@ -45,7 +46,11 @@
 #define MAT_LED_ACTIVE_HIGH 1
 #endif
 #define MAT_SOFTWARE_RX_GATING 1
-#define MAT_BREAK_DECREMENT 2
+#if F_CPU > 16000000UL
+#define MAT_BREAK_DECREMENT 3
+#else
+#define MAT_BREAK_DECREMENT 4
+#endif
 #ifndef MAT_DEVICE_ID
 #define MAT_DEVICE_ID 0x123456
 #endif
@@ -59,9 +64,7 @@
 #if BAUD_RATE != 9600 && BAUD_RATE != 19200 && BAUD_RATE != 38400 && BAUD_RATE != 57600 && BAUD_RATE != 115200 && BAUD_RATE != 230400 && BAUD_RATE != 460800 && BAUD_RATE != 250000
 #error Unsupported baud
 #endif
-#if 0 && MAT_LED_ENABLED && _SFR_IO_ADDR(MAT_DE_PORT) == _SFR_IO_ADDR(MAT_LED_PORT) && MAT_DE_BIT == MAT_LED_BIT
-#error LED and DE must be independent GPIO
-#endif
+#define MAT_ERROR_PARK frame_error_abort
 
 #ifndef F_CPU
 #define F_CPU 7372800UL
@@ -88,158 +91,32 @@
 main:
     sbi IO(PORTD),PD0
     
-    ldi r18,0x8e
+    /* DE/RE unused: no GPIO instruction. */
     ldi r19,0x18
-    ldi r29,0
+    ldi r28,0x28
     in r2,IO(MCUSR)
     ldi r30,lo8(RAMEND-1)
     ldi r31,hi8(RAMEND-1)
     
-    out IO(MCUSR),r29
-    ldi r28,0x60
-    std Y+0,r19
-    std Y+0,r29
     
     ld r26,Z+
     ld r27,Z
+    rcall spm_wait  /* read-only wait: zero YH and invalidate mailbox via stack */
+    out IO(MCUSR),r29
     
+    adiw r26,45
+    /* Preserve mailbox C/Z while setting WDT OFF with the 1s prescaler.
+     * XH=86 is also the bounded initial countdown; XL may be arbitrary. */
+    ldi r27,0x86
+    std Y+56,r19
+    std Y+56,r27
     sbrc r2,EXTRF
 boot_jump:
     rcall boot_enable
-    adiw r26,45
     sbrc r2,WDRF
     breq boot_jump
 mailbox_done:
-    
-    rcall park_high
-
-generic_command:
-get_sync:
-    rcall getch
-    cpi r25,0x20
-bad_eop:
-    
-    brne frame_error_abort
-putch:
-#if MAT_SOFTWARE_RX_GATING
-    
-    std Y+57,r28
-#endif
-    std Y+56,r16
-    std Y+62,r25
-tx_wait:
-    ldd r16,Y+56
-    sbrs r16,TXC0
-    rjmp tx_wait
-#if MAT_SOFTWARE_RX_GATING
-    std Y+57,r19
-#endif
-    ret
-command_dispatch:
-    subi r25,2
-bad_command:
-    
-    brcs frame_error_abort
-    lsr r25
-    brne generic_command
-    rcall getaddrlength
-#if FLASHEND != 0x7fff
-    mov r20,r25
-#endif
-    brcs read_command
-check_page_length:
-    cpi r25,SPM_PAGESIZE
-    brne bad_eop
-#if FLASHEND == 0x7fff
-    mov r20,r30                       ; retain original page-address bit 7
-    ldi r30,0                        ; buffer offsets 0 through 126
-#else
-    andi r30,256-SPM_PAGESIZE
-#endif
-    
-receive_page:
-fill_page:
-    
-    rcall getch
-    rcall getch
-    movw r0,r24
-    ldi r24,1
-    rcall ub_spm
-    subi r30,-2
-#if FLASHEND == 0x7fff
-    brpl receive_page                ; final offset 128 sets N
-    and r30,r20                       ; 0x80 & original ZL aligns the page
-#else
-    subi r20,2
-    brne receive_page
-    subi r30,SPM_PAGESIZE
-#endif
-    rcall get_sync
-writebufferX:
-    cpi r31,(START >> 8)
-    brcc rww_enable
-    ldi r24,3
-    rcall ub_spm
-    ldi r24,5
-    rcall ub_spm
-rww_enable:
-    ldi r24,17
-ub_spm:
-    out IO(SPMCSR),r24
-    spm
-spm_wait:
-    
-    in r1,IO(SPMCSR)
-    and r1,r18
-    brne spm_wait
-ub_ret:
-    ret
-
-read_command:
-    rcall get_sync
-read_loop:
-    in r25,IO(EEDR)
-    sbrs r31,7
-    lpm r25,Z+
-    rcall putch
-#if FLASHEND == 0x7fff
-    subi r24,1                       ; get_sync shifted length here
-#else
-    subi r20,1
-#endif
-    brne read_loop
-    ret
-getaddrlength:
-    
-    rcall getch
-getselect_tail:
-    rcall getch
-    movw r30,r24
-getch:
-    ldd r16,Y+56
-    bst r16,RXC0
-    brtc getch
-    
-    wdr
-    
-    mov r24,r25
-    ldd r25,Y+62
-    sbrs r16,FE0
-    ret
-frame_error_abort:
-
-
-
-high_dispatch:
-rjmp_application:
-#if FLASHEND == 0x7fff
-    brts park
-    rjmp mat_application_wrap
-#else
-    brtc mat_application_wrap
-#endif
-
-
+initial_wdt_disable:
 park:
 led_selected_off:
 #if MAT_LED_ENABLED
@@ -249,25 +126,31 @@ led_selected_off:
     sbi IO(MAT_LED_PORT),MAT_LED_BIT
 #endif
 #endif
-    std Y+57,r28
+    std Y+57,r29
 park_high:
-    movw r30,r18
+    /* Only ZH is fixed. All 256 possible ZL residues are admitted. */
+    mov r31,r19
 break_low:
 park_low:
+    sbiw r26,1
+    breq high_dispatch
     sbic IO(PIND),PD0
-    rjmp high_dispatch
+    rjmp park
     wdr
+.global break_decrement
+break_decrement:
     sbiw r30,MAT_BREAK_DECREMENT
-    brne park_low
+    brcc park_low
 boot_enable:
-    ldi r28,0x60
     
-    out IO(SPL),r18
+    out IO(SPL),r19
 
 watchdog_setting:
-    std Y+0,r19
-    std Y+0,r18
-    subi r28,-0x28
+    /* Initial Y=28: WDTCSR enable, retaining the unconditional preset.
+     * Runtime Y=88: UCSR0A, where 18 only writes read-only status bits.
+     * Neither path enables UART RX before BREAK/EEPROM release. */
+    std Y+56,r19
+    ldi r28,0x88
 uart_baud_value:
     ldi r24,(F_CPU/(16*BAUD_RATE)-1)
     std Y+60,r24
@@ -277,27 +160,26 @@ break_wait_release:
     sbis IO(EECR),EEPE
     sbis IO(PIND),PD0
     rjmp break_wait_release
-    std Y+57,r19
     
     rcall rww_enable
 eeprom_snapshot:
-    out IO(EEARH),r1
-    out IO(EEARL),r1
+    out IO(EEARH),r29
+    out IO(EEARL),r29
     sbi IO(EECR),EERE
 select_start:
     
     rcall getaddrlength
 select_id0:
-    subi r30,(MAT_DEVICE_ID & 255)
+    subi r26,(MAT_DEVICE_ID & 255)
 select_id1:
-    sbci r31,((MAT_DEVICE_ID >> 8) & 255)
+    sbci r27,((MAT_DEVICE_ID >> 8) & 255)
 select_id2:
     sbci r25,((MAT_DEVICE_ID >> 16) & 255)
     
     rcall getselect_tail
 mode_dispatch:
     
-    cpse r25,r1
+    cpse r25,r29
     brcc select_crc
     brcc select_start
 range_lower:
@@ -306,7 +188,7 @@ range_lower:
     rcall putch
 selected_first_command:
 select_crc:
-    sbci r31,MAT_DEVICE_CRC
+    sbci r27,MAT_DEVICE_CRC
     brne park
 dispatch_first_command:
     rcall command_dispatch
@@ -326,6 +208,127 @@ led_ddr_enable:
 command_loop:
     rcall getch
     rjmp dispatch_first_command
+
+
+getaddrlength:
+    
+    rcall getch
+getselect_tail:
+    rcall getch
+    movw r26,r24
+getch:
+    ldd r16,Y+56
+    bst r16,RXC0
+    brtc getch
+    
+    wdr
+    
+    mov r24,r25
+    ldd r25,Y+62
+    sbrs r16,FE0
+    ret
+frame_error_abort:
+
+
+
+high_dispatch:
+rjmp_application:
+    brts park
+    rjmp mat_application_wrap
+
+generic_command:
+get_sync:
+    rcall getch
+    movw r30,r26
+    cpi r25,0x20
+bad_eop:
+    
+    brne MAT_ERROR_PARK
+putch:
+#if MAT_SOFTWARE_RX_GATING
+    
+    std Y+57,r28
+#endif
+    /* DE/RE unused: no GPIO instruction. */
+    std Y+56,r16
+    std Y+62,r25
+tx_wait:
+    ldd r16,Y+56
+    sbrs r16,TXC0
+    rjmp tx_wait
+    /* DE/RE unused: no GPIO instruction. */
+#if MAT_SOFTWARE_RX_GATING
+    rjmp uart_restore_return
+#endif
+command_dispatch:
+    subi r25,2
+bad_command:
+    
+    brcs MAT_ERROR_PARK
+    lsr r25
+    brne generic_command
+    rcall getaddrlength
+    brcs read_command
+check_page_length:
+    cpi r25,SPM_PAGESIZE
+    brne bad_eop
+    andi r26,256-SPM_PAGESIZE      ; align saved raw WRITE address only
+#if SPM_PAGESIZE == 128
+    ldi r30,0                        ; sign-bit loop: 0 through 126
+#else
+    ldi r30,0xc0                     ; carry loop: C0 through FE
+#endif
+    
+receive_page:
+fill_page:
+    
+    rcall getch
+    rcall getch
+    movw r0,r24
+    ldi r24,1
+    rcall ub_spm
+    subi r30,-2
+#if SPM_PAGESIZE == 128
+    brpl receive_page                ; final offset 128 sets N
+#else
+    brcs receive_page                ; FE - FE = 0 clears carry after 32 words
+#endif
+    rcall get_sync
+writebufferX:
+    cpi r31,(START >> 8)
+    brcc rww_enable
+    ldi r24,3
+    rcall ub_spm
+    ldi r24,5
+    rcall ub_spm
+rww_enable:
+    ldi r24,17
+ub_spm:
+    out IO(SPMCSR),r24
+    spm
+spm_wait:
+    
+    in r29,IO(SPMCSR)
+    andi r29,1
+    brne spm_wait
+ub_ret:
+uart_restore_return:
+    /* Runtime Y=88: enable normal RX/TX. Initial Y=28: CLKPR=61;
+     * an unarmed write with CLKPCE=0 cannot change the prescaler. */
+    std Y+57,r19
+    ret
+
+read_command:
+    rcall get_sync
+read_loop:
+    in r25,IO(EEDR)
+    sbrs r31,7
+    lpm r25,Z+
+    rcall putch
+    subi r24,1                       ; get_sync shifted READ length here
+    brne read_loop
+    ret
+
 .section .wrap,"a",@progbits
 .global mat_application_wrap
 mat_application_wrap:

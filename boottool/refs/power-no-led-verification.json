@@ -1,0 +1,607 @@
+{
+  "status": "PASS_NO_LED_POWER_ENTRY",
+  "hardware_access": false,
+  "profiles": [
+    {
+      "mcu": "atmega8l",
+      "cpu_hz": 8000000,
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "59fd0af3a23d1639990365aea6c8765411931793dfaf041298448a7efb87af30",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1307,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1307,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1307,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1307,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1307,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega8l",
+      "cpu_hz": 8000000,
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "code_sha256": "5594bb2c3009c4636b52315cc50909793c5c0f3a2fac81e19b277aabae03b294",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1305,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1305,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1305,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1305,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 17334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1305,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 16000000,
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "47fe77f603e9dea18940bb5e397969dfb99aaa5c279fde4e33571bc8a02350cc",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1094,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1094,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1094,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1094,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1094,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 16000000,
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "code_sha256": "664c35e8a0cf98d035bdede2967b915fceaf7e642aa01518efb52301e057395a",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1092,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1092,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1092,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1092,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 34667,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.1092,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "ce60031bbccaf09547ffe7c165e79a553e67215b49490a12ca8fbdc7f1c2c4e0",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "code_sha256": "e4a7050ad74f2a6d277f429763d4cbd686ab55a429310cff59033dab218953fb",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "270a7294f39a195ab5d7749cfaa96e03ddc839b2e56120907323c9b080514761",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "code_sha256": "8d116c24bc956c02633f2850463ce805572520eb1a303019665eab283a43e8f7",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "code_sha256": "e17c38ee956b2122301cfa52905bf43362353612171a5d9eede68dfedad035b6",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4589,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "code_sha256": "47fcdf817fb993144e1f3a0c59b1566c1d1d25e4018c947ba814985aa144531e",
+      "phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 43334,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 15.4588,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ]
+    }
+  ],
+  "private_zero_abi_assertions": "R17 classic / R29 modern, declared by power_abi.py; CPU instruction effects are not repaired"
+}

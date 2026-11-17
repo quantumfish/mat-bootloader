@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from mat_flasher import transport as T, workflow, maintenance
-from mat_flasher.gui import App, ENTRY_ACTIVE, ENTRY_RESET, ENTRY_DTR
+from mat_flasher.gui import App, ENTRY_ACTIVE, ENTRY_MANUAL, ENTRY_DTR
 import test_serial_transport as serial_tests
 
 
@@ -155,8 +155,8 @@ class DTRGUIChoices(unittest.TestCase):
         try:
             with patch('mat_flasher.gui.serial_ports',return_value=[{'port':'COM22','description':'Arduino Nano'}]):
                 app=App(root)
-            self.assertEqual(app.entry.get(),ENTRY_RESET)
-            self.assertEqual(tuple(app.entry_choice.cget('values')),(ENTRY_ACTIVE,ENTRY_RESET,ENTRY_DTR))
+            self.assertEqual(app.entry.get(),ENTRY_MANUAL)
+            self.assertEqual(tuple(app.entry_choice.cget('values')),(ENTRY_ACTIVE,ENTRY_MANUAL,ENTRY_DTR))
             app.entry.set(ENTRY_DTR)
             with patch('mat_flasher.gui.Service') as service:
                 app.start('find')
@@ -164,7 +164,7 @@ class DTRGUIChoices(unittest.TestCase):
                 self.assertTrue(args['reset_dtr']);self.assertIsNone(args['entry'])
                 self.assertEqual((args['transport'],args['port']),('serial','COM22'))
                 self.assertEqual(args['break_mode'],'auto')
-            app.busy=False;app.entry.set(ENTRY_RESET)
+            app.busy=False;app.entry.set(ENTRY_MANUAL)
             with patch('mat_flasher.gui.Service'):
                 app.start('find')
                 args=service.return_value.submit.call_args.kwargs

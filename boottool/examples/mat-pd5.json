@@ -3,8 +3,8 @@
   "profile_name": "mat-pd5.json",
   "mcu": "atmega8l",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8",
-    "source_sha256": "3d0eb5079169c5b523b496cc971ae43cf20b8719a733d9000e20c1d875406b0d"
+    "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m8",
+    "source_sha256": "6e70276fc98f2e85fd2d972589dcf1e2c0352396d18ca32dffac52b3a7d5512d"
   },
   "clock": {
     "type": "external_crystal",

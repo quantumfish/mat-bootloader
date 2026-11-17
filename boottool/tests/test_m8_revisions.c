@@ -24,10 +24,11 @@ int main(void)
         before=current;CHECK(!mat_config_set_boot_revision(&current,2,&error));
         CHECK(!memcmp(&current,&before,sizeof(before)));
         CHECK(mat_generate_image(&current,0x123456,&a,&error));
-        CHECK(a.code_bytes==(de ? (led?254u:248u):(led?248u:242u)));
+        CHECK(a.code_bytes==(de ? (led?256u:250u):(led?250u:244u)));
         for(i=a.boot_start+a.code_bytes;i<8192u;++i) CHECK(a.flash[i]==255u);
         CHECK(mat_read_image_id(&current,a.flash,8192u,&id,&error) && id==0x123456);
-        b=a;memcpy(b.flash+8192u-6u,"\x04\x00\x08\x95\x00\x40",6);
+        CHECK(mat_get_boot_layout_ex(current.mcu,(int)led,(int)de,&layout,&error));
+        b=a;b.flash[b.boot_start+layout.id_offsets[3]]^=1u; /* corrupted ID CRC */
         CHECK(!mat_read_image_id(&current,b.flash,8192u,&id,&error));
         strcpy(legacy.bootloader_version,de ? MAT_BOOT_VERSION_M8_LEGACY : MAT_BOOT_VERSION_NO_DE_M8_LEGACY);
         strcpy(legacy.template_source_sha256,de ? MAT_SOURCE_SHA256_M8_LEGACY : MAT_SOURCE_SHA256_NO_DE_M8_LEGACY);

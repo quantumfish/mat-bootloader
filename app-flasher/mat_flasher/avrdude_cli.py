@@ -105,7 +105,7 @@ def parser():
     result.add_argument('-P',metavar='COMn',required=True,help='Selected COM port, e.g. COM3')
     result.add_argument('-b',type=int,default=115200,metavar='BAUD')
     result.add_argument('-U',action='append',default=[],metavar='flash:OP:FILE:FORMAT')
-    result.add_argument('-x',action='append',default=[],metavar='KEY=VALUE',help='id=HEX, clock=HZ (Arduino L suffix accepted), reset=dtr|none|prompt, break=auto|native|slow-zero (default auto checks actual behavior before programming; auto/slow-zero manual entry requires external RESET, power-on is not guaranteed), backup=full|none')
+    result.add_argument('-x',action='append',default=[],metavar='KEY=VALUE',help='id=HEX, clock=HZ (Arduino L suffix accepted), reset=dtr|none|prompt, break=auto|native|slow-zero (default auto checks actual behavior before programming; auto/slow-zero supports power-cycle or RESET after the 600-baud stream starts), backup=full|none')
     result.add_argument('-C',action='append',default=[],metavar='CONFIG',help='Arduino compatibility placeholder; config is NOT read')
     result.add_argument('-D',action='store_true',help='No chip erase (always true); bootloader erases written application pages')
     result.add_argument('-A',action='store_true',help='Keep all FF bytes (always true for full Flash reads and application replacement)')
@@ -207,13 +207,13 @@ def execute(args,stdout=None,stderr=None,prompt=None):
     log(f'{transport_label(adapter)}, {args.b} baud, reset={args.reset}, break={args.break_mode}')
     with HardwareLease(),SerialTransport(adapter['port'],args.b,threading.Event(),break_mode=args.break_mode) as io:
         io.set_break(True)
-        if args.reset=='dtr':io.reset_dtr();io.pause(.100)
+        if args.reset=='dtr':io.reset_dtr();io.pause(1.0 if io.break_mode=='slow-zero' else .100)
         elif args.reset=='prompt':
-            log('300-baud zero stream active. Apply external RESET to the target, then press Enter. Power-on alone does not guarantee entry.'
+            log('600-baud zero stream active. Power-cycle or RESET the target, then press Enter; keep the USB adapter powered.'
                 if args.break_mode in ('auto','slow-zero') else 'BREAK held. Reset/power-cycle the target, then press Enter.',True)
             if prompt is not None:prompt()
             elif not sys.stdin.readline():raise RuntimeError('reset=prompt received EOF before confirmation')
-            io.pause(.100)
+            io.pause(1.0 if io.break_mode=='slow-zero' else .100)
         identity=args.identity
         if identity is None:
             identities=discover(io,progress=progress)

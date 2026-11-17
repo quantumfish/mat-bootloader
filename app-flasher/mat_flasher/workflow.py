@@ -53,7 +53,7 @@ def run(operation,identity=None,image_path=None,baud=115200,uid=None,cancel=None
                 if reset_dtr:io.reset_dtr()
                 else:entry()
                 # Cover the configured crystal startup delay if OK follows power-on immediately.
-                io.pause(.100)
+                io.pause(1.0 if io.break_mode=='slow-zero' else .100)
             except BaseException:
                 try:io.set_break(False)
                 except Exception as cleanup:log('Не удалось снять BREAK после ошибки входа: '+str(cleanup))

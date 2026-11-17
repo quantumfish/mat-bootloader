@@ -1,0 +1,86 @@
+{
+  "status": "PASS_EXACT_MAT8L_QUIET_AND_600_ENTRY",
+  "hardware_access": false,
+  "cpu_state_repairs": false,
+  "code_sha256": "242d835fcce125b5c7b40ad153bfb502e6e542aa5de90bf9b28a71f2b493965f",
+  "cpu_hz": 7372800,
+  "quiet": [
+    {
+      "flags": 0,
+      "cycles": 184920,
+      "entry_window_ms": 25.081380208333332,
+      "wdtcr": 6
+    },
+    {
+      "flags": 1,
+      "cycles": 184920,
+      "entry_window_ms": 25.081380208333332,
+      "wdtcr": 6
+    },
+    {
+      "flags": 4,
+      "cycles": 184920,
+      "entry_window_ms": 25.081380208333332,
+      "wdtcr": 6
+    },
+    {
+      "flags": 8,
+      "cycles": 184920,
+      "entry_window_ms": 25.081380208333332,
+      "wdtcr": 6
+    }
+  ],
+  "phased_600": [
+    {
+      "phase_us": 0,
+      "status": "PASS_SELECT_202E"
+    },
+    {
+      "phase_us": 500,
+      "status": "PASS_SELECT_202E"
+    },
+    {
+      "phase_us": 1000,
+      "status": "PASS_SELECT_202E"
+    },
+    {
+      "phase_us": 1667,
+      "status": "PASS_SELECT_202E"
+    },
+    {
+      "phase_us": 10000,
+      "status": "PASS_SELECT_202E"
+    },
+    {
+      "phase_us": 16666,
+      "status": "PASS_SELECT_202E"
+    }
+  ],
+  "trains": [
+    {
+      "waveform": "continuous",
+      "zeros": 48,
+      "counter_wraps": 1,
+      "snapshots": 48,
+      "select_reply": "202e",
+      "post_timeout_app_wdtcr": 6,
+      "status": "PASS"
+    },
+    {
+      "waveform": "paired34ms",
+      "zeros": 48,
+      "counter_wraps": 1,
+      "snapshots": 48,
+      "select_reply": "202e",
+      "post_timeout_app_wdtcr": 6,
+      "status": "PASS"
+    }
+  ],
+  "elapsed_seconds": 24.02052960000583,
+  "limitation": "Bounded MCU/wire model with decoded FE events; not a measurement of USB-UART output or physical power waveform.",
+  "_export": {
+    "original_report_sha256": "771064aa994c1d4c1ab0bee261f70248df7e589f24da01a5c3571cb6f8269590",
+    "omitted_fields": [],
+    "local_paths_sanitized": true
+  }
+}

@@ -554,7 +554,6 @@ int mat_get_boot_layout(const char *mcu, int led_enabled, mat_boot_layout *layou
 int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t length,
                       uint32_t *device_id, mat_error *error)
 {
-    static const uint16_t opcodes[4] = {0x50e0u,0x40f0u,0x4090u,0x40f0u};
     const mat_firmware_template *source;
     const mat_mcu_profile *profile;
     const uint8_t *boot;
@@ -572,7 +571,7 @@ int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t len
             return fail(error, "Bootloader padding does not match the selected MCU profile; cannot read its ID.");
     for (i = 0; i < 4u; ++i) {
         uint16_t word = read_word(boot, source->id_offsets[i]);
-        if ((word & 0xf0f0u) != opcodes[i])
+        if ((word & 0xf0f0u) != (source->id_words[i] & 0xf0f0u))
             return fail(error, "Bootloader ID instruction/layout does not match this profile.");
         bytes[i] = (uint8_t)immediate_value(word);
     }
@@ -588,8 +587,6 @@ int mat_read_image_id(const mat_config *config, const uint8_t *flash, size_t len
 int mat_generate_image(const mat_config *config, uint32_t device_id,
                         mat_image *image, mat_error *error)
 {
-    static const uint16_t id_old[4] = {0x55e6u,0x43f4u,0x4192u,0x48fau};
-    static const uint16_t id_codes[4] = {0x50e0u,0x40f0u,0x4090u,0x40f0u};
     uint16_t de_old[3];
     unsigned default_port;
     const mat_firmware_template *source;
@@ -615,14 +612,11 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
         source->boot_enable < profile->boot_start ||
         source->boot_enable >= profile->boot_start + source->code_bytes)
         return fail(error, "Embedded WDT-off layout is outside the 256-byte code budget.");
-    if (config->de_enabled && !profile->has_efuse && (source->code_bytes != (config->led_enabled ? 254u : 248u) ||
-        source->boot_enable != profile->boot_start + (config->led_enabled ? 0x3au : 0x38u) ||
-        read_word(source->bytes, source->boot_enable - profile->boot_start) != 0xbf2du ||
-        /* Current classic code retains unconditional BREAK entry and WDR
-         * during accepted entry, with four bytes for timed WDT disable. */
-        read_word(source->bytes, 0x24u) != (config->led_enabled ? 0xc004u : 0xc003u) ||
-        read_word(source->bytes, source->boot_enable - profile->boot_start + 10u) != 0x95a8u))
-        return fail(error, "Embedded WDT-off layout/boot_enable/hold-BREAK contract mismatch.");
+    if (!profile->has_efuse &&
+        (source->wait_offset >= source->code_bytes ||
+         read_word(source->bytes, source->boot_enable - profile->boot_start) != 0xbf2du ||
+         read_word(source->bytes, source->boot_enable - profile->boot_start + 8u) != 0x95a8u))
+        return fail(error, "Embedded initial-window/hold-BREAK contract mismatch.");
     memset(&result, 0, sizeof(result));
     memset(result.flash, 0xff, sizeof(result.flash));
     memset(result.eeprom, 0xff, sizeof(result.eeprom));
@@ -641,8 +635,9 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
     identity[2] = (uint8_t)(device_id >> 16);
     identity[3] = mat_crc8(identity, 3u);
     for (index = 0; index < 4u; ++index) {
-        if (!patch_word(boot, changed, source, profile->boot_bytes, source->id_offsets[index], id_old[index],
-                        0xf0f0u, id_codes[index], immediate_word(id_codes[index], identity[index]),
+        unsigned opcode = source->id_words[index] & 0xf0f0u;
+        if (!patch_word(boot, changed, source, profile->boot_bytes, source->id_offsets[index], source->id_words[index],
+                        0xf0f0u, opcode, immediate_word(opcode, identity[index]),
                         0x0f0fu, error)) return 0;
     }
     divisor = config->cpu_hz / (16u * config->rs485_baud) - 1u;
@@ -650,6 +645,18 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
         return fail(error, "Baud is not an exact normal-UART divider.");
     if (!patch_word(boot, changed, source, profile->boot_bytes, source->baud_offset, 0xe083u, 0xf0f0u, 0xe080u,
                     immediate_word(0xe080u, divisor), 0x0f0fu, error)) return 0;
+    if (!profile->has_efuse) {
+        unsigned ticks = (config->cpu_hz * 25u + 1791999u) / 1792000u;
+        if (ticks > 255u) ticks = 255u;
+        if (!patch_word(boot, changed, source, profile->boot_bytes, source->wait_offset,
+                        0xe6b7u, 0xf0f0u, 0xe0b0u, immediate_word(0xe0b0u,ticks),
+                        0x0f0fu,error)) return 0;
+    } else {
+        unsigned decrement = config->cpu_hz > 16000000u ? 3u : 4u;
+        if (!patch_word(boot, changed, source, profile->boot_bytes, source->break_offset,
+                        0x9734u, 0xff30u, 0x9730u, 0x9730u | decrement,
+                        0x00cfu,error)) return 0;
+    }
     port = port_address(profile, config->de);
     for (index = 0; config->de_enabled && index < 3u; ++index) {
         unsigned address = index == 0u ? port - 1u : port;
@@ -706,7 +713,7 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
         if (boot[index] != 0xffu) return fail(error, "Unused boot padding was modified.");
     /* ATmega8 has a 12-bit WORD PC. A one-word factory trampoline at word 0
      * wraps to this exact private entry point. It is not a general app API.
-     * Current m8 DE: CF9C -> 1F3A with LED, CF9B -> 1F38 without LED.
+     * The target is taken from the current GNU-generated template symbols.
      */
     if (profile->flash_bytes == 8192u) {
         displacement = (int)(source->boot_enable / 2u) - 1 - 4096;

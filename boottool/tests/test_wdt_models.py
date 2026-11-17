@@ -148,9 +148,6 @@ def main():
                     identity=f"{row['identity']:06X}",code_bytes=row['code_bytes'],code_sha256=row['code_sha256'],
                     boot_sha256=row['boot_sha256'],status='PASS_GNU_ONLY')
         if native:result.update(native.compare(row),status='PASS_GNU_NATIVE_EQUAL')
-        if row['mcu']=='atmega328pb' and row['cpu_hz']==16000000 and row['identity']==0xf36c and row['led']==['D',5]:
-            assert row['code_sha256']=='a1a5362fda12e4f67785e4ee85992c45cb217f04eeb88df19b745bca956507b8','Physical PB code changed'
-            result['matches_physically_tested_pb_code']=True
         full=bool(a.full and row['mcu'] in build.BASES and row['de'] and row['enabled'] and row['active']==1
                   and row['cpu_hz']==7372800 and row['rate']==115200 and row['identity']==0x123456)
         if previous and len(report['cases'])<len(previous['cases']):

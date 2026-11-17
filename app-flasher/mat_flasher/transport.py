@@ -12,6 +12,7 @@ from . import cntr_hid as H
 from .slow_break import SlowZeroHold
 
 class Cancelled(RuntimeError):pass
+_quarantined=[]  # Retain handles/owners after a driver refuses cancellation.
 
 def validate_port(port):
     if not isinstance(port,str) or not port.startswith('COM') or not port[3:].isdigit() or not 1<=int(port[3:])<=99999:
@@ -44,6 +45,7 @@ def cntr_state(uid):
 class HardwareLease:
     def __init__(self):self.handle=None
     def __enter__(self):
+        if _quarantined:raise RuntimeError('Драйвер COM не завершил обмен; перезапустите программу перед новым сеансом.')
         self.handle=H.api(H.kernel,'OpenMutexW',W.HANDLE,W.DWORD,W.BOOL,W.LPCWSTR)(0x100001,False,'Global\\MATBootTool.Provisioning.v1')
         if not self.handle:
             # The common DACL allows the same serialized workflow as BootTool.
@@ -62,6 +64,7 @@ class HardwareLease:
             raise RuntimeError('Другой сеанс MAT занят или прерван. Закройте поиск/программирование BootTool и повторите.')
         return self
     def __exit__(self,*args):
+        if _quarantined:return False
         if self.handle:H.api(H.kernel,'ReleaseMutex',W.BOOL,W.HANDLE)(self.handle);H.close(self.handle);self.handle=None
 
 def exclusive_operation(method):
@@ -79,6 +82,7 @@ class SerialTransport:
         self.break_mode='slow-zero' if break_mode=='auto' else break_mode
         self._slow=None;self._slow_controller=None;self._native_controller=None;self._mode_lock=threading.RLock()
         self._rts_control=None
+        self._slow_rx=bytearray();self._slow_rx_errors=[]
         self.break_held=None;self.dtr_asserted=None
         self.handle=H.create('\\\\.\\'+port,0xC0000000,0,None,3,0,None)
         if self.handle==H.INVALID:self.handle=None;raise C.WinError(C.get_last_error())
@@ -121,7 +125,9 @@ class SerialTransport:
     def break_metadata(self):
         resolved=self.break_mode if self.requested_break_mode!='auto' or self._break_qualification is not None else None
         return {'break_mode_requested':self.requested_break_mode,'break_mode':resolved,
-                'break_mode_effective':self.break_mode,'break_qualification':self.break_qualification}
+                'break_mode_effective':self.break_mode,'break_qualification':self.break_qualification,
+                'slow_zero_baud':600,'slow_zero_burst_bytes':2,'physical_drain_measured':False,
+                'slow_zero_rx_hex':self._slow_rx.hex(),'slow_zero_rx_errors':list(self._slow_rx_errors)}
     @exclusive_operation
     def configure_break_mode(self,mode):
         """Switch only during the read-only auto probe, without reopening COM.
@@ -175,15 +181,29 @@ class SerialTransport:
         if errors.value:raise RuntimeError(f'Ошибка линии UART: 0x{errors.value:08X}')
         return stat
     def _send_zero(self):
-        if self._status().cbOutQue:raise RuntimeError('Предыдущий ноль BREAK ещё находится в очереди COM.')
-        count=W.DWORD();buffer=C.create_string_buffer(b'\x00')
-        if not self.writefile(self.handle,buffer,1,C.byref(count),None):raise C.WinError(C.get_last_error())
-        if count.value!=1:raise RuntimeError('Неполная передача нуля BREAK; автоматического повтора нет.')
+        if self._slow_status().cbOutQue:raise RuntimeError('Предыдущая пара нулей BREAK ещё находится в очереди COM.')
+        count=W.DWORD();buffer=C.create_string_buffer(b'\x00\x00')
+        if not self.writefile(self.handle,buffer,2,C.byref(count),None):raise C.WinError(C.get_last_error())
+        if count.value!=2:raise RuntimeError('Неполная передача нулей BREAK; автоматического повтора нет.')
     def _drain_zero(self):
-        end=time.monotonic()+.250
-        while self._status().cbOutQue:
-            if time.monotonic()>=end:raise TimeoutError('Очередь BREAK не опустела; следующий SELECT запрещён.')
-            time.sleep(.005)
+        self._slow_status()
+        if not H.api(H.kernel,'FlushFileBuffers',W.BOOL,W.HANDLE)(self.handle):raise C.WinError(C.get_last_error())
+        if self._slow_status().cbOutQue:raise RuntimeError('Очередь BREAK не опустела; следующий SELECT запрещён.')
+    def _slow_status(self):
+        """Only the slow-stream owner may consume reset noise; retain evidence."""
+        errors=W.DWORD();stat=S.COMSTAT()
+        if not self.clear(self.handle,C.byref(errors),C.byref(stat)):raise C.WinError(C.get_last_error())
+        if errors.value:
+            self._slow_rx_errors.append(errors.value)
+            if errors.value&~0x18:raise RuntimeError(f'Ошибка линии UART при BREAK: 0x{errors.value:08X}')
+        count=stat.cbInQue
+        if count>4096 or len(self._slow_rx)+count>65536 or len(self._slow_rx_errors)>4096:
+            raise RuntimeError('Слишком много входных данных при BREAK; сеанс остановлен.')
+        if count:
+            buffer=C.create_string_buffer(count);received=W.DWORD()
+            if not self.readfile(self.handle,buffer,count,C.byref(received),None):raise C.WinError(C.get_last_error())
+            self._slow_rx.extend(buffer.raw[:received.value])
+        return stat
     def _cancel_slow_io(self,native_id):
         thread=H.api(H.kernel,'OpenThread',W.HANDLE,W.DWORD,W.BOOL,W.DWORD)(0x0001,False,native_id)
         if not thread:raise C.WinError(C.get_last_error())
@@ -300,6 +320,10 @@ class SerialTransport:
                     failure=RuntimeError('Не удалось снять BREAK при закрытии COM: '+str(C.WinError(C.get_last_error())))
             except BaseException as exc:failure=exc
             finally:
+                if holder and holder.thread is not None and holder.thread.is_alive():
+                    _quarantined.append((self,holder.thread))
+                    self._mode_error=failure or RuntimeError('COM worker still owns the handle')
+                    raise RuntimeError('Драйвер COM не завершил отмену; порт изолирован до перезапуска программы.') from failure
                 try:H.close(self.handle)
                 finally:
                     self.handle=None;self.break_held=None;self.dtr_asserted=None

@@ -1,11 +1,11 @@
-/* GPL-3.0. MAT Guard24 WDT-off m8/de, release 0.7.
+/* Initial BREAK window, continuous 256-byte budget; GPL-3.0.
+ * Silicon evidence: hardware/power-entry. See provenance for exact code hashes. */
+/* GPL-3.0. MAT Guard24 WDT-off m8/de, release 0.8.
  * Derived from Stefan Rueger urboot and the preserved MAT Guard24 sources.
  * WDT is enabled at 1 second in the loader and disabled on application handoff.
  * WDTON must be unprogrammed (1), where present. Interrupts remain disabled.
  * No urclock metadata. Full DE/LED code stays within 256 bytes.
- * Modern DE uses Y=0x27 for WDTCSR and Y=0x88 for the UART.
- * On 88/168 with DE+LED, the receive tail ends at physical Flash end;
- * its last BRTS parks T=1, while T=0 reaches the application by PC wrap.
+ * The initial RX window is approximately 25 ms; runtime BREAK shares its loop.
  * See tools/prepare_wdt_templates.py and refs/wdt-off-provenance.json.
  */
 #include <avr/io.h>
@@ -22,9 +22,9 @@
 #if MAT_LED_ENABLED && IO(MAT_DE_PORT) == IO(MAT_LED_PORT) && MAT_DE_BIT == MAT_LED_BIT
 #error LED and DE must be independent GPIO
 #endif
-#define MAT_STACK_TOP 0x008e
-#define MAT_BREAK_COUNTER 0x188e
-#define MAT_BREAK_DECREMENT 2
+#define MAT_STACK_TOP 0x0086
+#define MAT_BREAK_COUNTER 0x1886
+#define MAT_BREAK_DECREMENT 4
 #define MAT_DISCOVERY_MODE 1
 #define MAT_DISCOVERY_CRC_XOR 0xf8
 #define MAT_INFO_ADDRESS 0x4000
@@ -70,8 +70,8 @@
 #if !MAT_SOFTWARE_RX_GATING && (!defined(MAT_DE_RE_TIED) || MAT_DE_RE_TIED != 1)
 #error Hardware-only receive gating requires explicitly acknowledged tied DE and /RE
 #endif
-#if MAT_BREAK_COUNTER != 0x188e || MAT_BREAK_DECREMENT != 2
-#error Low-stack persistent-pair BREAK profile requires counter188E and decrement2
+#if MAT_BREAK_COUNTER != 0x1886 || MAT_BREAK_DECREMENT != 4
+#error Low-stack persistent-pair BREAK profile requires counter1886 and decrement4
 #endif
 
 #if !defined(MAT_WDTON_FUSE_PROGRAMMED) || MAT_WDTON_FUSE_PROGRAMMED != 0
@@ -84,7 +84,7 @@
 #error Supply MAT_DEVICE_CRC over exactly three little-endian ID bytes
 #endif
 #if !defined(__AVR_ATmega8__) || (BAUD_RATE != 9600 && BAUD_RATE != 19200 && BAUD_RATE != 38400 && BAUD_RATE != 57600 && BAUD_RATE != 115200 && BAUD_RATE != 230400 && BAUD_RATE != 460800 && BAUD_RATE != 250000) || UART2X != 0 || AUTOBAUD != 0
-#error Fixed ATmega8 / 7.3728 MHz / normal UART and one of seven supported baud rates required
+#error ATmega8 with a supported normal UART divider required
 #endif
 #if START != 0x1f00 || RAMEND != 0x45f || SPM_PAGESIZE != 64 || FLASHEND != 8191
 #error Fixed ATmega8 memory map and 256-byte boot section required
@@ -132,7 +132,7 @@ main:
     sbi IO(PORTD),PD0
     /* Only DE=/RE is an ordinary GPIO output. TXEN overrides DDD1. */
     sbi IO(MAT_DE_DDR),MAT_DE_BIT
-    ldi r18,0x8e
+    ldi r18,0x86
     ldi r19,0x18
     in r2,IO(MCUCSR)
     ldi r30,lo8(RAMEND-1)
@@ -140,12 +140,12 @@ main:
     /* ZH=04 clears the reset flags used here; a set BORF is retained. */
     out IO(MCUCSR),r31
     out IO(WDTCR),r19
-    out IO(WDTCR),r31
+    out IO(WDTCR),r18
     /* Read both mailbox bytes, then invalidate the high byte before stack use. */
     ld r26,Z+
     ld r27,Z
     st Z,r31
-    /* Hardware-reset SPH=0 is retained. No CALL occurs before SPL=8E;
+    /* Hardware-reset SPH=0 is retained. No CALL occurs before SPL=86;
      * the application owns its complete SP initialization on handoff. */
     sbrc r2,EXTRF
     rjmp boot_enable
@@ -153,26 +153,22 @@ main:
     sbrc r2,WDRF
     breq boot_enable
 mailbox_done:
+.global initial_wait_value
+initial_wait_value:
+#if ((F_CPU*25UL+1791999UL)/1792000UL) > 255
+    ldi r27,255
+#else
+    ldi r27,((F_CPU*25UL+1791999UL)/1792000UL)
+#endif
     /* All remaining reset causes share the same initial BREAK detector. */
-    rjmp park_high
 /* After reset TXEN=0; in a parked boot session TXEN=1. Share this
  * discriminator with a HIGH sample instead of duplicating the exit tail. */
-high_dispatch:
-    sbis IO(UCSRB),TXEN
-rjmp_application:
-    rjmp mat_application_wrap
 
-/* Shared reset/runtime detector. TXEN is zero until the first accepted entry;
- * on HIGH, high_dispatch goes to the app after reset or restarts this counter
- * for a parked boot session. RX stays off throughout qualification.
- * Z=0x188E (6286), decrement2: 3143*7-1 = 22000 cycles,
- * nominal 2.983941 ms. LOW sampling gap is 7 cycles, runtime HIGH path
- * is 10 cycles including the LED OFF hook; both remain below the 16-cycle
- * stop bit at 460800. Every observed HIGH restarts the complete LOW count.
- * No CALL here. SPH stays0: three nested calls from008E reach0088,
- * and return-address bytes0089..008E are genuine SRAM above0060.
- * Boot entry resets SPL=8E and discards all interrupted call frames.
- * r18=8E is a dedicated fixed-MCU WDT/SPM/stack constant.
+/* Shared initial/runtime detector. T starts clear and becomes set on RX.
+ * Every HIGH restarts LOW qualification; X counts the initial window.
+ * Z=1886, decrement4: at 7.3728 MHz LOW qualification takes about2.133 ms.
+ * Initial timeout dispatches to the app; runtime timeout returns to PARK.
+ * SPL=86, SPH=0 keeps all return addresses in SRAM. No CALL before entry.
  */
 park:
 led_selected_off:
@@ -188,13 +184,15 @@ park_high:
     movw r30,r18
 break_low:
 park_low:
+    sbiw r26,1
+    breq high_dispatch
     sbic IO(PIND),PD0
-    rjmp high_dispatch
+    rjmp park_high
     wdr
     sbiw r30,MAT_BREAK_DECREMENT
-    brne park_low
+    brcc park_low
 boot_enable:
-    /* No CALL precedes the first accepted entry. r18=8E gives a safe 008E
+    /* No CALL precedes the first accepted entry. r18=86 gives a safe 0086
      * stack without another constant. A repeated entry may arrive with
      * abandoned frames; this executed OUT discards all of them. */
     out IO(SPL),r18
@@ -206,7 +204,6 @@ uart_baud_value:
 watchdog_setting:
     /* r19=18 is immutable and was initialized before the first reset scan. */
     out IO(WDTCR),r19
-    out IO(WDTCR),r18
 break_wait_release:
     /* Human-held BREAK must not consume the command watchdog window.
      * A busy EEPROM write may survive reset: exit only when it is done
@@ -220,8 +217,8 @@ break_wait_release:
     /* Clear stale temporary page words after an aborted prior WRITE. */
     rcall rww_enable
 eeprom_snapshot:
-    out IO(EEARH),r1
-    out IO(EEARL),r1
+    out IO(EEARH),r17
+    out IO(EEARL),r17
     sbi IO(EECR),EERE
 select_start:
     /* Reuse the three-byte receiver and carry chained C/Z through getch.
@@ -241,7 +238,7 @@ select_id2:
 mode_dispatch:
     /* CPSE and both BRCC preserve C/Z. Zero mode skips only the first
      * BRCC; nonzero upper/equality modes reach the existing CRC check. */
-    cpse r25,r1
+    cpse r25,r17
     brcc select_crc
     brcc select_start
 range_lower:
@@ -270,12 +267,57 @@ led_ddr_enable:
 command_loop:
     rcall getch
     rjmp dispatch_first_command
+getaddrlength:
+    /* First two bytes become r25:r24. MOVW copies them into Z without
+     * changing Carry/Zero; the fallthrough getch receives byte three. */
+    rcall getch
+getselect_tail:
+    rcall getch
+    movw r30,r24
+getch:
+    in r16,IO(UCSRA)
+    bst r16,RXC
+    brtc getch
+    wdr
+    mov r24,r25
+    in r25,IO(UDR)
+    sbrs r16,FE
+    ret
+frame_error_abort:
+high_dispatch:
+rjmp_application:
+    brtc mat_application_wrap
+    rjmp park
+
+generic_command:
+get_sync:
+    rcall getch
+    cpi r25,0x20
+bad_eop:
+    /* Reuse getch's existing RJMP as a near abort trampoline. */
+    brne frame_error_abort
+putch:
+#if MAT_SOFTWARE_RX_GATING
+    /* Preserve v3's receive/FIFO flush semantics, beyond hardware anti-echo. */
+    cbi IO(UCSRB),RXEN
+#endif
+    sbi IO(MAT_DE_PORT),MAT_DE_BIT
+    sbi IO(UCSRA),TXC
+    out IO(UDR),r25
+tx_wait:
+    sbis IO(UCSRA),TXC
+    rjmp tx_wait
+    cbi IO(MAT_DE_PORT),MAT_DE_BIT
+#if MAT_SOFTWARE_RX_GATING
+    sbi IO(UCSRB),RXEN
+#endif
+    ret
 command_dispatch:
     subi r25,2
 bad_command:
     /* Essential mode barrier, including after a presence/CRC collision.
      * Never trade this word for LED space. */
-    brcs park
+    brcs frame_error_abort
     lsr r25
     brne generic_command
     rcall getaddrlength
@@ -313,13 +355,13 @@ ub_spm:
     out IO(SPMCR),r24
     spm
 spm_wait:
-    /* r18 is always0x8E. SPMIE(bit7) remains zero: every SPMCR write
+    /* r18 is always0x86. SPMIE(bit7) remains zero: every SPMCR write
      * is exactly01/03/05/11 and reset initializes it to zero. Erase/write hold PGERS/PGWRT until completion.
      * Fill/RWW-enable finish with the SPM instruction itself. This avoids
      * any assumption that RWWSRE clears on its own (not promised by the
      * ATmega8/L data sheet). AND preserves Carry/T and clears r1 on exit. */
-    in r1,IO(SPMCR)
-    and r1,r18
+    in r17,IO(SPMCR)
+    andi r17,1
     brne spm_wait
 ub_ret:
     ret
@@ -335,53 +377,6 @@ read_loop:
     subi r28,1
     brne read_loop
     ret
-generic_command:
-get_sync:
-    rcall getch
-    cpi r25,0x20
-bad_eop:
-    /* Reuse getch's existing RJMP as a near abort trampoline. */
-    brne frame_error_abort
-putch:
-#if MAT_SOFTWARE_RX_GATING
-    /* Preserve v3's receive/FIFO flush semantics, beyond hardware anti-echo. */
-    cbi IO(UCSRB),RXEN
-#endif
-    sbi IO(MAT_DE_PORT),MAT_DE_BIT
-    sbi IO(UCSRA),TXC
-    out IO(UDR),r25
-tx_wait:
-    sbis IO(UCSRA),TXC
-    rjmp tx_wait
-    cbi IO(MAT_DE_PORT),MAT_DE_BIT
-#if MAT_SOFTWARE_RX_GATING
-    sbi IO(UCSRB),RXEN
-#endif
-    ret
-getaddrlength:
-    /* First two bytes become r25:r24. MOVW copies them into Z without
-     * changing Carry/Zero; the fallthrough getch receives byte three. */
-    rcall getch
-getselect_tail:
-    rcall getch
-    movw r30,r24
-getch:
-    sbis IO(UCSRA),RXC
-    rjmp getch
-    /* Status BEFORE UDR. SBIC/RJMP preserve all SREG flags on normal RX;
-     * dispatch depends on Carry. FE aborts into PARK; FE alone never SELECTs. */
-    sbic IO(UCSRA),FE
-frame_error_abort:
-    rjmp park
-    wdr
-    /* MOV is after the FE gate and preserves all SREG bits. */
-    mov r24,r25
-    in r25,IO(UDR)
-    ret
-
-
-/* No urclock metadata: MAT SELECT/discovery uses its own protocol.
- * Linker-placed erased padding retains the 256-byte hardware boot section. */
 .section .wrap,"a",@progbits
 .global mat_application_wrap
 mat_application_wrap:

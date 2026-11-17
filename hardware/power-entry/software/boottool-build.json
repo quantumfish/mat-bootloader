@@ -1,0 +1,38 @@
+{
+  "status": "compiled_and_offline_verified_not_hardware_tested",
+  "tool": "MAT BootTool",
+  "version": "0.8.0",
+  "exe_sha256": "76b76c24c390cb34f5781acabcc009c55580f09ad5a6d76ef3bcc38352dd39f9",
+  "backend_version": "8.1-mat-sck2",
+  "backend_exe_sha256": "9aaf91c84dbfcd3873578e4d4cfea99a6810c443f80aa63d8f9f62bbee1d327f",
+  "backend_conf_sha256": "ab440ad546ad19503a2d9a7e9fc70f7a8477e53628da1e161cbaa9d4e3e4b838",
+  "compiler": "gcc.exe (GCC) 16.2.0",
+  "backend_imports": [
+    "hid.dll",
+    "kernel32.dll",
+    "msvcrt.dll",
+    "setupapi.dll",
+    "ws2_32.dll"
+  ],
+  "application_imports": [
+    "advapi32.dll",
+    "comctl32.dll",
+    "comdlg32.dll",
+    "gdi32.dll",
+    "kernel32.dll",
+    "msvcrt.dll",
+    "ole32.dll",
+    "setupapi.dll",
+    "shell32.dll",
+    "user32.dll"
+  ],
+  "physical_programming_tested": false,
+  "windows_gui_runtime_tested": false,
+  "windows_cli_runtime_tested": true,
+  "authenticode_signed": false,
+  "_export": {
+    "original_report_sha256": "a88fd7305f76d5a0a255cf24b3fce74ac403e7c6af1e847a0c71bdbd646fe5c8",
+    "omitted_fields": [],
+    "local_paths_sanitized": true
+  }
+}

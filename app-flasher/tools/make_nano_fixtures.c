@@ -25,7 +25,7 @@ int main(int argc,char **argv)
         if(!mat_generate_image(&config,0x123456u,&image,&error)) {
             fprintf(stderr,"%s\n",error.message);return 1;
         }
-        if(image.code_bytes!=(de?256u:254u)||image.boot_bytes!=512u) {
+        if(image.code_bytes!=(de?256u:250u)||image.boot_bytes!=512u) {
             fprintf(stderr,"Unexpected Nano geometry\n");return 1;
         }
         snprintf(path,sizeof(path),"%s/%s_nano_16mhz_250000_%s_pd5_123456.flash.bin",

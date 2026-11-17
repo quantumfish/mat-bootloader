@@ -12,7 +12,7 @@ import re
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='mat-guard24-discovery01-id24-256-r6-wdt-off-'
+VERSION='mat-guard24-discovery01-id24-256-r7-power-wdt-off-'
 ALIASES={'atmega8l':'atmega8','atmega16l':'atmega16'}
 TARGETS=('atmega8','atmega8l','atmega16','atmega16l','atmega16a','atmega88','atmega88p','atmega168','atmega168p','atmega328','atmega328p','atmega328pb')
 BASES=('atmega8','atmega16','atmega88','atmega168','atmega328p')
@@ -69,8 +69,6 @@ def assemble(avr_bin,mcu,de=True,enabled=True,rate=115200,de_pin=('D',2),led=('D
     (folder/'boot.bin').write_bytes(boot);(folder/'program.bin').write_bytes(boot)
     (folder/'symbols.json').write_text(json.dumps(symbols,indent=2)+'\n')
     (folder/'disassembly.txt').write_text(run([avr_bin/'avr-objdump.exe','-d',elf]))
-    if family=='modern' and de and geo['flash']!=32768 and enabled:
-        assert size==256 and symbols['high_dispatch']==geo['flash']-2
     result=dict(mcu=mcu,**geo,de=de,de_pin=list(de_pin),led=list(led) if enabled else None,enabled=enabled,active=active,
         cpu_hz=cpu_hz,rate=rate,identity=identity,code_bytes=size,code_sha256=sha(code),boot_sha256=sha(boot),
         source=str(source),source_sha256=sha(source.read_bytes()),folder=str(folder),
@@ -90,6 +88,9 @@ def template_record(row):
     r['led_offsets']=[s[k]-boot for k in ('led_selected_off','led_selected_on','led_ddr_enable')] if row['enabled'] else [65535]*3
     r['baud_offset']=s['uart_baud_value']-boot
     data=bytes.fromhex(r['hex'])
+    r['id_words']=[int.from_bytes(data[x:x+2],'little') for x in r['id_offsets']]
+    r['wait_offset']=s['initial_wait_value']-boot if row['family']!='modern' else 65535
+    r['break_offset']=s['break_decrement']-boot if row['family']=='modern' else 65535
     assert int.from_bytes(data[r['baud_offset']:r['baud_offset']+2],'little')==0xe083
     if row['de']:
         io=0x12 if row['family']=='m8' else 0x12 if row['family']=='m16' else 0x0b
@@ -106,6 +107,9 @@ STRUCT='''typedef struct {
     uint16_t id_offsets[4];
     uint16_t de_offsets[3];
     uint16_t led_offsets[3];
+    uint16_t id_words[4];
+    uint16_t wait_offset;
+    uint16_t break_offset;
 } mat_firmware_template;'''
 
 def header(rows,sources,kind):
@@ -131,7 +135,9 @@ def header(rows,sources,kind):
         lines += [f'static const mat_firmware_template mat_template_{name} = {{',
             f'    mat_template_{name}_bytes, "{r["sha256"]}",',
             f'    {r["code_bytes"]}u,0x{r["boot_enable"]:04x}u,0x{r["baud_offset"]:04x}u,',
-            '    '+', '.join('{'+','.join(f'0x{x:04x}u' for x in values)+'}' for values in fields),'};']
+            '    '+', '.join('{'+','.join(f'0x{x:04x}u' for x in values)+'}' for values in fields)+',',
+            '    {'+','.join(f'0x{x:04x}u' for x in r['id_words'])+'},',
+            f'    0x{r["wait_offset"]:04x}u,0x{r["break_offset"]:04x}u','};']
     return ('\n'.join(lines+['#endif',''])).encode()
 
 def sources():
@@ -143,6 +149,17 @@ def generated(record):
     rows=record['profiles'];src=record['sources']
     result={ROOT/'src'/filename:header(rows,src,kind) for kind,filename in
             (('m8','templates.h'),('m16','templates_m16.h'),('modern','templates_modern.h'),('node','templates_no_de.h'))}
+    public=ROOT/'include/mat_boottool.h'
+    public_text=public.read_text()
+    for macro,value in (('MAT_BOOT_VERSION',src['m8_de']['version']),('MAT_SOURCE_SHA256',src['m8_de']['sha256'])):
+        public_text=re.sub(r'(#define '+macro+r') "[^"]+"',lambda m:m[1]+' "'+value+'"',public_text)
+    result[public]=public_text.encode()
+    for path in sorted((ROOT/'examples').glob('*.json')):
+        config=json.loads(path.read_text());family=geometry(config['mcu'])['family']
+        de=config['rs485'].get('de')
+        source=src[family+('_de' if de is not None and de.get('enabled',True) else '_node')]
+        config['bootloader']={'version':source['version'],'source_sha256':source['sha256']}
+        result[path]=(json.dumps(config,indent=2)+'\n').encode()
     for family in ('m16','modern'):
         source=src[family+'_de']
         data=dict(source_sha256=source['sha256'],version=source['version'],source_path=source['path'],

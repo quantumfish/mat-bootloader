@@ -24,7 +24,7 @@ def main():
     parser.add_argument('--reset-prompt',action='store_true');parser.add_argument('--uid',help=argparse.SUPPRESS);parser.add_argument('--yes-write',action='store_true');parser.add_argument('--output',type=Path)
     parser.add_argument('--transport',choices=('cntr440','serial'),default='serial',help=argparse.SUPPRESS)
     parser.add_argument('--port',help='Selected COM port, e.g. COM3')
-    parser.add_argument('--break-mode',choices=('auto','native','slow-zero'),action='append',help='BREAK: auto (default, protocol check before programming); explicit native or slow-zero overrides. Auto/slow-zero manual entry needs external RESET, power-on is not guaranteed')
+    parser.add_argument('--break-mode',choices=('auto','native','slow-zero'),action='append',help='BREAK: auto (default, protocol check before programming); explicit native or slow-zero overrides. Auto/slow-zero sends zeros at 600 baud; power-cycle or RESET the target after the stream starts')
     args=parser.parse_args()
     if args.break_mode and len(args.break_mode)!=1:parser.error('--break-mode may be specified only once')
     args.break_mode=(args.break_mode or ['auto'])[0]
@@ -45,7 +45,7 @@ def main():
         if args.command=='validate':print(f'Application valid: {len(load_image(args.file,args.mcu))} normalized bytes ({args.mcu})');return 0
         if args.transport=='cntr440':print('--transport cntr440 is deprecated; it only selects a COM port by VID/PID/UID. Prefer --port COMn.',file=sys.stderr)
         from mat_flasher.workflow import run
-        reset_prompt=('00 на 300 бод включены. Подайте аппаратный RESET платы, затем Enter: '
+        reset_prompt=('00 на 600 бод включены. Выключите и включите питание платы или подайте RESET, затем Enter: '
                       if args.break_mode in ('auto','slow-zero') else 'BREAK включён. Перезапустите питание/RESET платы, затем Enter: ')
         result=run(args.command,args.id,args.file,args.baud,args.uid,threading.Event(),
             lambda stage,current,total:print(f'{stage}: {current}/{total}',file=sys.stderr,flush=True),

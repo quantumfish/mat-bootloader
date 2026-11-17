@@ -1,6 +1,9 @@
 /* Current-only profiles: historical definitions are test data, never runtime. */
 #include "mat_boottool.h"
-#include "../src/templates_modern_legacy.h"
+#define MAT_BOOT_VERSION_MODERN_LEGACY "mat-guard24-discovery01-id24-256-r3-modern"
+#define MAT_SOURCE_SHA256_MODERN_LEGACY "e63327123dccdb663ebb4c12e7b7c31825277a5718180bdacc05b015568397c0"
+#define MAT_BOOT_VERSION_NO_DE_MODERN_LEGACY "mat-guard24-discovery01-id24-256-r4-modern-node"
+#define MAT_SOURCE_SHA256_NO_DE_MODERN_LEGACY "46cddbe9cf2706da17bae0d10155eabea5fe673ccd58fdfd875b6a1c61377f41"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

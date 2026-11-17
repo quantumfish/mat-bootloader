@@ -47,7 +47,7 @@ class ATmega328PBTests(unittest.TestCase):
                 self.assertEqual((profile['mcu'],profile['selected_mcu']),('ATmega328PB','atmega328pb'))
                 self.assertIs(profile['silicon_identified'],False)
                 self.assertEqual((profile['cpu_hz'],profile['baud']),(16000000,250000))
-                self.assertEqual(profile['code_bytes'],256 if de else 254)
+                self.assertEqual(profile['code_bytes'],256 if de else 250)
                 self.assertEqual(profile['boot_layout'],'contiguous')
                 self.assertEqual(profile['de_enabled'],de)
                 self.assertEqual((profile['led'],profile['led_active_level']),('PD5',1))

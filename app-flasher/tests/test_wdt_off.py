@@ -40,7 +40,7 @@ class WatchdogOffTests(unittest.TestCase):
                 self.assertFalse(profile['watchdog_on_at_application'])
                 self.assertFalse(profile['watchdog_fuse_checked'])
                 self.assertEqual(profile['wdton_must_be_unprogrammed'],name not in ('atmega16','atmega16l','atmega16a'))
-                self.assertEqual(profile['code_bytes'],254 if name in ('atmega8','atmega8l','atmega16','atmega16l','atmega16a') else 256)
+                self.assertEqual(profile['code_bytes'],256)
                 self.assertEqual(profile['selected_mcu'],name)
                 self.assertEqual(profile['mcu'],DEVICES[name].label)
 

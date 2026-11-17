@@ -117,7 +117,7 @@ def main():
                   "Test image never claimed as production provisioning")
             check(manifest["test_id_hex"] == f"{identity:06X}", "Test ID")
             check(manifest["id_crc8"] == crc8(identity.to_bytes(3, "little")), "ID CRC independent calculation")
-            check(manifest["boot_code_bytes"] == (254 if enabled else 248), "Boot budget")
+            check(manifest["boot_code_bytes"] == (256 if enabled else 250), "Boot budget")
             word = int.from_bytes(flash[:2], "little")
             displacement = word & 0xFFF
             if displacement & 0x800:

@@ -149,15 +149,15 @@ class BreakModeTests(unittest.TestCase):
         self.assertIn('--port',output.getvalue())
         self.assertNotIn('cntr440',output.getvalue().lower())
 
-    def test_slow_zero_app_prompt_requests_hardware_reset_not_power_cycle(self):
+    def test_slow_zero_app_prompt_allows_power_cycle(self):
         command=['flasher','find','--transport','serial','--port','COM22','--break-mode','slow-zero','--reset-prompt']
         def run(*args,**kwargs):
             kwargs['entry']()
             return []
         with patch('sys.argv',command),patch.object(workflow,'run',side_effect=run),patch('builtins.input',return_value='') as prompt,redirect_stdout(io.StringIO()):
             self.assertEqual(app_cli.main(),0)
-            self.assertIn('аппаратный RESET',prompt.call_args.args[0])
-            self.assertNotIn('питание',prompt.call_args.args[0])
+            self.assertIn('RESET',prompt.call_args.args[0])
+            self.assertIn('питание',prompt.call_args.args[0])
 
 
 if __name__=='__main__':unittest.main()

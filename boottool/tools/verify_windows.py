@@ -190,7 +190,7 @@ def main():
             flash=decode(Path(str(prefix)+'.flash.hex'));eeprom=decode(Path(str(prefix)+'.eeprom.hex'))
             assert len(flash)==8192 and flash[:2]==bytes.fromhex('9ccf' if pin is not None else '9bcf') and flash[2:0x1f00]==b'\xff'*(0x1f00-2)
             assert eeprom==bytes([config['rs485']['address']])+b'\xff'*511
-            code_bytes=254 if pin is not None else 248
+            code_bytes=256 if pin is not None else 250
             assert flash[0x1f00+code_bytes:]==b'\xff'*(256-code_bytes)
             generated.append({'pin':f'PD{pin}','active_level':level,'baud':baud,
                               'boot_sha256':hashlib.sha256(flash[0x1f00:]).hexdigest()})
@@ -219,7 +219,7 @@ def main():
             cli(f'{variant} LED={led} Windows export',['generate-test','--config',m16_path,'--id','123456','--output',m16_prefix])
             flash=decode(Path(str(m16_prefix)+'.flash.hex'));eeprom=decode(Path(str(m16_prefix)+'.eeprom.hex'))
             assert len(flash)==16384 and len(flash[0x3f00:])==256
-            assert flash[0x3f00+(254 if led else 248):]==b'\xff'*(2 if led else 8)
+            assert flash[0x3f00+(256 if led else 250):]==b'\xff'*(0 if led else 6)
             assert flash[:2]==bytes.fromhex('0c94') and int.from_bytes(flash[2:4],'little')*2==(0x3f3a if led else 0x3f38)
             assert flash[4:0x3f00]==b'\xff'*(0x3f00-4)
             assert eeprom==bytes([m16_config['rs485']['address']])+b'\xff'*511
@@ -305,7 +305,7 @@ def main():
         assert eeprom==bytes([c['rs485']['address']])+b'\xff'*(len(eeprom)-1)
         if size==32768:
             de=c['rs485']['de'].get('enabled',True);led=c['led']['enabled']
-            verify_328_layout(flash,(256 if led else 250) if de else (254 if led else 248))
+            verify_328_layout(flash,(256 if led else 250) if de else (250 if led else 244))
         examples.append({'path':example_path.relative_to(ROOT).as_posix(),'mcu':variant,
                          'flash_sha256':hashlib.sha256(flash).hexdigest()})
     after=snapshot();assert before==after,'Offline/unconfirmed commands touched jobs or production identity journal'

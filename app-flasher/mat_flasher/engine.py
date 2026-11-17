@@ -135,7 +135,7 @@ class Session:
                       'total_elapsed_ms':round((proof_elapsed+(0 if native else first_phase_elapsed))*1000,3),
                       'guard_zero_sent':True,'boot_rechecked':True}
             self.io.confirm_break_mode(evidence)
-            self.log('BREAK определён автоматически: '+('обычный BREAK.' if native else 'совместимый режим (00 на 300 бод).'))
+            self.log('BREAK определён автоматически: '+('обычный BREAK.' if native else 'совместимый режим (00 на 600 бод).'))
             progress('Автоматическая проверка BREAK',1,1)
         except BaseException:
             self.poisoned=True

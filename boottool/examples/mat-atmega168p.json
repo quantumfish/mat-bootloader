@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega168p.json",
   "mcu": "atmega168p",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-modern",
-    "source_sha256": "a55ef787decae580ffc999f82f844bb51e37e04771de27717fa21aada5ea37f7"
+    "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
+    "source_sha256": "87b71bbe68f7b7f2f00aba919391863c02e7921840b47aed2724838cf2d1ff05"
   },
   "clock": {
     "type": "external_crystal",

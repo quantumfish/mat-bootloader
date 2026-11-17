@@ -454,7 +454,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.7.0 - AVR factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.8.0 - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;

@@ -54,7 +54,7 @@ int main(void)
         derive(&reference);
         CHECK(mat_generate_image(&reference,0x123456,&original,&error));
         CHECK(image.flash_bytes==32768u && image.boot_start==0x7e00u && image.boot_bytes==512u);
-        CHECK(image.code_bytes==(de?(led?256u:250u):(led?254u:248u)));
+        CHECK(image.code_bytes==(de?(led?256u:250u):(led?250u:244u)));
         CHECK(image.code_bytes==original.code_bytes);
         CHECK(!memcmp(image.flash,original.flash,sizeof(image.flash)));
         CHECK(!memcmp(image.eeprom,original.eeprom,sizeof(image.eeprom)));

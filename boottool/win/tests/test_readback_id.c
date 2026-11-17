@@ -23,8 +23,10 @@ int main(void) {
         image.flash[MAT_BOOT_START+t->id_offsets[0]+1]^=0x80;
         assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
         image.flash[MAT_BOOT_START+t->id_offsets[0]+1]^=0x80;
-        image.flash[MAT_BOOT_START+254]^=1;
-        assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
+        if(image.code_bytes<image.boot_bytes){
+            image.flash[MAT_BOOT_START+image.code_bytes]^=1;
+            assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
+        }
         assert(!mat_read_image_id(&config,image.flash,image.flash_bytes-1,&decoded,&error));++cases;
     }
     for(led=0;led<2;++led)for(r=0;r<7;++r)for(i=0;i<6;++i){
@@ -33,8 +35,10 @@ int main(void) {
         assert(mat_generate_image(&config,ids[i],&image,&error));
         assert(mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error)&&decoded==ids[i]);++cases;
         assert(!mat_read_image_id(&config,image.flash,8192,&decoded,&error));++cases;
-        image.flash[image.boot_start+254]^=1;
-        assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
+        if(image.code_bytes<image.boot_bytes){
+            image.flash[image.boot_start+image.code_bytes]^=1;
+            assert(!mat_read_image_id(&config,image.flash,image.flash_bytes,&decoded,&error));++cases;
+        }
     }
     {const char *names[]={"atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};unsigned m;
      for(m=0;m<sizeof(names)/sizeof(*names);++m)for(led=0;led<2;++led){

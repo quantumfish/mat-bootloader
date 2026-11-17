@@ -1,4 +1,4 @@
-MAT BootTool 0.7.0 — Windows x64 build and offline verification
+MAT BootTool 0.8.0 — Windows x64 build and offline verification
 
 Run from the boottool directory. Dependencies: Python3, MinGW-w64 gcc/windres/
 objdump, the pinned deps/avrdude.exe + avrdude.conf and USB discovery payload.

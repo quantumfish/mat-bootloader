@@ -29,7 +29,7 @@ class M8MetadataTests(unittest.TestCase):
                     self.assertTrue(profile['wdton_must_be_unprogrammed'])
                     self.assertEqual(profile['de_enabled'],bool(de));self.assertEqual(profile['led_enabled'],bool(led))
                     self.assertEqual(profile['boot_bytes'],256)
-                    self.assertEqual(profile['code_bytes'],242+6*de+6*led)
+                    self.assertEqual(profile['code_bytes'],244+6*de+6*led)
                     self.assertEqual(new[M8.app_size+profile['code_bytes']:],b'\xff'*(256-profile['code_bytes']))
                     if led:self.assertEqual((profile['led'],profile['led_active_level']),('PD5',1) if de else ('PD2',0))
 

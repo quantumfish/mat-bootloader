@@ -1,0 +1,58 @@
+{
+  "status": "PASS_PACKAGED_EXE_POWER_ENTRY_AND_GUI_PROGRAM_VERIFY",
+  "date": "2026-11-17",
+  "version": "0.8.0",
+  "hardware_access": true,
+  "artifact_sha256": {
+    "MAT_BootTool_x64.exe": "76b76c24c390cb34f5781acabcc009c55580f09ad5a6d76ef3bcc38352dd39f9",
+    "MAT_AppFlasher_x64.exe": "4104eaa8c32886d4cb332c98973efe66a1ff49eef79683f4f64ee66ce28c7604",
+    "MAT_Guard24_avrdude_x64.exe": "d6fea62daf126208eb0fd6c5fb3a592591d594ea87500ca872670f043d6b3c95"
+  },
+  "entry": "User power-cycled each board after the packaged EXE confirmed its 600-baud zero stream; no RESET/DTR/ISP/mailbox for entry.",
+  "boards": [
+    {
+      "mcu": "atmega328p",
+      "port": "COM12",
+      "cpu_hz": 8000000,
+      "baud": 250000,
+      "identity": "0112E1",
+      "adapter": "CP210x UART",
+      "exe": "MAT_Guard24_avrdude_x64.exe",
+      "flash_read_bytes": 32768,
+      "flash_sha256": "0c2f9d8e60a4325123ca54b0c736ec02ee175af3106e08f74fb5f8dc4223df0e",
+      "auto_break_after_initial_entry": "native"
+    },
+    {
+      "mcu": "atmega8l",
+      "port": "COM14",
+      "cpu_hz": 7372800,
+      "baud": 115200,
+      "identity": "01132E",
+      "adapter": "FT232 with RS-485",
+      "exe": "MAT_AppFlasher_x64.exe",
+      "flash_read_bytes": 8192,
+      "flash_sha256": "1fe9ef51acbdb4b0ff796e1eca020503f339f7ed8b2c45c39b2ed05c8a9ba599",
+      "auto_break_after_initial_entry": "slow-zero"
+    }
+  ],
+  "gui": {
+    "find_and_select": true,
+    "program_and_readback": true,
+    "changed_page_address": 7872,
+    "writes": 2,
+    "original_flash_restored": true,
+    "separate_verify_passed": true,
+    "boot_retained_after_verify": true,
+    "boot_unchanged": true,
+    "job_reports": [
+      "mat8l-gui-write.json",
+      "mat8l-gui-restore.json"
+    ]
+  },
+  "limitations": [
+    "BootTool current EXE tested offline, including exact hashes of both installed boot images; no repeat ISP installation in this packaged-EXE run.",
+    "Console packaged read and entry tested on Pro Mini; GUI packaged write/restore/Verify tested on MAT.",
+    "No oscilloscope timing measurement; other MCU/clock/mode combinations have software evidence only."
+  ],
+  "boottool_final_rebuild": "Version title/manifest corrected to 0.8.0, offline Windows suite rerun; firmware generation code unchanged."
+}

@@ -38,7 +38,8 @@ class SerialDriverTests(unittest.TestCase):
     def test_auto_starts_unresolved_and_changes_without_reopening_or_reset(self):
         io=self.driver(inherited_rts=1,break_mode='auto')
         self.assertEqual(io.break_metadata(),dict(break_mode_requested='auto',break_mode=None,
-            break_mode_effective='slow-zero',break_qualification=None))
+            break_mode_effective='slow-zero',break_qualification=None,slow_zero_baud=600,slow_zero_burst_bytes=2,
+        physical_drain_measured=False,slow_zero_rx_hex="",slow_zero_rx_errors=[]))
         controller=io._slow
         io.configure_break_mode('native')
         self.assertIsNone(io._slow);self.assertFalse(io.break_held)
@@ -91,7 +92,8 @@ class SerialDriverTests(unittest.TestCase):
     def test_explicit_mode_is_reported_without_claiming_a_probe(self):
         io=self.driver()
         self.assertEqual(io.break_metadata(),dict(break_mode_requested='native',break_mode='native',
-            break_mode_effective='native',break_qualification=None))
+            break_mode_effective='native',break_qualification=None,slow_zero_baud=600,slow_zero_burst_bytes=2,
+        physical_drain_measured=False,slow_zero_rx_hex="",slow_zero_rx_errors=[]))
         with self.assertRaises(RuntimeError):io.configure_break_mode('slow-zero')
         io.close()
 

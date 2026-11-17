@@ -12,6 +12,8 @@ sys.path[:0]=[str(BOOT/'tests'),str(BOOT/'tools')]
 from test_firmware_model import ConfiguredMCU as M8
 from m16_model import ConfiguredMCU as M16
 from modern_model import ConfiguredMCU as Modern
+from power_abi import configure
+configure(M8,M16,Modern)
 from test_no_de_model import SerialMixin
 from test_modern_model import decode
 from support_modern import geometry
@@ -22,6 +24,10 @@ F_CPU=7372800
 
 class WdtFixture:
     modern=False
+    zero_register=17
+
+    def zero_boundary_active(self):
+        return self.pc!=self.image.symbols['park'] or (self.r[28]==0x88 if self.modern else bool(self.io[0x0a]&8))
     def __init__(self,*args,initial_wde=None,wdton_programmed=False,**kwargs):
         self.wdton_programmed=wdton_programmed
         super().__init__(*args,**kwargs)
@@ -67,9 +73,27 @@ class Classic16(WdtFixture,M16):
 class ModernDevice(WdtFixture,Modern):
     """Actual WDT/UART peripherals; original strict RX restart oracle."""
     modern=True
+    zero_register=29
+    def __init__(self,*args,initial_clkps=0,**kwargs):
+        assert 0<=initial_clkps<=8
+        self.initial_clkps=self.clkps=initial_clkps;self.clkpce_until=-1;self.clock_writes=[]
+        super().__init__(*args,**kwargs)
+    def read_data(self,address):
+        if address==0x61:return self.clkps | (0x80 if self.cycles<=self.clkpce_until else 0)
+        return super().read_data(address)
+    def write_data(self,address,value):
+        if address!=0x61:return super().write_data(address,value)
+        value&=255;before=self.clkps;accepted=False
+        if value==0x80:self.clkpce_until=self.cycles+4
+        elif self.cycles<=self.clkpce_until:
+            assert not value&0x80 and value&15<=8
+            self.clkps=value&15;self.clkpce_until=-1;accepted=True
+        self.clock_writes.append((self.cycles,self.current_pc,value,before,self.clkps,accepted))
     def step(self):
-        if self.pc==self.image.symbols['park'] and self.r[28]==0x88:assert self.r[1]==0
-        return super().step()
+        if self.pc==self.image.symbols['park'] and self.r[28]==0x88:assert self.r[self.zero_register]==0
+        result=super().step()
+        assert self.clkps==self.initial_clkps,'Firmware changed the CPU clock'
+        return result
     def write_peripheral(self,a,v):
         if a==0x21:return self.watchdog_write(v)
         if a==0xa and v==0x18:
@@ -115,7 +139,7 @@ class Profile:
             tuple(symbols[x] for x in ('select_id0','select_id1','select_id2','select_crc')))
         self.cls=({'m8':Classic8,'m16':Classic16,'modern':ModernDevice} if row['de'] else {'m8':Node8,'m16':Node16,'modern':NodeModern})[self.family]
     def fresh(self,flags=2,mailbox=0,lows=(),**kwargs):
-        args=dict(flags=flags,seed=31+flags+mailbox,stack_top=(self.ramend&0xff00 if self.family=='modern' else 0)|0x8e,
+        args=dict(flags=flags,seed=31+flags+mailbox,stack_top=(self.ramend&0xff00)|0x18 if self.family=='modern' else 0x86,
             eeprom=bytes([37])+b'\xff'*(self.ee-1),eear_initial=0x1a5,lows=lows,
             led=tuple(self.row['led']) if self.row['led'] else None,active=self.row['active'])
         if self.row['de']:args['de']=tuple(self.row['de_pin'])
@@ -124,7 +148,7 @@ class Profile:
         return m
     def ready(self,**kwargs):
         m=self.fresh(**kwargs);m.run_until(lambda:m.pc==self.image.symbols['select_start'])
-        assert m.wd_period==F_CPU and m.io[0x21]&8 and m.r[1]==0
+        assert m.wd_period==F_CPU and m.io[0x21]&8 and m.r[m.zero_register]==0
         return m
 
 def exchange(m,packet,reply):
@@ -132,7 +156,7 @@ def exchange(m,packet,reply):
     m.run_until(lambda:len(m.tx)>=count+len(reply) and m.pc==m.image.symbols['getch'] and not m.rx and not m.scheduled_rx)
     assert bytes(m.tx[count:])==reply,(bytes(m.tx[count:]),reply)
     assert not m.pending_spm and not m.dirty_words and not m.rx_overruns and not m.partial_gate_frames
-    assert m.r[1]==0 and m.io[0xa]&0x18==0x18 and not m.de_on
+    assert m.r[m.zero_register]==0 and m.io[0xa]&0x18==0x18 and not m.de_on
 def select(m):exchange(m,m.image.token+b'\x30\x20',b'\x20\x2e')
 def reenter(m):
     before=len(m.eeprom_reads);until=m.break_signal(duration=30000)

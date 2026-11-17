@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega8-rs232.json",
   "mcu": "atmega8",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-m8-node",
-    "source_sha256": "0d13e962a194180b42bb6bee4348411710d5dda652b265d829060780ede8bd96"
+    "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m8-node",
+    "source_sha256": "a98b89b26af2ff0f1116f72e7848cd160a7b2a592e56bb0955c20e5de045b2c1"
   },
   "clock": {
     "type": "external_crystal",

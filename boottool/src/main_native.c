@@ -139,7 +139,11 @@ int main(int argc,char **argv) {
             image.boot_enable_address,image.factory_stub_word,image.code_bytes,image.flash_sha256,image.eeprom_sha256,
             image.lfuse,image.hfuse,image.efuse,image.lock);
         if(n<0 || (size_t)n>=sizeof(manifest)){fputs("Manifest overflow\n",stderr);return 3;}
+#ifdef _WIN32
+        if(mkdir(out)){fprintf(stderr,"Cannot create NEW output directory: %s\n",strerror(errno));return 3;}
+#else
         if(mkdir(out,0700)){fprintf(stderr,"Cannot create NEW output directory: %s\n",strerror(errno));return 3;}
+#endif
         if(!child(out,"test_flash.bin",image.flash,image.flash_bytes) ||
            !child(out,"test_bootloader.bin",image.flash+image.boot_start,image.boot_bytes) ||
            !child(out,"test_flash.hex",flash_hex,strlen(flash_hex)) ||

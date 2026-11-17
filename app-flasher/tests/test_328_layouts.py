@@ -27,7 +27,7 @@ class ATmega328LayoutTests(unittest.TestCase):
                 self.assertEqual(new_profile['boot_layout'],'contiguous')
                 self.assertEqual((new_profile['boot_start'],new_profile['boot_bytes']),(0x7e00,512))
                 self.assertEqual((new_profile['de_enabled'],new_profile['led_enabled']),(de,led))
-                self.assertEqual(new_profile['code_bytes'],256-(0 if de else 2)-(0 if led else 6))
+                self.assertEqual(new_profile['code_bytes'],256-(0 if de else 6)-(0 if led else 6))
                 self.assertEqual(current[0x7f00:],b'\xff'*256)
                 self.assertNotEqual(old[0x7fa6:],b'\xff'*90)
                 # Altering a single byte cannot turn the historical layout into

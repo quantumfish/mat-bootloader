@@ -81,7 +81,7 @@ class Connection:
             if entry or reset_dtr:
                 if reset_dtr:io.reset_dtr()
                 else:entry()
-                io.pause(.100)
+                io.pause(1.0 if io.break_mode=='slow-zero' else .100)
                 # Discovery/SELECT will release this held BREAK without a human gap.
             self.stack=stack; self.io=io; self.adapter=adapter; self.baud=baud; self.inspect=inspect; self.device=target
             self.transport=transport; self.cpu_hz=cpu_hz; self.break_mode=break_mode

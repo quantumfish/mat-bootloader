@@ -1,0 +1,41 @@
+{
+  "status": "PASS_READ_ONLY",
+  "programmer": "usb:0001",
+  "mcu": "atmega328p",
+  "hardware_writes": false,
+  "started_utc": "2026-11-17T06:52:13.726840+00:00",
+  "command": [
+    "<repository>\\boottool\\deps\\avrdude.exe",
+    "-C",
+    "<repository>\\boottool\\deps\\avrdude.conf",
+    "-pm328p",
+    "-cusbasp",
+    "-Pusb:0001",
+    "-B100",
+    "-A",
+    "-n",
+    "-v",
+    "-U",
+    "signature:r:<workspace>\\programming\\WDT_2026-11-17\\promini-power-entry-bench\\isp-preflight-01\\signature.bin:r",
+    "-U",
+    "lfuse:r:<workspace>\\programming\\WDT_2026-11-17\\promini-power-entry-bench\\isp-preflight-01\\lfuse.bin:r",
+    "-U",
+    "hfuse:r:<workspace>\\programming\\WDT_2026-11-17\\promini-power-entry-bench\\isp-preflight-01\\hfuse.bin:r",
+    "-U",
+    "efuse:r:<workspace>\\programming\\WDT_2026-11-17\\promini-power-entry-bench\\isp-preflight-01\\efuse.bin:r",
+    "-U",
+    "lock:r:<workspace>\\programming\\WDT_2026-11-17\\promini-power-entry-bench\\isp-preflight-01\\lock.bin:r"
+  ],
+  "exit_code": 0,
+  "signature": "1e950f",
+  "lfuse": "ff",
+  "hfuse": "da",
+  "efuse": "fd",
+  "lock": "cf",
+  "completed_utc": "2026-11-17T06:52:14.183969+00:00",
+  "_export": {
+    "original_report_sha256": "faa9e3f81d9e1ee9aaf76784d78b398bbcd5b4e860f5c270979bb7827068f1de",
+    "omitted_fields": [],
+    "local_paths_sanitized": true
+  }
+}

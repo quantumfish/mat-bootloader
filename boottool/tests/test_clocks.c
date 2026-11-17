@@ -65,12 +65,20 @@ int main(void) {
     CHECK(c.lfuse==0xff&&c.hfuse==0xde&&c.efuse==0xf4);CHECK(mat_generate_image(&c,0x123456,&image,&error));
     reference=c;CHECK(mat_config_set_clock(&reference,7372800,&error));CHECK(reference.rs485_baud==115200);
     CHECK(mat_generate_image(&reference,0x123456,&original,&error));CHECK(!memcmp(image.flash,original.flash,sizeof(image.flash)));
-    /* Independent byte pin of the WDT-off image already measured on Nano PB. */
-    CHECK(mat_config_set_de_enabled(&c,1,&error));CHECK(mat_generate_image(&c,0x00f36c,&image,&error));
+    /* Independent pin of the exact 328P image tested on Pro Mini/CP210x. */
+    CHECK(mat_config_set_mcu(&c,"atmega328p",&error));
+    c.supply_mv=3300;c.bod_mv=2700;CHECK(mat_config_set_clock(&c,8000000,&error));
+    c.led=(mat_pin){'B',5};c.led_enabled=1;c.led_active_level=1;c.de=(mat_pin){'D',2};
+    CHECK(mat_config_set_de_enabled(&c,1,&error));CHECK(mat_generate_image(&c,0x0112e1,&image,&error));
     {char digest[65];mat_sha256_hex(image.flash+image.boot_start,256,digest);
-     CHECK(!strcmp(digest,"a1a5362fda12e4f67785e4ee85992c45cb217f04eeb88df19b745bca956507b8"));
+     CHECK(!strcmp(digest,"06c1b2269855d5d797ffe077641970b8952dcfb6b385f6fa855f0fdd1731943d"));
      mat_sha256_hex(image.flash+image.boot_start,512,digest);
-     CHECK(!strcmp(digest,"eaf1126dfecc0f8eba495ee2ff27846e4f5659e312df7a7f8702ed15e9d05892"));}
-    printf("PASS clock matrix: %u MCU/frequency/source cases, %u generated exact-baud DE/no-DE images, %u rejected combinations; voltage/CKSEL/source limits, atomic changes, PB16 byte equivalence.\n",clock_cases,images,negative);
+     CHECK(!strcmp(digest,"c8a5c2ee7e5308152e96bfcadd5760e97c77b289c3e3364cf88bc2fbabe0470c"));}
+    /* Exact distinct classic image installed and read back on MAT/FT232. */
+    mat_config_defaults(&c);c.led=(mat_pin){'D',5};
+    CHECK(mat_generate_image(&c,0x01132e,&image,&error));
+    {char digest[65];mat_sha256_hex(image.flash+image.boot_start,256,digest);
+     CHECK(!strcmp(digest,"242d835fcce125b5c7b40ad153bfb502e6e542aa5de90bf9b28a71f2b493965f"));}
+    printf("PASS clock matrix: %u MCU/frequency/source cases, %u generated exact-baud DE/no-DE images, %u rejected combinations; voltage/CKSEL/source limits, atomic changes, PB16 byte equivalence and exact MAT8L/ProMini328P power-entry code hashes.\n",clock_cases,images,negative);
     return 0;
 }

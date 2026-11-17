@@ -1,7 +1,7 @@
 import tkinter as tk
 import unittest
 from unittest.mock import MagicMock,patch
-from mat_flasher.gui import App,BREAK_MODES,ENTRY_RESET,ENTRY_MANUAL
+from mat_flasher.gui import App,BREAK_MODES,ENTRY_MANUAL
 from mat_flasher.protocol import DEVICES,CLOCK_LABELS,allowed_clocks,allowed_bauds
 
 class GUIStartup(unittest.TestCase):
@@ -14,7 +14,7 @@ class GUIStartup(unittest.TestCase):
         try:
             app=App(root);root.update_idletasks()
             self.assertEqual(app.baud.get(),'115200')
-            self.assertEqual(app.entry.get(),ENTRY_RESET)
+            self.assertEqual(app.entry.get(),ENTRY_MANUAL)
             self.assertEqual(app.chosen_break_mode(),'auto')
             self.assertFalse(app.advanced_panel.grid_info())
             self.assertIsNone(app.worker)
@@ -156,8 +156,8 @@ class GUIStartup(unittest.TestCase):
             self.assertEqual(str(app.break_choice.cget('state')),'readonly')
             self.assertEqual(tuple(app.break_choice.cget('values')),tuple(BREAK_MODES.values()))
             app.break_mode.set(BREAK_MODES['slow-zero']);app.change_break_mode()
-            self.assertEqual(app.entry.get(),ENTRY_RESET)
-            self.assertIn('не гарантирует',app.status.get())
+            self.assertEqual(app.entry.get(),ENTRY_MANUAL)
+            self.assertIn('600',app.status.get())
             app.advanced.invoke();self.assertFalse(app.advanced_panel.grid_info())
             self.assertEqual(app.chosen_break_mode(),'slow-zero')
             with patch('mat_flasher.gui.Service') as service:
@@ -167,9 +167,9 @@ class GUIStartup(unittest.TestCase):
             app.events.put(('entry',None))
             with patch('mat_flasher.gui.messagebox.askokcancel',return_value=True) as prompt:
                 app.poll()
-                self.assertEqual(prompt.call_args.args[0],'Подайте RESET')
-                self.assertIn('Подайте аппаратный RESET',prompt.call_args.args[1])
-                self.assertNotIn('Выключите и включите',prompt.call_args.args[1])
+                self.assertEqual(prompt.call_args.args[0],'Перезапустите питание платы')
+                self.assertIn('питание',prompt.call_args.args[1])
+                self.assertIn('RESET',prompt.call_args.args[1])
             app.busy=False;app.connected=True;app.controls()
             self.assertEqual(str(app.break_choice.cget('state')),'disabled')
             app.advanced.invoke();self.assertTrue(app.advanced_panel.grid_info())
@@ -195,9 +195,9 @@ class GUIStartup(unittest.TestCase):
             app.events.put(('entry',None))
             with patch('mat_flasher.gui.messagebox.askokcancel',return_value=True) as prompt:
                 app.poll()
-                self.assertEqual(prompt.call_args.args[0],'Подайте RESET')
-                self.assertIn('Подайте аппаратный RESET',prompt.call_args.args[1])
-                self.assertNotIn('Выключите и включите',prompt.call_args.args[1])
+                self.assertEqual(prompt.call_args.args[0],'Перезапустите питание платы')
+                self.assertIn('питание',prompt.call_args.args[1])
+                self.assertIn('RESET',prompt.call_args.args[1])
                 self.assertNotIn('300 бод',prompt.call_args.args[1])
             self.assertEqual(app.chosen_break_mode(),'auto')
             self.assertTrue(app.entry_ready.is_set())

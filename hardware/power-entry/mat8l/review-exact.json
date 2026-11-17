@@ -1,0 +1,289 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_MAT8L_REVIEW",
+  "hardware_access": false,
+  "cpu_state_repairs": false,
+  "code_sha256": "242d835fcce125b5c7b40ad153bfb502e6e542aa5de90bf9b28a71f2b493965f",
+  "identity": "01132E",
+  "cpu_hz": 7372800,
+  "baud": 115200,
+  "de_pin": [
+    "D",
+    2
+  ],
+  "led_pin": [
+    "D",
+    5
+  ],
+  "code_bytes": 256,
+  "quiet_xl_endpoints": [
+    {
+      "mailbox": 211,
+      "initial_xl": 0,
+      "app_handoff_cycles": 184605,
+      "app_handoff_ms": 25.038655598958332,
+      "wdt_writes": [
+        [
+          10,
+          7952,
+          24,
+          24,
+          117964
+        ],
+        [
+          11,
+          7954,
+          134,
+          6,
+          Infinity
+        ]
+      ]
+    },
+    {
+      "mailbox": 210,
+      "initial_xl": 255,
+      "app_handoff_cycles": 186390,
+      "app_handoff_ms": 25.28076171875,
+      "wdt_writes": [
+        [
+          10,
+          7952,
+          24,
+          24,
+          117964
+        ],
+        [
+          11,
+          7954,
+          134,
+          6,
+          Infinity
+        ]
+      ]
+    }
+  ],
+  "shortest_initial_low_cycles": 15724,
+  "shortest_initial_low_ms": 2.1327039930555554,
+  "phased_600": {
+    "cases": 144,
+    "max_entry_ms": 5.833333333333333,
+    "min_entry_ms": 2.1339246961805554,
+    "phase_samples": 72,
+    "mailbox_xl_endpoints": [
+      0,
+      255
+    ],
+    "status": "PASS"
+  },
+  "runtime_fe_wrap_partial_write": [
+    {
+      "mailbox": 0,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 0,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 0,
+      "state": "partial-write",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1,
+      "state": "partial-write",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1568,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1568,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1568,
+      "state": "partial-write",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1569,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1569,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1569,
+      "state": "partial-write",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1570,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1570,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1570,
+      "state": "partial-write",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1571,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1571,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 1571,
+      "state": "partial-write",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 3138,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 3138,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 3138,
+      "state": "partial-write",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 65535,
+      "state": "selected",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 65535,
+      "state": "parked",
+      "status": "PASS"
+    },
+    {
+      "mailbox": 65535,
+      "state": "partial-write",
+      "status": "PASS"
+    }
+  ],
+  "raw_page_addresses": [
+    {
+      "address": 1,
+      "aligned": 0,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 43,
+      "aligned": 0,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 63,
+      "aligned": 0,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 64,
+      "aligned": 64,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 127,
+      "aligned": 64,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 6143,
+      "aligned": 6080,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 6145,
+      "aligned": 6144,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 7935,
+      "aligned": 7872,
+      "status": "WRITTEN"
+    },
+    {
+      "address": 7936,
+      "aligned": 7936,
+      "status": "PROTECTED"
+    },
+    {
+      "address": 7979,
+      "aligned": 7936,
+      "status": "PROTECTED"
+    },
+    {
+      "address": 8191,
+      "aligned": 8128,
+      "status": "PROTECTED"
+    },
+    {
+      "address": 8192,
+      "aligned": 8192,
+      "status": "PROTECTED"
+    },
+    {
+      "address": 8235,
+      "aligned": 8192,
+      "status": "PROTECTED"
+    },
+    {
+      "address": 16384,
+      "aligned": 16384,
+      "status": "PROTECTED"
+    },
+    {
+      "address": 65408,
+      "aligned": 65408,
+      "status": "PROTECTED"
+    },
+    {
+      "address": 65535,
+      "aligned": 65472,
+      "status": "PROTECTED"
+    }
+  ],
+  "elapsed_seconds": 14.681,
+  "_export": {
+    "original_report_sha256": "c6411b1a2d348eb53c1a0bbd9e1d5997149c52a61fe523cba32babb0a1c11983",
+    "omitted_fields": [
+      "source_sha256"
+    ],
+    "local_paths_sanitized": true
+  }
+}

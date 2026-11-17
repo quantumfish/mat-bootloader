@@ -31,6 +31,7 @@ class Driver:
         return {'ReadFile':self.read,'WriteFile':self.write,'ClearCommError':self.status,
                 'SetCommBreak':lambda handle:self.events.append(('native',True)) or True,
                 'ClearCommBreak':lambda handle:self.events.append(('native',False)) or True,
+                'FlushFileBuffers':lambda handle:self.events.append(('flush',)) or True,
                 'OpenThread':lambda *args:8,'CancelSynchronousIo':self.abort}[name]
     def get_state(self,handle,pointer):
         C.memmove(pointer,C.byref(self.dcb),C.sizeof(self.dcb));return True
@@ -46,7 +47,7 @@ class Driver:
     def write(self,handle,buffer,count,written,overlapped):
         data=C.string_at(buffer,count)
         self.events.append(('write',data,self.dcb.BaudRate,threading.get_ident(),time.monotonic()))
-        if data==b'\0' and self.dcb.BaudRate==300:
+        if data==b'\0\0' and self.dcb.BaudRate==600:
             self.zero_count+=1
             if self.block_zero==self.zero_count:
                 self.blocked.set();self.unblock.wait(2)
@@ -62,18 +63,57 @@ class Driver:
 
 
 class SlowBreakDriverTests(unittest.TestCase):
+    def test_partial_pair_is_not_retried_and_invalidates_session(self):
+        driver=Driver(self);io=driver.io
+        def partial(handle,buffer,count,written,overlapped):
+            driver.events.append(('partial',C.string_at(buffer,count)))
+            C.cast(written,C.POINTER(W.DWORD)).contents.value=1
+            return True
+        io.writefile=partial
+        with self.assertRaisesRegex(RuntimeError,'Неполная передача'):io.set_break(True)
+        self.assertEqual([e for e in driver.events if e[0]=='partial'],[('partial',b'\0\0')])
+        self.assertEqual(driver.dcb.BaudRate,115200)
+        with self.assertRaises(RuntimeError):io.write(b'SELECT')
+
+    def test_reset_noise_is_retained_but_overrun_is_fatal(self):
+        driver=Driver(self);io=driver.io
+        errors=[0x18,2]
+        def status(handle,error,stat):
+            C.cast(error,C.POINTER(W.DWORD)).contents.value=errors.pop(0)
+            return True
+        io.clear=status
+        io._slow_status()
+        self.assertEqual(io.break_metadata()['slow_zero_rx_errors'],[0x18])
+        with self.assertRaisesRegex(RuntimeError,'0x00000002'):io._slow_status()
+        self.assertEqual(io.break_metadata()['slow_zero_rx_errors'],[0x18,2])
+
+    def test_unresponsive_worker_handle_is_quarantined_until_process_restart(self):
+        driver=Driver(self);io=driver.io
+        worker=threading.Thread(target=lambda:driver.unblock.wait(2))
+        worker.start();io._slow.thread=worker;io._slow.JOIN_TIMEOUT=.001
+        io._slow.cancel_io=lambda native_id:None
+        try:
+            with self.assertRaisesRegex(RuntimeError,'изолирован'):io.close()
+            self.assertEqual(io.handle,7)
+            self.assertNotIn(('close',7),driver.events)
+            with self.assertRaisesRegex(RuntimeError,'перезапустите'):T.HardwareLease().__enter__()
+        finally:
+            driver.unblock.set();worker.join(2)
+            T._quarantined.clear()
+            io.close(suppress_errors=True)
+
     def test_interframe_budget_includes_wait_and_driver_duration(self):
         now=[0.0];sent=[];bauds=[]
         def send():
-            sent.append(now[0]);now[0]+=.01 if len(sent)==1 else .19
+            sent.append(now[0]);now[0]+=.01 if len(sent)==1 else .201
         def wait(duration):now[0]+=duration;return False
         hold=T.SlowZeroHold(115200,bauds.append,send,lambda:None,lambda native_id:None,
                             threading.Event(),clock=lambda:now[0])
         hold.held=True;hold.started=now[0]
-        with patch.object(hold.stopping,'wait',side_effect=wait):hold.work()
+        with patch('mat_flasher.slow_break.time.sleep',side_effect=wait):hold.work()
         self.assertEqual(len(sent),2)
-        with self.assertRaisesRegex(RuntimeError,'Между передачами'):hold.check()
-        self.assertEqual(bauds,[300,115200]);self.assertTrue(hold.restored)
+        with self.assertRaisesRegex(RuntimeError,'Передача нуля'):hold.check()
+        self.assertEqual(bauds,[600,115200]);self.assertTrue(hold.restored)
 
     def test_delayed_start_never_reports_held_or_sends_late_zero(self):
         driver=Driver(self);io=driver.io;offset=[0.0]
@@ -81,7 +121,7 @@ class SlowBreakDriverTests(unittest.TestCase):
         set_baud=io._slow.set_baud
         def delayed(baud):
             set_baud(baud)
-            if baud==300:offset[0]+=2
+            if baud==600:offset[0]+=2
         io._slow.set_baud=delayed
         with self.assertRaisesRegex(RuntimeError,'Начало BREAK'):io.set_break(True)
         self.assertEqual(driver.zero_count,0)
@@ -113,7 +153,9 @@ class SlowBreakDriverTests(unittest.TestCase):
         self.assertFalse(thread.is_alive());self.assertIsNone(io._slow.thread)
         self.assertTrue(io._slow.restored);self.assertEqual(driver.dcb.BaudRate,115200)
         zeros=[item for item in driver.events if item[0]=='write']
-        self.assertTrue(all(item[1:3]==(b'\0',300) and item[3]!=threading.get_ident() for item in zeros))
+        self.assertTrue(all(item[1:3]==(b'\0\0',600) and item[3]!=threading.get_ident() for item in zeros))
+        self.assertTrue(all(b[4]-a[4]>=20/600 for a,b in zip(zeros,zeros[1:])))
+        self.assertGreaterEqual(sum(item[0]=='flush' for item in driver.events),len(zeros))
         self.assertGreaterEqual(time.monotonic()-zeros[-1][4],.075)
         before=driver.zero_count;io.write(b'SELECT');self.assertEqual(io.read(1),b'X')
         time.sleep(.09);self.assertEqual(driver.zero_count,before)
@@ -133,7 +175,7 @@ class SlowBreakDriverTests(unittest.TestCase):
                 self.assertFalse(any(event[0]=='native' for event in driver.events))
 
     def test_background_error_invalidates_all_api_and_never_retries_packet(self):
-        driver=Driver(self);io=driver.io;driver.fail_zero=2
+        driver=Driver(self);io=driver.io;driver.fail_zero=3
         io.set_break(True)
         end=time.monotonic()+1
         while io._slow.error is None and time.monotonic()<end:time.sleep(.005)
@@ -143,7 +185,7 @@ class SlowBreakDriverTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'недействительно'):operation()
         with self.assertRaises(RuntimeError):io.set_break(False)
         with self.assertRaises(RuntimeError):io.close()
-        self.assertEqual(driver.zero_count,2);self.assertIsNone(io.handle)
+        self.assertEqual(driver.zero_count,3);self.assertIsNone(io.handle)
         self.assertEqual(driver.dcb.BaudRate,115200)
         self.assertFalse(any(event[:2]==('write',b'WRITE') for event in driver.events))
 

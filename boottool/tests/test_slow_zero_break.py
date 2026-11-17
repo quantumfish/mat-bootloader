@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded instruction proof for 300-baud zero BREAK on current Guard24.
+"""Bounded instruction proof for 600-baud zero BREAK on current Guard24.
 
 No CPU executor, firmware, register, PC or watchdog state is repaired. Long
 steady loops are checked by executing 64 real iterations, then only peripheral
@@ -85,11 +85,11 @@ def prepare(profile,state):
     return m
 
 
-def pulse(m,hz,high_cycles,low_ms=30):
+def pulse(m,hz,high_cycles,low_ms=15):
     symbols=m.image.symbols
     before_tx=len(m.tx);before_spm=len(m.spm_events);before_actions=len(m.spm_actions)
     before_flash=bytes(m.flash);before_ee=bytes(m.eeprom)
-    # Default is00 at300baud: LOW9/300s. A separately qualified native pulse
+    # Default is00 at600baud: LOW9/600s. A separately qualified native pulse
     # may also use this primitive. Any supported boot UART (>=9600baud)
     # completes an all-zero frame with a LOW stop bit inside these long LOWs.
     start=m.cycles;end=start+hz*low_ms//1000
@@ -104,7 +104,7 @@ def pulse(m,hz,high_cycles,low_ms=30):
     until(m,lambda:m.cycles>=end and m.pc==symbols['select_start'])
     assert m.cycles-m.last_wdr<100 and not m.led_on
     settle_getch(m)
-    idle_period=5 if m.modern else 3
+    idle_period=5 if m.modern else 4
     loop_proof(m,symbols['getch'],idle_period,False)
     high_end=end+high_cycles
     assert m.cycles<high_end
@@ -120,7 +120,7 @@ def pulse(m,hz,high_cycles,low_ms=30):
 
 def initial_outcome(profile,flags,mailbox,lows):
     m=profile.fresh(flags=flags,mailbox=mailbox,lows=lows)
-    for _ in range(20000):
+    for _ in range(1000000):
         if m.pc in (0,m.image.symbols['break_wait_release']):
             accepted=m.pc!=0
             assert accepted or m.wd_period==float('inf') and not m.io[0x21]&8
@@ -131,58 +131,37 @@ def initial_outcome(profile,flags,mailbox,lows):
 
 
 def high_gaps(hz):
-    # Native300baud stop bit, nominal80ms send period, and conservative
+    # Native600baud stop bit, deliberately stretched send intervals, and conservative
     #100/200ms HIGH intervals including the host MAX_GAP guard boundary.
-    return ((hz+299)//300,hz//20,hz//10,hz//5)
+    return ((hz+599)//600,hz//20,hz//10,hz//5)
 
 
 def phase_sweep(profile,hz):
-    low=hz*3//100
+    # Conservative worst inter-byte HIGH: one stop bit plus the host's
+    # additional 0.5ms pacing allowance (applied after every byte here).
+    low=hz*15//1000
+    gap=(hz+599)//600+(hz+1999)//2000
+    period=low+gap
+    phases={period*i//16 for i in range(16)}
+    for boundary in (0,low,period):
+        phases.update((boundary+d)%period for d in (-1,0,1))
     results=[]
-    # EXTRF and a matching WDRF mailbox are unconditional entry branches.
-    reset_classes=[('POR',1,0,False),('BOR',4,0,False),('WDT-no-mailbox',8,0,False),
-                   ('EXTRF',2,0,True),('WDT-mailbox',8,0xffd3,True)]
-    for name,flags,mailbox,unconditional in reset_classes:
-        first=None;threshold=None
-        if not unconditional:
-            m=profile.fresh(flags=flags,mailbox=mailbox)
-            m.run_until(lambda:m.pc==m.image.symbols['park_low'])
-            first=m.cycles
-            lo,hi=0,low
-            assert not initial_outcome(profile,flags,mailbox,())
-            assert initial_outcome(profile,flags,mailbox,((0,hi),))
-            while hi-lo>1:
-                mid=(lo+hi)//2
-                if initial_outcome(profile,flags,mailbox,((0,mid),)):hi=mid
-                else:lo=mid
-            threshold=hi-first
-        for gap in high_gaps(hz):
-            period=low+gap
-            # Full phase partition: until first PIND sample the CPU has no
-            # RX input-dependent path. Then LOW qualification is monotone;
-            # a HIGH sample exits directly before the next LOW (gap>=3.33ms).
-            boundaries=[0,low,period,(low-threshold-first) % period if threshold else 0,
-                        (period-first) % period if first is not None else 0,
-                        (hz*65//1000) % period]
-            phases={period*i//8 for i in range(8)}
-            for boundary in boundaries:
-                phases.update((boundary+delta)%period for delta in (-2,-1,0,1,2))
-            yes=no=0
-            for phase in sorted(phases):
-                lows=[]
-                if phase<low:lows.append((0,low-phase))
-                next_start=period-phase
-                lows.append((next_start,next_start+low))
-                accepted=initial_outcome(profile,flags,mailbox,tuple(lows))
-                expected=unconditional or ((phase+first)%period<low and
-                    low-(phase+first)%period>=threshold)
-                assert accepted==expected,(name,hz,profile.row['mcu'],phase,first,threshold,accepted,expected)
-                yes+=accepted;no+=not accepted
-            assert yes and (unconditional or no)
-            results.append(dict(reset=name,high_cycles=gap,first_pin_sample=first,
-                uninterrupted_low_cycles_from_first_sample=threshold,
-                executed_boundary_and_representative_phases=len(phases),accepted=yes,rejected_to_app_wdt_off=no,
-                all_phase_partition_verified=True,startup_65ms_is_phase_rotation=True))
+    idle=profile.fresh(flags=1,mailbox=0)
+    idle.run_until(lambda:idle.pc==0,limit=1000000)
+    idle_ms=idle.cycles*1000/hz
+    assert 10<idle_ms<120,(profile.row['mcu'],hz,idle_ms)
+    for name,flags,mailbox in [('POR',1,0),('BOR',4,0),('WDT-no-mailbox',8,0),
+                             ('EXTRF',2,0),('WDT-mailbox',8,0xffd3)]:
+        for phase in sorted(phases):
+            lows=[]
+            if phase<low:lows.append((0,low-phase))
+            start=period-phase
+            while start<hz//4:
+                lows.append((start,start+low));start+=period
+            assert initial_outcome(profile,flags,mailbox,tuple(lows)),(name,hz,phase)
+        results.append(dict(reset=name,high_cycles=gap,executed_boundary_and_representative_phases=len(phases),
+            accepted=len(phases),rejected_to_app_wdt_off=0,idle_startup_ms=round(idle_ms,4),
+            all_phase_partition_verified=False,coverage='16 uniformly spaced phases plus LOW/HIGH boundary neighbours'))
     return results
 
 
@@ -205,10 +184,10 @@ def main():
     args=parser.parse_args()
     report=dict(status='INCOMPLETE',hardware_access=False,cpu_models_patched=False,
         sources_sha256={k:r['sha256'] for k,r in build.sources().items()},profiles=[],
-        scope='Existing boot session and explicit EXTRF/mailbox entry; periodic zeros do not guarantee POR/BOR entry.',
+        scope='600-baud initial POR/BOR/WDT entry and existing boot-session hold; finite phase samples, not an analog proof.',
         bounded_proof='64 real5-cycle WDR hold loops and64 stable UART idle loops before event-free peripheral-time skips; no CPU/register/PC repairs.',
-        uart_stimulus='300baud zero produces30msLOW; an active boot receiver sees zero with FE because its stop sample occurs while LOW.',
-        high_gaps_seconds=[1/300,.050,.100,.200],
+        uart_stimulus='600baud zero produces15msLOW; an active boot receiver sees zero with FE because its stop sample occurs while LOW.',
+        high_gaps_seconds=[1/600,.050,.100,.200],
         limitations=['No USB/driver scheduling, adapter DE behavior, analog bus or silicon qualification.',
           'HIGH gaps must remain comfortably below the boot watchdog timeout; OS/thread stalls are not bounded here.',
           'Every accepted pulse executes normal SPM17 RWW/buffer cleanup; no erase/write or flash changes are permitted.'])
@@ -229,13 +208,13 @@ def main():
                 for _ in range(2):qualifications.append(pulse(m,hz,gap))
                 v.select(m);assert m.led_on
                 result['cases'].append(dict(state=state,high_cycles=gap,pulses=2,
-                    low_cycles=hz*3//100,qualification_cycles=qualifications,
+                    low_cycles=hz*15//1000,qualification_cycles=qualifications,
                     no_tx_or_flash_write=True,select_after_series=True,status='PASS'))
         result['initial_reset_phases']=phase_sweep(profile,hz)
-        result['status']='PASS_WITH_POR_PHASE_LIMITATION'
+        result['status']='PASS_600_BAUD_POWER_ENTRY'
         report['profiles'].append(result);save()
         print('PASS slow zero',mcu,hz,'DE',de,flush=True)
-    report.update(status='PASS_WITH_DOCUMENTED_ENTRY_LIMITATIONS',
+    report.update(status='PASS_600_BAUD_POWER_ENTRY',
         profiles_count=len(report['profiles']),session_cases=sum(len(r['cases']) for r in report['profiles']),
         actual_pulses=sum(c['pulses'] for r in report['profiles'] for c in r['cases']),
         phase_checks=sum(c['executed_boundary_and_representative_phases'] for r in report['profiles'] for c in r['initial_reset_phases']),
@@ -244,3 +223,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

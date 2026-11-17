@@ -1,16 +1,19 @@
-"""One-byte-at-a-time BREAK substitute for explicitly selected serial adapters.
+"""Bounded pairs of 600-baud zeros for initial entry and BREAK hold.
 
 The owner must exclude normal COM traffic until stop() has joined this worker.
-No driver BREAK API is used: a zero byte at 300/8N1 gives 30 ms LOW.
+Each byte at 600/8N1 gives 15 ms LOW. Exactly one pair is submitted, drained
+and paced before the next pair. Timed pacing cannot measure a bridge's pin.
 """
 import threading
 import time
 
 
 class SlowZeroHold:
-    PERIOD = .080
+    BAUD = 600
+    BURST_BYTES = 2
+    PERIOD = 20 / 600 + .0005
     MAX_GAP = .200
-    SETTLE = .080  # 33.4 ms frame plus USB/driver allowance
+    SETTLE = .080  # Tail allowance before restoring the protocol baud
     START_TIMEOUT = .600
     JOIN_TIMEOUT = .600
 
@@ -56,13 +59,18 @@ class SlowZeroHold:
 
     def work(self):
         try:
-            self.set_baud(300)
+            self.set_baud(self.BAUD)
             if self.clock()-self.started>self.MAX_GAP:
                 raise TimeoutError('Начало BREAK задержалось более чем на 200 мс.')
             while not self.stopping.is_set() and not self.cancel.is_set():
                 self.check()
                 started=self.clock()
                 self.send_zero()
+                self.drain()
+                # A driver may acknowledge FlushFileBuffers before physical
+                # transmission finishes. Bound submission rate independently.
+                remaining=self.PERIOD-(self.clock()-started)
+                if remaining>0:time.sleep(remaining)
                 completed=self.clock()
                 if completed-started>self.MAX_GAP:
                     raise TimeoutError('Передача нуля BREAK заняла более 200 мс.')
@@ -73,7 +81,6 @@ class SlowZeroHold:
                     raise TimeoutError('Между передачами BREAK прошло более 200 мс.')
                 with self.lock:self.last_sent=completed
                 self.ready.set()
-                if self.stopping.wait(self.PERIOD):break
         except BaseException as error:self.fail(error)
         finally:
             self.ready.set()

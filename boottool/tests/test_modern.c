@@ -46,7 +46,7 @@ int main(void) {
             if(de==led)continue;
             c.rs485_baud=rates[rate];c.de=pins[de];c.led_enabled=led<n;c.led_active_level=level;c.led=led<n?pins[led]:(mat_pin){'D',3};
             CHECK(mat_generate_image(&c,0x123456,&image,&error));
-            CHECK(image.code_bytes==(led<n?256u:(k<4?252u:250u)) && image.boot_bytes==p->boot_bytes);
+            CHECK(image.code_bytes==(led<n?256u:250u) && image.boot_bytes==p->boot_bytes);
             CHECK(mat_read_image_id(&c,image.flash,image.flash_bytes,&id,&error) && id==0x123456);
             CHECK(mat_get_boot_layout(c.mcu,c.led_enabled,&layout,&error));
             CHECK(layout.boot_bytes==image.boot_bytes && layout.code_bytes==image.code_bytes);

@@ -1,0 +1,112 @@
+{
+  "status": "PASS_INSTALLED_AND_VERIFIED",
+  "programmer": "usb:0000",
+  "mcu": "atmega8l",
+  "cpu_hz": 7372800,
+  "supply_mv": 3300,
+  "baud": 115200,
+  "identity": "01132E",
+  "code_bytes": 256,
+  "boot_start": 7936,
+  "boot_bytes": 256,
+  "non_ff_pages": [
+    0,
+    64,
+    128,
+    192,
+    256,
+    320,
+    384,
+    448,
+    512,
+    576,
+    640,
+    704,
+    768,
+    832,
+    7936,
+    8000,
+    8064,
+    8128
+  ],
+  "programmed_flash_bytes": 1152,
+  "expected_flash_sha256": "1fe9ef51acbdb4b0ff796e1eca020503f339f7ed8b2c45c39b2ed05c8a9ba599",
+  "expected_eeprom_sha256": "c12ed693a77ddf44a7a4c912f93c6ad2378b57b2c02f722169e7f432795dcfae",
+  "expected_boot_sha256": "242d835fcce125b5c7b40ad153bfb502e6e542aa5de90bf9b28a71f2b493965f",
+  "requested_isp_sck_us": 100,
+  "expected_actual_sck_hz": 8000,
+  "intended_before": {
+    "signature": "1e9307",
+    "lfuse": "bf",
+    "hfuse": "ce",
+    "lock": "ef"
+  },
+  "intended_after": {
+    "signature": "1e9307",
+    "lfuse": "bf",
+    "hfuse": "ce",
+    "lock": "ef"
+  },
+  "fuse_write_names": [],
+  "hardware_write_started": true,
+  "automatic_retry": false,
+  "automatic_rollback": false,
+  "original_flash_eeprom_backups": false,
+  "complete_factory_replacement": true,
+  "started_utc": "2026-11-17T07:26:09.361448+00:00",
+  "identity_reservation": {
+    "status": "RESERVED",
+    "slot": 70446,
+    "cycle": 0,
+    "device_id": "01132E",
+    "hardware_access": false
+  },
+  "input_sha256": {
+    "flash": "1fe9ef51acbdb4b0ff796e1eca020503f339f7ed8b2c45c39b2ed05c8a9ba599",
+    "eeprom": "c12ed693a77ddf44a7a4c912f93c6ad2378b57b2c02f722169e7f432795dcfae",
+    "build": "9f0673137a2dacdf1dc5016fa251b3851bba9426d8e354f5762ce51d2ae59242",
+    "verification": "9cb4e91897091f5b51f8c6bd6808d957c03c931b36313935282d42edf55d007f",
+    "preflight": "1dd7e278f5388cc96aae85411fca5f53079692d9c6c93b964d85e239219ca9ac",
+    "reservation": "a59a1abf7ec753fb8979301616a3e744acade9b9a2f6e27ec8c2c939368c9800",
+    "installer": "c71272593f4b6bf98638d93187be264a0728bd223c33a6ce3332c77e51e0acfe",
+    "avrdude": "9aaf91c84dbfcd3873578e4d4cfea99a6810c443f80aa63d8f9f62bbee1d327f",
+    "avrdude_conf": "ab440ad546ad19503a2d9a7e9fc70f7a8477e53628da1e161cbaa9d4e3e4b838",
+    "package": "711fdb923f59a5d286af8298b50e71049b1c57c907ae816354f84fecb3d62330",
+    "observer_manifest": "8af7e79a737cfa17bc30f416365885c5760e1956bcd06de7ce4277e802f9df82",
+    "entry_verification": "771064aa994c1d4c1ab0bee261f70248df7e589f24da01a5c3571cb6f8269590",
+    "fixture_proof": "122441296c21e254dc4aafc19e704415c8feb7200ae0351ac4b499f3fa0d06c0"
+  },
+  "before": {
+    "signature": "1e9307",
+    "lfuse": "bf",
+    "hfuse": "ce",
+    "lock": "ef"
+  },
+  "independent_flash_sha256": "1fe9ef51acbdb4b0ff796e1eca020503f339f7ed8b2c45c39b2ed05c8a9ba599",
+  "independent_eeprom_sha256": "c12ed693a77ddf44a7a4c912f93c6ad2378b57b2c02f722169e7f432795dcfae",
+  "after_unprotected": {
+    "signature": "1e9307",
+    "lfuse": "bf",
+    "hfuse": "ce",
+    "lock": "ff"
+  },
+  "full_flash_match": true,
+  "full_eeprom_match": true,
+  "after": {
+    "signature": "1e9307",
+    "lfuse": "bf",
+    "hfuse": "ce",
+    "lock": "ef"
+  },
+  "final_lock_verified": true,
+  "lfuse_unchanged": true,
+  "hfuse_unchanged": true,
+  "completed_utc": "2026-11-17T07:27:23.949272+00:00",
+  "_export": {
+    "original_report_sha256": "5cf56fcbe554192cafe29d7e24ba6bcea30f4c96023416aa2d4a5bd021499b20",
+    "omitted_fields": [
+      "backends"
+    ],
+    "local_paths_sanitized": true
+  }
+}

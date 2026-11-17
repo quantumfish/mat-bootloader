@@ -3,8 +3,8 @@
   "profile_name": "mat-atmega16l-rs232.json",
   "mcu": "atmega16l",
   "bootloader": {
-    "version": "mat-guard24-discovery01-id24-256-r6-wdt-off-m16-node",
-    "source_sha256": "65c2363216081531db8453c3f19fc3a67a11cdbb5b17e63f1d137fe10142c676"
+    "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m16-node",
+    "source_sha256": "adb7b4de7a80d59360c3b31d9be7611d64693d9971fe58dbaebf1ff8558b0136"
   },
   "clock": {
     "type": "external_crystal",

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "version": "0.8.0",
+  "started_utc": "2026-11-17T08:34:38.253788+00:00",
+  "completed_utc": "2026-11-17T08:34:45.328595+00:00",
+  "hardware_access": false,
+  "tests_run": 185,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failed_tests": [],
+  "mcu_names": [
+    "atmega8",
+    "atmega8l",
+    "atmega16",
+    "atmega16l",
+    "atmega16a",
+    "atmega88",
+    "atmega88p",
+    "atmega168",
+    "atmega168p",
+    "atmega328",
+    "atmega328p",
+    "atmega328pb"
+  ],
+  "generated_clock_profile_cases": 828,
+  "source_and_dll_sha256": {
+    "build/mat_profile.dll": "36cc2405ac373463fbb2f2e078589683a5729cc2ba5c5f23882ba3501ed67afc",
+    "native/profile_bridge.c": "a02a0dbe39ba40f12cdb8210fc93e63a7d740cd713862d4c95980c0c94282b33",
+    "native/include/mat_boottool.h": "2e7d87af91cebe82cf0de9c63afd7ee871e501f65f5447b4d0e31ff0918fd139",
+    "native/core/config.c": "7b79d322274a59be19a5ef294f9dc84b8f6093d0957b0b87880c730751211b38",
+    "native/core/firmware.c": "1b635d5315eb90001562446d189bbb9b99431251d2a741e10e74446e5dd71db6",
+    "native/core/ihex.c": "0422576f03fd2cb8e0b433d55fb3f89182f742baf5ab8299b6929727fdef65ad",
+    "native/core/sha256.c": "be3c6b0a607da36317d2fe7b76115b222f20647f151a049f88f2644b5cf0a648",
+    "native/core/templates.h": "d88ee85607c403185a516418de5d708545a04a4a128d4a73c688269905d84be2",
+    "native/core/templates_m16.h": "e9f862ec55e95772ba375d99e199ed08a713da47db7e3d61b31164d5b94cafcd",
+    "native/core/templates_modern.h": "b2007e16a3de1da2406b19dac2cff0b5a6f43d25a936952e48f7c10b3185d048",
+    "native/core/templates_no_de.h": "d21c412ed4a10f763a6b9083602e03e675952250fab12827db99a2acf662ded4"
+  }
+}

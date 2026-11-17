@@ -13,7 +13,7 @@ int main(void) {
         CHECK(mat_generate_image(&c,0x123456,&before,&e));
         CHECK(mat_config_set_de_enabled(&c,0,&e));CHECK(!c.de_enabled);
         CHECK(strcmp(c.bootloader_version,on.bootloader_version) && strcmp(c.template_source_sha256,on.template_source_sha256));
-        CHECK(mat_generate_image(&c,0x123456,&off,&e));CHECK(off.code_bytes+(mat_find_mcu_profile(c.mcu)->has_efuse?2u:6u)==before.code_bytes);
+        CHECK(mat_generate_image(&c,0x123456,&off,&e));CHECK(off.code_bytes+6u==before.code_bytes);
         CHECK(mat_get_boot_layout_ex(c.mcu,1,0,&layout,&e) && !layout.de_enabled && layout.de_offset==65535u);
         CHECK(mat_config_format(&c,json,sizeof(json),&e) && mat_config_parse(json,strlen(json),&parsed,&e));
         CHECK(!parsed.de_enabled && mat_validate_config(&parsed,0,&e));

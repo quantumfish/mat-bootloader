@@ -13,6 +13,7 @@ from mat_flasher.engine import ProtocolError
 from test_modern import ModernIO,application
 
 class ConsoleIO(ModernIO):
+    break_mode="native"
     def __init__(self):
         super().__init__('atmega328pb',
             (Path(__file__).parent/'fixtures/atmega328pb_nano_16mhz_250000_no_de_pd5_123456.flash.bin').read_bytes())
@@ -160,16 +161,16 @@ class ConsoleTests(unittest.TestCase):
                 self.assertEqual(sum(event[0]=='dtr' for event in serial.events),int(programmer=='arduino'))
                 self.assertFalse(serial.writes)
 
-    def test_slow_zero_console_prompt_requires_external_reset(self):
+    def test_slow_zero_console_prompt_allows_power_cycle(self):
         serial=ConsoleIO()
         with tempfile.TemporaryDirectory() as folder:
             self.environment(serial,folder)
             args=cli.prepare(self.args(['-cmatguard24','-xbreak=slow-zero','-xreset=prompt']))
             stdout,stderr=io.BytesIO(),io.StringIO()
             self.assertEqual(cli.execute(args,stdout,stderr,prompt=lambda:None),0)
-        self.assertIn('Apply external RESET',stderr.getvalue())
-        self.assertIn('Power-on alone does not guarantee entry',stderr.getvalue())
-        self.assertNotIn('Reset/power-cycle',stderr.getvalue())
+        self.assertIn('power',stderr.getvalue().lower())
+        self.assertIn('600',stderr.getvalue())
+        self.assertIn('RESET',stderr.getvalue())
 
     def test_repeatable_write_verify_read_in_one_connection_without_backups(self):
         serial=ConsoleIO();boot=bytes(serial.flash[0x7e00:])

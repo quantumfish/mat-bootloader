@@ -59,7 +59,7 @@ int main(void) {
         c.rs485_baud=rates[rate];c.de=pins[de];c.led_enabled=led<n;c.led_active_level=level;
         c.led=led<n?pins[led]:(mat_pin){'D',3};
         CHECK(mat_generate_image(&c,0x123456,&image,&error));
-        CHECK(image.code_bytes==(led<n?254u:248u));
+        CHECK(image.code_bytes==(led<n?256u:250u));
         for(i=4;i<image.boot_start;++i)CHECK(image.flash[i]==255);
         for(i=image.boot_start+image.code_bytes;i<image.flash_bytes;++i)CHECK(image.flash[i]==255);
         CHECK(mat_read_image_id(&c,image.flash,16384,&identity,&error) && identity==0x123456);

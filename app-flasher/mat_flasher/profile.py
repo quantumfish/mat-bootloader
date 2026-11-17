@@ -23,6 +23,8 @@ class ProfileInspector:
         if not self.inspect(self.device.name.encode('ascii'),data,len(flash),baud,hz,identity,out,len(out)):
             raise ValueError(out.value.decode('utf-8','replace'))
         result=json.loads(out.value)
+        if result.get('power_entry_supported') is not True or result.get('entry_zero_baud')!=600:
+            raise ValueError('Profile DLL initial power-entry contract mismatch')
         if result.get('selected_mcu')!=self.device.name or result.get('silicon_identified') is not False:
             raise ValueError('Profile DLL selected MCU contract mismatch')
         if result.get('cpu_hz')!=hz or result.get('clock_measured') is not False:

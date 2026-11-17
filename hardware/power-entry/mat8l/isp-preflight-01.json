@@ -1,0 +1,38 @@
+{
+  "status": "PASS_READ_ONLY",
+  "programmer": "usb:0000",
+  "mcu": "atmega8l",
+  "hardware_writes": false,
+  "started_utc": "2026-11-17T07:18:05.573791+00:00",
+  "command": [
+    "<repository>\\boottool\\deps\\avrdude.exe",
+    "-C",
+    "<repository>\\boottool\\deps\\avrdude.conf",
+    "-pm8",
+    "-cusbasp",
+    "-Pusb:0000",
+    "-B100",
+    "-A",
+    "-n",
+    "-v",
+    "-U",
+    "signature:r:<workspace>\\programming\\WDT_2026-11-17\\mat8l-power-entry-bench\\isp-preflight-01\\signature.bin:r",
+    "-U",
+    "lfuse:r:<workspace>\\programming\\WDT_2026-11-17\\mat8l-power-entry-bench\\isp-preflight-01\\lfuse.bin:r",
+    "-U",
+    "hfuse:r:<workspace>\\programming\\WDT_2026-11-17\\mat8l-power-entry-bench\\isp-preflight-01\\hfuse.bin:r",
+    "-U",
+    "lock:r:<workspace>\\programming\\WDT_2026-11-17\\mat8l-power-entry-bench\\isp-preflight-01\\lock.bin:r"
+  ],
+  "exit_code": 0,
+  "signature": "1e9307",
+  "lfuse": "bf",
+  "hfuse": "ce",
+  "lock": "ef",
+  "completed_utc": "2026-11-17T07:18:05.916462+00:00",
+  "_export": {
+    "original_report_sha256": "1dd7e278f5388cc96aae85411fca5f53079692d9c6c93b964d85e239219ca9ac",
+    "omitted_fields": [],
+    "local_paths_sanitized": true
+  }
+}

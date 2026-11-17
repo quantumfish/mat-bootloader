@@ -9,7 +9,7 @@ from .maintenance import Service
 from .transport import serial_ports, validate_port
 from .workflow import validate_break_mode
 
-BREAK_MODES={"auto":"Автоматически","native":"Обычный BREAK","slow-zero":"BREAK через 00 на 300 бод"}
+BREAK_MODES={"auto":"Автоматически","native":"Обычный BREAK","slow-zero":"BREAK через 00 на 600 бод"}
 ENTRY_ACTIVE="Загрузчик уже активен"
 ENTRY_MANUAL="RESET / питание с BREAK"
 ENTRY_RESET="Аппаратный RESET с BREAK"
@@ -156,16 +156,14 @@ class App:
             messagebox.showerror('COM-порты',str(exc),parent=self.root)
 
     def refresh_entry_modes(self):
-        manual=ENTRY_MANUAL if self.chosen_break_mode()=='native' else ENTRY_RESET
-        self.entry_choice['values']=[ENTRY_ACTIVE,manual,ENTRY_DTR]
-        if self.entry.get() in (ENTRY_MANUAL,ENTRY_RESET):
-            self.entry.set(manual)
+        self.entry_choice['values']=[ENTRY_ACTIVE,ENTRY_MANUAL,ENTRY_DTR]
+        if self.entry.get()==ENTRY_RESET:self.entry.set(ENTRY_MANUAL)
 
     def change_break_mode(self,event=None):
         self.refresh_entry_modes();self.result.set('');self.controls()
         mode=self.chosen_break_mode()
         self.status.set('Режим связи будет выбран по ответу платы.' if mode=='auto' else
-                        'Для ручного входа подайте аппаратный RESET. Включение питания не гарантирует вход в режиме 00 на 300 бод.'
+                        'Вход нулями на 600 бод: сначала начните поиск, затем перезапустите питание платы.'
                         if mode=='slow-zero' else 'Выбран обычный BREAK.')
 
     def chosen_mcu(self):
@@ -252,14 +250,11 @@ class App:
                 kind,value=self.events.get_nowait()
                 if self.closing: continue
                 if kind=='entry':
-                    mode=self.chosen_break_mode(); slow=mode=='slow-zero'
-                    self.status.set('Подайте аппаратный RESET платы для определения режима связи.' if mode=='auto' else
-                                    '00 на 300 бод передаются. Теперь подайте аппаратный RESET платы.' if slow else
-                                    'BREAK удерживается. Теперь перезапустите питание платы или подайте RESET.')
-                    title='BREAK удерживается' if mode=='native' else 'Подайте RESET'
-                    prompt=('Для подключения платы:\n\n1. Подайте аппаратный RESET платы.\n2. После сброса нажмите OK.\n\nВключение питания само по себе не гарантирует вход.' if mode=='auto' else
-                            'Поток 00 на 300 бод уже включён. Теперь:\n\n1. Подайте аппаратный RESET платы.\n2. После сброса нажмите OK.\n\nВключение питания само по себе не гарантирует вход в этом режиме.' if slow else
-                            'BREAK уже включён. Теперь:\n\n1. Выключите и включите питание платы или подайте RESET.\n2. После включения платы нажмите OK.\n\nСброс питания ДО этого окна не переводит работающее приложение в загрузчик.\nЕсли программатор тоже питает плату, нужен сброс на всех источниках питания либо RESET.')
+                    mode=self.chosen_break_mode()
+                    signal='BREAK' if mode=='native' else 'Поток нулей на 600 бод'
+                    self.status.set(signal+' включён. Перезапустите питание платы или подайте RESET.')
+                    title='Перезапустите питание платы'
+                    prompt=(signal+' уже включён. Теперь:\n\n1. Выключите и включите питание платы или подайте RESET.\n2. После включения нажмите OK.\n\nUSB-адаптер оставьте подключённым и запитанным. После OK программа продолжит сигнал ещё немного, пока плата запускается.')
                     if not messagebox.askokcancel(title,prompt,parent=self.root):
                         self.cancel.set()
                     self.entry_ready.set()
