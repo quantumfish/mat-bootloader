@@ -35,6 +35,27 @@ int main(void){
     strcpy(work,json);replace_once(work,sizeof(work),"\"de\": {\"enabled\": true, ","\"de\": {");
     assert(mat_config_parse(work,strlen(work),&b,&e));
     assert(b.de_enabled==1 && mat_validate_config(&b,0,&e));++tests;
+    strcpy(work,json);replace_once(work,sizeof(work),",\n    \"divider\": 1","");
+    assert(mat_config_parse(work,strlen(work),&b,&e));
+    assert(b.clock_divider==1 && mat_validate_config(&b,0,&e));++tests;
+    {int upgraded;const char *names[]={"atmega8l","atmega16","atmega328p"};
+     const char *prior[]={
+         "111728d119803084b4a8390d15d9d57266d2441f71361fa2c65e41ef07bf3c57",
+         "10a05aab8ed9f9572d738b0236e4912f3065f7c26b125c84ab76d098c3c405fb",
+         "87e0da108d22615b761e05d6d6d71587859665a85abc19f5d9a65816255361c8",
+         "25e18bf9b2d3f9aa568c7f1e4772a026dbe6a89ecae89ba841eb7b2796ed8b96",
+         "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+         "325814cd8314cba3b5c729f0b17c5b991f81a20b408bc8ccaf0132419f99b4e6"};
+     for(i=0;i<6;++i){mat_config_defaults(&b);b.supply_mv=5000;
+         assert(mat_config_set_mcu(&b,names[i/2],&e));
+         assert(mat_config_set_de_enabled(&b,i%2?0:1,&e));a=b;
+         strcpy(b.template_source_sha256,prior[i]);
+         assert(mat_config_upgrade_known_boot_metadata(&b,&upgraded,&e)&&upgraded);
+         assert(!memcmp(&a,&b,sizeof(a)));
+         assert(mat_config_upgrade_known_boot_metadata(&b,&upgraded,&e)&&!upgraded);
+         b.template_source_sha256[0]=b.template_source_sha256[0]=='0'?'1':'0';
+         assert(!mat_config_upgrade_known_boot_metadata(&b,&upgraded,&e));++tests;}
+     mat_config_defaults(&a);}
     {const char *modes[]={"auto","software","legacy"};
      for(i=0;i<3;++i){mat_config_defaults(&b);strcpy(b.usbasp_sck_mode,modes[i]);
        assert(mat_validate_config(&b,0,&e));

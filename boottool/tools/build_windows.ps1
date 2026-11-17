@@ -111,8 +111,10 @@ $arguments += @($resourceObject, (Join-Path $projectRoot 'backend/libusb/libusb-
 if ($LASTEXITCODE -ne 0) { throw 'Windows compilation failed. No successful build is claimed.' }
 $appImports = Assert-SystemImports $exe
 $compilerVersion = (& $Compiler '--version' | Select-Object -First 1)
+$versionMatch=[regex]::Match([IO.File]::ReadAllText((Join-Path $projectRoot 'include/mat_boottool.h')), '#define MAT_TOOL_VERSION "([^"]+)"')
+if(!$versionMatch.Success){throw 'Missing MAT_TOOL_VERSION'}
 $receipt = [ordered]@{
-    status = 'compiled_not_hardware_tested'; tool = 'MAT BootTool'; version = '0.8.2';
+    status = 'compiled_not_hardware_tested'; tool = 'MAT BootTool'; version = $versionMatch.Groups[1].Value;
     exe_sha256 = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();
     backend_version = '8.1-mat-sck2'; backend_exe_sha256 = $pin.exe_sha256; backend_conf_sha256 = $pin.conf_sha256;
     compiler = $compilerVersion; backend_imports = @($backendImports); application_imports = @($appImports);

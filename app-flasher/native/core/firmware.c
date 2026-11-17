@@ -114,6 +114,25 @@ int mat_config_upgrade_known_boot_metadata(mat_config *config, int *upgraded, ma
         !boolean(config->de_enabled) || !(profile=mat_find_mcu_profile(config->mcu)))
         return fail(error,"Invalid boot metadata configuration.");
     revision=metadata_revision(config,profile);
+    if(revision<0) {
+        /* 0.8.1/0.8.2 r7 sources predate the additional 1 MHz operands.
+         * Their existing clock/baud machine code is unchanged. Refresh only
+         * these exact source identities; arbitrary/older boot code is refused. */
+        static const char *const prior[]={
+            "111728d119803084b4a8390d15d9d57266d2441f71361fa2c65e41ef07bf3c57",
+            "10a05aab8ed9f9572d738b0236e4912f3065f7c26b125c84ab76d098c3c405fb",
+            "87e0da108d22615b761e05d6d6d71587859665a85abc19f5d9a65816255361c8",
+            "25e18bf9b2d3f9aa568c7f1e4772a026dbe6a89ecae89ba841eb7b2796ed8b96",
+            "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+            "325814cd8314cba3b5c729f0b17c5b991f81a20b408bc8ccaf0132419f99b4e6"};
+        const char *version,*sha;
+        unsigned index=(profile->has_efuse?4u:profile->flash_bytes==16384u?2u:0u)+(config->de_enabled?0u:1u);
+        mode_metadata(profile,config->de_enabled,&version,&sha);
+        if(!strcmp(config->bootloader_version,version)&&!strcmp(config->template_source_sha256,prior[index])) {
+            strcpy(config->template_source_sha256,sha);if(upgraded)*upgraded=1;
+            clear_error(error);return 1;
+        }
+    }
     if (revision<0) return fail(error,"Only the current bootloader version/source SHA-256 is supported.");
     clear_error(error);return 1;
 }
@@ -205,7 +224,7 @@ static unsigned port_address(const mat_mcu_profile *profile, mat_pin pin)
 
 int mat_clock_allowed(const char *mcu, uint32_t hz)
 {
-    static const uint32_t clocks[] = {3686400u,4000000u,7372800u,8000000u,12000000u,16000000u,20000000u};
+    static const uint32_t clocks[] = {1000000u,3686400u,4000000u,7372800u,8000000u,12000000u,16000000u,20000000u};
     const mat_mcu_profile *profile=mat_find_mcu_profile(mcu);
     uint32_t maximum;
     size_t index;
@@ -219,7 +238,7 @@ int mat_clock_allowed(const char *mcu, uint32_t hz)
 
 int mat_baud_allowed(uint32_t hz, unsigned baud)
 {
-    static const unsigned rates[] = {9600u,19200u,38400u,57600u,115200u,230400u,250000u,460800u};
+    static const unsigned rates[] = {4800u,9600u,19200u,38400u,57600u,115200u,230400u,250000u,460800u};
     size_t index;
     if (!mat_clock_allowed("atmega328p",hz)) return 0;
     for (index = 0; index < sizeof(rates) / sizeof(rates[0]); ++index)
@@ -245,7 +264,7 @@ static int com_port(const char *port)
 int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
                      uint8_t *hfuse, mat_error *error)
 {
-    unsigned low, high;
+    unsigned low, high, oscillator_hz;
     const mat_mcu_profile *profile;
     clear_error(error);
     if (!config || !lfuse || !hfuse) return fail(error, "Null fuse derivation argument.");
@@ -256,10 +275,13 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
         return fail(error, "Clock strings must be NUL-terminated.");
     if (!mat_clock_allowed(config->mcu,config->cpu_hz))
         return fail(error, "Unsupported CPU clock for this MCU grade; choose a listed frequency within its speed limit.");
+    if(config->clock_divider!=1u && !(config->clock_divider==8u&&profile->has_efuse&&config->cpu_hz==1000000u))
+        return fail(error,"Clock divider must be 1, or 8 for a modern 8 MHz source / 1 MHz CPU.");
+    oscillator_hz=config->cpu_hz*config->clock_divider;
     if (profile->has_efuse && config->supply_mv < 2700u && config->cpu_hz > 4000000u)
-        return fail(error,"Below 2.7 V, choose an external clock/crystal of at most 4 MHz.");
-    if (!strcmp(config->clock_type,"internal_rc") && config->cpu_hz!=8000000u)
-        return fail(error,"The internal RC profile uses its nominal 8 MHz setting.");
+        return fail(error,"Below 2.7 V, the CPU clock must be at most 4 MHz.");
+    if (!strcmp(config->clock_type,"internal_rc") && (profile->has_efuse ? oscillator_hz!=8000000u : (config->cpu_hz!=1000000u&&config->cpu_hz!=8000000u)))
+        return fail(error,"Internal RC supports 1 or 8 MHz CPU; modern 1 MHz requires divider 8.");
     if (profile->has_efuse && config->supply_mv<2700u && config->crystal_full_swing)
         return fail(error,"Full-swing crystal mode requires at least 2.7 V.");
     if (config->cpu_hz > 8000000u && config->supply_mv < 4500u)
@@ -279,11 +301,11 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
             return fail(error, "Nominal supply needs BOD margin: >=3000 mV for BOD2700, >=4600 mV for BOD4300.");
         if (!strcmp(config->clock_type, "external_crystal")) {
             if (strcmp(config->clock_startup,"16k_65ms")) return fail(error,"external_crystal requires startup preset 16k_65ms.");
-            if (config->cpu_hz>16000000u && !config->crystal_full_swing)
+            if (oscillator_hz>16000000u && !config->crystal_full_swing)
                 return fail(error,"Low-power crystal oscillator supports at most 16 MHz; ATmega328PB at 20 MHz requires external_clock.");
             /* DS40002061 / DS40001906: CKSEL[3:1] 110 for 3..8 MHz,
              * 111 for 8..16 MHz; full-swing 011 supports up to 20 MHz. */
-            low = config->crystal_full_swing ? 0xf7u : config->cpu_hz<8000000u ? 0xfdu : 0xffu;
+            low = config->crystal_full_swing ? 0xf7u : oscillator_hz<3000000u ? 0xfbu : oscillator_hz<8000000u ? 0xfdu : 0xffu;
         } else if (!strcmp(config->clock_type,"external_clock")) {
             if (strcmp(config->clock_startup,"6ck_65ms") || config->crystal_full_swing)
                 return fail(error,"external_clock requires 6ck_65ms and full_swing=false.");
@@ -294,6 +316,7 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
             /* CKSEL=0010, SUT=10; CKDIV8 and CKOUT unprogrammed. */
             low=0xe2u;
         } else return fail(error,"Clock type must be internal_rc, external_crystal or external_clock.");
+        if(config->clock_divider==8u)low&=0x7fu; /* CKDIV8 programmed */
         bod = config->bod_mv == 0u ? 7u : config->bod_mv == 2700u ? 5u : 4u;
         /* RSTDISBL/DWEN off, SPI enabled, WDTON unprogrammed. 88/168 keep
          * BOD in HF and BOOTSZ/BOOTRST in EF; 328 reverses those groups. */
@@ -317,7 +340,7 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
         if (config->cpu_hz>8000000u && !config->crystal_full_swing)
             return fail(error,"Classic ATmega crystals above 8 MHz require full_swing=true (CKOPT=0).");
         /* CKSEL3:1=111 (3..8 MHz), CKSEL0=1, SUT=11. */
-        low = 0x3fu;
+        low = !config->crystal_full_swing&&oscillator_hz<3000000u ? 0x3du : 0x3fu;
     } else if (strcmp(config->clock_type, "external_clock") == 0) {
         if (strcmp(config->clock_startup, "6ck_65ms") != 0)
             return fail(error, "external_clock requires startup preset 6ck_65ms.");
@@ -329,7 +352,7 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
         if (strcmp(config->clock_startup,"6ck_65ms") || config->crystal_full_swing)
             return fail(error,"internal_rc requires 6ck_65ms and full_swing=false.");
         /* ATmega8/16: CKSEL=0100 selects 8 MHz, SUT=10. */
-        low=0x24u;
+        low=config->cpu_hz==1000000u?0x21u:0x24u;
     } else {
         return fail(error, "Clock type must be internal_rc, external_crystal or external_clock.");
     }
@@ -633,9 +656,12 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
         source->boot_enable < profile->boot_start ||
         source->boot_enable >= profile->boot_start + source->code_bytes)
         return fail(error, "Embedded WDT-off layout is outside the 256-byte code budget.");
+    if ((source->wait_offset & 1u) || (source->break_offset & 1u) ||
+        source->wait_offset + (profile->has_efuse ? 4u : 2u) > source->code_bytes ||
+        source->break_offset + 2u > source->code_bytes)
+        return fail(error, "Embedded timing operands are outside the boot code.");
     if (!profile->has_efuse &&
-        (source->wait_offset >= source->code_bytes ||
-         read_word(source->bytes, source->boot_enable - profile->boot_start) != 0xbf2du ||
+        (read_word(source->bytes, source->boot_enable - profile->boot_start) != 0xbf2du ||
          read_word(source->bytes, source->boot_enable - profile->boot_start + 8u) != 0x95a8u))
         return fail(error, "Embedded initial-window/hold-BREAK contract mismatch.");
     memset(&result, 0, sizeof(result));
@@ -672,8 +698,16 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
         if (!patch_word(boot, changed, source, profile->boot_bytes, source->wait_offset,
                         0xe6b7u, 0xf0f0u, 0xe0b0u, immediate_word(0xe0b0u,ticks),
                         0x0f0fu,error)) return 0;
-    } else {
-        unsigned decrement = config->cpu_hz > 16000000u ? 3u : 4u;
+    }
+    if(profile->has_efuse&&config->cpu_hz==1000000u) {
+        unsigned branch=read_word(source->bytes,source->wait_offset+2u);
+        if(!patch_word(boot,changed,source,profile->boot_bytes,source->wait_offset,
+                       0x9711u,0xff30u,0x9710u,0x9718u,0x00cfu,error) ||
+           !patch_word(boot,changed,source,profile->boot_bytes,source->wait_offset+2u,
+                       branch,0xfc07u,0xf001u,branch&~1u,1u,error))return 0;
+    }
+    {
+        unsigned decrement=config->cpu_hz==1000000u?8u:profile->has_efuse&&config->cpu_hz>16000000u?3u:4u;
         if (!patch_word(boot, changed, source, profile->boot_bytes, source->break_offset,
                         0x9734u, 0xff30u, 0x9730u, 0x9730u | decrement,
                         0x00cfu,error)) return 0;

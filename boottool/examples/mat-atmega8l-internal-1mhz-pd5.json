@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "profile_name": "mat-atmega8l-internal-1mhz-pd5.json",
+  "mcu": "atmega8l",
+  "bootloader": {
+    "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m8",
+    "source_sha256": "e8d426fa1a82455468b0dfcd3fea77e8157a8f7aa0b9ed5c4a138d08c74dbffa"
+  },
+  "clock": {
+    "type": "internal_rc",
+    "hz": 1000000,
+    "startup": "6ck_65ms",
+    "full_swing": false,
+    "divider": 1
+  },
+  "power": {
+    "supply_mv": 3300,
+    "bod_mv": 2700
+  },
+  "rs485": {
+    "baud": 4800,
+    "de": {
+      "port": "D",
+      "bit": 2,
+      "enabled": true
+    },
+    "address": 1
+  },
+  "led": {
+    "enabled": true,
+    "port": "D",
+    "bit": 5,
+    "active_level": 1
+  },
+  "fuses": {
+    "eesave": false,
+    "lfuse": 161,
+    "hfuse": 222,
+    "lock": 239,
+    "efuse": 255
+  },
+  "safety": {
+    "board_confirmed": false,
+    "shared_isp_pins_confirmed": false
+  },
+  "programmer": {
+    "type": "usbasp",
+    "port": "usb",
+    "serial_baud": 19200,
+    "isp_sck_hz": 125000,
+    "arduino_variant": "classic",
+    "arduino_autoreset_disabled": false,
+    "usbasp_sck_mode": "auto"
+  }
+}

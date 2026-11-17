@@ -50,10 +50,11 @@ class ClockProfiles(unittest.TestCase):
         self.assertGreater(expected,700)
 
     def test_normal_uart_rounding_examples_and_u2x_only_pairs(self):
-        self.assertEqual(allowed_bauds(4000000),(9600,19200,250000))
-        self.assertEqual(allowed_bauds(8000000),(9600,19200,38400,250000))
-        self.assertEqual(allowed_bauds(12000000),(9600,19200,57600,250000))
-        self.assertEqual(allowed_bauds(16000000),(9600,19200,38400,250000))
+        self.assertEqual(allowed_bauds(1000000),(4800,))
+        self.assertEqual(allowed_bauds(4000000),(4800,9600,19200,250000))
+        self.assertEqual(allowed_bauds(8000000),(4800,9600,19200,38400,250000))
+        self.assertEqual(allowed_bauds(12000000),(4800,9600,19200,57600,250000))
+        self.assertEqual(allowed_bauds(16000000),(4800,9600,19200,38400,250000))
         self.assertEqual(allowed_bauds(20000000),(9600,19200,38400,57600,115200,250000))
 
     def test_bad_clock_uart_pairs_fail_before_opening_hardware(self):

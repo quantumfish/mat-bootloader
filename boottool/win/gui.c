@@ -12,7 +12,7 @@
 #include <wchar.h>
 #include <wctype.h>
 
-enum { ID_LOAD = 100, ID_SAVE, ID_PROGRAM, ID_VERIFY, ID_CANCEL, ID_PROBE, ID_FIND_ALL };
+enum { ID_LOAD = 100, ID_SAVE, ID_PROGRAM, ID_VERIFY, ID_PROBE, ID_FIND_ALL };
 enum { WM_MAT_LOG = WM_APP + 1, WM_MAT_DONE, WM_MAT_STAGE, WM_MAT_DISCOVERED, WM_MAT_SEARCH };
 #include "gui_fields.h"
 
@@ -93,19 +93,7 @@ static DWORD WINAPI worker_main(void *context)
     return 0;
 }
 
-static void enable_controls(gui_state *g, int enabled)
-{
-    size_t i;int updating=g->updating;g->updating=1;
-    for (i = 0; i < FIELD_COUNT; ++i) EnableWindow(g->edits[i], enabled||g->discovering);
-    for (i = 0; i < 4u; ++i) EnableWindow(g->buttons[i], enabled);
-    EnableWindow(g->buttons[4], !enabled);
-    EnableWindow(g->probe_button, enabled);
-    EnableWindow(g->buttons[2],enabled&&g->programmer_ready);
-    EnableWindow(g->buttons[3],enabled&&g->programmer_ready);
-    g->updating=updating;
-    if (enabled||g->discovering) refresh_dependencies(g);
-}
-
+#include "gui_actions.h"
 #include "gui_discovery.h"
 
 static void begin_operation(gui_state *g, mat_operation operation)
@@ -155,11 +143,11 @@ static void layout(gui_state *g, int width, int height)
     int column_width=(width-48)/2, label_width=188;
     int form_y=88,row_height=height<800?30:34,help_y=form_y+10*row_height+8;
     int log_y=help_y+122;
-    static const int button_x[]={16,110,204,344,440};
-    static const int button_width[]={88,88,134,90,86};
+    static const int button_x[]={16,110,204,344};
+    static const int button_width[]={88,88,134,90};
     MoveWindow(g->path_label,16,10,width-32,24,TRUE);
-    for(i=0;i<5u;++i) MoveWindow(g->buttons[i],button_x[i],40,button_width[i],30,TRUE);
-    MoveWindow(g->probe_button,540,40,170,30,TRUE);
+    for(i=0;i<COUNT(g->buttons);++i) MoveWindow(g->buttons[i],button_x[i],40,button_width[i],30,TRUE);
+    MoveWindow(g->probe_button,448,40,170,30,TRUE);
     for(i=0;i<FIELD_COUNT;++i) {
         const field_spec *f=&fields[i];int x=16+f->column*(column_width+16),y=form_y+f->row*row_height;
         int edit_x=x+label_width+4,edit_width=column_width-label_width-8;
@@ -191,7 +179,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
     if (!g) return DefWindowProcW(window, message, wparam, lparam);
     switch (message) {
     case WM_CREATE: {
-        static const wchar_t *const button_labels[] = { L"Load JSON", L"Save JSON", L"Program + Verify", L"Verify", L"Cancel" };
+        static const wchar_t *const button_labels[] = { L"Load JSON", L"Save JSON", L"Program + Verify", L"Verify" };
         size_t i;
         {HDC dc=GetDC(window);int dpi=dc?GetDeviceCaps(dc,LOGPIXELSY):96;
          if(dc) ReleaseDC(window,dc);
@@ -199,7 +187,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
                             DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH,L"Segoe UI");
          if(!g->font) g->font=(HFONT)GetStockObject(DEFAULT_GUI_FONT);}
         g->path_label = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_PATHELLIPSIS, 0, 0, 0, 0, window, NULL, NULL, NULL);
-        for (i = 0; i < 5u; ++i) g->buttons[i] = CreateWindowW(L"BUTTON", button_labels[i],
+        for (i = 0; i < COUNT(g->buttons); ++i) g->buttons[i] = CreateWindowW(L"BUTTON", button_labels[i],
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 0, 0, 0, 0, window, (HMENU)(INT_PTR)(ID_LOAD + i), NULL, NULL);
         g->probe_button = CreateWindowW(L"BUTTON", L"Find programmer", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_SPLITBUTTON,
             0, 0, 0, 0, window, (HMENU)(INT_PTR)ID_PROBE, NULL, NULL);
@@ -245,7 +233,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         g->log = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL,
                                  0, 0, 0, 0, window, NULL, NULL, NULL);
         SendMessageW(g->log, EM_SETLIMITTEXT, 210000, 0);
-        for (i = 0; i < 5u; ++i) SendMessageW(g->buttons[i], WM_SETFONT, (WPARAM)g->font, TRUE);
+        for (i = 0; i < COUNT(g->buttons); ++i) SendMessageW(g->buttons[i], WM_SETFONT, (WPARAM)g->font, TRUE);
         SendMessageW(g->path_label, WM_SETFONT, (WPARAM)g->font, TRUE);
         SendMessageW(g->probe_button, WM_SETFONT, (WPARAM)g->font, TRUE);
         SendMessageW(g->status, WM_SETFONT, (WPARAM)g->font, TRUE);
@@ -324,11 +312,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
             return 0;
         }
         if (HIWORD(wparam) != BN_CLICKED) break;
-        if (id == ID_CANCEL && g->worker) {
-            SetEvent(g->cancel_event);
-            SetWindowTextW(g->status, L"Cancel requested; current backend command finishes first. No rollback.");
-            EnableWindow(g->buttons[4], FALSE); return 0;
-        }
+        if (id == ID_PROBE && stop_discovery(g)) return 0;
         if (g->worker) return 0;
         if (id == ID_PROGRAM) { begin_operation(g, MAT_OPERATION_PROGRAM); return 0; }
         if (id == ID_VERIFY) { begin_operation(g, MAT_OPERATION_VERIFY); return 0; }
@@ -392,7 +376,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         gui_search_result *search=(gui_search_result*)lparam;
         int was_cancelled=(g->cancel_event&&WaitForSingleObject(g->cancel_event,0)==WAIT_OBJECT_0)||strcmp(g->search_mcu,g->config.mcu);
         finish_worker(g);SendMessageW(g->progress_bar,PBM_SETPOS,0,0);
-        if(was_cancelled) {SetWindowTextW(g->status,L"Programmer search cancelled.");SetWindowTextW(g->programmer_summary,L"Programmer search cancelled.");}
+        if(was_cancelled) {SetWindowTextW(g->status,L"Programmer search stopped.");SetWindowTextW(g->programmer_summary,L"Programmer search stopped.");}
         else if(!search) {SetWindowTextW(g->programmer_summary,L"Programmer search failed.");show_error(g,"Cannot allocate programmer search result");}
         else if(!search->ok){SetWindowTextW(g->programmer_summary,L"Programmer search failed. See the log for details.");append_log(g,L"Programmer search failed.");if(g->search_manual) show_error(g,search->error.message);else SetWindowTextW(g->status,L"Programmer search failed. Use Find programmer to retry.");}
         else if(!search->list.count){show_no_programmer(g,&search->list);SetWindowTextW(g->status,L"No USBasp, STK500 or ArduinoISP identified. Check the programmer and target connection.");
@@ -409,13 +393,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         return 0;
     }
     case WM_CLOSE:
-        if (g->worker) {
-            SetEvent(g->cancel_event);
-            MessageBoxW(window, L"Cancellation requested. The current backend command must finish first.\n"
-                        L"Do not disconnect power/programmer. The window remains open until the worker stops.",
-                        L"MAT BootTool", MB_OK | MB_ICONWARNING);
-            return 0;
-        }
+        if (defer_close(g)) return 0;
         DestroyWindow(window); return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
     }
@@ -447,7 +425,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.8.2 - AVR factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool " MAT_TOOL_VERSION L" - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;
@@ -460,10 +438,10 @@ int mat_win_gui(HINSTANCE instance)
 done:
     /* WM_CLOSE normally defers exit until WM_MAT_DONE. A GetMessage error or
      * unexpected WM_QUIT must not free the worker's request/progress context.
-     * Request cancellation, then let the current backend command finish. */
+     * Stop discovery, but let programming/verification finish in full. */
     if (g && g->worker) {
         code = MAT_EXIT_INTERNAL;
-        if (g->cancel_event) SetEvent(g->cancel_event);
+        if (g->discovering && g->cancel_event) SetEvent(g->cancel_event);
         if (WaitForSingleObject(g->worker, INFINITE) != WAIT_OBJECT_0) {
             /* Do not free a possibly live context. Process teardown reclaims it;
              * importantly, this failure is never reported as successful. */

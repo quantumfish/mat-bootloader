@@ -90,8 +90,8 @@ def template_record(row):
     r['baud_offset']=s['uart_baud_value']-boot
     data=bytes.fromhex(r['hex'])
     r['id_words']=[int.from_bytes(data[x:x+2],'little') for x in r['id_offsets']]
-    r['wait_offset']=s['initial_wait_value']-boot if row['family']!='modern' else 65535
-    r['break_offset']=s['break_decrement']-boot if row['family']=='modern' else 65535
+    r['wait_offset']=s['initial_wait_value']-boot
+    r['break_offset']=s['break_decrement']-boot
     assert int.from_bytes(data[r['baud_offset']:r['baud_offset']+2],'little')==0xe083
     if row['de']:
         io=0x12 if row['family']=='m8' else 0x12 if row['family']=='m16' else 0x0b

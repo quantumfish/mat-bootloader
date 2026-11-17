@@ -64,7 +64,7 @@ class Config(C.Structure):
         ("programmer", C.c_char * 24), ("programmer_port", C.c_char * 128),
         ("programmer_baud", C.c_uint), ("isp_sck_hz", C.c_uint),
         ("arduino_variant", C.c_char * 24), ("arduino_autoreset_disabled", C.c_int),
-        ("usbasp_sck_mode", C.c_char * 16),
+        ("usbasp_sck_mode", C.c_char * 16), ("clock_divider", C.c_uint),
     ]
 
 

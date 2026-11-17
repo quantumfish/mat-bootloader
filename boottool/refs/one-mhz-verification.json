@@ -1,0 +1,2229 @@
+{
+  "status": "PASS_1MHZ_MODELS_GNU_NATIVE",
+  "hardware_access": false,
+  "cpu_models_patched": false,
+  "profiles": [
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "native_boot_sha256": "c41bfedb7d7e987d0a20344ed4ab22a1d556866c9e6b318386333881de5333bf",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "c41bfedb7d7e987d0a20344ed4ab22a1d556866c9e6b318386333881de5333bf",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 9.871
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega8",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "native_boot_sha256": "9574569ed2c9561f84ecb6173e0326d525893115a3c1894e17f5a1f6be6803ff",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega8",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "3ed7968bedaa8c150c8770868444c023c90f1ae4e3e338958aea0bb04e0a6b34",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 9.958
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": true,
+      "code_bytes": 250,
+      "native_boot_sha256": "2a4f23910961daff5121233e41d4541f4e762c242e517ae591bb1e82251c71bf",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega8",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 250,
+        "code_sha256": "ce590071a2d34b46c5394fe0b945f47db3711e5c85c02875434d46755fb32865",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 9.872
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega8",
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "native_boot_sha256": "fd9013a782f672e441dc11d2c0906b28722fca18292ebcd1bdfe313cbc8ab033",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega8",
+        "de": false,
+        "led": null,
+        "code_bytes": 244,
+        "code_sha256": "0877824e51aac3804b05f3b43dbb9af8edb98dbb3a2b31f3871620474f8edfed",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 9.885
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "native_boot_sha256": "fab4f39201e38dcac3e4ab9248002ed72cecc7565818ca61044e8e89ca551b5d",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega16",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "fab4f39201e38dcac3e4ab9248002ed72cecc7565818ca61044e8e89ca551b5d",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 14.581
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.432,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega16",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "native_boot_sha256": "4354a688e20688dc588a0767ecbdf4b5546e89b5d29cad813293047c7a1fc732",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega16",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "3e7969314733292f80ef30c815f001f39152c566fd2af43edc902a753da52db6",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 15.215
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "led": true,
+      "code_bytes": 250,
+      "native_boot_sha256": "d455e996413fd02700565c276000447ba297ad41339e025368de6e6b1323ca87",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega16",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 250,
+        "code_sha256": "98e9a681755df555eb42cd5a360088db8f60e8f1468b036399b661153d40e0bd",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 14.588
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.43,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega16",
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "native_boot_sha256": "7f74dc84118a0cd2b9c0b10c75ff0046ca709b370fc16b5e5df44e2a92af69c8",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega16",
+        "de": false,
+        "led": null,
+        "code_bytes": 244,
+        "code_sha256": "cf92757ba611a403c5b782760495f5aa2b2f6a13d0afb6672dbb2f6ad9cb578e",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 14.614
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 25.428,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "native_boot_sha256": "7461f7e15ce58fc3b7ba5f6b8a5f9de18ad640ee085147e9d6d2d0cbef391326",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega88",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "7461f7e15ce58fc3b7ba5f6b8a5f9de18ad640ee085147e9d6d2d0cbef391326",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 12.148
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega88",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "native_boot_sha256": "51b5b9a35bbeaef9243154f65578cc257bacfe8d71339ecd9609dad79a2d2e15",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega88",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "106bb991f4574d7fc17c79edebb036e1d6b8e309688b6ca0488a828eccff1231",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 11.284
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "led": true,
+      "code_bytes": 250,
+      "native_boot_sha256": "bbe7c3de7405ea4602f295a75a1e0a95b18f5534b8788ad864a3937cb076d774",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega88",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 250,
+        "code_sha256": "ea9532831d8274341aa49e96a3686f00147214f80aada772b3f2dbf4653fe010",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 11.875
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega88",
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "native_boot_sha256": "e90d93f46f57f45cbd26f5a937f931bac01d1545cc1eaa12ee1762fd0543e36f",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega88",
+        "de": false,
+        "led": null,
+        "code_bytes": 244,
+        "code_sha256": "9be7b4145847cdff504664aaa626f973eac9e74095011ead0f88cccb48b9fd45",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 11.049
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "native_boot_sha256": "f64e62955ea0d10cc339e6a449e42fafce3fc28e412af653e4985a0f79531ce3",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega168",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "f64e62955ea0d10cc339e6a449e42fafce3fc28e412af653e4985a0f79531ce3",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 16.391
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega168",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "native_boot_sha256": "1649a293bcd1309107e480efa827f68d5e96cff42b7d503554e910705e85183a",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega168",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "12fe3c879c2d9f7e17cea32c813490cd50a672447bcd806c6daf6d06e8e9fc56",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 15.599
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "led": true,
+      "code_bytes": 250,
+      "native_boot_sha256": "1aee3b40951c4296b1fa62b95aaceddbee71c98d998b32c86a4373a5f685629a",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega168",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 250,
+        "code_sha256": "e1dd41ee4d20a6a1bb42a66b68b6c13b0a7df06cdebd1b564ba630770b1847e3",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 16.593
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega168",
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "native_boot_sha256": "1aecfe253d393f96f6e39aaef0293dc7f83c62d5adaab53467c6020ac772692d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega168",
+        "de": false,
+        "led": null,
+        "code_bytes": 244,
+        "code_sha256": "0371167bab04e87eb3e0e323b72a6220b99bd7137bf0a2c9dff6391b8e4586da",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 15.644
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": true,
+      "code_bytes": 256,
+      "native_boot_sha256": "dccb9dc709a3c33e4ae57b22f6dc9a301653edad4c64c3a90054150ce606406d",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega328p",
+        "de": true,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 256,
+        "code_sha256": "e34fea092b4170fad69618a6e8c692344c17a9571a03692977c46e078584881b",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 16.764
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.272,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega328p",
+      "de": true,
+      "led": false,
+      "code_bytes": 250,
+      "native_boot_sha256": "16a6b0de6a79dfab8873661150358b304cb8818cd787297b1498c18994937351",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega328p",
+        "de": true,
+        "led": null,
+        "code_bytes": 250,
+        "code_sha256": "944ebf3275567112c605a175f5e6d17510074f707ba38b1dc60c50a8627f31aa",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 16.226
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.684,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "led": true,
+      "code_bytes": 250,
+      "native_boot_sha256": "af90f2a4ba442490ef630ecfbe02d6a08528572a8b790525157386ec0bfe1211",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega328p",
+        "de": false,
+        "led": [
+          "D",
+          3
+        ],
+        "code_bytes": 250,
+        "code_sha256": "e905bbf20d2b4c8065fb8fb542c8a2a2d247b229632261a7b0af7101d3447b8b",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 16.923
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 47.27,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    },
+    {
+      "mcu": "atmega328p",
+      "de": false,
+      "led": false,
+      "code_bytes": 244,
+      "native_boot_sha256": "8ad7045cfdfd96ca9805256fc25235b261acc083913efaebee6415c66724eec1",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ],
+      "protocol": {
+        "mcu": "atmega328p",
+        "de": false,
+        "led": null,
+        "code_bytes": 244,
+        "code_sha256": "bb5ad80d6ef4c506c60f48c4b8a209fee76645464fe245bb17a665914d98263a",
+        "full_page_matrix": false,
+        "status": "PASS",
+        "checks": {
+          "reset_flags_mailbox_break_and_3s_app_wdt_off": 96,
+          "initial_wde_enabled_handoff": 4,
+          "programmed_WDTON_expected_cannot_disable": 2,
+          "select_led_info_read_boundaries": 6,
+          "discovery_and_select_rejections": 8,
+          "malformed_commands_and_FE_each_phase": 17,
+          "hold_and_eeprom_busy_real_five_cycle_loops": 192,
+          "application_pages_write_read": 4,
+          "protected_write_addresses": 4,
+          "repeated_BREAK": 5,
+          "aborted_page_cleanup": 1,
+          "idle_watchdog_reset_then_application_wdt_off": 1,
+          "truncated_write_timeout_no_flash_erase_or_write": 2
+        },
+        "elapsed_seconds": 16.084
+      },
+      "power_phases": [
+        {
+          "reset": "POR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "BOR",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-no-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "EXTRF",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        },
+        {
+          "reset": "WDT-mailbox",
+          "high_cycles": 2167,
+          "executed_boundary_and_representative_phases": 21,
+          "accepted": 21,
+          "rejected_to_app_wdt_off": 0,
+          "idle_startup_ms": 38.682,
+          "all_phase_partition_verified": false,
+          "coverage": "16 uniformly spaced phases plus LOW/HIGH boundary neighbours"
+        }
+      ],
+      "ckdiv8_preserved": true,
+      "pulse_cases": 16
+    }
+  ],
+  "fuses": [
+    {
+      "mcu": "atmega8",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 5000,
+      "lfuse": 253
+    },
+    {
+      "mcu": "atmega8",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 5000,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega8",
+      "source": "internal_rc",
+      "divider": 1,
+      "supply_mv": 5000,
+      "lfuse": 225
+    },
+    {
+      "mcu": "atmega8l",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 253
+    },
+    {
+      "mcu": "atmega8l",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega8l",
+      "source": "internal_rc",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 225
+    },
+    {
+      "mcu": "atmega16",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 5000,
+      "lfuse": 253
+    },
+    {
+      "mcu": "atmega16",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 5000,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega16",
+      "source": "internal_rc",
+      "divider": 1,
+      "supply_mv": 5000,
+      "lfuse": 225
+    },
+    {
+      "mcu": "atmega16l",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 253
+    },
+    {
+      "mcu": "atmega16l",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega16l",
+      "source": "internal_rc",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 225
+    },
+    {
+      "mcu": "atmega16a",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 253
+    },
+    {
+      "mcu": "atmega16a",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega16a",
+      "source": "internal_rc",
+      "divider": 1,
+      "supply_mv": 2700,
+      "lfuse": 225
+    },
+    {
+      "mcu": "atmega88",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 251
+    },
+    {
+      "mcu": "atmega88",
+      "source": "external_crystal",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 127
+    },
+    {
+      "mcu": "atmega88",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega88",
+      "source": "external_clock",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 96
+    },
+    {
+      "mcu": "atmega88",
+      "source": "internal_rc",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 98
+    },
+    {
+      "mcu": "atmega88p",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 251
+    },
+    {
+      "mcu": "atmega88p",
+      "source": "external_crystal",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 127
+    },
+    {
+      "mcu": "atmega88p",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega88p",
+      "source": "external_clock",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 96
+    },
+    {
+      "mcu": "atmega88p",
+      "source": "internal_rc",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 98
+    },
+    {
+      "mcu": "atmega168",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 251
+    },
+    {
+      "mcu": "atmega168",
+      "source": "external_crystal",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 127
+    },
+    {
+      "mcu": "atmega168",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega168",
+      "source": "external_clock",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 96
+    },
+    {
+      "mcu": "atmega168",
+      "source": "internal_rc",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 98
+    },
+    {
+      "mcu": "atmega168p",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 251
+    },
+    {
+      "mcu": "atmega168p",
+      "source": "external_crystal",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 127
+    },
+    {
+      "mcu": "atmega168p",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega168p",
+      "source": "external_clock",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 96
+    },
+    {
+      "mcu": "atmega168p",
+      "source": "internal_rc",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 98
+    },
+    {
+      "mcu": "atmega328",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 251
+    },
+    {
+      "mcu": "atmega328",
+      "source": "external_crystal",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 127
+    },
+    {
+      "mcu": "atmega328",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega328",
+      "source": "external_clock",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 96
+    },
+    {
+      "mcu": "atmega328",
+      "source": "internal_rc",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 98
+    },
+    {
+      "mcu": "atmega328p",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 251
+    },
+    {
+      "mcu": "atmega328p",
+      "source": "external_crystal",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 127
+    },
+    {
+      "mcu": "atmega328p",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega328p",
+      "source": "external_clock",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 96
+    },
+    {
+      "mcu": "atmega328p",
+      "source": "internal_rc",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 98
+    },
+    {
+      "mcu": "atmega328pb",
+      "source": "external_crystal",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 251
+    },
+    {
+      "mcu": "atmega328pb",
+      "source": "external_crystal",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 127
+    },
+    {
+      "mcu": "atmega328pb",
+      "source": "external_clock",
+      "divider": 1,
+      "supply_mv": 1800,
+      "lfuse": 224
+    },
+    {
+      "mcu": "atmega328pb",
+      "source": "external_clock",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 96
+    },
+    {
+      "mcu": "atmega328pb",
+      "source": "internal_rc",
+      "divider": 8,
+      "supply_mv": 1800,
+      "lfuse": 98
+    }
+  ],
+  "profile_count": 20,
+  "fuse_cases": 50,
+  "final_native_recheck": "PASS: all 20 final native/GNU images and all 50 accepted fuse cases match the model-tested images",
+  "source_sha256": {
+    "guard24_wdt_off_m16_de.S": "f25fa469a6d9036790c9cac99996d466220ffaa92883c13097d82874ad3dac2a",
+    "guard24_wdt_off_m16_node.S": "3a08fe79df7129571a54d042b30a3fbfcfa20f1a5d9bd0e5c115a765f240236c",
+    "guard24_wdt_off_m8_de.S": "e8d426fa1a82455468b0dfcd3fea77e8157a8f7aa0b9ed5c4a138d08c74dbffa",
+    "guard24_wdt_off_m8_node.S": "b282ec0f9d4637ab61e3c24be1b60767747aa5ec2ddffdc3b4240ceffab2d53d",
+    "guard24_wdt_off_modern_de.S": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
+    "guard24_wdt_off_modern_node.S": "ad64ed53bdf4a9b7dddaadbe236acfb4890bd5469b7baceaa191982972a458e1"
+  },
+  "limits": "Instruction/peripheral model only; physical 1 MHz/low-voltage/RC behavior not qualified. Phase coverage is explicitly representative, not an exhaustive analog proof."
+}

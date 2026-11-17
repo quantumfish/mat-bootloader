@@ -6,8 +6,8 @@
 int main(int argc,char **argv)
 {
     static const char *names[]={"atmega8","atmega8l","atmega16","atmega16l","atmega16a","atmega88","atmega88p","atmega168","atmega168p","atmega328","atmega328p","atmega328pb"};
-    static const unsigned clocks[]={3686400u,4000000u,7372800u,8000000u,12000000u,16000000u,20000000u};
-    static const unsigned bauds[]={9600u,19200u,38400u,57600u,115200u,230400u,250000u,460800u};
+    static const unsigned clocks[]={1000000u,3686400u,4000000u,7372800u,8000000u,12000000u,16000000u,20000000u};
+    static const unsigned bauds[]={4800u,9600u,19200u,38400u,57600u,115200u,230400u,250000u,460800u};
     unsigned m,c,b,count=0;int de,led;char path[1024];FILE *file;
     mat_config config;mat_error error;mat_image image;
     if(argc!=2){fprintf(stderr,"Usage: %s output_directory\n",argv[0]);return 2;}

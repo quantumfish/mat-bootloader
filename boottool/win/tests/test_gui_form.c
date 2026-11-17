@@ -1,6 +1,7 @@
 /* Exercise the production form logic with in-memory controls. No windows,
  * input injection, programmer, files or identity journal are opened. */
 #include "mat_windows.h"
+#include <commctrl.h>
 #include <assert.h>
 #include <errno.h>
 #include <stddef.h>
@@ -12,7 +13,7 @@
 typedef struct {
     wchar_t text[1024],items[16][128];
     LPARAM keys[16];
-    int count,selected,checked,enabled;
+    int count,selected,checked,enabled,no_split;
 } fake_control;
 static fake_control *control(HWND h) { assert(h);return (fake_control*)h; }
 static LRESULT fake_send(HWND h,UINT message,WPARAM w,LPARAM l) {
@@ -26,6 +27,8 @@ static LRESULT fake_send(HWND h,UINT message,WPARAM w,LPARAM l) {
     case CB_GETCURSEL:return c->selected;
     case BM_SETCHECK:c->checked=(int)w;return 0;
     case BM_GETCHECK:return c->checked;
+    case BCM_SETSPLITINFO:{const BUTTON_SPLITINFO *split=(const BUTTON_SPLITINFO*)l;
+        assert(split->mask==BCSIF_STYLE);c->no_split=(split->uSplitStyle&BCSS_NOSPLIT)!=0;return TRUE;}
     default:assert(0);return 0;
     }
 }
@@ -36,6 +39,8 @@ static int fake_get_text(HWND h,LPWSTR text,int count) {
 }
 static BOOL fake_enable(HWND h,BOOL enabled) {control(h)->enabled=enabled;return TRUE;}
 static HWND fake_focus(HWND h) {return h;}
+static unsigned killed_timers;
+static BOOL fake_kill_timer(HWND window,UINT_PTR id) {(void)window;assert(id==1);++killed_timers;return TRUE;}
 static int modal_answer=IDNO,modal_count;
 static wchar_t last_modal[1024];
 static int fake_modal(HWND window,LPCWSTR text,LPCWSTR title,UINT flags) {
@@ -48,9 +53,11 @@ static int fake_modal(HWND window,LPCWSTR text,LPCWSTR title,UINT flags) {
 #define GetWindowTextW fake_get_text
 #define EnableWindow fake_enable
 #define SetFocus fake_focus
+#define KillTimer fake_kill_timer
 #include "../gui_fields.h"
 #include "../gui_form.h"
 #include "../gui_auto.h"
+#include "../gui_actions.h"
 static void select_key(HWND h,LPARAM key) {
     int i;fake_control *c=control(h);
     for(i=0;i<c->count;++i) if(c->keys[i]==key){c->selected=i;return;}
@@ -62,13 +69,14 @@ static int has_key(HWND h,LPARAM key) {
     return 0;
 }
 int main(void) {
-    gui_state g;fake_control controls[FIELD_COUNT],extra[9];size_t i;
+    gui_state g;fake_control controls[FIELD_COUNT],extra[11];size_t i;
     mat_config c;mat_error error;const field_spec *led=NULL,*level=NULL;
     memset(&g,0,sizeof(g));memset(controls,0,sizeof(controls));memset(extra,0,sizeof(extra));
     for(i=0;i<FIELD_COUNT;++i){g.edits[i]=(HWND)&controls[i];controls[i].enabled=1;}
     g.path_label=(HWND)&extra[0];g.status=(HWND)&extra[1];g.fuse_summary=(HWND)&extra[2];
     g.probe_button=(HWND)&extra[3];g.programmer_summary=(HWND)&extra[4];g.programmed_id=(HWND)&extra[7];g.settings_status=(HWND)&extra[8];
     g.buttons[2]=(HWND)&extra[5];g.buttons[3]=(HWND)&extra[6];
+    g.buttons[0]=(HWND)&extra[9];g.buttons[1]=(HWND)&extra[10];
     mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
     assert(g.config.supply_mv==3300&&g.config.bod_mv==2700);
     assert(g.config.de_enabled&&control(CTRL(&g,de))->enabled);
@@ -310,7 +318,7 @@ int main(void) {
     assert(g.config.cpu_hz==7372800&&g.config.supply_mv==3300);
     select_key(CTRL(&g,supply_mv),3);select_key(CTRL(&g,cpu_hz),5);assert(change_clock(&g,&error));
     assert(g.config.cpu_hz==16000000);
-    assert(COUNT(frequency_choices)==6&&!has_key(CTRL(&g,cpu_hz),6));
+    assert(COUNT(frequency_choices)==7&&has_key(CTRL(&g,cpu_hz),6));
     /* The complete form remains usable while discovery holds its own MCU snapshot. */
     g.worker=(HANDLE)1;g.discovering=1;
     select_key(CTRL(&g,mcu),11);assert(change_mcu(&g,&error));
@@ -324,7 +332,7 @@ int main(void) {
         assert(control(CTRL(&g,clock_type))->count==3);
         select_key(CTRL(&g,clock_type),2);assert(change_clock(&g,&error));
         assert(collect_config(&g,&c,&error)&&c.cpu_hz==8000000&&!strcmp(c.clock_type,"internal_rc"));
-        assert(control(CTRL(&g,cpu_hz))->count==1&&!control(CTRL(&g,cpu_hz))->enabled);
+        assert(control(CTRL(&g,cpu_hz))->count==2&&control(CTRL(&g,cpu_hz))->enabled);
         assert(!control(CTRL(&g,crystal_full_swing))->enabled);
         assert(mat_config_format(&c,json,sizeof(json),&error)&&mat_config_parse(json,strlen(json),&restored,&error));
         assert(restored.lfuse==c.lfuse&&!strcmp(restored.clock_type,"internal_rc"));
@@ -337,14 +345,23 @@ int main(void) {
     select_key(CTRL(&g,supply_mv),0);refresh_dependencies(&g);
     assert(collect_config(&g,&c,&error)&&c.supply_mv==1800&&c.bod_mv==0&&c.cpu_hz==4000000);
     assert(!c.crystal_full_swing&&c.lfuse==0xfd);
-    select_key(CTRL(&g,clock_type),2);assert(!change_clock(&g,&error));
+    select_key(CTRL(&g,clock_type),2);assert(change_clock(&g,&error));
+    assert(collect_config(&g,&c,&error)&&c.cpu_hz==1000000&&c.clock_divider==8&&c.lfuse==0x62&&c.rs485_baud==4800);
     select_key(CTRL(&g,supply_mv),1);refresh_dependencies(&g);
+    select_key(CTRL(&g,cpu_hz),3);
     select_key(CTRL(&g,clock_type),2);assert(change_clock(&g,&error));
     assert(collect_config(&g,&c,&error)&&c.supply_mv==2700&&c.cpu_hz==8000000&&c.bod_mv==0);
     assert(!CTRL(&g,profile_name));
     assert(gui_config_supported(&c,&error));
     c.cpu_hz=20000000;assert(!gui_config_supported(&c,&error));
     c.cpu_hz=8000000;c.supply_mv=2900;assert(!gui_config_supported(&c,&error));
+    /* 8 MHz crystal / 8 and a direct 1 MHz source use different fuse bytes. */
+    select_key(CTRL(&g,cpu_hz),6);assert(change_clock(&g,&error));
+    select_key(CTRL(&g,clock_type),0);assert(change_clock(&g,&error));
+    assert(collect_config(&g,&c,&error)&&c.cpu_hz==1000000&&c.clock_divider==8&&c.lfuse==0x7f);
+    assert(control(CTRL(&g,clock_divider))->enabled);
+    select_key(CTRL(&g,clock_divider),0);refresh_dependencies(&g);
+    assert(collect_config(&g,&c,&error)&&c.clock_divider==1&&c.lfuse==0xfb);
     /* Live validation: no focus changes or modal spam while typing. */
     mat_config_defaults(&g.config);g.accepted_pins=g.config;g.shared_consent=0;
     g.programmer_ready=1;display_config(&g);
@@ -368,7 +385,30 @@ int main(void) {
      fake_set_text(CTRL(&g,led),L"D5");refresh_dependencies(&g);
      assert(g.settings_valid&&control(g.buttons[2])->enabled&&modal_count==dialogs);
     }
-    puts("PASS production form logic: six GUI clocks + fixed internal RC, exact UART/source/voltage filtering, all twelve MCU transitions, contiguous328 DE/no-DE personalizing and reserved-tail verification, ISP consent, automatic fuses/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
+    /* Stop search must cancel discovery and a pending rescan, never a write.
+     * Events are real Windows events; UI controls remain in memory. */
+    assert(COUNT(g.buttons)==4);
+    enable_controls(&g,1);
+    assert(!wcscmp(control(g.probe_button)->text,L"Find programmer")&&control(g.probe_button)->enabled);
+    assert(!control(g.probe_button)->no_split&&!defer_close(&g));
+    g.cancel_event=CreateEventW(NULL,TRUE,FALSE,NULL);assert(g.cancel_event);
+    g.worker=(HANDLE)1;g.discovering=1;g.rescan_pending=1;enable_controls(&g,0);
+    assert(!wcscmp(control(g.probe_button)->text,L"Stop search")&&control(g.probe_button)->enabled);
+    assert(control(g.probe_button)->no_split&&!control(g.buttons[2])->enabled);
+    assert(stop_discovery(&g)&&g.search_stopping&&!g.rescan_pending&&killed_timers==1);
+    assert(WaitForSingleObject(g.cancel_event,0)==WAIT_OBJECT_0&&!control(g.probe_button)->enabled);
+    assert(!wcscmp(control(g.probe_button)->text,L"Stopping..."));
+    g.worker=NULL;g.discovering=g.search_stopping=0;enable_controls(&g,1);
+    assert(!wcscmp(control(g.probe_button)->text,L"Find programmer")&&control(g.probe_button)->enabled);
+    assert(!control(g.probe_button)->no_split);
+    assert(ResetEvent(g.cancel_event));g.worker=(HANDLE)1;enable_controls(&g,0);
+    assert(!control(g.probe_button)->enabled&&!stop_discovery(&g));
+    assert(defer_close(&g)&&WaitForSingleObject(g.cancel_event,0)==WAIT_TIMEOUT);
+    assert(wcsstr(control(g.status)->text,L"Wait for it to finish"));
+    g.discovering=1;assert(defer_close(&g)&&WaitForSingleObject(g.cancel_event,0)==WAIT_OBJECT_0);
+    CloseHandle(g.cancel_event);g.cancel_event=NULL;g.worker=NULL;g.discovering=g.search_stopping=0;
+    enable_controls(&g,1);assert(!defer_close(&g));
+    puts("PASS production form logic: clock/source/voltage filtering, twelve MCU transitions, personalizing, ISP consent, automatic validation and fuses, programmer readiness, Find/Stop search transitions and deferred close without cancelling a write; in-memory controls, no hardware.");
     return 0;
 }
 

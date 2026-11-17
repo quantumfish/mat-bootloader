@@ -1,0 +1,6 @@
+{
+  "status": "PASS_EXISTING_IMAGES_UNCHANGED",
+  "baseline": "0d6105224f0c353a879177396b68d59839a038a3",
+  "images": 2896,
+  "hardware_access": false
+}

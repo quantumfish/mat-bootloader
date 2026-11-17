@@ -46,7 +46,9 @@
 #define MAT_LED_ACTIVE_HIGH 1
 #endif
 #define MAT_SOFTWARE_RX_GATING 1
-#if F_CPU > 16000000UL
+#if F_CPU == 1000000UL
+#define MAT_BREAK_DECREMENT 8
+#elif F_CPU > 16000000UL
 #define MAT_BREAK_DECREMENT 3
 #else
 #define MAT_BREAK_DECREMENT 4
@@ -61,7 +63,7 @@
 #if !defined(__AVR_ATmega88__) && !defined(__AVR_ATmega88P__) && !defined(__AVR_ATmega168__) && !defined(__AVR_ATmega168P__) && !defined(__AVR_ATmega328__) && !defined(__AVR_ATmega328P__) && !defined(__AVR_ATmega328PB__)
 #error Unsupported modern AVR
 #endif
-#if BAUD_RATE != 9600 && BAUD_RATE != 19200 && BAUD_RATE != 38400 && BAUD_RATE != 57600 && BAUD_RATE != 115200 && BAUD_RATE != 230400 && BAUD_RATE != 460800 && BAUD_RATE != 250000
+#if BAUD_RATE != 4800 && BAUD_RATE != 9600 && BAUD_RATE != 19200 && BAUD_RATE != 38400 && BAUD_RATE != 57600 && BAUD_RATE != 115200 && BAUD_RATE != 230400 && BAUD_RATE != 460800 && BAUD_RATE != 250000
 #error Unsupported baud
 #endif
 #define MAT_ERROR_PARK frame_error_abort
@@ -69,7 +71,7 @@
 #ifndef F_CPU
 #define F_CPU 7372800UL
 #endif
-#if (F_CPU != 3686400UL && F_CPU != 4000000UL && F_CPU != 7372800UL && F_CPU != 8000000UL && F_CPU != 12000000UL && F_CPU != 16000000UL && F_CPU != 20000000UL)
+#if (F_CPU != 1000000UL && F_CPU != 3686400UL && F_CPU != 4000000UL && F_CPU != 7372800UL && F_CPU != 8000000UL && F_CPU != 12000000UL && F_CPU != 16000000UL && F_CPU != 20000000UL)
 #error Unsupported CPU clock
 #endif
 /* Nearest normal-speed divider; no U2X, at most 2% nominal baud error. */
@@ -135,8 +137,15 @@ park_high:
     mov r31,r19
 break_low:
 park_low:
+.global initial_wait_value
+initial_wait_value:
+#if F_CPU == 1000000UL
+    sbiw r26,8
+    brcs high_dispatch
+#else
     sbiw r26,1
     breq high_dispatch
+#endif
     sbic IO(PIND),PD0
     rjmp park
     wdr

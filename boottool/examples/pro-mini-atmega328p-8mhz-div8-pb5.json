@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "profile_name": "pro-mini-atmega328p-8mhz-div8-pb5.json",
+  "mcu": "atmega328p",
+  "bootloader": {
+    "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+    "source_sha256": "ad64ed53bdf4a9b7dddaadbe236acfb4890bd5469b7baceaa191982972a458e1"
+  },
+  "clock": {
+    "type": "external_crystal",
+    "hz": 1000000,
+    "startup": "16k_65ms",
+    "full_swing": false,
+    "divider": 8
+  },
+  "power": {
+    "supply_mv": 3300,
+    "bod_mv": 2700
+  },
+  "rs485": {
+    "baud": 4800,
+    "de": {
+      "port": "D",
+      "bit": 2,
+      "enabled": false
+    },
+    "address": 1
+  },
+  "led": {
+    "enabled": true,
+    "port": "B",
+    "bit": 5,
+    "active_level": 1
+  },
+  "fuses": {
+    "eesave": false,
+    "lfuse": 127,
+    "hfuse": 222,
+    "efuse": 253,
+    "lock": 239
+  },
+  "safety": {
+    "board_confirmed": false,
+    "shared_isp_pins_confirmed": false
+  },
+  "programmer": {
+    "type": "usbasp",
+    "port": "usb",
+    "serial_baud": 19200,
+    "isp_sck_hz": 125000,
+    "arduino_variant": "classic",
+    "arduino_autoreset_disabled": false,
+    "usbasp_sck_mode": "auto"
+  }
+}

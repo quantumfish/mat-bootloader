@@ -24,7 +24,11 @@
 #endif
 #define MAT_STACK_TOP 0x0086
 #define MAT_BREAK_COUNTER 0x1886
+#if F_CPU == 1000000UL
+#define MAT_BREAK_DECREMENT 8
+#else
 #define MAT_BREAK_DECREMENT 4
+#endif
 #define MAT_DISCOVERY_MODE 1
 #define MAT_DISCOVERY_CRC_XOR 0xf8
 #define MAT_INFO_ADDRESS 0x4000
@@ -70,7 +74,7 @@
 #if !MAT_SOFTWARE_RX_GATING && (!defined(MAT_DE_RE_TIED) || MAT_DE_RE_TIED != 1)
 #error Hardware-only receive gating requires explicitly acknowledged tied DE and /RE
 #endif
-#if MAT_BREAK_COUNTER != 0x1886 || MAT_BREAK_DECREMENT != 4
+#if MAT_BREAK_COUNTER != 0x1886 || (MAT_BREAK_DECREMENT != 4 && MAT_BREAK_DECREMENT != 8)
 #error Low-stack persistent-pair BREAK profile requires counter1886 and decrement4
 #endif
 
@@ -83,7 +87,7 @@
 #if !defined(MAT_DEVICE_CRC) || MAT_DEVICE_CRC < 0 || MAT_DEVICE_CRC > 255
 #error Supply MAT_DEVICE_CRC over exactly three little-endian ID bytes
 #endif
-#if !defined(__AVR_ATmega8__) || (BAUD_RATE != 9600 && BAUD_RATE != 19200 && BAUD_RATE != 38400 && BAUD_RATE != 57600 && BAUD_RATE != 115200 && BAUD_RATE != 230400 && BAUD_RATE != 460800 && BAUD_RATE != 250000) || UART2X != 0 || AUTOBAUD != 0
+#if !defined(__AVR_ATmega8__) || (BAUD_RATE != 4800 && BAUD_RATE != 9600 && BAUD_RATE != 19200 && BAUD_RATE != 38400 && BAUD_RATE != 57600 && BAUD_RATE != 115200 && BAUD_RATE != 230400 && BAUD_RATE != 460800 && BAUD_RATE != 250000) || UART2X != 0 || AUTOBAUD != 0
 #error ATmega8 with a supported normal UART divider required
 #endif
 #if START != 0x1f00 || RAMEND != 0x45f || SPM_PAGESIZE != 64 || FLASHEND != 8191
@@ -109,7 +113,7 @@
 #ifndef F_CPU
 #define F_CPU 7372800UL
 #endif
-#if (F_CPU != 3686400UL && F_CPU != 4000000UL && F_CPU != 7372800UL && F_CPU != 8000000UL && F_CPU != 12000000UL && F_CPU != 16000000UL && F_CPU != 20000000UL)
+#if (F_CPU != 1000000UL && F_CPU != 3686400UL && F_CPU != 4000000UL && F_CPU != 7372800UL && F_CPU != 8000000UL && F_CPU != 12000000UL && F_CPU != 16000000UL && F_CPU != 20000000UL)
 #error Unsupported CPU clock
 #endif
 /* Nearest normal-speed divider; no U2X, at most 2% nominal baud error. */
@@ -192,6 +196,8 @@ park_low:
     sbic IO(PIND),PD0
     rjmp park_high
     wdr
+.global break_decrement
+break_decrement:
     sbiw r30,MAT_BREAK_DECREMENT
     brcc park_low
 boot_enable:

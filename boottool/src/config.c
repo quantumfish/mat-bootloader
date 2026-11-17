@@ -32,7 +32,8 @@ static const struct field fields[] = {
     UINT_FIELD("programmer.isp_sck_hz", isp_sck_hz),
     STR_FIELD("programmer.arduino_variant", arduino_variant),
     BOOL_FIELD("programmer.arduino_autoreset_disabled", arduino_autoreset_disabled),
-    STR_FIELD("programmer.usbasp_sck_mode", usbasp_sck_mode)
+    STR_FIELD("programmer.usbasp_sck_mode", usbasp_sck_mode),
+    UINT_FIELD("clock.divider", clock_divider)
 };
 #define FIELD_COUNT (sizeof(fields) / sizeof(fields[0]))
 
@@ -51,7 +52,7 @@ void mat_config_defaults(mat_config *c) {
     strcpy(c->bootloader_version, MAT_BOOT_VERSION);
     strcpy(c->template_source_sha256, MAT_SOURCE_SHA256);
     strcpy(c->clock_type, "external_crystal");
-    c->cpu_hz = 7372800;
+    c->cpu_hz = 7372800; c->clock_divider=1;
     strcpy(c->clock_startup, "16k_65ms");
     c->crystal_full_swing = 1;
     c->supply_mv = 3300; c->bod_mv = 2700;
@@ -74,7 +75,8 @@ int mat_config_set_clock(mat_config *c, uint32_t hz, mat_error *error) {
         !(profile=mat_find_mcu_profile(c->mcu)) || !mat_clock_allowed(c->mcu,hz))
         return fail(error,"Unsupported CPU clock for this MCU grade.");
     next=*c;next.cpu_hz=hz;
-    if (!mat_baud_allowed(hz,next.rs485_baud)) next.rs485_baud=mat_baud_allowed(hz,115200u)?115200u:250000u;
+    if(!strcmp(next.clock_type,"internal_rc"))next.clock_divider=profile->has_efuse&&hz==1000000u?8u:1u;
+    if (!mat_baud_allowed(hz,next.rs485_baud)) next.rs485_baud=mat_baud_allowed(hz,115200u)?115200u:mat_baud_allowed(hz,250000u)?250000u:4800u;
     if (!strcmp(next.clock_type,"external_crystal") && strcmp(next.mcu,"atmega328pb") &&
         hz>(profile->has_efuse?16000000u:8000000u)) next.crystal_full_swing=1;
     if (!mat_derive_fuses(&next,&low,&high,error) || !mat_derive_efuse(&next,&extended,error)) return 0;
@@ -96,6 +98,11 @@ int mat_config_set_mcu(mat_config *c, const char *name, mat_error *error) {
     }
     if (strncmp(next.mcu, profile->name, sizeof(next.mcu))) next.shared_isp_pins_confirmed = 0;
     strcpy(next.mcu, profile->name);
+    if(!profile->has_efuse&&next.clock_divider==8u){
+        if(strcmp(next.clock_type,"internal_rc"))next.cpu_hz=8000000u;
+        next.clock_divider=1u;
+    }
+    if(profile->has_efuse&&!strcmp(next.clock_type,"internal_rc")&&next.cpu_hz==1000000u)next.clock_divider=8u;
     if (!strcmp(profile->name,"atmega328pb")) next.crystal_full_swing = 0;
     if (!strcmp(next.clock_type,"external_crystal") && strcmp(profile->name,"atmega328pb") &&
         next.cpu_hz>(profile->has_efuse?16000000u:8000000u)) next.crystal_full_swing=1;
@@ -267,14 +274,14 @@ int mat_config_parse(const char *json, size_t length, mat_config *config, mat_er
     if (!json || !config || !length || length > MAT_MAX_JSON_BYTES) return fail(error, "Invalid JSON buffer/size (maximum 32768 bytes)");
     memset(&p, 0, sizeof(p)); p.start = p.p = (const unsigned char *)json; p.end = p.p + length; p.error = error;
     strcpy(p.value.usbasp_sck_mode, "auto");
-    p.value.de_enabled=1;
+    p.value.de_enabled=1; p.value.clock_divider=1;
     p.value.efuse=0xffu; /* Optional in pre-modern JSON profiles. */
     if (length >= 3 && p.p[0] == 0xef && p.p[1] == 0xbb && p.p[2] == 0xbf) p.p += 3;
     space(&p);
     if (!object(&p, "", 0)) return 0;
     space(&p);
     if (p.p != p.end) return error_at(&p, "trailing content");
-    for (i = 0; i < FIELD_COUNT; ++i) if (!p.seen[i] && strcmp(fields[i].path,"rs485.de.enabled") && strcmp(fields[i].path,"fuses.efuse") && strcmp(fields[i].path, "programmer.usbasp_sck_mode"))
+    for (i = 0; i < FIELD_COUNT; ++i) if (!p.seen[i] && strcmp(fields[i].path,"clock.divider") && strcmp(fields[i].path,"rs485.de.enabled") && strcmp(fields[i].path,"fuses.efuse") && strcmp(fields[i].path, "programmer.usbasp_sck_mode"))
         return fail(error, "Missing configuration key: %s", fields[i].path);
     *config = p.value;
     if (error) error->message[0] = 0;
@@ -320,7 +327,7 @@ int mat_config_format(const mat_config *c, char *json, size_t capacity, mat_erro
     put(&w, ",\n    \"source_sha256\": "); QS(&w,c,template_source_sha256);
     put(&w, "\n  },\n  \"clock\": {\n    \"type\": "); QS(&w,c,clock_type);
     put(&w, ",\n    \"hz\": %u,\n    \"startup\": ", (unsigned)c->cpu_hz); QS(&w,c,clock_startup);
-    put(&w, ",\n    \"full_swing\": %s\n  },\n", boolean(c->crystal_full_swing));
+    put(&w, ",\n    \"full_swing\": %s,\n    \"divider\": %u\n  },\n", boolean(c->crystal_full_swing),c->clock_divider);
     put(&w, "  \"power\": {\"supply_mv\": %u, \"bod_mv\": %u},\n", c->supply_mv,c->bod_mv);
     put(&w, "  \"rs485\": {\"baud\": %u, \"de\": {\"enabled\": %s, \"port\": \"%c\", \"bit\": %u}, \"address\": %u},\n", c->rs485_baud,boolean(c->de_enabled),c->de.port,c->de.bit,c->bus_address);
     put(&w, "  \"led\": {\"enabled\": %s, \"port\": \"%c\", \"bit\": %u, \"active_level\": %u},\n",boolean(c->led_enabled),c->led.port,c->led.bit,c->led_active_level);

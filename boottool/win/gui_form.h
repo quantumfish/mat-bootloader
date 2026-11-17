@@ -8,9 +8,14 @@ static int choice_allowed(const field_spec *f, const gui_choice *choice, const m
     if(f->offset==offsetof(mat_config,supply_mv))
         return choice->value>=mat_find_mcu_profile(config->mcu)->minimum_supply_mv;
     if(f->offset==offsetof(mat_config,cpu_hz))
-        return (strcmp(config->clock_type,"internal_rc") || choice->value==8000000u) &&
+        return (strcmp(config->clock_type,"internal_rc") || choice->value==8000000u || choice->value==1000000u) &&
             mat_clock_allowed(config->mcu,choice->value) &&
             (strcmp(config->mcu,"atmega328pb") || strcmp(config->clock_type,"external_crystal") || choice->value<=16000000u);
+    if(f->offset==offsetof(mat_config,clock_divider)) {
+        int modern=mat_find_mcu_profile(config->mcu)->has_efuse;
+        if(!strcmp(config->clock_type,"internal_rc"))return choice->value==(modern&&config->cpu_hz==1000000u?8u:1u);
+        return choice->value==1u || (modern&&config->cpu_hz==1000000u);
+    }
     if(f->offset==offsetof(mat_config,rs485_baud)) return mat_baud_allowed(config->cpu_hz,choice->value);
     if(f->offset==offsetof(mat_config,bod_mv)) {
         mat_config trial; mat_error error; uint8_t low,high;
@@ -157,12 +162,13 @@ static void refresh_dependencies(gui_state *g) {
         show_settings_validation(g,0,error.message);return;
     }
     previous_bod=config.bod_mv;g->updating=1;
-    for(i=0;i<FIELD_COUNT;++i) if(fields[i].offset==offsetof(mat_config,bod_mv)||fields[i].offset==offsetof(mat_config,clock_startup))
+    for(i=0;i<FIELD_COUNT;++i) if(fields[i].offset==offsetof(mat_config,bod_mv)||fields[i].offset==offsetof(mat_config,clock_startup)||fields[i].offset==offsetof(mat_config,clock_divider))
         populate_choice(g,i,&config);
     if(config.supply_mv<2700u || strcmp(config.clock_type,"external_crystal") || !strcmp(config.mcu,"atmega328pb")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
     EnableWindow(CTRL(g,crystal_full_swing),config.supply_mv>=2700u && !strcmp(config.clock_type,"external_crystal") && strcmp(config.mcu,"atmega328pb"));
     if(!read_form(g,&config,&error,0)) {g->updating=0;show_settings_validation(g,0,error.message);return;}
-    EnableWindow(CTRL(g,cpu_hz),strcmp(config.clock_type,"internal_rc")!=0);
+    EnableWindow(CTRL(g,cpu_hz),TRUE);
+    EnableWindow(CTRL(g,clock_divider),strcmp(config.clock_type,"internal_rc")&&mat_find_mcu_profile(config.mcu)->has_efuse&&config.cpu_hz==1000000u);
     EnableWindow(CTRL(g,de),config.de_enabled);
     EnableWindow(CTRL(g,led),config.led_enabled);EnableWindow(CTRL(g,led_active_level),config.led_enabled);
     if(prepare_form_config(g,&config,&error)) {
@@ -208,13 +214,16 @@ static int change_clock(gui_state *g,mat_error *error) {
     mat_config config;
     if(!read_form(g,&config,error,1)){display_config(g);return 0;}
     if(!strcmp(config.clock_type,"internal_rc")) {
-        config.cpu_hz=8000000u;strcpy(config.clock_startup,"6ck_65ms");config.crystal_full_swing=0;
+        if(config.cpu_hz!=1000000u&&config.cpu_hz!=8000000u)config.cpu_hz=8000000u;
+        if(config.supply_mv<2700u)config.cpu_hz=1000000u;
+        strcpy(config.clock_startup,"6ck_65ms");config.crystal_full_swing=0;
     } else if(!strcmp(config.clock_type,"external_clock")) {
         strcpy(config.clock_startup,"6ck_65ms");config.crystal_full_swing=0;
     } else {
         strcpy(config.clock_startup,"16k_65ms");
         if(!strcmp(config.mcu,"atmega328pb") && config.cpu_hz>16000000u)config.cpu_hz=7372800u;
     }
+    if(config.cpu_hz!=1000000u)config.clock_divider=1u;
     if(!mat_config_set_clock(&config,config.cpu_hz,error)){display_config(g);return 0;}
     g->config=config;display_config(g);return 1;
 }
@@ -236,7 +245,7 @@ static int gui_config_supported(const mat_config *config,mat_error *error) {
     for(i=0;i<COUNT(frequency_choices);++i)if(config->cpu_hz==frequency_choices[i].value)clock=1;
     for(i=0;i<COUNT(supply_choices);++i)if(config->supply_mv==supply_choices[i].value)supply=1;
     if(!clock||!supply) {
-        snprintf(error->message,sizeof(error->message),"This JSON uses a clock or supply outside the GUI choices. Use 3.6864, 4, 7.3728, 8, 12 or 16 MHz and 1.8, 2.7, 3.3 or 5 V. The file was not changed.");
+        snprintf(error->message,sizeof(error->message),"This JSON uses a clock or supply outside the GUI choices. Use 1, 3.6864, 4, 7.3728, 8, 12 or 16 MHz and 1.8, 2.7, 3.3 or 5 V. The file was not changed.");
         return 0;
     }
     return 1;

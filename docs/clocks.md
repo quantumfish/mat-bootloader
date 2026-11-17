@@ -1,75 +1,96 @@
-# Частота, UART и фьюзы
+# CPU clock, UART and fuses
 
-Обновление GUI BootTool 0.8.1: [три источника, шесть внешних частот и список питания](release-0.8.1.md).
-Допустимые UART-скорости с погрешностью до 2% приведены в описании 0.8.1.
-Ниже описана прежняя политика 0.7.0; 20 МГц сохранены в CLI, но убраны из нового GUI.
+BootTool 0.9.0 offers CPU frequencies **1, 3.6864, 4, 7.3728, 8, 12 and
+16 MHz**. CLI profiles also support 20 MHz where the MCU/source permits it.
+The value is the effective CPU frequency after the system divider. Neither
+BootTool nor App Flasher measures the physical oscillator frequency.
 
-В BootTool 0.7.0 частота выбирается из списка: **3,6864; 4; 7,3728; 8; 12;
-16; 20 МГц**. Список фильтруется по MCU и источнику тактирования. Указывайте
-реальную частоту платы: программа не измеряет её и не изменяет установленный
-кварц. App Flasher и консоль также получают выбранную частоту явно.
+## Clock sources and division
 
-| MCU | Разрешённые частоты из списка, МГц |
+| MCU family | Internal RC CPU choices | External source at 1 MHz CPU |
+|---|---|---|
+| ATmega8/8L, ATmega16/16L/16A | Direct 1 or 8 MHz setting | 1 MHz crystal or external signal; no system CKDIV8 |
+| ATmega88/88P, ATmega168/168P, ATmega328/328P/328PB | 8 MHz RC, or RC divided by 8 to 1 MHz | Direct 1 MHz source, or 8 MHz crystal/signal divided by 8 |
+
+Modern CKDIV8 applies to the system clock **regardless of its source**. At
+reset it loads CLKPS=3 (divide by 8); with CKDIV8 unprogrammed it loads CLKPS=0.
+The loader preserves this value. The GUI automatically chooses divider 8 for
+modern internal RC at 1 MHz. For an 8 MHz crystal select CPU 1 MHz and divider
+8 explicitly. Other divided frequencies are not exposed in this release.
+The underlying protected CLKPR mechanism supports more divisors.
+[Microchip: CLKPR and CKDIV8](https://onlinedocs.microchip.com/oxy/GUID-0EC909F9-8FB7-46B2-BF4B-05290662B5C3-en-US-12.1.1/GUID-8196B547-A17E-48C0-91B3-B770D85348E5.html).
+
+Examples with EESAVE off and WDTON unprogrammed:
+
+| Profile | LFUSE | HFUSE | EFUSE |
+|---|---|---|---|
+| ATmega328P, internal RC / 8, CPU 1 MHz, BOD off | 62 | DE | FF |
+| ATmega328P, 8 MHz low-power crystal / 8, CPU 1 MHz, BOD 2.7 V | 7F | DE | FD |
+| ATmega8L, direct internal RC 1 MHz, BOD 2.7 V | A1 | DE | Not present |
+
+Fuse values depend on the selected MCU and settings; the table is not a
+universal command to program them. The 88/168 family puts BOD and boot-size
+bits in different fuse bytes from the 328 family. BootTool derives those
+bytes separately. Source crystal frequency determines CKSEL, while the
+frequency after division determines UART and boot-loop timing.
+
+The application must be compiled with the effective `F_CPU`. Changing source
+or CKDIV8 needs ISP; application upload through UART cannot write fuses.
+Existing JSON without `clock.divider` means divider 1. New profiles store
+`clock.hz` as CPU frequency and `clock.divider` as 1 or 8.
+
+## Voltage and oscillator limits
+
+- ATmega8L, ATmega16L and ATmega16A require at least 2.7 V; ordinary ATmega8
+  and ATmega16 require at least 4.5 V. Choosing 1 MHz does not lower the
+  datasheet supply limit of an older part.
+- Modern profiles allow 1.8 V with CPU at most 4 MHz and full-swing disabled.
+- The program conservatively requires at least 4.5 V above 8 MHz CPU.
+- BOD 2.7 V requires declared nominal supply at least 3.0 V; BOD 4.0/4.3 V
+  requires at least 4.6 V. Thus 1.8 and 2.7 V profiles use BOD off.
+- 8L/16L stop at 8 MHz; 8/16/16A at 16 MHz; modern parts at 20 MHz. The
+  ATmega328PB has no full-swing oscillator: 20 MHz requires an external
+  clock signal, not a 20 MHz crystal. The GUI stops at 16 MHz.
+
+Internal RC frequency is nominal and depends on calibration, voltage and
+temperature. The divider error filter below does not include oscillator or
+peer UART error. In particular ATmega8 loads the 1 MHz calibration value on
+reset; choosing its 8 MHz RC setting does not add an OSCCAL calibration routine
+to the 256-byte bootloader. Physical serial qualification is required.
+[ATmega8/L datasheet, clock sources](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-2486-8-bit-AVR-microcontroller-ATmega8_L_datasheet.pdf),
+[ATmega16A datasheet](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-8154-8-bit-AVR-ATmega16A_Datasheet.pdf),
+[ATmega48A/PA/88A/PA/168A/PA/328/P datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf).
+
+## Normal UART only
+
+`U2X=0` throughout. A listed baud is allowed when the nearest integer
+`UBRR = round(F_CPU / (16 * baud)) - 1` is in 0..255 and the nominal baud
+error is at most 2%. BootTool patches this operand for every generated image.
+
+| CPU, MHz | Allowed baud rates |
 |---|---|
-| ATmega8L, ATmega16L | 3,6864; 4; 7,3728; 8 |
-| ATmega8, ATmega16, ATmega16A | 3,6864; 4; 7,3728; 8; 12; 16 |
-| ATmega88/P, ATmega168/P, ATmega328/P | Все семь |
-| ATmega328PB | До 16 с кварцем; 20 только с внешним тактовым сигналом |
+| 1 | 4800 |
+| 3.6864 | 4800, 9600, 19200, 38400, 57600, 115200, 230400 |
+| 4 | 4800, 9600, 19200, 250000 |
+| 7.3728 | 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800 |
+| 8 | 4800, 9600, 19200, 38400, 250000 |
+| 12 | 4800, 9600, 19200, 57600, 250000 |
+| 16 | 4800, 9600, 19200, 38400, 250000 |
+| 20 | 9600, 19200, 38400, 57600, 115200, 250000 |
 
-У PB отсутствует full-swing oscillator. Для 20 МГц выбирайте `External clock`
-и подавайте соответствующий внешний сигнал; кварц 20 МГц этот профиль не
-поддерживает. Для остальных современных MCU кварц 20 МГц требует full-swing;
-на ATmega8/16/16A full-swing обязателен выше 8 МГц. Выбор частоты включает этот
-режим там, где он нужен, и отображает его в форме. Значение питания сохраняется.
+At 1 MHz, UBRR=12 gives approximately 4807.69 baud (+0.16%). Normal-mode
+9600 does not meet the filter. The UART speed is separate from the **600-baud
+zero stream** used to enter and hold the loader. The host restores the selected
+UART speed before sending protocol commands. Reads at 4800 baud use at most
+128 payload bytes per transaction to preserve the 500-ms command deadline.
 
-Консервативная политика программы требует **не менее 4,5 В выше 8 МГц**.
-При меньшей указанной величине выбор отклоняется; напряжение не повышается
-автоматически. До 8 МГц минимальное питание — 2,7 В, кроме обычных ATmega8 и ATmega16,
-которым требуется 4,5 В. Максимум — 5,5 В. Для BOD 2,7 В нужно номинальное
-питание не ниже 3,0 В, для BOD 4,0/4,3 В — не ниже 4,6 В. Это программные
-проверки объявленных параметров, не измерение питания и не гарантия его качества.
+App Flasher receives the CPU frequency explicitly; matching boot bytes does
+not measure it. Different clock/baud pairs can share UBRR. It does not identify
+clock source, prescaler or fuses over UART. For a 1 MHz board, for example:
 
-UART работает в normal-speed режиме, без `U2X`; предлагаются только пары
-с **нулевой расчётной погрешностью**, `UBRR = F_CPU / (16 × baud) − 1`, 0..255:
+```powershell
+MAT_Guard24_avrdude_x64.exe -pm328p -P COM12 -b4800 -xclock=1000000 -xreset=prompt -xbreak=slow-zero -Uflash:w:application.hex:i
+```
 
-| Частота, МГц | Доступные скорости, бод |
-|---|---|
-| 3,6864 | 9600, 19200, 38400, 57600, 115200, 230400 |
-| 7,3728 | 9600, 19200, 38400, 57600, 115200, 230400, 460800 |
-| 4; 8; 12; 16; 20 | 250000 |
-
-Если прежняя скорость после смены частоты недоступна, BootTool выбирает
-115200, когда это точная пара, иначе 250000. Смена MCU сохраняет частоту,
-если она допустима; иначе возвращает 7,3728 МГц / 115200. Смена PB с внешнего
-сигнала 20 МГц на кварц также возвращает эту пару. Фьюзы пересчитываются
-атомарно. У современных MCU в режиме low-power crystal CKSEL[3:1]=110 для частот ниже 8 МГц
-(LF=`FD`), 111 для 8..16 МГц (LF=`FF`); full-swing даёт LF=`F7`, внешний
-сигнал — `E0`. CKDIV8 выключен. У старых ATmega8/16 выбор CKOPT учитывает
-требуемый режим генератора. Nano PB 16 МГц с WDT-off использует `FF/DE/F4`, lock `EF`.
-WDTON=1 разрешает программное отключение watchdog перед запуском приложения;
-загрузчик включает WDT на время своей работы. При загрузке приложения через UART
-частота и фьюзы не меняются.
-
-Частоту невозможно однозначно узнать по считанному коду: например, пары
-7,3728 МГц / 115200 и 16 МГц / 250000 имеют одинаковый UBRR=3 и одинаковые
-байты загрузчика. Проверка профиля подтверждает совпадение выбранных настроек
-с образом, а не физическую частоту или тип внешнего генератора.
-
-В выпуске 0.6.0 программно проверены 231 сочетание MCU/частоты/источника, 1082 генерируемых
-образа DE/no-DE с точными скоростями, отказы недопустимых комбинаций и вся
-матрица GUI. Инструкционная модель исполнила все семь частот на ATmega328P
-и нижнюю/верхнюю границы ATmega8L и ATmega16: 11 сценариев с явно изменёнными
-всеми доступными `F_CPU`, UART, BREAK, Flash/SPM и секундным watchdog.
-При 3,6864 МГц квалификация BREAK занимает около 5,98 мс; LOW 25 мс достаточен.
-Эти числа относятся к истории 0.6.0; новые проверки WDT-off и отдельного
-ATmega8 описаны в [выпуске 0.7.0](release-0.7.0.md). Это ограниченная модель.
-Аппаратная проверка новых профилей выполнена для Nano ATmega328PB,
-16 МГц / 250000 бод, и MAT ATmega8L, 7,3728 МГц / 115200 бод.
-Остальные частоты аппаратно не квалифицированы.
-
-Основания для пределов и режимов генератора:
-[ATmega8/L datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2486-8-bit-AVR-microcontroller-ATmega8_L_datasheet.pdf),
-[ATmega16/16L: питание и частота, AVR505, таблица 11-1](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/doc8001.pdf),
-[ATmega16A, таблица 8-3 и Speed Grades](https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/Atmel-8154-8-bit-AVR-ATmega16A_Datasheet.pdf),
-[ATmega48/88/168/328 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf),
-[ATmega328PB, таблица 11-4](https://www.microchip.com/content/dam/mchp/documents/MCU08/ProductDocuments/DataSheets/40001906C.pdf).
+New 1 MHz modes have software/model coverage only so far. Existing physical
+results and current limitations are recorded in [0.9.0 verification](release-0.9.0.md).

@@ -12,15 +12,15 @@ static void finish_worker(gui_state *g)
     if(g->cancel_event){CloseHandle(g->cancel_event);g->cancel_event=NULL;}
     SendMessageW(g->progress_bar,PBM_SETMARQUEE,FALSE,0);
     SetWindowLongPtrW(g->progress_bar,GWL_STYLE,GetWindowLongPtrW(g->progress_bar,GWL_STYLE)&~PBS_MARQUEE);
-    g->discovering=0;enable_controls(g,1);
+    g->discovering=0;g->search_stopping=0;enable_controls(g,1);
 }
 
 static void begin_discovery(gui_state *g,int manual)
 {
-    if(g->worker){g->rescan_pending=1;return;}
+    if(g->worker){if(!g->search_stopping)g->rescan_pending=1;return;}
     SetWindowTextW(g->log,L"");g->log_characters=0;
     clear_detected_programmer(g,L"Programmer (automatic)\r\nSearching and checking the selected MCU...");
-    g->rescan_pending=0;g->search_manual=manual!=0;g->search_all=manual==2;g->discovering=1;
+    g->rescan_pending=0;g->search_stopping=0;g->search_manual=manual!=0;g->search_all=manual==2;g->discovering=1;
     strcpy(g->search_mcu,g->config.mcu);
     {size_t i;for(i=0;i<FIELD_COUNT;++i)if(fields[i].offset==offsetof(mat_config,mcu)) {
         LRESULT selected=SendMessageW(g->edits[i],CB_GETCURSEL,0,0),key;

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "profile_name": "atmega328p-internal-1mhz-1v8.json",
+  "mcu": "atmega328p",
+  "bootloader": {
+    "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+    "source_sha256": "ad64ed53bdf4a9b7dddaadbe236acfb4890bd5469b7baceaa191982972a458e1"
+  },
+  "clock": {
+    "type": "internal_rc",
+    "hz": 1000000,
+    "startup": "6ck_65ms",
+    "full_swing": false,
+    "divider": 8
+  },
+  "power": {
+    "supply_mv": 1800,
+    "bod_mv": 0
+  },
+  "rs485": {
+    "baud": 4800,
+    "de": {
+      "enabled": false,
+      "port": "D",
+      "bit": 2
+    },
+    "address": 1
+  },
+  "led": {
+    "enabled": true,
+    "port": "D",
+    "bit": 5,
+    "active_level": 1
+  },
+  "fuses": {
+    "eesave": false,
+    "lfuse": 98,
+    "hfuse": 222,
+    "efuse": 255,
+    "lock": 239
+  },
+  "safety": {
+    "board_confirmed": false,
+    "shared_isp_pins_confirmed": false
+  },
+  "programmer": {
+    "type": "usbasp",
+    "port": "usb",
+    "serial_baud": 19200,
+    "isp_sck_hz": 125000,
+    "arduino_variant": "classic",
+    "arduino_autoreset_disabled": false,
+    "usbasp_sck_mode": "auto"
+  }
+}

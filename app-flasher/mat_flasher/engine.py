@@ -141,6 +141,14 @@ class Session:
             self.poisoned=True
             raise
     def read_range(self,address,length):
+        # Validate the complete public request before sending any fragment.
+        read_packet(address,length,self.device)
+        # 258 response bytes alone take 537.5 ms at 4800 baud. Keep each
+        # command inside the existing 500-ms deadline, including wire time.
+        if self.baud<9600 and length>128:
+            return b''.join(self.exchange(read_packet(at,min(128,address+length-at),self.device),
+                                         min(128,address+length-at)+2)
+                            for at in range(address,address+length,128))
         return self.exchange(read_packet(address,length,self.device),length+2)
     def read_boot(self):
         # The 328 reserves 512 bytes even though its code occupies 256 bytes.

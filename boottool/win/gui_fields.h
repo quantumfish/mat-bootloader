@@ -21,11 +21,13 @@ static const gui_choice mcu_choices[] = {
     {L"ATmega328PB", "atmega328pb", 0}};
 static const gui_choice clock_choices[] = {
     {L"Crystal", "external_crystal", 0}, {L"External clock", "external_clock", 0},
-    {L"Internal RC (8 MHz)", "internal_rc", 0}};
+    {L"Internal RC", "internal_rc", 0}};
 static const gui_choice frequency_choices[] = {
     {L"3.6864 MHz",NULL,3686400u}, {L"4 MHz",NULL,4000000u},
     {L"7.3728 MHz",NULL,7372800u}, {L"8 MHz",NULL,8000000u},
-    {L"12 MHz",NULL,12000000u}, {L"16 MHz",NULL,16000000u}};
+    {L"12 MHz",NULL,12000000u}, {L"16 MHz",NULL,16000000u}, {L"1 MHz",NULL,1000000u}};
+static const gui_choice divider_choices[] = {
+    {L"1 (source = CPU)",NULL,1u}, {L"8 (8 MHz -> 1 MHz)",NULL,8u}};
 static const gui_choice supply_choices[] = {
     {L"1.8 V",NULL,1800u}, {L"2.7 V",NULL,2700u},
     {L"3.3 V",NULL,3300u}, {L"5 V",NULL,5000u}};
@@ -36,7 +38,7 @@ static const gui_choice bod_choices[] = {
     {L"4.3 V", NULL, 4300}};
 static const gui_choice baud_choices[] = {
     {L"9600",NULL,9600}, {L"19200",NULL,19200}, {L"38400",NULL,38400},
-    {L"57600",NULL,57600}, {L"115200",NULL,115200}, {L"230400",NULL,230400}, {L"250000",NULL,250000}, {L"460800",NULL,460800}};
+    {L"57600",NULL,57600}, {L"115200",NULL,115200}, {L"230400",NULL,230400}, {L"250000",NULL,250000}, {L"460800",NULL,460800}, {L"4800",NULL,4800}};
 static const gui_choice level_choices[] = {{L"Low (0)",NULL,0}, {L"High (1)",NULL,1}};
 static const gui_choice de_choices[] = {{L"DE/RE enabled",NULL,1}, {L"DE/RE not used",NULL,0}};
 #define TF(label,member,ro,c,r) {label,FIELD_TEXT,offsetof(mat_config,member),sizeof(((mat_config*)0)->member),ro,c,r,0,NULL,0}
@@ -50,11 +52,12 @@ static const field_spec fields[] = {
     TF(L"Bootloader version (fixed)", bootloader_version, 1, 0, 1),
     CT(L"Clock source", clock_type, 0, 2, clock_choices),
     CU(L"CPU clock", cpu_hz, 0, 3, frequency_choices),
-    CT(L"Clock startup preset", clock_startup, 0, 4, startup_choices),
-    BF(L"Crystal full swing", crystal_full_swing, 0, 5),
-    CU(L"Power supply", supply_mv, 0, 6, supply_choices),
-    CU(L"Brown-out", bod_mv, 0, 7, bod_choices),
-    BF(L"EESAVE for future erases", eesave, 0, 8),
+    CU(L"Clock divider", clock_divider, 0, 4, divider_choices),
+    CT(L"Clock startup preset", clock_startup, 0, 5, startup_choices),
+    BF(L"Crystal full swing", crystal_full_swing, 0, 6),
+    CU(L"Power supply", supply_mv, 0, 7, supply_choices),
+    CU(L"Brown-out", bod_mv, 0, 8, bod_choices),
+    BF(L"EESAVE for future erases", eesave, 0, 9),
     CU(L"UART baud", rs485_baud, 1, 0, baud_choices),
     {L"DE / RE mode",FIELD_CHOICE_UINT,offsetof(mat_config,de_enabled),0,0,1,1,2,de_choices,COUNT(de_choices)},
     PF(L"DE / RE pin", de, 1, 1),
@@ -66,7 +69,7 @@ static const field_spec fields[] = {
 #define FIELD_COUNT COUNT(fields)
 typedef struct {
     HWND window, labels[FIELD_COUNT], edits[FIELD_COUNT], log, status, path_label;
-    HWND buttons[5], probe_button, fuse_summary;
+    HWND buttons[4], probe_button, fuse_summary;
     HWND progress_bar, boot_tip, programmer_summary, programmed_id, settings_status;
     int settings_valid;
     HFONT font;
@@ -75,7 +78,7 @@ typedef struct {
     mat_win_request request;
     wchar_t path[MAT_PATH_CAP];
     unsigned log_characters;
-    int updating, discovering, search_manual, search_all, rescan_pending;
+    int updating, discovering, search_manual, search_all, rescan_pending, search_stopping;
     int shared_consent;
     unsigned progress_percent;
     mat_config accepted_pins;

@@ -1,5 +1,5 @@
 {
-  "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+  "source_sha256": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
   "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
   "source_path": "firmware/guard24_wdt_off_modern_de.S",
   "hardware_access": false,
@@ -34,6 +34,7 @@
         "park": 7974,
         "park_high": 7978,
         "break_low": 7980,
+        "initial_wait_value": 7980,
         "park_low": 7980,
         "break_decrement": 7990,
         "boot_enable": 7994,
@@ -91,7 +92,7 @@
         "__eeprom_end": 8454144
       },
       "hex": "589a529a38e1c8e224b6eeeff4e0a191b08169d0d4bf9d96b6e838afb8af21fc0cd023fce9f35b98d9aff32f119789f14899f9cfa8953497c8f73dbf38afc8e883e08cafa895f99b489bfccf49d0d2bdd1bdf89a13d0a655b443924110d09d1320f4c0f79130f9f61ad0ba48e1f620d05b9a539a9ee213d004d0f9cf02d001d0dc0108ad07fbeef7a895892f9ead04ff08954ef235c0f5dffd019032d1f7c9af5a9a08af9eaf08ad06fffdcf5a981ec0925078f3969579f7e1dfd0f0903471f7a07ce0ecdedfdddf0c0181e00ad0ee5fc8f3e1dfff3120f483e003d085e001d081e187bfe895d7b7d170e9f739af0895d2df90b5f7ff9591d2df8150d1f70895",
-      "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+      "source_sha256": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
       "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
       "name": "m88_led",
       "boot_start": 7936,
@@ -122,7 +123,7 @@
         16786,
         18618
       ],
-      "wait_offset": 65535,
+      "wait_offset": 44,
       "break_offset": 54
     },
     {
@@ -155,6 +156,7 @@
         "park": 7974,
         "park_high": 7976,
         "break_low": 7978,
+        "initial_wait_value": 7978,
         "park_low": 7978,
         "break_decrement": 7988,
         "boot_enable": 7992,
@@ -211,7 +213,7 @@
         "__eeprom_end": 8454144
       },
       "hex": "589a529a38e1c8e224b6eeeff4e0a191b08166d0d4bf9d96b6e838afb8af21fc0bd023fce9f3d9aff32f119779f14899facfa8953497c8f73dbf38afc8e883e08cafa895f99b489bfccf47d0d2bdd1bdf89a11d0a655b44392410ed09d1320f4c0f7913001f718d0ba48e9f61ed09ee213d004d0fbcf02d001d0dc0108ad07fbeef7a895892f9ead04ff089566f238c0f5dffd019032d1f7c9af5a9a08af9eaf08ad06fffdcf5a981ec0925078f3969579f7e1dfd0f0903471f7a07ce0ecdedfdddf0c0181e00ad0ee5fc8f3e1dfff3120f483e003d085e001d081e187bfe895d7b7d170e9f739af0895d2df90b5f7ff9591d2df8150d1f70895ffffffffffff",
-      "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+      "source_sha256": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
       "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
       "name": "m88_none",
       "boot_start": 7936,
@@ -242,7 +244,7 @@
         16786,
         18618
       ],
-      "wait_offset": 65535,
+      "wait_offset": 42,
       "break_offset": 52
     },
     {
@@ -275,6 +277,7 @@
         "park": 16166,
         "park_high": 16170,
         "break_low": 16172,
+        "initial_wait_value": 16172,
         "park_low": 16172,
         "break_decrement": 16182,
         "boot_enable": 16186,
@@ -332,7 +335,7 @@
         "__eeprom_end": 8454144
       },
       "hex": "589a529a38e1c8e224b6eeeff4e0a191b08169d0d4bf9d96b6e838afb8af21fc0cd023fce9f35b98d9aff32f119789f14899f9cfa8953497c8f73dbf38afc8e883e08cafa895f99b489bfccf49d0d2bdd1bdf89a13d0a655b443924110d09d1320f4c0f79130f9f61ad0ba48e1f620d05b9a539a9ee213d004d0f9cf02d001d0dc0108ad07fbeef7a895892f9ead04ff08954ef235c0f5dffd019032d1f7c9af5a9a08af9eaf08ad06fffdcf5a981ec0925078f3969579f7e1dfd0f0903871f7a078e0e0dedfdddf0c0181e00ad0ee5fcaf7e1dfff3320f483e003d085e001d081e187bfe895d7b7d170e9f739af0895d2df90b5f7ff9591d2df8150d1f70895",
-      "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+      "source_sha256": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
       "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
       "name": "m168_led",
       "boot_start": 16128,
@@ -363,7 +366,7 @@
         16786,
         18618
       ],
-      "wait_offset": 65535,
+      "wait_offset": 44,
       "break_offset": 54
     },
     {
@@ -396,6 +399,7 @@
         "park": 16166,
         "park_high": 16168,
         "break_low": 16170,
+        "initial_wait_value": 16170,
         "park_low": 16170,
         "break_decrement": 16180,
         "boot_enable": 16184,
@@ -452,7 +456,7 @@
         "__eeprom_end": 8454144
       },
       "hex": "589a529a38e1c8e224b6eeeff4e0a191b08166d0d4bf9d96b6e838afb8af21fc0bd023fce9f3d9aff32f119779f14899facfa8953497c8f73dbf38afc8e883e08cafa895f99b489bfccf47d0d2bdd1bdf89a11d0a655b44392410ed09d1320f4c0f7913001f718d0ba48e9f61ed09ee213d004d0fbcf02d001d0dc0108ad07fbeef7a895892f9ead04ff089566f238c0f5dffd019032d1f7c9af5a9a08af9eaf08ad06fffdcf5a981ec0925078f3969579f7e1dfd0f0903871f7a078e0e0dedfdddf0c0181e00ad0ee5fcaf7e1dfff3320f483e003d085e001d081e187bfe895d7b7d170e9f739af0895d2df90b5f7ff9591d2df8150d1f70895ffffffffffff",
-      "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+      "source_sha256": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
       "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
       "name": "m168_none",
       "boot_start": 16128,
@@ -483,7 +487,7 @@
         16786,
         18618
       ],
-      "wait_offset": 65535,
+      "wait_offset": 42,
       "break_offset": 52
     },
     {
@@ -516,6 +520,7 @@
         "park": 32294,
         "park_high": 32298,
         "break_low": 32300,
+        "initial_wait_value": 32300,
         "park_low": 32300,
         "break_decrement": 32310,
         "boot_enable": 32314,
@@ -573,7 +578,7 @@
         "__eeprom_end": 8454144
       },
       "hex": "589a529a38e1c8e224b6eeeff8e0a191b08169d0d4bf9d96b6e838afb8af21fc0cd023fce9f35b98d9aff32f119789f14899f9cfa8953497c8f73dbf38afc8e883e08cafa895f99b489bfccf49d0d2bdd1bdf89a13d0a655b443924110d09d1320f4c0f79130f9f61ad0ba48e1f620d05b9a539a9ee213d004d0f9cf02d001d0dc0108ad07fbeef7a895892f9ead04ff08954ef2b5c0f5dffd019032d1f7c9af5a9a08af9eaf08ad06fffdcf5a981ec0925078f3969579f7e1dfd0f0903871f7a078e0e0dedfdddf0c0181e00ad0ee5fcaf7e1dffe3720f483e003d085e001d081e187bfe895d7b7d170e9f739af0895d2df90b5f7ff9591d2df8150d1f70895ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+      "source_sha256": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
       "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
       "name": "m328_led",
       "boot_start": 32256,
@@ -604,7 +609,7 @@
         16786,
         18618
       ],
-      "wait_offset": 65535,
+      "wait_offset": 44,
       "break_offset": 54
     },
     {
@@ -637,6 +642,7 @@
         "park": 32294,
         "park_high": 32296,
         "break_low": 32298,
+        "initial_wait_value": 32298,
         "park_low": 32298,
         "break_decrement": 32308,
         "boot_enable": 32312,
@@ -693,7 +699,7 @@
         "__eeprom_end": 8454144
       },
       "hex": "589a529a38e1c8e224b6eeeff8e0a191b08166d0d4bf9d96b6e838afb8af21fc0bd023fce9f3d9aff32f119779f14899facfa8953497c8f73dbf38afc8e883e08cafa895f99b489bfccf47d0d2bdd1bdf89a11d0a655b44392410ed09d1320f4c0f7913001f718d0ba48e9f61ed09ee213d004d0fbcf02d001d0dc0108ad07fbeef7a895892f9ead04ff089566f2b8c0f5dffd019032d1f7c9af5a9a08af9eaf08ad06fffdcf5a981ec0925078f3969579f7e1dfd0f0903871f7a078e0e0dedfdddf0c0181e00ad0ee5fcaf7e1dffe3720f483e003d085e001d081e187bfe895d7b7d170e9f739af0895d2df90b5f7ff9591d2df8150d1f70895ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+      "source_sha256": "c11bbc0e6ee162a8922f524386f5c3758fd483037077846d2967e9e5d2bfd585",
       "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
       "name": "m328_none",
       "boot_start": 32256,
@@ -724,7 +730,7 @@
         16786,
         18618
       ],
-      "wait_offset": 65535,
+      "wait_offset": 42,
       "break_offset": 52
     }
   ]

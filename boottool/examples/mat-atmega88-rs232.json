@@ -4,7 +4,7 @@
   "mcu": "atmega88",
   "bootloader": {
     "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
-    "source_sha256": "325814cd8314cba3b5c729f0b17c5b991f81a20b408bc8ccaf0132419f99b4e6"
+    "source_sha256": "ad64ed53bdf4a9b7dddaadbe236acfb4890bd5469b7baceaa191982972a458e1"
   },
   "clock": {
     "type": "external_crystal",
