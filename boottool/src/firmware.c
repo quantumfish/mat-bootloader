@@ -49,19 +49,19 @@ const mat_mcu_profile *mat_find_mcu_profile(const char *name)
         {"atmega16a", "m16", {0x1e,0x94,0x03}, 16384u,0x3f00u,128u,512u,0x8000u,
          MAT_BOOT_VERSION_M16,MAT_SOURCE_SHA256_M16,2700u,0,256u,0,0},
         {"atmega88", "m88", {0x1e,0x93,0x0a}, 8192u,0x1f00u,64u,512u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,256u,1,7u},
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,1800u,1,256u,1,7u},
         {"atmega88p", "m88p", {0x1e,0x93,0x0f}, 8192u,0x1f00u,64u,512u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,256u,1,7u},
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,1800u,1,256u,1,7u},
         {"atmega168", "m168", {0x1e,0x94,0x06}, 16384u,0x3f00u,128u,512u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,256u,1,7u},
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,1800u,1,256u,1,7u},
         {"atmega168p", "m168p", {0x1e,0x94,0x0b}, 16384u,0x3f00u,128u,512u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,256u,1,7u},
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,1800u,1,256u,1,7u},
         {"atmega328", "m328", {0x1e,0x95,0x14}, 32768u,0x7e00u,128u,1024u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,512u,1,7u},
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,1800u,1,512u,1,7u},
         {"atmega328p", "m328p", {0x1e,0x95,0x0f}, 32768u,0x7e00u,128u,1024u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,512u,1,7u},
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,1800u,1,512u,1,7u},
         {"atmega328pb", "m328pb", {0x1e,0x95,0x16}, 32768u,0x7e00u,128u,1024u,0x8000u,
-         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,2700u,1,512u,1,15u}
+         MAT_BOOT_VERSION_MODERN,MAT_SOURCE_SHA256_MODERN,1800u,1,512u,1,15u}
     };
     size_t i;
     if (!name) return NULL;
@@ -223,7 +223,12 @@ int mat_baud_allowed(uint32_t hz, unsigned baud)
     size_t index;
     if (!mat_clock_allowed("atmega328p",hz)) return 0;
     for (index = 0; index < sizeof(rates) / sizeof(rates[0]); ++index)
-        if (rates[index] == baud) return hz%(16u*baud)==0u && hz/(16u*baud)>=1u && hz/(16u*baud)<=256u;
+        if (rates[index] == baud) {
+            uint32_t divider=(hz+8u*baud)/(16u*baud);
+            uint64_t expected=(uint64_t)16u*baud*divider;
+            uint64_t delta=hz>expected?hz-expected:expected-hz;
+            return divider>=1u && divider<=256u && delta*100u<=expected*2u;
+        }
     return 0;
 }
 
@@ -251,6 +256,12 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
         return fail(error, "Clock strings must be NUL-terminated.");
     if (!mat_clock_allowed(config->mcu,config->cpu_hz))
         return fail(error, "Unsupported CPU clock for this MCU grade; choose a listed frequency within its speed limit.");
+    if (profile->has_efuse && config->supply_mv < 2700u && config->cpu_hz > 4000000u)
+        return fail(error,"Below 2.7 V, choose an external clock/crystal of at most 4 MHz.");
+    if (!strcmp(config->clock_type,"internal_rc") && config->cpu_hz!=8000000u)
+        return fail(error,"The internal RC profile uses its nominal 8 MHz setting.");
+    if (profile->has_efuse && config->supply_mv<2700u && config->crystal_full_swing)
+        return fail(error,"Full-swing crystal mode requires at least 2.7 V.");
     if (config->cpu_hz > 8000000u && config->supply_mv < 4500u)
         return fail(error, "Clocks above 8 MHz require a declared nominal supply of at least 4500 mV; voltage is not measured.");
     if (!boolean(config->crystal_full_swing) || !boolean(config->eesave))
@@ -277,7 +288,12 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
             if (strcmp(config->clock_startup,"6ck_65ms") || config->crystal_full_swing)
                 return fail(error,"external_clock requires 6ck_65ms and full_swing=false.");
             low = 0xe0u;
-        } else return fail(error,"Clock type must be external_crystal or external_clock.");
+        } else if (!strcmp(config->clock_type,"internal_rc")) {
+            if (strcmp(config->clock_startup,"6ck_65ms") || config->crystal_full_swing)
+                return fail(error,"internal_rc requires 6ck_65ms and full_swing=false.");
+            /* CKSEL=0010, SUT=10; CKDIV8 and CKOUT unprogrammed. */
+            low=0xe2u;
+        } else return fail(error,"Clock type must be internal_rc, external_crystal or external_clock.");
         bod = config->bod_mv == 0u ? 7u : config->bod_mv == 2700u ? 5u : 4u;
         /* RSTDISBL/DWEN off, SPI enabled, WDTON unprogrammed. 88/168 keep
          * BOD in HF and BOOTSZ/BOOTRST in EF; 328 reverses those groups. */
@@ -309,8 +325,13 @@ int mat_derive_fuses(const mat_config *config, uint8_t *lfuse,
             return fail(error, "external_clock requires full_swing=false; CKOPT has different capacitor semantics.");
         /* CKSEL=0000, SUT=10. CKOPT remains unprogrammed. */
         low = 0x20u;
+    } else if (!strcmp(config->clock_type,"internal_rc")) {
+        if (strcmp(config->clock_startup,"6ck_65ms") || config->crystal_full_swing)
+            return fail(error,"internal_rc requires 6ck_65ms and full_swing=false.");
+        /* ATmega8/16: CKSEL=0100 selects 8 MHz, SUT=10. */
+        low=0x24u;
     } else {
-        return fail(error, "Clock type must be external_crystal or external_clock.");
+        return fail(error, "Clock type must be internal_rc, external_crystal or external_clock.");
     }
     /* BODLEVEL=1 selects nominal 2.7 V; BODEN=0 enables BOD. */
     if (config->bod_mv == 0u) low |= 0xc0u;
@@ -386,7 +407,7 @@ int mat_validate_config(const mat_config *config, int for_programming, mat_error
     if (config->lock != 0xefu)
         return fail(error, "Lock must be EF: boot SPM protected, reads and ISP open.");
     if (!mat_baud_allowed(config->cpu_hz,config->rs485_baud))
-        return fail(error, "UART baud must be an exact normal-speed divisor of the selected CPU clock (UBRR 0..255).");
+        return fail(error, "UART baud needs a normal-speed divisor with at most 2 percent error (UBRR 0..255); U2X is not supported.");
     if (!config->de_enabled && (config->de.port < 'A' || config->de.port > 'D' || config->de.bit > 7u))
         return fail(error,"Stored unused DE pin must still have port A..D and bit 0..7.");
     if ((config->de_enabled && !mat_pin_allowed(config->mcu, config->de)) || !mat_pin_allowed(config->mcu, config->led))
@@ -640,9 +661,9 @@ int mat_generate_image(const mat_config *config, uint32_t device_id,
                         0xf0f0u, opcode, immediate_word(opcode, identity[index]),
                         0x0f0fu, error)) return 0;
     }
-    divisor = config->cpu_hz / (16u * config->rs485_baud) - 1u;
-    if (divisor > 255u || config->cpu_hz != 16u * config->rs485_baud * (divisor + 1u))
-        return fail(error, "Baud is not an exact normal-UART divider.");
+    divisor = (config->cpu_hz + 8u * config->rs485_baud) / (16u * config->rs485_baud) - 1u;
+    if (divisor > 255u || !mat_baud_allowed(config->cpu_hz,config->rs485_baud))
+        return fail(error, "Normal-UART divider exceeds the 2 percent baud error limit.");
     if (!patch_word(boot, changed, source, profile->boot_bytes, source->baud_offset, 0xe083u, 0xf0f0u, 0xe080u,
                     immediate_word(0xe080u, divisor), 0x0f0fu, error)) return 0;
     if (!profile->has_efuse) {

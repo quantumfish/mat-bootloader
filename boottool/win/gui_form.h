@@ -5,8 +5,11 @@ static HWND form_control(gui_state *g, size_t offset) {
 }
 #define CTRL(g,member) form_control((g),offsetof(mat_config,member))
 static int choice_allowed(const field_spec *f, const gui_choice *choice, const mat_config *config) {
+    if(f->offset==offsetof(mat_config,supply_mv))
+        return choice->value>=mat_find_mcu_profile(config->mcu)->minimum_supply_mv;
     if(f->offset==offsetof(mat_config,cpu_hz))
-        return mat_clock_allowed(config->mcu,choice->value) &&
+        return (strcmp(config->clock_type,"internal_rc") || choice->value==8000000u) &&
+            mat_clock_allowed(config->mcu,choice->value) &&
             (strcmp(config->mcu,"atmega328pb") || strcmp(config->clock_type,"external_crystal") || choice->value<=16000000u);
     if(f->offset==offsetof(mat_config,rs485_baud)) return mat_baud_allowed(config->cpu_hz,choice->value);
     if(f->offset==offsetof(mat_config,bod_mv)) {
@@ -14,10 +17,11 @@ static int choice_allowed(const field_spec *f, const gui_choice *choice, const m
         mat_config_defaults(&trial); strcpy(trial.mcu,config->mcu);
         if(!strcmp(config->mcu,"atmega328pb")) trial.crystal_full_swing=0;
         trial.supply_mv=config->supply_mv; trial.bod_mv=choice->value;
+        trial.cpu_hz=4000000u;trial.crystal_full_swing=0;
         return mat_derive_fuses(&trial,&low,&high,&error);
     }
     if(f->offset==offsetof(mat_config,clock_startup))
-        return !strcmp(choice->text,!strcmp(config->clock_type,"external_clock") ? "6ck_65ms" : "16k_65ms");
+        return !strcmp(choice->text,!strcmp(config->clock_type,"external_crystal") ? "16k_65ms" : "6ck_65ms");
     return 1;
 }
 static void populate_choice(gui_state *g,size_t index,const mat_config *config) {
@@ -110,13 +114,13 @@ static int confirm_isp_selection(gui_state *g,const mat_config *config) {
     role=config->de_enabled?mat_isp_pin_role(config->mcu,config->de):NULL;if(role) mat_win_utf8_to_wide(role,de_role,24);
     role=config->led_enabled?mat_isp_pin_role(config->mcu,config->led):NULL;if(role) mat_win_utf8_to_wide(role,led_role,24);
     if(config->de_enabled)swprintf(de_description,80,L"P%lc%u %ls",(wint_t)config->de.port,config->de.bit,de_role);
-    else wcscpy(de_description,L"не используется");
+    else wcscpy(de_description,L"not used");
     swprintf(text,1024,L"DE/RE: %ls\nLED: %lsP%lc%u %ls\n\n"
-        L"Выбран вывод ISP микроконтроллера. Нагрузка LED или трансивера не должна мешать MOSI/MISO/SCK. "
-        L"Изолируйте RS-485 на время ISP-программирования.\n\nПринять это назначение выводов?",
+        L"An ISP pin is selected. The LED or transceiver load must not interfere with MOSI/MISO/SCK. "
+        L"Isolate RS-485 during ISP programming.\n\nUse this pin assignment?",
         de_description,config->led_enabled?L"":L"off / ",
         (wint_t)config->led.port,config->led.bit,led_role);
-    if(MessageBoxW(g->window,text,L"Shared ISP — подтвердите назначение",MB_YESNO|MB_DEFBUTTON2|MB_ICONWARNING)!=IDYES) return 0;
+    if(MessageBoxW(g->window,text,L"Shared ISP — confirm pin assignment",MB_YESNO|MB_DEFBUTTON2|MB_ICONWARNING)!=IDYES) return 0;
     g->shared_consent=1;g->accepted_pins=*config;return 1;
 }
 static void restore_isp_selection(gui_state *g) {
@@ -129,14 +133,15 @@ static void restore_isp_selection(gui_state *g) {
 }
 static void refresh_dependencies(gui_state *g) {
     mat_config config;mat_error error;uint8_t low,high,extended;size_t i;unsigned previous_bod;
-    if(g->updating||g->worker||!read_form(g,&config,&error,0)) return;
-    if(config.supply_mv<2700u||config.supply_mv>5500u) return;
+    if(g->updating||(g->worker&&!g->discovering)||!read_form(g,&config,&error,0)) return;
+    if(config.supply_mv<1800u||config.supply_mv>5500u) return;
     previous_bod=config.bod_mv;g->updating=1;
     for(i=0;i<FIELD_COUNT;++i) if(fields[i].offset==offsetof(mat_config,bod_mv)||fields[i].offset==offsetof(mat_config,clock_startup))
         populate_choice(g,i,&config);
-    if(!strcmp(config.clock_type,"external_clock") || !strcmp(config.mcu,"atmega328pb")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
-    EnableWindow(CTRL(g,crystal_full_swing),!strcmp(config.clock_type,"external_crystal") && strcmp(config.mcu,"atmega328pb"));
+    if(config.supply_mv<2700u || strcmp(config.clock_type,"external_crystal") || !strcmp(config.mcu,"atmega328pb")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
+    EnableWindow(CTRL(g,crystal_full_swing),config.supply_mv>=2700u && !strcmp(config.clock_type,"external_crystal") && strcmp(config.mcu,"atmega328pb"));
     if(!read_form(g,&config,&error,0)) {g->updating=0;return;}
+    EnableWindow(CTRL(g,cpu_hz),strcmp(config.clock_type,"internal_rc")!=0);
     EnableWindow(CTRL(g,de),config.de_enabled);
     EnableWindow(CTRL(g,led),config.led_enabled);EnableWindow(CTRL(g,led_active_level),config.led_enabled);
     if(mat_derive_fuses(&config,&low,&high,&error)&&mat_derive_efuse(&config,&extended,&error)) {
@@ -145,7 +150,7 @@ static void refresh_dependencies(gui_state *g) {
         if(mcu&&mcu->has_efuse) swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Extended=%02X   Lock=EF",low,high,extended);
         else swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Lock=EF",low,high);
         SetWindowTextW(g->fuse_summary,summary);
-    } else SetWindowTextW(g->fuse_summary,L"Fuses: проверьте настройки тактирования и питания.");
+    } else SetWindowTextW(g->fuse_summary,L"Fuses: check the clock and power settings.");
     if(previous_bod!=config.bod_mv) SetWindowTextW(g->status,L"Brown-out adjusted to match the power supply.");
     g->updating=0;
 }
@@ -164,7 +169,7 @@ static void display_config(gui_state *g) {
         }
     }
     mat_win_utf8_to_wide(g->config.bootloader_version,g->boot_tip_text,160);
-    SetWindowTextW(g->path_label,*g->path?g->path:L"Unsaved configuration — Save JSON to choose its name");
+    SetWindowTextW(g->path_label,*g->path?g->path:L"New configuration — choose MCU and board settings; open or save JSON when needed");
     g->updating=0;refresh_dependencies(g);
 }
 static int change_mcu(gui_state *g,mat_error *error) {
@@ -177,7 +182,9 @@ static int change_mcu(gui_state *g,mat_error *error) {
 static int change_clock(gui_state *g,mat_error *error) {
     mat_config config;
     if(!read_form(g,&config,error,1)){display_config(g);return 0;}
-    if(!strcmp(config.clock_type,"external_clock")) {
+    if(!strcmp(config.clock_type,"internal_rc")) {
+        config.cpu_hz=8000000u;strcpy(config.clock_startup,"6ck_65ms");config.crystal_full_swing=0;
+    } else if(!strcmp(config.clock_type,"external_clock")) {
         strcpy(config.clock_startup,"6ck_65ms");config.crystal_full_swing=0;
     } else {
         strcpy(config.clock_startup,"16k_65ms");
@@ -200,6 +207,17 @@ static int profile_from_path(const wchar_t *path,mat_config *config,mat_error *e
     for(p=path;*p;++p) if(*p==L'\\'||*p==L'/') name=p+1;
     if(!*name||!mat_win_wide_to_utf8(name,config->profile_name,sizeof(config->profile_name))) {
         snprintf(error->message,sizeof(error->message),"JSON file name is too long for a profile (maximum 127 UTF-8 bytes).");return 0;
+    }
+    return 1;
+}
+/* A drop-down must never silently reinterpret an imported value. */
+static int gui_config_supported(const mat_config *config,mat_error *error) {
+    size_t i;int clock=0,supply=0;
+    for(i=0;i<COUNT(frequency_choices);++i)if(config->cpu_hz==frequency_choices[i].value)clock=1;
+    for(i=0;i<COUNT(supply_choices);++i)if(config->supply_mv==supply_choices[i].value)supply=1;
+    if(!clock||!supply) {
+        snprintf(error->message,sizeof(error->message),"This JSON uses a clock or supply outside the GUI choices. Use 3.6864, 4, 7.3728, 8, 12 or 16 MHz and 1.8, 2.7, 3.3 or 5 V. The file was not changed.");
+        return 0;
     }
     return 1;
 }

@@ -25,8 +25,8 @@ int mat_win_choose_programmer(HWND parent,const mat_programmer_list *list)
     dialog.cbSize=sizeof(dialog);dialog.hwndParent=parent;
     dialog.dwFlags=TDF_ALLOW_DIALOG_CANCELLATION|TDF_NO_DEFAULT_RADIO_BUTTON|TDF_POSITION_RELATIVE_TO_WINDOW;
     dialog.dwCommonButtons=TDCBF_OK_BUTTON|TDCBF_CANCEL_BUTTON;
-    dialog.pszWindowTitle=L"Choose programmer";dialog.pszMainInstruction=L"Несколько программаторов подходят. Выберите устройство.";
-    dialog.pszContent=L"Для Arduino должен быть установлен скетч ArduinoISP. Обычные RS-485 COM-адаптеры автоматически не выбираются.";
+    dialog.pszWindowTitle=L"Choose programmer";dialog.pszMainInstruction=L"Multiple matching programmers found. Choose a device.";
+    dialog.pszContent=L"Arduino must run the ArduinoISP sketch. Ordinary RS-485 COM adapters are not selected automatically.";
     dialog.cRadioButtons=eligible;dialog.pRadioButtons=choices;dialog.pfCallback=device_dialog_callback;dialog.cxWidth=430;
     if(FAILED(TaskDialogIndirect(&dialog,&button,&radio,NULL))||button!=IDOK||radio<100||(unsigned)(radio-100)>=list->count) return -1;
     for(i=0;i<eligible;++i)if((int)indices[i]==radio-100)return radio-100;

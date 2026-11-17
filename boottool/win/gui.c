@@ -33,8 +33,7 @@ static void show_error(gui_state *g, const char *message)
 {
     wchar_t wide[2048];
     if (!mat_win_utf8_to_wide(message, wide, 2048)) wcscpy(wide, L"Invalid UTF-8 error text");
-    append_log(g, wide);
-    SetWindowTextW(g->status, L"Error. See log; no silent fallback.");
+    SetWindowTextW(g->status, wide);
     MessageBoxW(g->window, wide, L"MAT BootTool", MB_OK | MB_ICONERROR);
 }
 
@@ -97,14 +96,14 @@ static DWORD WINAPI worker_main(void *context)
 static void enable_controls(gui_state *g, int enabled)
 {
     size_t i;int updating=g->updating;g->updating=1;
-    for (i = 0; i < FIELD_COUNT; ++i) EnableWindow(g->edits[i], enabled);
+    for (i = 0; i < FIELD_COUNT; ++i) EnableWindow(g->edits[i], enabled||g->discovering);
     for (i = 0; i < 5u; ++i) EnableWindow(g->buttons[i], enabled);
     EnableWindow(g->buttons[5], !enabled);
     EnableWindow(g->probe_button, enabled);
     EnableWindow(g->buttons[3],enabled&&g->programmer_ready);
     EnableWindow(g->buttons[4],enabled&&g->programmer_ready);
     g->updating=updating;
-    if (enabled) refresh_dependencies(g);
+    if (enabled||g->discovering) refresh_dependencies(g);
 }
 
 #include "gui_discovery.h"
@@ -210,6 +209,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
             if (f->kind == FIELD_CHOICE_TEXT || f->kind == FIELD_CHOICE_UINT) {
                 g->edits[i] = CreateWindowW(L"COMBOBOX", L"", style | CBS_DROPDOWNLIST | WS_VSCROLL,
                     0, 0, 0, 0, window, (HMENU)(INT_PTR)(1000u + i), NULL, NULL);
+                SendMessageW(g->edits[i],CB_SETDROPPEDWIDTH,280,0);
             } else if (f->kind == FIELD_BOOL) {
                 g->edits[i] = CreateWindowW(L"BUTTON", L"", style | BS_AUTOCHECKBOX,
                                            0, 0, 0, 0, window, (HMENU)(INT_PTR)(1000u + i), NULL, NULL);
@@ -299,6 +299,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         if(id>=1000u&&id<1000u+FIELD_COUNT&&HIWORD(wparam)==CBN_SELCHANGE&&
            fields[id-1000u].offset==offsetof(mat_config,mcu)) {
             if(!change_mcu(g,&error)){show_error(g,error.message);return 0;}
+            if(g->discovering&&g->cancel_event)SetEvent(g->cancel_event);
             begin_discovery(g,0);return 0;
         }
         if(id>=1000u&&id<1000u+FIELD_COUNT&&HIWORD(wparam)==CBN_SELCHANGE&&
@@ -344,7 +345,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         path = (wchar_t *)calloc(MAT_PATH_CAP, sizeof(wchar_t));
         if (!path) { show_error(g, "Out of memory"); return 0; }
         wcscpy(path, g->path);
-        if(id==ID_SAVE && !*path) mat_win_utf8_to_wide(config.profile_name,path,MAT_PATH_CAP);
+        if(id==ID_SAVE && !*path) wcscpy(path,L"board.json");
         if (choose_file(g, id == ID_SAVE, path)) {
             int ok=1;
             if(id==ID_LOAD) {
@@ -353,6 +354,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
             }
             if(ok) ok=profile_from_path(path,&config,&error);
             if(ok) ok=mat_validate_config(&config,0,&error);
+            if(ok&&id==ID_LOAD) ok=gui_config_supported(&config,&error);
             if(ok&&id==ID_LOAD&&!confirm_isp_selection(g,&config)) ok=-1;
             if(ok>0 && id==ID_SAVE) ok=mat_win_save_config(path,&config,GetFileAttributesW(path)!=INVALID_FILE_ATTRIBUTES,&error);
             if(ok==0) show_error(g,error.message);
@@ -395,22 +397,20 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
     case WM_MAT_ACTIVATE: mat_gui_activate(window);return 0;
     case WM_MAT_DISCOVERED: {
         gui_search_result *search=(gui_search_result*)lparam;
-        int was_cancelled=g->cancel_event&&WaitForSingleObject(g->cancel_event,0)==WAIT_OBJECT_0;
+        int was_cancelled=(g->cancel_event&&WaitForSingleObject(g->cancel_event,0)==WAIT_OBJECT_0)||strcmp(g->search_mcu,g->config.mcu);
         finish_worker(g);SendMessageW(g->progress_bar,PBM_SETPOS,0,0);
-        if(was_cancelled) {SetWindowTextW(g->status,L"Programmer search cancelled.");SetWindowTextW(g->programmer_summary,L"Поиск программаторов отменён.");}
-        else if(!search) {SetWindowTextW(g->programmer_summary,L"Ошибка поиска программаторов.");show_error(g,"Cannot allocate programmer search result");}
-        else if(!search->ok){SetWindowTextW(g->programmer_summary,L"Ошибка поиска программаторов. Подробности в журнале.");append_log(g,L"Programmer search failed.");if(g->search_manual) show_error(g,search->error.message);else SetWindowTextW(g->status,L"Programmer search failed. Use Find programmer to retry.");}
+        if(was_cancelled) {SetWindowTextW(g->status,L"Programmer search cancelled.");SetWindowTextW(g->programmer_summary,L"Programmer search cancelled.");}
+        else if(!search) {SetWindowTextW(g->programmer_summary,L"Programmer search failed.");show_error(g,"Cannot allocate programmer search result");}
+        else if(!search->ok){SetWindowTextW(g->programmer_summary,L"Programmer search failed. See the log for details.");append_log(g,L"Programmer search failed.");if(g->search_manual) show_error(g,search->error.message);else SetWindowTextW(g->status,L"Programmer search failed. Use Find programmer to retry.");}
         else if(!search->list.count){show_no_programmer(g,&search->list);SetWindowTextW(g->status,L"No USBasp, STK500 or ArduinoISP identified. Check the programmer and target connection.");
-            if(g->search_manual) MessageBoxW(window,L"USBasp, STK500 или ArduinoISP не найдены. Проверьте подключение платы, программатора и занятость COM-порта.",L"Find programmer",MB_OK|MB_ICONINFORMATION);}
+            if(g->search_manual) MessageBoxW(window,L"No USBasp, STK500 or ArduinoISP found. Check the board, programmer connections and COM port availability.",L"Find programmer",MB_OK|MB_ICONINFORMATION);}
         else {int selected=mat_win_choose_programmer(g->window,&search->list);
             if(selected>=0){apply_programmer(g,&search->list.devices[selected]);SetWindowTextW(g->status,L"Programmer selected. Program includes full Verify.");}
             else {
                 if(selected==-2) {unsigned i;show_no_target(g,&search->list);for(i=0;i<search->list.count;++i)append_log(g,search->list.devices[i].label);}
-                else SetWindowTextW(g->programmer_summary,L"Выбор программатора отменён.");
+                else SetWindowTextW(g->programmer_summary,L"Programmer selection cancelled.");
                 SetWindowTextW(g->status,selected==-2?L"No programmer has the selected MCU responding. Connect the target and use Find programmer.":L"Programmer selection cancelled. Use Find programmer to choose a device.");
             }}
-        if(search&&*search->list.trace)append_log(g,search->list.trace);
-        if(search&&*search->list.diagnostics)append_log(g,search->list.diagnostics);
         free(search);
         if(g->rescan_pending) PostMessageW(window,WM_MAT_SEARCH,0,0);
         return 0;
@@ -444,7 +444,7 @@ int mat_win_gui(HINSTANCE instance)
     int code = MAT_EXIT_INTERNAL, message_result = 0;
     if (!g) goto done;
     {INITCOMMONCONTROLSEX controls={sizeof(controls),ICC_PROGRESS_CLASS|ICC_STANDARD_CLASSES};if(!InitCommonControlsEx(&controls)) goto done;}
-    mat_config_defaults(&g->config);g->accepted_pins=g->config;
+    mat_config_defaults(&g->config);strcpy(g->config.profile_name,"New configuration");g->accepted_pins=g->config;
     memset(&wc, 0, sizeof(wc)); wc.cbSize = sizeof(wc);
     wc.lpfnWndProc = window_proc; wc.hInstance = instance;
     wc.hCursor = LoadCursorW(NULL, IDC_ARROW); wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
@@ -454,7 +454,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.8.0 - AVR factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.8.1 - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;

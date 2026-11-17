@@ -4,7 +4,7 @@
   "mcu": "atmega16",
   "bootloader": {
     "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m16-node",
-    "source_sha256": "adb7b4de7a80d59360c3b31d9be7611d64693d9971fe58dbaebf1ff8558b0136"
+    "source_sha256": "25e18bf9b2d3f9aa568c7f1e4772a026dbe6a89ecae89ba841eb7b2796ed8b96"
   },
   "clock": {
     "type": "external_crystal",

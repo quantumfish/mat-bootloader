@@ -4,10 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.8.0"
+#define MAT_TOOL_VERSION "0.8.1"
 #define MAT_CONFIG_VERSION 1u
 #define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m8"
-#define MAT_SOURCE_SHA256 "6e70276fc98f2e85fd2d972589dcf1e2c0352396d18ca32dffac52b3a7d5512d"
+#define MAT_SOURCE_SHA256 "111728d119803084b4a8390d15d9d57266d2441f71361fa2c65e41ef07bf3c57"
 #define MAT_FLASH_BYTES 8192u
 #define MAT_MAX_FLASH_BYTES 32768u
 #define MAT_MAX_EEPROM_BYTES 1024u
@@ -31,7 +31,7 @@ typedef struct {
     char bootloader_version[80];
     char template_source_sha256[65];
     char clock_type[24];             /* external_crystal / external_clock */
-    uint32_t cpu_hz;                 /* Selected oscillator frequency; exact UART divisor required. */
+    uint32_t cpu_hz;                 /* Selected oscillator frequency; normal UART divider error <= 2%. */
     char clock_startup[24];          /* conservative supported preset */
     int crystal_full_swing;
     unsigned supply_mv;

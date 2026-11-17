@@ -75,8 +75,8 @@ int main(void)
     config=nano("atmega328p",0,1);
     for(i=0;i<sizeof(original_rates)/sizeof(original_rates[0]);++i) {
         bad=config;bad.rs485_baud=original_rates[i];
-        CHECK(!mat_validate_config(&bad,0,&error));
-        CHECK(!mat_generate_image(&bad,0x123456,&image,&error));
+        CHECK(mat_validate_config(&bad,0,&error)==(original_rates[i]<=38400u));
+        CHECK(mat_generate_image(&bad,0x123456,&image,&error)==(original_rates[i]<=38400u));
     }
     bad=config;bad.cpu_hz=7372800u;CHECK(!mat_validate_config(&bad,0,&error));
     bad=config;bad.cpu_hz=8000000u;derive(&bad);CHECK(mat_validate_config(&bad,0,&error));

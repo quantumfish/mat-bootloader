@@ -29,7 +29,10 @@ int main(void) {
         if(profile->has_efuse) CHECK(low==(!s?0xe0u:s==2?0xf7u:hz[f]<8000000u?0xfdu:0xffu));
         else {CHECK(low==(!s?0xe0u:0xffu));CHECK(((high&0x10u)==0)==(s==2));}
         for(b=0;b<8;++b){
-            int exact=hz[f]%(16u*rates[b])==0u&&hz[f]/(16u*rates[b])<=256u;
+            unsigned n=(hz[f]+8u*rates[b])/(16u*rates[b]);
+            double actual=n?(double)hz[f]/(16.0*n):0.0;
+            double error_fraction=actual/rates[b]-1.0;
+            int exact=n>=1&&n<=256&&error_fraction>=-0.02&&error_fraction<=0.02;
             CHECK(mat_baud_allowed(hz[f],rates[b])==exact);c.rs485_baud=rates[b];
             CHECK(mat_validate_config(&c,0,&error)==exact);
             if(!exact){CHECK(!mat_generate_image(&c,0x123456,&image,&error));++negative;continue;}
@@ -49,7 +52,7 @@ int main(void) {
     mat_config_defaults(&c);CHECK(mat_config_set_mcu(&c,"atmega328p",&error));
     before=c;CHECK(!mat_config_set_clock(&c,16000000,&error)&&!memcmp(&c,&before,sizeof(c)));
     c.supply_mv=5000;CHECK(mat_config_set_clock(&c,20000000,&error));
-    CHECK(c.crystal_full_swing&&c.rs485_baud==250000&&c.lfuse==0xf7);
+    CHECK(c.crystal_full_swing&&c.rs485_baud==115200&&c.lfuse==0xf7);
     CHECK(mat_config_set_mcu(&c,"atmega328pb",&error));CHECK(c.cpu_hz==7372800&&!c.crystal_full_swing&&c.lfuse==0xfd);
     before=c;CHECK(!mat_config_set_clock(&c,20000000,&error)&&!memcmp(&c,&before,sizeof(c)));
     strcpy(c.clock_type,"external_clock");strcpy(c.clock_startup,"6ck_65ms");
@@ -79,6 +82,27 @@ int main(void) {
     CHECK(mat_generate_image(&c,0x01132e,&image,&error));
     {char digest[65];mat_sha256_hex(image.flash+image.boot_start,256,digest);
      CHECK(!strcmp(digest,"242d835fcce125b5c7b40ad153bfb502e6e542aa5de90bf9b28a71f2b493965f"));}
+    for(m=0;m<sizeof(mcus)/sizeof(*mcus);++m){
+        char json[8192];mat_config restored;const mat_mcu_profile *p=mat_find_mcu_profile(mcus[m]);
+        mat_config_defaults(&c);c.supply_mv=5000;c.bod_mv=0;
+        CHECK(mat_config_set_mcu(&c,mcus[m],&error));
+        strcpy(c.clock_type,"internal_rc");strcpy(c.clock_startup,"6ck_65ms");c.crystal_full_swing=0;
+        CHECK(mat_config_set_clock(&c,8000000,&error));
+        CHECK(c.lfuse==(p->has_efuse?0xe2:0xe4));
+        CHECK(mat_generate_image(&c,0x123456,&image,&error));
+        CHECK(mat_config_format(&c,json,sizeof(json),&error)&&mat_config_parse(json,strlen(json),&restored,&error));
+        CHECK(!strcmp(restored.clock_type,"internal_rc")&&restored.cpu_hz==8000000&&restored.lfuse==c.lfuse);
+        CHECK(mat_generate_image(&restored,0x123456,&original,&error));
+        CHECK(!memcmp(image.flash,original.flash,sizeof(image.flash)));
+        reference=c;strcpy(reference.clock_type,"external_clock");CHECK(mat_config_set_clock(&reference,8000000,&error));
+        CHECK(mat_generate_image(&reference,0x123456,&original,&error));
+        CHECK(!memcmp(image.flash,original.flash,sizeof(image.flash)));
+        bad=c;bad.cpu_hz=4000000;CHECK(!mat_derive_fuses(&bad,&low,&high,&error));
+        c=reference;c.supply_mv=1800;
+        CHECK(!mat_derive_fuses(&c,&low,&high,&error));
+        CHECK(mat_config_set_clock(&c,4000000,&error)==p->has_efuse);
+        if(p->has_efuse)CHECK(mat_generate_image(&c,0x123456,&image,&error));
+    }
     printf("PASS clock matrix: %u MCU/frequency/source cases, %u generated exact-baud DE/no-DE images, %u rejected combinations; voltage/CKSEL/source limits, atomic changes, PB16 byte equivalence and exact MAT8L/ProMini328P power-entry code hashes.\n",clock_cases,images,negative);
     return 0;
 }

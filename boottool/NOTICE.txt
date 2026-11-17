@@ -1,3 +1,9 @@
+MAT BootTool 0.8.1, Windows x64, 2026-11-17.
+English configuration UI, three clock sources and discrete clock/supply lists.
+Runtime instructions retain the 0.8.0 power-entry layout. UART divider
+rounding is now allowed up to 2 percent error, without U2X.
+See ../docs/release-0.8.1.md for RC calibration and validation limits.
+
 MAT BootTool 0.7.0, Windows x64, 2026-11-16.
 Current sources: firmware/guard24_wdt_off_*.S (six family/direction variants).
 All supported MCU profiles enable watchdog in boot and disable it before

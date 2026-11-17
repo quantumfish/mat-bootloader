@@ -102,7 +102,7 @@ int mat_config_set_mcu(mat_config *c, const char *name, mat_error *error) {
     strcpy(next.bootloader_version, profile->boot_version);
     strcpy(next.template_source_sha256, profile->source_sha256);
     if (!mat_config_set_de_enabled(&next,next.de_enabled,error)) return 0;
-    if (next.supply_mv < profile->minimum_supply_mv) next.supply_mv = 5000u;
+    if (next.supply_mv < profile->minimum_supply_mv) next.supply_mv = profile->minimum_supply_mv<=3300u?3300u:5000u;
     if (next.de_enabled && !mat_pin_allowed(name, next.de)) { next.de.port = 'D'; next.de.bit = 2u; }
     if (!mat_pin_allowed(name, next.led) ||
         (next.de_enabled && next.led.port == next.de.port && next.led.bit == next.de.bit)) {

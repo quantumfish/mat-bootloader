@@ -73,7 +73,7 @@ __declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned c
     }
     config.rs485_baud=baud;boot=flash+target->boot_start;
     if(!mat_baud_allowed(cpu_hz,baud)) {
-        snprintf(out,capacity,"Selected clock/baud has no supported exact UART divisor.");return 0;
+        snprintf(out,capacity,"Selected clock/baud exceeds the 2 percent normal-UART divider error limit.");return 0;
     }
     if(!mat_derive_fuses(&config,&low,&high,&error)||!mat_derive_efuse(&config,&extended,&error)) {
         snprintf(out,capacity,"%s",error.message);return 0;

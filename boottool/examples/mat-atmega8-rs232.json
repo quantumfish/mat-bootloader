@@ -4,7 +4,7 @@
   "mcu": "atmega8",
   "bootloader": {
     "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m8-node",
-    "source_sha256": "a98b89b26af2ff0f1116f72e7848cd160a7b2a592e56bb0955c20e5de045b2c1"
+    "source_sha256": "10a05aab8ed9f9572d738b0236e4912f3065f7c26b125c84ab76d098c3c405fb"
   },
   "clock": {
     "type": "external_crystal",

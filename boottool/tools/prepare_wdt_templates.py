@@ -44,7 +44,8 @@ def run(command):
 
 def assemble(avr_bin,mcu,de=True,enabled=True,rate=115200,de_pin=('D',2),led=('D',3),active=1,identity=0x123456,cpu_hz=7372800,folder=None):
     geo=geometry(mcu);family=geo['family'];source=source_path(family,de)
-    if cpu_hz%(16*rate) or not 0<=cpu_hz//(16*rate)-1<=255:raise ValueError('Inexact/unsupported UART divider')
+    divider=(cpu_hz+8*rate)//(16*rate)
+    if not 1<=divider<=256 or abs(cpu_hz-16*rate*divider)*100>2*16*rate*divider:raise ValueError('Normal UART divider exceeds 2% error')
     folder=folder or ROOT/'build/wdt-gnu'/f'{mcu}-{cpu_hz}-{rate}-de{int(de)}-led{int(enabled)}-{led[0]}{led[1]}-a{active}-id{identity:06X}'
     folder.mkdir(parents=True,exist_ok=True)
     defs=dict(F_CPU=str(cpu_hz)+'UL',BAUD_RATE=rate,UART2X=0,AUTOBAUD=0,START=geo['boot'],

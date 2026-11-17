@@ -112,7 +112,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Windows compilation failed. No successful buil
 $appImports = Assert-SystemImports $exe
 $compilerVersion = (& $Compiler '--version' | Select-Object -First 1)
 $receipt = [ordered]@{
-    status = 'compiled_not_hardware_tested'; tool = 'MAT BootTool'; version = '0.8.0';
+    status = 'compiled_not_hardware_tested'; tool = 'MAT BootTool'; version = '0.8.1';
     exe_sha256 = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();
     backend_version = '8.1-mat-sck2'; backend_exe_sha256 = $pin.exe_sha256; backend_conf_sha256 = $pin.conf_sha256;
     compiler = $compilerVersion; backend_imports = @($backendImports); application_imports = @($appImports);

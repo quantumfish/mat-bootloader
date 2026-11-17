@@ -4,7 +4,7 @@
   "mcu": "atmega328p",
   "bootloader": {
     "version": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern",
-    "source_sha256": "87b71bbe68f7b7f2f00aba919391863c02e7921840b47aed2724838cf2d1ff05"
+    "source_sha256": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34"
   },
   "clock": {
     "type": "external_crystal",

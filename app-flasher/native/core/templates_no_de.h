@@ -3,11 +3,11 @@
 #define MAT_WDT_TEMPLATES_NODE_H
 #include "templates.h"
 #define MAT_BOOT_VERSION_NO_DE_M8 "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m8-node"
-#define MAT_SOURCE_SHA256_NO_DE_M8 "a98b89b26af2ff0f1116f72e7848cd160a7b2a592e56bb0955c20e5de045b2c1"
+#define MAT_SOURCE_SHA256_NO_DE_M8 "10a05aab8ed9f9572d738b0236e4912f3065f7c26b125c84ab76d098c3c405fb"
 #define MAT_BOOT_VERSION_NO_DE_M16 "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m16-node"
-#define MAT_SOURCE_SHA256_NO_DE_M16 "adb7b4de7a80d59360c3b31d9be7611d64693d9971fe58dbaebf1ff8558b0136"
+#define MAT_SOURCE_SHA256_NO_DE_M16 "25e18bf9b2d3f9aa568c7f1e4772a026dbe6a89ecae89ba841eb7b2796ed8b96"
 #define MAT_BOOT_VERSION_NO_DE_MODERN "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node"
-#define MAT_SOURCE_SHA256_NO_DE_MODERN "2f0b604970e69df28b5978cac1efd7bad40e6ab6d930681236528c4d8e5cc6c1"
+#define MAT_SOURCE_SHA256_NO_DE_MODERN "325814cd8314cba3b5c729f0b17c5b991f81a20b408bc8ccaf0132419f99b4e6"
 static const uint8_t mat_template_no_de_m8_led_bytes[256] = {
     0x90,0x9a,0x26,0xe8,0x38,0xe1,0x24,0xb6,0xee,0xe5,0xf4,0xe0,0xf4,0xbf,0x31,0xbd,
     0x21,0xbd,0xa1,0x91,0xb0,0x81,0xf0,0x83,0x21,0xfc,0x0e,0xc0,0x9d,0x96,0x23,0xfc,

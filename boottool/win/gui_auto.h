@@ -51,7 +51,7 @@ static void show_no_target(gui_state *g,const mat_programmer_list *list)
 {
     wchar_t text[1024],mcu[24];size_t used;unsigned i;
     mat_win_utf8_to_wide(g->search_mcu,mcu,24);
-    swprintf(text,1024,L"Найдено программаторов: %u.\r\nВыбранный MCU %ls не отвечает ни на одном.\r\n",list->count,mcu);
+    swprintf(text,1024,L"Programmers found: %u.\r\nThe selected MCU %ls is not responding on any programmer.\r\n",list->count,mcu);
     used=wcslen(text);
     for(i=0;i<list->count&&i<3u;++i) {
         wchar_t type[32],port[128];
@@ -60,13 +60,12 @@ static void show_no_target(gui_state *g,const mat_programmer_list *list)
         swprintf(text+used,1024-used,L"%ls%ls (%ls)",i?L"; ":L"",type,port);
         used=wcslen(text);
     }
-    if(list->count>3u)swprintf(text+used,1024-used,L"; ещё %u",list->count-3u);
+    if(list->count>3u)swprintf(text+used,1024-used,L"; %u more",list->count-3u);
     SetWindowTextW(g->programmer_summary,text);
 }
 
 static void show_no_programmer(gui_state *g,const mat_programmer_list *list)
 {
-    wchar_t text[1024];
-    swprintf(text,1024,L"Программаторы не найдены.%ls%.850ls",*list->diagnostics?L"\r\nОшибка COM-порта:\r\n":L"",list->diagnostics);
-    SetWindowTextW(g->programmer_summary,text);
+    (void)list;
+    SetWindowTextW(g->programmer_summary,L"No programmers found.");
 }

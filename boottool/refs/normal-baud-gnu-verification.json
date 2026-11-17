@@ -1,0 +1,1137 @@
+{
+  "status": "PASS_NORMAL_UART_GNU_NATIVE",
+  "u2x": false,
+  "maximum_error_percent": 2,
+  "hardware_access": false,
+  "images": 70,
+  "cases": [
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 4000000,
+      "baud": 9600,
+      "ubrr": 25,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "a38cc14cd20f164a3de5868812087dd0b81e76497b4011b3d88a4dc857493873",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 4000000,
+      "baud": 19200,
+      "ubrr": 12,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "532f685ea697344960bc5e5620c7360963dbe2643ab4d1939800e77fab8b0fcf",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 8000000,
+      "baud": 9600,
+      "ubrr": 51,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "64950d10567f38f92acde34e27917911863a5efb407113d77b2c3482e59f7132",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 8000000,
+      "baud": 19200,
+      "ubrr": 25,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "ac6a662827794fa19ac37e450f8ebcf16366f2315defc2358e156fc09c9a711b",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 8000000,
+      "baud": 38400,
+      "ubrr": 12,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "42d5f38fabc78689003fd722dbba7c591e389ddab71b7813fcbaa9f67154e2a7",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 12000000,
+      "baud": 9600,
+      "ubrr": 77,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "217fcc38fa42c0c4f3c8be2d3db31fdb215ef06bc0b029233584cec01a714762",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 12000000,
+      "baud": 19200,
+      "ubrr": 38,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "ef46846187afda3d3a3199284462899cfe725238e496472f8e7c682079d10c10",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 12000000,
+      "baud": 57600,
+      "ubrr": 12,
+      "actual_baud": 57692.307692307695,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "b4f09d5b913bb06aaade51107863d155ee017895ad4c4ab232ef3a4bf4788412",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 16000000,
+      "baud": 9600,
+      "ubrr": 103,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "2447745b9b4ac644ac90c62a5d54fed821bbf1a88a042949ae72b95f36e07416",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 16000000,
+      "baud": 19200,
+      "ubrr": 51,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "d1869c057ff7ccdf7393684cb3f99df1219fe747905a57711cab88ebbd3a5630",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega8",
+      "cpu_hz": 16000000,
+      "baud": 38400,
+      "ubrr": 25,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4cecc33dad2192db464fdffb999c0ff97d5b6382817b528663a44a8563974aea",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 4000000,
+      "baud": 9600,
+      "ubrr": 25,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "569714915805ab19bf9e2b5d7f83a870690ab8168e596d8cc7da5e74d9477909",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 4000000,
+      "baud": 19200,
+      "ubrr": 12,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "78e1c6f82643ad5b7abc28a5407a9aef205f25e23cb7de67d8971c03f0041cd9",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 8000000,
+      "baud": 9600,
+      "ubrr": 51,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "83b0d7d0bd6fb2d0bbae5db5a5ea01dd5c6530821702c44c80545521819d669a",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 8000000,
+      "baud": 19200,
+      "ubrr": 25,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "2e7e8fc862d99a4382e119e3b699c2734bc7ad9c67057af30f309ba8f69acb65",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 8000000,
+      "baud": 38400,
+      "ubrr": 12,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4bf56d2783dd9651c2666f2059f0530c7ea30783ba82d25657942ceb26a3d34f",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 12000000,
+      "baud": 9600,
+      "ubrr": 77,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "a6673c5bd48e68dbe6134354d4310cf35aa4a882c943334ea7dde28f967cfb2f",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 12000000,
+      "baud": 19200,
+      "ubrr": 38,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "a950597537ca2ee516ab6292613930db8bb2c2fc939be66c9ab0f368613b7dd4",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 12000000,
+      "baud": 57600,
+      "ubrr": 12,
+      "actual_baud": 57692.307692307695,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "dfa2ea68f4477ef848c5d73d4b207b4ba926c258b6d09d09dc8f38a324d72ce5",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 16000000,
+      "baud": 9600,
+      "ubrr": 103,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "5a30969f03ae33096dad7b517e5bb77281a0b51b1769b3b26f18eb5ac0966e54",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 16000000,
+      "baud": 19200,
+      "ubrr": 51,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "1bfa1f1b42a89517a829dd2e550e2a97c7213184fd67d44ed023ed1b8da14d69",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega16",
+      "cpu_hz": 16000000,
+      "baud": 38400,
+      "ubrr": 25,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "d30294b1731822bd57c4424df692c075839a9977fd6d7ae02a22fcde91136079",
+      "native_fuses": [
+        191,
+        206,
+        255,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 4000000,
+      "baud": 9600,
+      "ubrr": 25,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4e0ca2e56d29ce7cb1f75747f7178150ce67312dc79527ed40a1526465f21661",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 4000000,
+      "baud": 19200,
+      "ubrr": 12,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4f2d832d2ea1cfd266d433a50dc4103cb187ee2894a167d1c8204f672e3569c8",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 8000000,
+      "baud": 9600,
+      "ubrr": 51,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "191d67b86167f2184c8257440397f2c0cb6dfe94ffdfb723fe0d0db64564ada4",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 8000000,
+      "baud": 19200,
+      "ubrr": 25,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4e0ca2e56d29ce7cb1f75747f7178150ce67312dc79527ed40a1526465f21661",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 8000000,
+      "baud": 38400,
+      "ubrr": 12,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4f2d832d2ea1cfd266d433a50dc4103cb187ee2894a167d1c8204f672e3569c8",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 12000000,
+      "baud": 9600,
+      "ubrr": 77,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4f76d971c40395a21b7bc9549b23ddf8bfe666cfa9fdda3951f82c7fc06f0d6b",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 12000000,
+      "baud": 19200,
+      "ubrr": 38,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "c5c841f46c43e418ea452f95a5fff8aaafc1ec0e0d595ebd9d2529b2936ffc40",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 12000000,
+      "baud": 57600,
+      "ubrr": 12,
+      "actual_baud": 57692.307692307695,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4f2d832d2ea1cfd266d433a50dc4103cb187ee2894a167d1c8204f672e3569c8",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 16000000,
+      "baud": 9600,
+      "ubrr": 103,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "0339c98d737f1dc60a409283e91a3ed1c868180636c691d86df9c8aaafbcea0c",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 16000000,
+      "baud": 19200,
+      "ubrr": 51,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "191d67b86167f2184c8257440397f2c0cb6dfe94ffdfb723fe0d0db64564ada4",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 16000000,
+      "baud": 38400,
+      "ubrr": 25,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4e0ca2e56d29ce7cb1f75747f7178150ce67312dc79527ed40a1526465f21661",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "baud": 9600,
+      "ubrr": 129,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "1367084e0d5319291f9efbf337ad171091e598053e35df0864ffebc850a220d1",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "baud": 19200,
+      "ubrr": 64,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "11471a4486d34ad145caa807a920967e0dd06e033c92c4d5c609c855b606a8f9",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "baud": 38400,
+      "ubrr": 32,
+      "actual_baud": 37878.78787878788,
+      "error_percent": -1.3573232323232265,
+      "code_bytes": 256,
+      "native_boot_sha256": "22a0126010b883037ff9e60540d3a6bc2ee49938f39d6d9c0f39899cafe2b89f",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "baud": 57600,
+      "ubrr": 21,
+      "actual_baud": 56818.181818181816,
+      "error_percent": -1.3573232323232376,
+      "code_bytes": 256,
+      "native_boot_sha256": "877deeb2d7fbbc0b6c4a9bad4ca7ca1ae45687578c72fb6a6fcbe7c6679e8a83",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega88",
+      "cpu_hz": 20000000,
+      "baud": 115200,
+      "ubrr": 10,
+      "actual_baud": 113636.36363636363,
+      "error_percent": -1.3573232323232376,
+      "code_bytes": 256,
+      "native_boot_sha256": "c8aa0d4b1f97883047837a775adde149d83e5d1a7b43d2abf3b025fa791476c2",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 4000000,
+      "baud": 9600,
+      "ubrr": 25,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "d18ff5437b11bb59ff1e832c4015a0989ea9e14f4c486c8c7725c143ba77ff9d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 4000000,
+      "baud": 19200,
+      "ubrr": 12,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "11ced49ecf337ad527abd73e2359e6009ce0bba2fa356a879557af619ee69371",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 8000000,
+      "baud": 9600,
+      "ubrr": 51,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "800eeeeb2e2cd9e1eb113efe080cfc5f8034cd5aa44601a90f38cdc508c36186",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 8000000,
+      "baud": 19200,
+      "ubrr": 25,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "d18ff5437b11bb59ff1e832c4015a0989ea9e14f4c486c8c7725c143ba77ff9d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 8000000,
+      "baud": 38400,
+      "ubrr": 12,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "11ced49ecf337ad527abd73e2359e6009ce0bba2fa356a879557af619ee69371",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 12000000,
+      "baud": 9600,
+      "ubrr": 77,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "4e0f8dd424f5845a6cdaa7980cd4f53ed62b9f2f37e2e4632ac2bc33edd2f535",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 12000000,
+      "baud": 19200,
+      "ubrr": 38,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "e5e13ae99e522faa8cd089b05e8d545e83a3f5e51ebeabf0e19115742f517e99",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 12000000,
+      "baud": 57600,
+      "ubrr": 12,
+      "actual_baud": 57692.307692307695,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "11ced49ecf337ad527abd73e2359e6009ce0bba2fa356a879557af619ee69371",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 16000000,
+      "baud": 9600,
+      "ubrr": 103,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "0250a9f052a0785251b90c9060bc4715bc0be3ceba0f8b8ba509fa1be2a874fd",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 16000000,
+      "baud": 19200,
+      "ubrr": 51,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "800eeeeb2e2cd9e1eb113efe080cfc5f8034cd5aa44601a90f38cdc508c36186",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 16000000,
+      "baud": 38400,
+      "ubrr": 25,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "d18ff5437b11bb59ff1e832c4015a0989ea9e14f4c486c8c7725c143ba77ff9d",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "baud": 9600,
+      "ubrr": 129,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "2f02d5ecbb87c032243ec0cb28a672fbbf6da05ff248ad12661d4fc791cb918b",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "baud": 19200,
+      "ubrr": 64,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "91816b76aee2da8898c3b3d56d5831e9cf01ca854799ad53d72d303e2d59043f",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "baud": 38400,
+      "ubrr": 32,
+      "actual_baud": 37878.78787878788,
+      "error_percent": -1.3573232323232265,
+      "code_bytes": 256,
+      "native_boot_sha256": "6db0fc1103b15d06d301105f5b64c15bda0e8b54765a932a8cb7f0abebb47902",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "baud": 57600,
+      "ubrr": 21,
+      "actual_baud": 56818.181818181816,
+      "error_percent": -1.3573232323232376,
+      "code_bytes": 256,
+      "native_boot_sha256": "d2c1cd6e99f12d8ba0c94f56f42d94d753d6c0591f8af1df90ed5945e0481423",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega168",
+      "cpu_hz": 20000000,
+      "baud": 115200,
+      "ubrr": 10,
+      "actual_baud": 113636.36363636363,
+      "error_percent": -1.3573232323232376,
+      "code_bytes": 256,
+      "native_boot_sha256": "615c3f732feb262db097b94895fee44d1df0dd9061a29a537ee62550c6c03cfb",
+      "native_fuses": [
+        247,
+        221,
+        254,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 4000000,
+      "baud": 9600,
+      "ubrr": 25,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "8c0c4325d351f75014e8d4475aabf33956624a49510febc4f954a20a37731489",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 4000000,
+      "baud": 19200,
+      "ubrr": 12,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "32d27b43578857a92ed1c347837ac851c8d4d520e8946a980181e50ecb299eb4",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 8000000,
+      "baud": 9600,
+      "ubrr": 51,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "e817c9eef391537f31962dd43072c9821e5d6e9308f982403ec5958a9f8bb7b3",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 8000000,
+      "baud": 19200,
+      "ubrr": 25,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "8c0c4325d351f75014e8d4475aabf33956624a49510febc4f954a20a37731489",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 8000000,
+      "baud": 38400,
+      "ubrr": 12,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "32d27b43578857a92ed1c347837ac851c8d4d520e8946a980181e50ecb299eb4",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 12000000,
+      "baud": 9600,
+      "ubrr": 77,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "37c45e8fa733b359b62bb6506fb188415866f5cc1c723e004c0b967f2b40023f",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 12000000,
+      "baud": 19200,
+      "ubrr": 38,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "8fc29fe11cb5cbd3ba2176c63c84523a186ace21dd3c7eb06e0498413801c343",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 12000000,
+      "baud": 57600,
+      "ubrr": 12,
+      "actual_baud": 57692.307692307695,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "32d27b43578857a92ed1c347837ac851c8d4d520e8946a980181e50ecb299eb4",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 16000000,
+      "baud": 9600,
+      "ubrr": 103,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "8ecf1107aa02787032f7f13aa38bf4245ba3da802653fc1e1688c99ee2d7e5fa",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 16000000,
+      "baud": 19200,
+      "ubrr": 51,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "e817c9eef391537f31962dd43072c9821e5d6e9308f982403ec5958a9f8bb7b3",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 16000000,
+      "baud": 38400,
+      "ubrr": 25,
+      "actual_baud": 38461.53846153846,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "8c0c4325d351f75014e8d4475aabf33956624a49510febc4f954a20a37731489",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "baud": 9600,
+      "ubrr": 129,
+      "actual_baud": 9615.384615384615,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "294e1e6ad3417ab94e51531ac4d2adc62c8cf9fcbc198d6274e3aa4b14e4ba3f",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "baud": 19200,
+      "ubrr": 64,
+      "actual_baud": 19230.76923076923,
+      "error_percent": 0.1602564102564097,
+      "code_bytes": 256,
+      "native_boot_sha256": "56463e45c8d38bd8d81cf8c9696d7740d59c13ed302ac7fbe430c7efd7d923d1",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "baud": 38400,
+      "ubrr": 32,
+      "actual_baud": 37878.78787878788,
+      "error_percent": -1.3573232323232265,
+      "code_bytes": 256,
+      "native_boot_sha256": "2ecc3e0a753f83ef7efe3bc46e52e2ce2138a69ce35fd13c1b27197dad10b25d",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "baud": 57600,
+      "ubrr": 21,
+      "actual_baud": 56818.181818181816,
+      "error_percent": -1.3573232323232376,
+      "code_bytes": 256,
+      "native_boot_sha256": "ad8b588a279842fa0baaaf071a6b4cbe949d6d46241b7cf948d32e15bb563bf7",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    },
+    {
+      "mcu": "atmega328p",
+      "cpu_hz": 20000000,
+      "baud": 115200,
+      "ubrr": 10,
+      "actual_baud": 113636.36363636363,
+      "error_percent": -1.3573232323232376,
+      "code_bytes": 256,
+      "native_boot_sha256": "ee32dc10cc40e795271965ca143c14900797b88126eae4fe6de21390a558a44b",
+      "native_fuses": [
+        247,
+        222,
+        253,
+        239
+      ]
+    }
+  ],
+  "source_sha256": {
+    "m8_de": "111728d119803084b4a8390d15d9d57266d2441f71361fa2c65e41ef07bf3c57",
+    "m8_node": "10a05aab8ed9f9572d738b0236e4912f3065f7c26b125c84ab76d098c3c405fb",
+    "m16_de": "87e0da108d22615b761e05d6d6d71587859665a85abc19f5d9a65816255361c8",
+    "m16_node": "25e18bf9b2d3f9aa568c7f1e4772a026dbe6a89ecae89ba841eb7b2796ed8b96",
+    "modern_de": "3cdad4e121506818f21c15bc471bf83ec500194879ee8ce8d50e897296a9ad34",
+    "modern_node": "325814cd8314cba3b5c729f0b17c5b991f81a20b408bc8ccaf0132419f99b4e6"
+  }
+}

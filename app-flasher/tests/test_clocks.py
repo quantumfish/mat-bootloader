@@ -49,6 +49,13 @@ class ClockProfiles(unittest.TestCase):
                                 with self.assertRaises(ValueError):inspect(corrupted,baud,0x123456)
         self.assertGreater(expected,700)
 
+    def test_normal_uart_rounding_examples_and_u2x_only_pairs(self):
+        self.assertEqual(allowed_bauds(4000000),(9600,19200,250000))
+        self.assertEqual(allowed_bauds(8000000),(9600,19200,38400,250000))
+        self.assertEqual(allowed_bauds(12000000),(9600,19200,57600,250000))
+        self.assertEqual(allowed_bauds(16000000),(9600,19200,38400,250000))
+        self.assertEqual(allowed_bauds(20000000),(9600,19200,38400,57600,115200,250000))
+
     def test_bad_clock_uart_pairs_fail_before_opening_hardware(self):
         for mcu,hz,baud in (('atmega8l',16000000,250000),('atmega16l',12000000,250000),
                             ('atmega16',20000000,250000),('atmega328pb',16000000,115200),

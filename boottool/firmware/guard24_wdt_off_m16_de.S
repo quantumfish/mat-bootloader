@@ -115,8 +115,11 @@
 #if (F_CPU != 3686400UL && F_CPU != 4000000UL && F_CPU != 7372800UL && F_CPU != 8000000UL && F_CPU != 12000000UL && F_CPU != 16000000UL && F_CPU != 20000000UL)
 #error Unsupported CPU clock
 #endif
-#if (F_CPU % (16UL * BAUD_RATE)) != 0 || (F_CPU / (16UL * BAUD_RATE)) < 1 || (F_CPU / (16UL * BAUD_RATE)) > 256
-#error Normal UART needs an exact 8-bit divider
+/* Nearest normal-speed divider; no U2X, at most 2% nominal baud error. */
+#define MAT_UART_DIV ((F_CPU + 8UL * BAUD_RATE) / (16UL * BAUD_RATE))
+#define MAT_UART_EXPECTED (16UL * BAUD_RATE * MAT_UART_DIV)
+#if MAT_UART_DIV < 1 || MAT_UART_DIV > 256 || F_CPU * 100UL < MAT_UART_EXPECTED * 98UL || F_CPU * 100UL > MAT_UART_EXPECTED * 102UL
+#error Normal UART divider exceeds 8 bits or 2 percent error
 #endif
 #if !defined(MAT_WDTON_FUSE_PROGRAMMED) || MAT_WDTON_FUSE_PROGRAMMED != 0
 #error WDT-off handoff requires WDTON unprogrammed (1), where present
@@ -202,7 +205,7 @@ boot_enable:
 /* Configure UART only on actual boot entry, preserving reset UBRR on a
  * direct application handoff. UBRRH=0 and normal 8N1 are reset guarantees. */
 uart_baud_value:
-    ldi r24,(F_CPU/(16*BAUD_RATE)-1)
+    ldi r24,(MAT_UART_DIV-1)
     out IO(UBRRL),r24
 watchdog_setting:
     /* r19=18 is immutable and was initialized before the first reset scan. */

@@ -47,7 +47,9 @@ def allowed_clocks(mcu='atmega8l'):
 
 def allowed_bauds(cpu_hz):
     if cpu_hz not in CLOCKS:raise ValueError('Unsupported clock')
-    return tuple(baud for baud in BAUDS if cpu_hz%(16*baud)==0 and 0<=cpu_hz//(16*baud)-1<=255)
+    return tuple(baud for baud in BAUDS
+                 if 1<=(divider:=(cpu_hz+8*baud)//(16*baud))<=256
+                 and abs(cpu_hz-16*baud*divider)*100<=2*16*baud*divider)
 
 def parse_clock(value):
     """CLI clock in Hz; accept the L/UL suffix used by Arduino build.f_cpu."""
@@ -67,7 +69,7 @@ def resolve_clock(cpu_hz=None,baud=115200,mcu='atmega8l'):
 def validate_baud(baud,mcu='atmega8l',cpu_hz=None):
     hz=resolve_clock(cpu_hz,baud,mcu)
     if baud not in BAUDS:raise ValueError('Unsupported boot baud')
-    if baud not in allowed_bauds(hz):raise ValueError(f'{baud} baud has no exact normal-UART divisor at {hz/1000000:g} MHz')
+    if baud not in allowed_bauds(hz):raise ValueError(f'{baud} baud exceeds the 2% normal-UART divider error limit at {hz/1000000:g} MHz')
     return baud
 
 def crc8(data):

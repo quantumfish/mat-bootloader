@@ -18,6 +18,7 @@ static void finish_worker(gui_state *g)
 static void begin_discovery(gui_state *g,int manual)
 {
     if(g->worker){g->rescan_pending=1;return;}
+    SetWindowTextW(g->log,L"");g->log_characters=0;
     clear_detected_programmer(g,L"Programmer (automatic)\r\nSearching and checking the selected MCU...");
     g->rescan_pending=0;g->search_manual=manual!=0;g->search_all=manual==2;g->discovering=1;
     strcpy(g->search_mcu,g->config.mcu);

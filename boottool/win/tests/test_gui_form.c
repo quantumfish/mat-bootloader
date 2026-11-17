@@ -85,17 +85,17 @@ int main(void) {
         if(fields[i].offset==offsetof(mat_config,profile_name))assert(fields[i].readonly);
     }
     assert(led&&level&&led->column==level->column&&led->row==level->row&&level->inline_position);
-    fake_set_text(CTRL(&g,supply_mv),L"5000");refresh_dependencies(&g);
+    select_key(CTRL(&g,supply_mv),3);refresh_dependencies(&g);
     assert(control(CTRL(&g,bod_mv))->count==3&&has_key(CTRL(&g,bod_mv),2));
     select_key(CTRL(&g,bod_mv),2);refresh_dependencies(&g);
     assert(collect_config(&g,&c,&error)&&c.bod_mv==4000&&c.lfuse==0x3f);
-    fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+    select_key(CTRL(&g,supply_mv),2);refresh_dependencies(&g);
     assert(!has_key(CTRL(&g,bod_mv),2));
     assert(collect_config(&g,&c,&error)&&c.bod_mv==2700&&c.lfuse==0xbf);
-    fake_set_text(CTRL(&g,supply_mv),L"2900");refresh_dependencies(&g);
+    select_key(CTRL(&g,supply_mv),1);refresh_dependencies(&g);
     assert(control(CTRL(&g,bod_mv))->count==1);
     assert(collect_config(&g,&c,&error)&&c.bod_mv==0);
-    fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+    select_key(CTRL(&g,supply_mv),2);refresh_dependencies(&g);
     select_key(CTRL(&g,bod_mv),1);refresh_dependencies(&g);
     select_key(CTRL(&g,clock_type),1);refresh_dependencies(&g);
     assert(collect_config(&g,&c,&error)&&!strcmp(c.clock_startup,"6ck_65ms")&&!c.crystal_full_swing);
@@ -157,22 +157,22 @@ int main(void) {
      strcpy(g.search_mcu,"atmega8l");list.count=1;
      strcpy(list.devices[0].type,"stk500v2");strcpy(list.devices[0].port,"COM23");
      show_no_target(&g,&list);
-     assert(wcsstr(control(g.programmer_summary)->text,L"не отвечает ни на одном"));
+     assert(wcsstr(control(g.programmer_summary)->text,L"not responding on any programmer"));
      assert(wcsstr(control(g.programmer_summary)->text,L"stk500v2 (COM23)"));
      assert(!g.programmer_ready&&!control(g.buttons[3])->enabled&&!control(g.buttons[4])->enabled);
      list.count=4;list.devices[1]=list.devices[2]=list.devices[3]=list.devices[0];
-     show_no_target(&g,&list);assert(wcsstr(control(g.programmer_summary)->text,L"ещё 1"));
+     show_no_target(&g,&list);assert(wcsstr(control(g.programmer_summary)->text,L"1 more"));
      memset(&list,0,sizeof(list));show_no_programmer(&g,&list);
-     assert(wcsstr(control(g.programmer_summary)->text,L"Программаторы не найдены")&&!wcsstr(control(g.programmer_summary)->text,L"Ошибка COM"));
+     assert(wcsstr(control(g.programmer_summary)->text,L"No programmers found")&&!wcsstr(control(g.programmer_summary)->text,L"COM port error"));
      wcscpy(list.diagnostics,L"COM23: Win32 433 — device unavailable");show_no_programmer(&g,&list);
-     assert(wcsstr(control(g.programmer_summary)->text,L"Ошибка COM-порта")&&wcsstr(control(g.programmer_summary)->text,L"COM23: Win32 433"));
+     assert(!wcsstr(control(g.programmer_summary)->text,L"COM port error")&&!wcsstr(control(g.programmer_summary)->text,L"COM23"));
     }
     /* Changing MCU changes provenance/fuses together, displays required
      * voltage, and uses the new MCU's ISP pin map in the modal dialog. */
     mat_config_defaults(&g.config);g.accepted_pins=g.config;g.shared_consent=0;display_config(&g);
     select_key(CTRL(&g,mcu),2);assert(change_mcu(&g,&error));
     assert(!strcmp(g.config.mcu,"atmega16")&&g.config.supply_mv==5000);
-    assert(!wcscmp(control(CTRL(&g,supply_mv))->text,L"5000"));
+    assert(control(CTRL(&g,supply_mv))->keys[control(CTRL(&g,supply_mv))->selected]==3);
     assert(collect_config(&g,&c,&error)&&mat_validate_config(&c,1,&error));
     assert(!strcmp(c.bootloader_version,mat_find_mcu_profile("atmega16")->boot_version));
     assert(!strcmp(c.template_source_sha256,mat_find_mcu_profile("atmega16")->source_sha256));
@@ -182,7 +182,7 @@ int main(void) {
     modal_answer=IDYES;assert(confirm_isp_selection(&g,&c));
     assert(collect_config(&g,&c,&error)&&c.shared_isp_pins_confirmed&&mat_validate_config(&c,1,&error));
     fake_set_text(CTRL(&g,led),L"D5");select_key(CTRL(&g,mcu),3);assert(change_mcu(&g,&error));
-    fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+    select_key(CTRL(&g,supply_mv),2);refresh_dependencies(&g);
     assert(collect_config(&g,&c,&error)&&!strcmp(c.mcu,"atmega16l")&&c.supply_mv==3300);
     assert(!has_key(CTRL(&g,bod_mv),2));
     select_key(CTRL(&g,mcu),4);assert(change_mcu(&g,&error));
@@ -193,11 +193,11 @@ int main(void) {
         assert(mat_validate_config(&c,1,&error)&&mat_find_mcu_profile(c.mcu)->has_efuse);
         assert(wcsstr(control(g.fuse_summary)->text,L"Extended="));
         assert(control(CTRL(&g,bod_mv))->count==2&&!has_key(CTRL(&g,bod_mv),2)&&!has_key(CTRL(&g,bod_mv),3));
-        fake_set_text(CTRL(&g,supply_mv),L"5000");refresh_dependencies(&g);
+        select_key(CTRL(&g,supply_mv),3);refresh_dependencies(&g);
         assert(has_key(CTRL(&g,bod_mv),3)&&!has_key(CTRL(&g,bod_mv),2));
         select_key(CTRL(&g,bod_mv),3);refresh_dependencies(&g);
         assert(collect_config(&g,&c,&error)&&c.bod_mv==4300);
-        fake_set_text(CTRL(&g,supply_mv),L"3300");refresh_dependencies(&g);
+        select_key(CTRL(&g,supply_mv),2);refresh_dependencies(&g);
         assert(!has_key(CTRL(&g,bod_mv),3)&&collect_config(&g,&c,&error)&&c.bod_mv==2700);
         fake_set_text(CTRL(&g,led),L"B5");assert(read_form(&g,&c,&error,0));
         assert(mat_shared_isp_required(&c)&&!strcmp(mat_isp_pin_role(c.mcu,c.led),"SCK"));
@@ -224,7 +224,7 @@ int main(void) {
      assert(collect_config(&g,&c,&error)&&!c.de_enabled&&c.de.port=='B'&&c.de.bit==3&&!mat_shared_isp_required(&c));
      fake_set_text(CTRL(&g,led),L"B4");assert(read_form(&g,&c,&error,0));modal_answer=IDYES;
      assert(confirm_isp_selection(&g,&c)&&modal_count==before_modal+1);
-     assert(wcsstr(last_modal,L"DE/RE: не используется\n")&&wcsstr(last_modal,L"LED: PB4 MISO\n"));
+     assert(wcsstr(last_modal,L"DE/RE: not used\n")&&wcsstr(last_modal,L"LED: PB4 MISO\n"));
      fake_set_text(CTRL(&g,led),L"D5");assert(read_form(&g,&c,&error,0));assert(confirm_isp_selection(&g,&c));
      before_modal=modal_count;modal_answer=IDNO;select_key(CTRL(&g,de_enabled),0);assert(change_mcu(&g,&error));
      assert(modal_count==before_modal+1&&!g.config.de_enabled&&!control(CTRL(&g,de))->enabled);
@@ -294,7 +294,7 @@ int main(void) {
         assert(mat_config_set_mcu(&g.config,mcu_choices[m].text,&error));
         if(source){strcpy(g.config.clock_type,"external_clock");strcpy(g.config.clock_startup,"6ck_65ms");g.config.crystal_full_swing=0;}
         assert(mat_config_set_clock(&g.config,7372800,&error));display_config(&g);
-        for(unsigned frequency=0;frequency<7;++frequency){
+        for(unsigned frequency=0;frequency<COUNT(frequency_choices);++frequency){
             unsigned hz=frequency_choices[frequency].value;
             int allowed=mat_clock_allowed(g.config.mcu,hz)&&(m!=11||source||hz<=16000000u);
             assert(has_key(CTRL(&g,cpu_hz),frequency)==allowed);
@@ -308,14 +308,44 @@ int main(void) {
     mat_config_defaults(&g.config);assert(mat_config_set_mcu(&g.config,"atmega328p",&error));display_config(&g);
     select_key(CTRL(&g,cpu_hz),5);assert(!change_clock(&g,&error));
     assert(g.config.cpu_hz==7372800&&g.config.supply_mv==3300);
-    fake_set_text(CTRL(&g,supply_mv),L"5000");select_key(CTRL(&g,cpu_hz),6);assert(change_clock(&g,&error));
-    assert(g.config.cpu_hz==20000000&&g.config.crystal_full_swing);
+    select_key(CTRL(&g,supply_mv),3);select_key(CTRL(&g,cpu_hz),5);assert(change_clock(&g,&error));
+    assert(g.config.cpu_hz==16000000);
+    assert(COUNT(frequency_choices)==6&&!has_key(CTRL(&g,cpu_hz),6));
+    /* The complete form remains usable while discovery holds its own MCU snapshot. */
+    g.worker=(HANDLE)1;g.discovering=1;
     select_key(CTRL(&g,mcu),11);assert(change_mcu(&g,&error));
-    assert(g.config.cpu_hz==7372800&&!has_key(CTRL(&g,cpu_hz),6));
-    select_key(CTRL(&g,clock_type),1);assert(change_clock(&g,&error));assert(has_key(CTRL(&g,cpu_hz),6));
-    select_key(CTRL(&g,cpu_hz),6);assert(change_clock(&g,&error)&&g.config.cpu_hz==20000000);
-    select_key(CTRL(&g,clock_type),0);assert(change_clock(&g,&error)&&g.config.cpu_hz==7372800);
-    puts("PASS production form logic: seven clocks, exact UART/source/voltage filtering, all twelve MCU transitions, contiguous328 DE/no-DE personalizing and reserved-tail verification, ISP consent, automatic fuses/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
+    assert(!strcmp(g.config.mcu,"atmega328pb"));
+    g.worker=NULL;g.discovering=0;
+    /* All three sources, fixed RC frequency, safe fuses and JSON round-trip. */
+    for(i=0;i<COUNT(mcu_choices);++i){
+        mat_config restored;char json[8192];
+        mat_config_defaults(&g.config);g.config.supply_mv=5000;
+        assert(mat_config_set_mcu(&g.config,mcu_choices[i].text,&error));display_config(&g);
+        assert(control(CTRL(&g,clock_type))->count==3);
+        select_key(CTRL(&g,clock_type),2);assert(change_clock(&g,&error));
+        assert(collect_config(&g,&c,&error)&&c.cpu_hz==8000000&&!strcmp(c.clock_type,"internal_rc"));
+        assert(control(CTRL(&g,cpu_hz))->count==1&&!control(CTRL(&g,cpu_hz))->enabled);
+        assert(!control(CTRL(&g,crystal_full_swing))->enabled);
+        assert(mat_config_format(&c,json,sizeof(json),&error)&&mat_config_parse(json,strlen(json),&restored,&error));
+        assert(restored.lfuse==c.lfuse&&!strcmp(restored.clock_type,"internal_rc"));
+        select_key(CTRL(&g,clock_type),0);assert(change_clock(&g,&error));
+        assert(control(CTRL(&g,cpu_hz))->enabled);
+    }
+    /* 1.8 V modern profile: 4 MHz low-power crystal, BOD off; 8 MHz refused. */
+    mat_config_defaults(&g.config);assert(mat_config_set_mcu(&g.config,"atmega328pb",&error));display_config(&g);
+    select_key(CTRL(&g,cpu_hz),1);assert(change_clock(&g,&error));
+    select_key(CTRL(&g,supply_mv),0);refresh_dependencies(&g);
+    assert(collect_config(&g,&c,&error)&&c.supply_mv==1800&&c.bod_mv==0&&c.cpu_hz==4000000);
+    assert(!c.crystal_full_swing&&c.lfuse==0xfd);
+    select_key(CTRL(&g,clock_type),2);assert(!change_clock(&g,&error));
+    select_key(CTRL(&g,supply_mv),1);refresh_dependencies(&g);
+    select_key(CTRL(&g,clock_type),2);assert(change_clock(&g,&error));
+    assert(collect_config(&g,&c,&error)&&c.supply_mv==2700&&c.cpu_hz==8000000&&c.bod_mv==0);
+    assert(!CTRL(&g,profile_name));
+    assert(gui_config_supported(&c,&error));
+    c.cpu_hz=20000000;assert(!gui_config_supported(&c,&error));
+    c.cpu_hz=8000000;c.supply_mv=2900;assert(!gui_config_supported(&c,&error));
+    puts("PASS production form logic: six GUI clocks + fixed internal RC, exact UART/source/voltage filtering, all twelve MCU transitions, contiguous328 DE/no-DE personalizing and reserved-tail verification, ISP consent, automatic fuses/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
     return 0;
 }
 

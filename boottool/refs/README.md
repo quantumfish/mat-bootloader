@@ -1,5 +1,10 @@
 # Verification reports
 
+For 0.8.1, `normal-baud-gnu-verification.json` adds 70 GNU/native comparisons
+for rounded normal-UART divisors. Firmware preprocessing/source fingerprints
+changed; the previously supported clock/baud images retain their machine code.
+The reports listed below retain the original 0.8.0 qualification and source hashes.
+
 The current 0.8.0 power-entry firmware is covered by:
 
 - `wdt-off-model-verification.json`: GNU byte comparison and strict execution models.
