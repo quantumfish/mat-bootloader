@@ -62,13 +62,13 @@ static int has_key(HWND h,LPARAM key) {
     return 0;
 }
 int main(void) {
-    gui_state g;fake_control controls[FIELD_COUNT],extra[8];size_t i;
+    gui_state g;fake_control controls[FIELD_COUNT],extra[9];size_t i;
     mat_config c;mat_error error;const field_spec *led=NULL,*level=NULL;
     memset(&g,0,sizeof(g));memset(controls,0,sizeof(controls));memset(extra,0,sizeof(extra));
     for(i=0;i<FIELD_COUNT;++i){g.edits[i]=(HWND)&controls[i];controls[i].enabled=1;}
     g.path_label=(HWND)&extra[0];g.status=(HWND)&extra[1];g.fuse_summary=(HWND)&extra[2];
-    g.probe_button=(HWND)&extra[3];g.programmer_summary=(HWND)&extra[4];g.programmed_id=(HWND)&extra[7];
-    g.buttons[3]=(HWND)&extra[5];g.buttons[4]=(HWND)&extra[6];
+    g.probe_button=(HWND)&extra[3];g.programmer_summary=(HWND)&extra[4];g.programmed_id=(HWND)&extra[7];g.settings_status=(HWND)&extra[8];
+    g.buttons[2]=(HWND)&extra[5];g.buttons[3]=(HWND)&extra[6];
     mat_config_defaults(&g.config);g.accepted_pins=g.config;display_config(&g);
     assert(g.config.supply_mv==3300&&g.config.bod_mv==2700);
     assert(g.config.de_enabled&&control(CTRL(&g,de))->enabled);
@@ -130,7 +130,7 @@ int main(void) {
      strcpy(device.type,"usbasp");strcpy(device.port,"usb:002:014");wcscpy(device.label,L"USBasp — selected MCU found");
      device.target_checked=1;device.target_matches=1;strcpy(g.search_mcu,"atmega8l");
      use_detected_programmer(&g,&device);
-     assert(g.programmer_ready&&control(g.buttons[3])->enabled&&control(g.buttons[4])->enabled);
+     assert(g.programmer_ready&&control(g.buttons[2])->enabled&&control(g.buttons[3])->enabled);
      assert(wcsstr(control(g.programmer_summary)->text,L"USBasp")&&wcsstr(control(g.programmer_summary)->text,L"atmega8l"));
      assert(collect_config(&g,&c,&error)&&!strcmp(c.programmer,"usbasp")&&!strcmp(c.programmer_port,"usb:002:014")&&!strcmp(c.usbasp_sck_mode,"auto"));
      strcpy(device.type,"stk500v2");strcpy(device.port,"COM21");device.serial_baud=115200;
@@ -151,7 +151,7 @@ int main(void) {
      }
      clear_detected_programmer(&g,L"Searching...");
      assert(!*control(g.programmed_id)->text);
-     assert(!g.programmer_ready&&!control(g.buttons[3])->enabled&&!control(g.buttons[4])->enabled);
+     assert(!g.programmer_ready&&!control(g.buttons[2])->enabled&&!control(g.buttons[3])->enabled);
     }
     {mat_programmer_list list;memset(&list,0,sizeof(list));
      strcpy(g.search_mcu,"atmega8l");list.count=1;
@@ -159,7 +159,7 @@ int main(void) {
      show_no_target(&g,&list);
      assert(wcsstr(control(g.programmer_summary)->text,L"not responding on any programmer"));
      assert(wcsstr(control(g.programmer_summary)->text,L"stk500v2 (COM23)"));
-     assert(!g.programmer_ready&&!control(g.buttons[3])->enabled&&!control(g.buttons[4])->enabled);
+     assert(!g.programmer_ready&&!control(g.buttons[2])->enabled&&!control(g.buttons[3])->enabled);
      list.count=4;list.devices[1]=list.devices[2]=list.devices[3]=list.devices[0];
      show_no_target(&g,&list);assert(wcsstr(control(g.programmer_summary)->text,L"1 more"));
      memset(&list,0,sizeof(list));show_no_programmer(&g,&list);
@@ -345,6 +345,29 @@ int main(void) {
     assert(gui_config_supported(&c,&error));
     c.cpu_hz=20000000;assert(!gui_config_supported(&c,&error));
     c.cpu_hz=8000000;c.supply_mv=2900;assert(!gui_config_supported(&c,&error));
+    /* Live validation: no focus changes or modal spam while typing. */
+    mat_config_defaults(&g.config);g.accepted_pins=g.config;g.shared_consent=0;
+    g.programmer_ready=1;display_config(&g);
+    assert(g.settings_valid&&control(g.buttons[2])->enabled&&control(g.buttons[3])->enabled);
+    {int dialogs=modal_count;mat_programmer_device found={0};
+     fake_set_text(CTRL(&g,bus_address),L"");refresh_dependencies(&g);
+     assert(!g.settings_valid&&!control(g.buttons[2])->enabled&&!control(g.buttons[3])->enabled);
+     assert(wcsstr(control(g.settings_status)->text,L"Bus address"));
+     fake_set_text(CTRL(&g,bus_address),L"256");refresh_dependencies(&g);
+     assert(!g.settings_valid);
+     /* Even a successful programmer result cannot re-enable invalid settings. */
+     strcpy(g.search_mcu,"atmega8l");strcpy(found.type,"usbasp");strcpy(found.port,"usb");
+     found.target_checked=found.target_matches=1;use_detected_programmer(&g,&found);
+     assert(!control(g.buttons[2])->enabled&&!g.settings_valid);
+     fake_set_text(CTRL(&g,bus_address),L"1");refresh_dependencies(&g);
+     assert(g.settings_valid&&control(g.buttons[2])->enabled);
+     fake_set_text(CTRL(&g,led),L"D");refresh_dependencies(&g);
+     assert(!g.settings_valid&&!control(g.buttons[2])->enabled);
+     fake_set_text(CTRL(&g,led),L"D2");refresh_dependencies(&g);
+     assert(!g.settings_valid); /* LED and DE conflict despite valid pin syntax. */
+     fake_set_text(CTRL(&g,led),L"D5");refresh_dependencies(&g);
+     assert(g.settings_valid&&control(g.buttons[2])->enabled&&modal_count==dialogs);
+    }
     puts("PASS production form logic: six GUI clocks + fixed internal RC, exact UART/source/voltage filtering, all twelve MCU transitions, contiguous328 DE/no-DE personalizing and reserved-tail verification, ISP consent, automatic fuses/BOD, Unicode and programmer readiness; in-memory controls, no hardware.");
     return 0;
 }

@@ -12,7 +12,7 @@
 #include <wchar.h>
 #include <wctype.h>
 
-enum { ID_LOAD = 100, ID_SAVE, ID_VALIDATE, ID_PROGRAM, ID_VERIFY, ID_CANCEL, ID_PROBE, ID_FIND_ALL };
+enum { ID_LOAD = 100, ID_SAVE, ID_PROGRAM, ID_VERIFY, ID_CANCEL, ID_PROBE, ID_FIND_ALL };
 enum { WM_MAT_LOG = WM_APP + 1, WM_MAT_DONE, WM_MAT_STAGE, WM_MAT_DISCOVERED, WM_MAT_SEARCH };
 #include "gui_fields.h"
 
@@ -97,11 +97,11 @@ static void enable_controls(gui_state *g, int enabled)
 {
     size_t i;int updating=g->updating;g->updating=1;
     for (i = 0; i < FIELD_COUNT; ++i) EnableWindow(g->edits[i], enabled||g->discovering);
-    for (i = 0; i < 5u; ++i) EnableWindow(g->buttons[i], enabled);
-    EnableWindow(g->buttons[5], !enabled);
+    for (i = 0; i < 4u; ++i) EnableWindow(g->buttons[i], enabled);
+    EnableWindow(g->buttons[4], !enabled);
     EnableWindow(g->probe_button, enabled);
+    EnableWindow(g->buttons[2],enabled&&g->programmer_ready);
     EnableWindow(g->buttons[3],enabled&&g->programmer_ready);
-    EnableWindow(g->buttons[4],enabled&&g->programmer_ready);
     g->updating=updating;
     if (enabled||g->discovering) refresh_dependencies(g);
 }
@@ -154,12 +154,12 @@ static void layout(gui_state *g, int width, int height)
     size_t i;
     int column_width=(width-48)/2, label_width=188;
     int form_y=88,row_height=height<800?30:34,help_y=form_y+10*row_height+8;
-    int log_y=help_y+75;
-    static const int button_x[]={16,110,204,320,460,556};
-    static const int button_width[]={88,88,110,134,90,86};
+    int log_y=help_y+122;
+    static const int button_x[]={16,110,204,344,440};
+    static const int button_width[]={88,88,134,90,86};
     MoveWindow(g->path_label,16,10,width-32,24,TRUE);
-    for(i=0;i<6u;++i) MoveWindow(g->buttons[i],button_x[i],40,button_width[i],30,TRUE);
-    MoveWindow(g->probe_button,656,40,170,30,TRUE);
+    for(i=0;i<5u;++i) MoveWindow(g->buttons[i],button_x[i],40,button_width[i],30,TRUE);
+    MoveWindow(g->probe_button,540,40,170,30,TRUE);
     for(i=0;i<FIELD_COUNT;++i) {
         const field_spec *f=&fields[i];int x=16+f->column*(column_width+16),y=form_y+f->row*row_height;
         int edit_x=x+label_width+4,edit_width=column_width-label_width-8;
@@ -174,8 +174,9 @@ static void layout(gui_state *g, int width, int height)
     MoveWindow(g->programmer_summary,16+column_width+16,form_y+5*row_height,column_width,4*row_height,TRUE);
     MoveWindow(g->programmed_id,16+column_width+16,form_y+9*row_height,column_width,24,TRUE);
     MoveWindow(g->fuse_summary,16,help_y,width-32,23,TRUE);
-    MoveWindow(g->status,16,help_y+25,width-32,22,TRUE);
-    MoveWindow(g->progress_bar,16,help_y+50,width-32,18,TRUE);
+    MoveWindow(g->settings_status,16,help_y+25,width-32,44,TRUE);
+    MoveWindow(g->status,16,help_y+72,width-32,22,TRUE);
+    MoveWindow(g->progress_bar,16,help_y+97,width-32,18,TRUE);
     MoveWindow(g->log,16,log_y,width-32,height-log_y-16>48?height-log_y-16:48,TRUE);
 }
 
@@ -190,7 +191,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
     if (!g) return DefWindowProcW(window, message, wparam, lparam);
     switch (message) {
     case WM_CREATE: {
-        static const wchar_t *const button_labels[] = { L"Load JSON", L"Save JSON", L"Validate / plan", L"Program + Verify", L"Verify", L"Cancel" };
+        static const wchar_t *const button_labels[] = { L"Load JSON", L"Save JSON", L"Program + Verify", L"Verify", L"Cancel" };
         size_t i;
         {HDC dc=GetDC(window);int dpi=dc?GetDeviceCaps(dc,LOGPIXELSY):96;
          if(dc) ReleaseDC(window,dc);
@@ -198,7 +199,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
                             DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH,L"Segoe UI");
          if(!g->font) g->font=(HFONT)GetStockObject(DEFAULT_GUI_FONT);}
         g->path_label = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_PATHELLIPSIS, 0, 0, 0, 0, window, NULL, NULL, NULL);
-        for (i = 0; i < 6u; ++i) g->buttons[i] = CreateWindowW(L"BUTTON", button_labels[i],
+        for (i = 0; i < 5u; ++i) g->buttons[i] = CreateWindowW(L"BUTTON", button_labels[i],
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 0, 0, 0, 0, window, (HMENU)(INT_PTR)(ID_LOAD + i), NULL, NULL);
         g->probe_button = CreateWindowW(L"BUTTON", L"Find programmer", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_SPLITBUTTON,
             0, 0, 0, 0, window, (HMENU)(INT_PTR)ID_PROBE, NULL, NULL);
@@ -228,6 +229,8 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         SendMessageW(g->programmed_id,WM_SETFONT,(WPARAM)g->font,TRUE);
         g->fuse_summary=CreateWindowW(L"STATIC",L"Fuses are calculated automatically.",WS_CHILD|WS_VISIBLE,0,0,0,0,window,NULL,NULL,NULL);
         SendMessageW(g->fuse_summary,WM_SETFONT,(WPARAM)g->font,TRUE);
+        g->settings_status=CreateWindowW(L"STATIC",L"",WS_CHILD|WS_VISIBLE|SS_EDITCONTROL,0,0,0,0,window,NULL,NULL,NULL);
+        SendMessageW(g->settings_status,WM_SETFONT,(WPARAM)g->font,TRUE);
         g->progress_bar=CreateWindowExW(0,PROGRESS_CLASSW,L"Operation progress",WS_CHILD|WS_VISIBLE,0,0,0,0,window,NULL,NULL,NULL);
         SendMessageW(g->progress_bar,PBM_SETRANGE32,0,100);
         g->boot_tip=CreateWindowExW(WS_EX_TOPMOST,TOOLTIPS_CLASSW,NULL,WS_POPUP|TTS_ALWAYSTIP|TTS_NOPREFIX,0,0,0,0,window,NULL,NULL,NULL);
@@ -242,7 +245,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         g->log = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL,
                                  0, 0, 0, 0, window, NULL, NULL, NULL);
         SendMessageW(g->log, EM_SETLIMITTEXT, 210000, 0);
-        for (i = 0; i < 6u; ++i) SendMessageW(g->buttons[i], WM_SETFONT, (WPARAM)g->font, TRUE);
+        for (i = 0; i < 5u; ++i) SendMessageW(g->buttons[i], WM_SETFONT, (WPARAM)g->font, TRUE);
         SendMessageW(g->path_label, WM_SETFONT, (WPARAM)g->font, TRUE);
         SendMessageW(g->probe_button, WM_SETFONT, (WPARAM)g->font, TRUE);
         SendMessageW(g->status, WM_SETFONT, (WPARAM)g->font, TRUE);
@@ -315,10 +318,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         }
         if (id>=1000u && id<1000u+FIELD_COUNT &&
             (HIWORD(wparam)==CBN_SELCHANGE || HIWORD(wparam)==BN_CLICKED ||
-             (HIWORD(wparam)==EN_CHANGE &&
-              (fields[id-1000u].offset==offsetof(mat_config,supply_mv) ||
-               fields[id-1000u].offset==offsetof(mat_config,de) ||
-               fields[id-1000u].offset==offsetof(mat_config,led))))) {
+             HIWORD(wparam)==EN_CHANGE)) {
             refresh_dependencies(g);
             if(fields[id-1000u].offset==offsetof(mat_config,mcu)) begin_discovery(g,0);
             return 0;
@@ -327,19 +327,12 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         if (id == ID_CANCEL && g->worker) {
             SetEvent(g->cancel_event);
             SetWindowTextW(g->status, L"Cancel requested; current backend command finishes first. No rollback.");
-            EnableWindow(g->buttons[5], FALSE); return 0;
+            EnableWindow(g->buttons[4], FALSE); return 0;
         }
         if (g->worker) return 0;
         if (id == ID_PROGRAM) { begin_operation(g, MAT_OPERATION_PROGRAM); return 0; }
         if (id == ID_VERIFY) { begin_operation(g, MAT_OPERATION_VERIFY); return 0; }
         if (id == ID_PROBE) { begin_discovery(g,1); return 0; }
-        if (id == ID_VALIDATE) {
-            if (!collect_config(g, &config, &error)) { show_error(g, error.message); return 0; }
-            g->config = config; display_config(g);
-            append_log(g, L"Offline validation passed. Plan: preflight -> real UTC ID reservation -> chip erase -> full Flash/EEPROM -> supported extended fuse -> HF then LF fuse -> full readback -> lock EF last.");
-
-            SetWindowTextW(g->status, L"Configuration valid. No hardware/journal was accessed."); return 0;
-        }
         if (id != ID_LOAD && id != ID_SAVE) break;
         if (id == ID_SAVE && !collect_config(g, &config, &error)) { show_error(g, error.message); return 0; }
         path = (wchar_t *)calloc(MAT_PATH_CAP, sizeof(wchar_t));
@@ -454,7 +447,7 @@ int mat_win_gui(HINSTANCE instance)
         if (width > work.right - work.left) width = work.right - work.left;
         if (height > work.bottom - work.top) height = work.bottom - work.top;
     }
-    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.8.1 - AVR factory installer",
+    window = CreateWindowExW(0, wc.lpszClassName, L"MAT BootTool 0.8.2 - AVR factory installer",
                               WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, width, height,
                               NULL, NULL, instance, g);
     if (!window) goto done;

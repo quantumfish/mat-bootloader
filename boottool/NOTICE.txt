@@ -1,3 +1,8 @@
+MAT BootTool 0.8.2, Windows x64, 2026-11-17.
+Automatic form validation replaces the Validate / plan button. Invalid
+settings disable Program + Verify and Verify. JSON is checked before loading.
+See ../docs/release-0.8.2.md for scope and test coverage.
+
 MAT BootTool 0.8.1, Windows x64, 2026-11-17.
 English configuration UI, three clock sources and discrete clock/supply lists.
 Runtime instructions retain the 0.8.0 power-entry layout. UART divider

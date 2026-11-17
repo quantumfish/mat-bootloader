@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define MAT_TOOL_VERSION "0.8.1"
+#define MAT_TOOL_VERSION "0.8.2"
 #define MAT_CONFIG_VERSION 1u
 #define MAT_BOOT_VERSION "mat-guard24-discovery01-id24-256-r7-power-wdt-off-m8"
 #define MAT_SOURCE_SHA256 "111728d119803084b4a8390d15d9d57266d2441f71361fa2c65e41ef07bf3c57"

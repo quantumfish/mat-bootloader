@@ -131,26 +131,51 @@ static void restore_isp_selection(gui_state *g) {
     SendMessageW(CTRL(g,led_enabled),BM_SETCHECK,g->accepted_pins.led_enabled?BST_CHECKED:BST_UNCHECKED,0);
     g->updating=0;
 }
+static int prepare_form_config(gui_state *g,mat_config *config,mat_error *error) {
+    uint8_t low,high,extended;
+    if(!mat_derive_fuses(config,&low,&high,error)||!mat_derive_efuse(config,&extended,error))return 0;
+    config->lfuse=low;config->hfuse=high;config->efuse=extended;
+    config->board_confirmed=0;
+    config->shared_isp_pins_confirmed=g->shared_consent&&shared_assignment_same(config,&g->accepted_pins)&&mat_shared_isp_required(config);
+    return mat_validate_config(config,0,error);
+}
+static void show_settings_validation(gui_state *g,int valid,const char *error) {
+    wchar_t message[768];
+    g->settings_valid=valid;
+    if(valid) wcscpy(message,L"Settings valid.");
+    else if(!mat_win_utf8_to_wide(error,message,768)) wcscpy(message,L"Check the settings.");
+    SetWindowTextW(g->settings_status,message);
+    /* Discovery may finish while the user is editing an invalid field. */
+    EnableWindow(g->buttons[2],valid&&g->programmer_ready&&!g->worker);
+    EnableWindow(g->buttons[3],valid&&g->programmer_ready&&!g->worker);
+}
 static void refresh_dependencies(gui_state *g) {
-    mat_config config;mat_error error;uint8_t low,high,extended;size_t i;unsigned previous_bod;
-    if(g->updating||(g->worker&&!g->discovering)||!read_form(g,&config,&error,0)) return;
-    if(config.supply_mv<1800u||config.supply_mv>5500u) return;
+    mat_config config;mat_error error;size_t i;unsigned previous_bod;
+    if(g->updating||(g->worker&&!g->discovering))return;
+    if(!read_form(g,&config,&error,0)) {
+        SetWindowTextW(g->fuse_summary,L"Fuses: unavailable until settings are valid.");
+        show_settings_validation(g,0,error.message);return;
+    }
     previous_bod=config.bod_mv;g->updating=1;
     for(i=0;i<FIELD_COUNT;++i) if(fields[i].offset==offsetof(mat_config,bod_mv)||fields[i].offset==offsetof(mat_config,clock_startup))
         populate_choice(g,i,&config);
     if(config.supply_mv<2700u || strcmp(config.clock_type,"external_crystal") || !strcmp(config.mcu,"atmega328pb")) SendMessageW(CTRL(g,crystal_full_swing),BM_SETCHECK,BST_UNCHECKED,0);
     EnableWindow(CTRL(g,crystal_full_swing),config.supply_mv>=2700u && !strcmp(config.clock_type,"external_crystal") && strcmp(config.mcu,"atmega328pb"));
-    if(!read_form(g,&config,&error,0)) {g->updating=0;return;}
+    if(!read_form(g,&config,&error,0)) {g->updating=0;show_settings_validation(g,0,error.message);return;}
     EnableWindow(CTRL(g,cpu_hz),strcmp(config.clock_type,"internal_rc")!=0);
     EnableWindow(CTRL(g,de),config.de_enabled);
     EnableWindow(CTRL(g,led),config.led_enabled);EnableWindow(CTRL(g,led_active_level),config.led_enabled);
-    if(mat_derive_fuses(&config,&low,&high,&error)&&mat_derive_efuse(&config,&extended,&error)) {
+    if(prepare_form_config(g,&config,&error)) {
         wchar_t summary[128];
         const mat_mcu_profile *mcu=mat_find_mcu_profile(config.mcu);
-        if(mcu&&mcu->has_efuse) swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Extended=%02X   Lock=EF",low,high,extended);
-        else swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Lock=EF",low,high);
+        if(mcu&&mcu->has_efuse) swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Extended=%02X   Lock=EF",config.lfuse,config.hfuse,config.efuse);
+        else swprintf(summary,128,L"Fuses (automatic): LF=%02X   HF=%02X   Lock=EF",config.lfuse,config.hfuse);
         SetWindowTextW(g->fuse_summary,summary);
-    } else SetWindowTextW(g->fuse_summary,L"Fuses: check the clock and power settings.");
+        show_settings_validation(g,1,NULL);
+    } else {
+        SetWindowTextW(g->fuse_summary,L"Fuses: unavailable until settings are valid.");
+        show_settings_validation(g,0,error.message);
+    }
     if(previous_bod!=config.bod_mv) SetWindowTextW(g->status,L"Brown-out adjusted to match the power supply.");
     g->updating=0;
 }
@@ -194,13 +219,8 @@ static int change_clock(gui_state *g,mat_error *error) {
     g->config=config;display_config(g);return 1;
 }
 static int collect_config(gui_state *g,mat_config *config,mat_error *error) {
-    uint8_t low,high,extended;refresh_dependencies(g);
-    if(!read_form(g,config,error,1)||!mat_derive_fuses(config,&low,&high,error)||
-       !mat_derive_efuse(config,&extended,error)) return 0;
-    config->lfuse=low;config->hfuse=high;config->efuse=extended;
-    config->board_confirmed=0;
-    config->shared_isp_pins_confirmed=g->shared_consent&&shared_assignment_same(config,&g->accepted_pins)&&mat_shared_isp_required(config);
-    return mat_validate_config(config,0,error);
+    refresh_dependencies(g);
+    return read_form(g,config,error,1)&&prepare_form_config(g,config,error);
 }
 static int profile_from_path(const wchar_t *path,mat_config *config,mat_error *error) {
     const wchar_t *name=path,*p;

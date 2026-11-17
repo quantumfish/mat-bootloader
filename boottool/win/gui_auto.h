@@ -20,7 +20,7 @@ static void clear_detected_programmer(gui_state *g,const wchar_t *message)
     g->programmer_ready=0;g->detected_mcu[0]=0;
     SetWindowTextW(g->programmed_id,L"");
     SetWindowTextW(g->programmer_summary,message);
-    EnableWindow(g->buttons[3],FALSE);EnableWindow(g->buttons[4],FALSE);
+    EnableWindow(g->buttons[2],FALSE);EnableWindow(g->buttons[3],FALSE);
 }
 
 static void use_detected_programmer(gui_state *g,const mat_programmer_device *device)
@@ -33,7 +33,7 @@ static void use_detected_programmer(gui_state *g,const mat_programmer_device *de
     mat_win_utf8_to_wide(g->detected_mcu,mcu,24);
     swprintf(summary,512,L"Programmer (automatic)\r\n%ls\r\nMCU: %ls",device->label,mcu);
     SetWindowTextW(g->programmer_summary,summary);
-    EnableWindow(g->buttons[3],g->programmer_ready);EnableWindow(g->buttons[4],g->programmer_ready);
+    refresh_dependencies(g);
 }
 
 /* Only a completed factory Program+Verify publishes the programmed ID. */

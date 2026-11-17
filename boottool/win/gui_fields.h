@@ -66,8 +66,9 @@ static const field_spec fields[] = {
 #define FIELD_COUNT COUNT(fields)
 typedef struct {
     HWND window, labels[FIELD_COUNT], edits[FIELD_COUNT], log, status, path_label;
-    HWND buttons[6], probe_button, fuse_summary;
-    HWND progress_bar, boot_tip, programmer_summary, programmed_id;
+    HWND buttons[5], probe_button, fuse_summary;
+    HWND progress_bar, boot_tip, programmer_summary, programmed_id, settings_status;
+    int settings_valid;
     HFONT font;
     HANDLE worker, cancel_event;
     mat_config config;
