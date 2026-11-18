@@ -37,6 +37,8 @@ typedef struct {
     unsigned vid, pid, serial_baud;
     int native_usb;
     int target_checked, target_matches;
+    int signature_valid;
+    uint8_t signature[3]; /* observed, even when the selected part differs */
     DWORD connection_error;
     wchar_t instance_id[256];
     DWORD identity_ms, target_ms;
@@ -76,6 +78,8 @@ typedef struct {
     uint64_t reserved_slot, reserved_cycle;
     char programmer_sck_mode[16];
     unsigned programmer_sck_hz; /* zero means unknown fixed/jumper clock */
+    int signature_valid;
+    uint8_t signature[3];
     wchar_t job_directory[MAT_PATH_CAP];
     char message[1024];
 } mat_win_result;
@@ -88,7 +92,7 @@ int mat_win_write_new(const wchar_t *path, const void *bytes, size_t length,
 int mat_win_utf8_to_wide(const char *text, wchar_t *output, size_t capacity);
 int mat_win_wide_to_utf8(const wchar_t *text, char *output, size_t capacity);
 int mat_win_run(const mat_win_request *request, mat_win_result *result);
-int mat_win_check_target(const mat_programmer_device *device,const char *mcu,HANDLE cancel_event,mat_error *error);
+int mat_win_check_target(mat_programmer_device *device,const char *mcu,HANDLE cancel_event,mat_error *error);
 int mat_win_cli(int argc, wchar_t **argv);
 int mat_win_gui(HINSTANCE instance);
 void mat_win_console_write(HANDLE stream, const wchar_t *message);

@@ -42,10 +42,13 @@ static int serial_lease(HANDLE *lease,mat_error *error) {
 }
 static BOOL fake_release(HANDLE lease){assert(lease==(HANDLE)(INT_PTR)1);++released;return TRUE;}
 static BOOL fake_close(HANDLE lease){assert(lease==(HANDLE)(INT_PTR)1);++closed;return TRUE;}
-int mat_win_check_target(const mat_programmer_device *device,const char *mcu,HANDLE event,mat_error *error) {
+int mat_win_check_target(mat_programmer_device *device,const char *mcu,HANDLE event,mat_error *error) {
+    int match;
     (void)event;assert(!strcmp(mcu,expected_mcu));visited[checks++]=device->pid;
     if(device->pid==fail_id){discovery_error(error,"cancelled");return -1;}
-    return (matched&(1u<<device->pid))!=0;
+    match=(matched&(1u<<device->pid))!=0;device->signature_valid=1;
+    memcpy(device->signature,mat_find_mcu_profile(match?mcu:"atmega328p")->signature,3);
+    return match;
 }
 void mat_win_remember_programmer(const mat_programmer_device *device){assert(device->target_checked&&device->target_matches);}
 #define ReleaseMutex fake_release
@@ -62,6 +65,8 @@ int main(void) {
     assert(list.count==1&&checks==1&&!com_opened&&released==1&&closed==1);++cases;
     reset(2,3,1u<<2);assert(mat_discover_targets(&list,"atmega8l",NULL,&error,1));
     assert(list.count==2&&checks==2&&!com_opened&&!list.devices[0].target_matches&&list.devices[1].target_matches);++cases;
+    assert(wcsstr(list.devices[0].label,L"ATmega328P (signature 1E 95 0F); different MCU"));
+    assert(wcsstr(list.devices[1].label,L"ATmega8/8L (signature 1E 93 07); selected MCU found"));++cases;
     reset(2,3,1u<<4);assert(mat_discover_targets(&list,"atmega8l",NULL,&error,1));
     assert(list.count==4&&checks==4&&com_opened==2&&visited[0]==1&&visited[3]==4);++cases;
     reset(0,3,1u<<1);assert(mat_discover_targets(&list,"atmega8l",NULL,&error,1));

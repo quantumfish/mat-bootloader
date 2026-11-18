@@ -1,3 +1,5 @@
+#include "target_signature.h"
+#define MAT_PROGRAMMER_SUMMARY_CAP (1024u+MAT_PROGRAMMER_LIMIT*320u)
 /* Use exactly the transport defaults which passed the discovery signature
  * check. Saved JSON transport settings never override a detected device. */
 static void detected_programmer_config(mat_config *config,const mat_programmer_device *device)
@@ -49,19 +51,38 @@ static void show_programmed_id(gui_state *g,const mat_win_result *result)
 /* Keep programmer identification distinct from its target's response. */
 static void show_no_target(gui_state *g,const mat_programmer_list *list)
 {
-    wchar_t text[1024],mcu[24];size_t used;unsigned i;
+    wchar_t text[MAT_PROGRAMMER_SUMMARY_CAP],mcu[24];size_t used;unsigned i;
     mat_win_utf8_to_wide(g->search_mcu,mcu,24);
-    swprintf(text,1024,L"Programmers found: %u.\r\nThe selected MCU %ls is not responding on any programmer.\r\n",list->count,mcu);
+    swprintf(text,MAT_PROGRAMMER_SUMMARY_CAP,L"Selected MCU: %ls\r\nNo verified match. Programmers found: %u.\r\n",mcu,list->count);
     used=wcslen(text);
-    for(i=0;i<list->count&&i<3u;++i) {
-        wchar_t type[32],port[128];
+    for(i=0;i<list->count;++i) {
+        wchar_t type[32],port[128],target[96];
         mat_win_utf8_to_wide(list->devices[i].type,type,32);
         mat_win_utf8_to_wide(list->devices[i].port,port,128);
-        swprintf(text+used,1024-used,L"%ls%ls (%ls)",i?L"; ":L"",type,port);
+        mat_target_description(&list->devices[i],target,96);
+        swprintf(text+used,MAT_PROGRAMMER_SUMMARY_CAP-used,L"%ls (%ls): %ls%ls\r\n",type,port,target,
+            mat_target_differs(&list->devices[i],g->search_mcu)?L" — different MCU":list->devices[i].signature_valid?L" — check failed":L"");
         used=wcslen(text);
     }
-    if(list->count>3u)swprintf(text+used,1024-used,L"; %u more",list->count-3u);
     SetWindowTextW(g->programmer_summary,text);
+}
+
+/* Keep other observed targets visible even when a matching target was found.
+ * This reports only candidates already checked by the quick/full search. */
+static void show_other_targets(gui_state *g,const mat_programmer_list *list)
+{
+    wchar_t text[MAT_PROGRAMMER_SUMMARY_CAP];size_t used;unsigned i,count=0;
+    GetWindowTextW(g->programmer_summary,text,MAT_PROGRAMMER_SUMMARY_CAP);
+    used=wcslen(text);
+    for(i=0;i<list->count;++i) {
+        const mat_programmer_device *device=&list->devices[i];wchar_t type[32],port[128],target[96];
+        if(!device->target_checked||device->target_matches||!mat_target_differs(device,g->search_mcu))continue;
+        mat_win_utf8_to_wide(device->type,type,32);mat_win_utf8_to_wide(device->port,port,128);
+        mat_target_description(device,target,96);
+        swprintf(text+used,MAT_PROGRAMMER_SUMMARY_CAP-used,L"%ls%ls (%ls): %ls\r\n",
+            count++?L"":L"\r\nOther MCUs found:\r\n",type,port,target);used=wcslen(text);
+    }
+    if(count)SetWindowTextW(g->programmer_summary,text);
 }
 
 static void show_no_programmer(gui_state *g,const mat_programmer_list *list)

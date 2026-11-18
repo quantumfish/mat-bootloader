@@ -1,3 +1,4 @@
+#include "target_signature.h"
 /* Check a candidate immediately; quick search never opens later COM ports
  * after a working target was found. Full search uses the same checks. */
 typedef struct {
@@ -10,7 +11,7 @@ typedef struct {
 static int mat_visit_target(void *context,mat_programmer_device *device)
 {
     mat_target_scan *scan=(mat_target_scan*)context;
-    wchar_t label[256];int matches;ULONGLONG start;
+    wchar_t label[256],target[96];int matches;ULONGLONG start;
     if(discovery_cancelled(scan->event)) {
         discovery_error(scan->error,"Programmer search cancelled.");return -1;
     }
@@ -19,7 +20,9 @@ static int mat_visit_target(void *context,mat_programmer_device *device)
     device->target_ms=(DWORD)(GetTickCount64()-start);
     if(matches<0)return -1;
     device->target_checked=1;device->target_matches=matches;
-    swprintf(label,256,L"%.180ls — %ls",device->label,matches?L"selected MCU found":L"selected MCU not detected");
+    mat_target_description(device,target,96);
+    swprintf(label,256,L"%.128ls — %ls%ls",device->label,target,
+        matches?L"; selected MCU found":mat_target_differs(device,scan->mcu)?L"; different MCU":device->signature_valid?L"; check failed":L"");
     wcscpy(device->label,label);
     if(matches)mat_win_remember_programmer(device);
     return matches&&scan->first_match?1:0;

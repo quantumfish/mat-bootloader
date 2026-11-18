@@ -211,7 +211,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
             SendMessageW(g->labels[i], WM_SETFONT, (WPARAM)g->font, TRUE);
             SendMessageW(g->edits[i], WM_SETFONT, (WPARAM)g->font, TRUE);
         }
-        g->programmer_summary=CreateWindowW(L"STATIC",L"Programmer (automatic)",WS_CHILD|WS_VISIBLE|SS_EDITCONTROL,0,0,0,0,window,NULL,NULL,NULL);
+        g->programmer_summary=CreateWindowW(L"EDIT",L"Programmer (automatic)",WS_CHILD|WS_VISIBLE|WS_VSCROLL|ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL,0,0,0,0,window,NULL,NULL,NULL);
         SendMessageW(g->programmer_summary,WM_SETFONT,(WPARAM)g->font,TRUE);
         g->programmed_id=CreateWindowW(L"STATIC",L"",WS_CHILD|WS_VISIBLE,0,0,0,0,window,NULL,NULL,NULL);
         SendMessageW(g->programmed_id,WM_SETFONT,(WPARAM)g->font,TRUE);
@@ -382,10 +382,10 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
         else if(!search->list.count){show_no_programmer(g,&search->list);SetWindowTextW(g->status,L"No USBasp, STK500 or ArduinoISP identified. Check the programmer and target connection.");
             if(g->search_manual) MessageBoxW(window,L"No USBasp, STK500 or ArduinoISP found. Check the board, programmer connections and COM port availability.",L"Find programmer",MB_OK|MB_ICONINFORMATION);}
         else {int selected=mat_win_choose_programmer(g->window,&search->list);
-            if(selected>=0){apply_programmer(g,&search->list.devices[selected]);SetWindowTextW(g->status,L"Programmer selected. Program includes full Verify.");}
+            if(selected>=0){apply_programmer(g,&search->list.devices[selected]);show_other_targets(g,&search->list);SetWindowTextW(g->status,L"Programmer selected. Program includes full Verify.");}
             else {
                 if(selected==-2) {unsigned i;show_no_target(g,&search->list);for(i=0;i<search->list.count;++i)append_log(g,search->list.devices[i].label);}
-                else SetWindowTextW(g->programmer_summary,L"Programmer selection cancelled.");
+                else {SetWindowTextW(g->programmer_summary,L"Programmer selection cancelled.");show_other_targets(g,&search->list);}
                 SetWindowTextW(g->status,selected==-2?L"No programmer has the selected MCU responding. Connect the target and use Find programmer.":L"Programmer selection cancelled. Use Find programmer to choose a device.");
             }}
         free(search);

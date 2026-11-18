@@ -11,7 +11,7 @@
 #include <wchar.h>
 #include <wctype.h>
 typedef struct {
-    wchar_t text[1024],items[16][128];
+    wchar_t text[12000],items[16][128];
     LPARAM keys[16];
     int count,selected,checked,enabled,no_split;
 } fake_control;
@@ -69,7 +69,7 @@ static int has_key(HWND h,LPARAM key) {
     return 0;
 }
 int main(void) {
-    gui_state g;fake_control controls[FIELD_COUNT],extra[11];size_t i;
+    gui_state g;static fake_control controls[FIELD_COUNT],extra[11];size_t i;
     mat_config c;mat_error error;const field_spec *led=NULL,*level=NULL;
     memset(&g,0,sizeof(g));memset(controls,0,sizeof(controls));memset(extra,0,sizeof(extra));
     for(i=0;i<FIELD_COUNT;++i){g.edits[i]=(HWND)&controls[i];controls[i].enabled=1;}
@@ -165,11 +165,30 @@ int main(void) {
      strcpy(g.search_mcu,"atmega8l");list.count=1;
      strcpy(list.devices[0].type,"stk500v2");strcpy(list.devices[0].port,"COM23");
      show_no_target(&g,&list);
-     assert(wcsstr(control(g.programmer_summary)->text,L"not responding on any programmer"));
+     assert(wcsstr(control(g.programmer_summary)->text,L"Selected MCU: atmega8l\r\nNo verified match"));
      assert(wcsstr(control(g.programmer_summary)->text,L"stk500v2 (COM23)"));
+     assert(wcsstr(control(g.programmer_summary)->text,L"No valid MCU signature read"));
      assert(!g.programmer_ready&&!control(g.buttons[2])->enabled&&!control(g.buttons[3])->enabled);
-     list.count=4;list.devices[1]=list.devices[2]=list.devices[3]=list.devices[0];
-     show_no_target(&g,&list);assert(wcsstr(control(g.programmer_summary)->text,L"1 more"));
+     list.devices[0].target_checked=list.devices[0].signature_valid=1;
+     memcpy(list.devices[0].signature,(uint8_t[]){0x1e,0x95,0x0f},3);
+     list.count=MAT_PROGRAMMER_LIMIT;
+     for(i=1;i<list.count;++i){list.devices[i]=list.devices[0];snprintf(list.devices[i].port,128,"COM%u",(unsigned)i+23);}
+     show_no_target(&g,&list);
+     assert(wcsstr(control(g.programmer_summary)->text,L"ATmega328P (signature 1E 95 0F) — different MCU"));
+     assert(wcsstr(control(g.programmer_summary)->text,L"stk500v2 (COM54)"));
+     assert(!g.programmer_ready&&!control(g.buttons[2])->enabled);
+     list.count=3;list.devices[1].target_matches=1;list.devices[2].signature_valid=0;
+     use_detected_programmer(&g,&list.devices[1]);show_other_targets(&g,&list);
+     assert(g.programmer_ready&&control(g.buttons[2])->enabled);
+     assert(wcsstr(control(g.programmer_summary)->text,L"Other MCUs found:\r\nstk500v2 (COM23): ATmega328P"));
+     assert(!wcsstr(control(g.programmer_summary)->text,L"COM25"));
+     memcpy(list.devices[0].signature,(uint8_t[]){0x1e,0x93,0x07},3);
+     use_detected_programmer(&g,&list.devices[1]);show_other_targets(&g,&list);
+     assert(!wcsstr(control(g.programmer_summary)->text,L"Other MCUs found"));
+     show_no_target(&g,&list);assert(wcsstr(control(g.programmer_summary)->text,L"ATmega8/8L (signature 1E 93 07) — check failed"));
+     list.devices[0].target_matches=1;use_detected_programmer(&g,&list.devices[1]);show_other_targets(&g,&list);
+     assert(!wcsstr(control(g.programmer_summary)->text,L"Other MCUs found"));
+     clear_detected_programmer(&g,L"Searching...");
      memset(&list,0,sizeof(list));show_no_programmer(&g,&list);
      assert(wcsstr(control(g.programmer_summary)->text,L"No programmers found")&&!wcsstr(control(g.programmer_summary)->text,L"COM port error"));
      wcscpy(list.diagnostics,L"COM23: Win32 433 — device unavailable");show_no_programmer(&g,&list);

@@ -17,6 +17,7 @@
 #include <string.h>
 #include <wchar.h>
 #include <wctype.h>
+#include "target_signature.h"
 
 #define BACKEND_LOG_LIMIT (1024u * 1024u)
 #define BACKEND_TIMEOUT_MS 180000u
@@ -416,6 +417,8 @@ static int run_backend(engine *e, const wchar_t *stage,
         }
     }
     capture[captured] = 0;
+    if(e->request->operation==MAT_OPERATION_SIGNATURE)
+        e->result->signature_valid=mat_observed_signature(capture,e->result->signature);
     if (!FlushFileBuffers(e->log)) { win_fail(e, MAT_EXIT_IO, "Cannot flush backend log"); goto done; }
     if (!GetExitCodeProcess(process.hProcess, &exit_code)) { win_fail(e, MAT_EXIT_IO, "Cannot read backend exit status"); goto done; }
     if (stop_if_cancelled(e)) goto done;
@@ -614,8 +617,12 @@ int mat_win_run(const mat_win_request *request, mat_win_result *result)
                          FILE_ATTRIBUTE_NORMAL | FILE_FLAG_WRITE_THROUGH, NULL);
     if (e->log == INVALID_HANDLE_VALUE) { win_fail(e, MAT_EXIT_IO, "Cannot create backend log"); goto done; }
     if(request->operation==MAT_OPERATION_SIGNATURE) {
-        const wchar_t *read_signature_only[]={L"-n"};
-        if(run_backend(e,L"Checking selected MCU signature only; no memory writes...",read_signature_only,1)) {
+        const wchar_t *read_signature_only[]={L"-n",L"-v"};
+        if(run_backend(e,L"Checking selected MCU signature only; no memory writes...",read_signature_only,2)) {
+            const mat_mcu_profile *profile=mat_find_mcu_profile(request->config.mcu);
+            if(!result->signature_valid||!profile||memcmp(profile->signature,result->signature,3)) {
+                fail(e,MAT_EXIT_PREFLIGHT,"AVRDUDE did not report a consistent selected MCU signature.");goto done;
+            }
             result->exit_code=MAT_EXIT_OK;
             strcpy(result->message,"Selected MCU family signature confirmed by AVRDUDE. No ID reservation or target writes.");
         }
@@ -711,9 +718,10 @@ done:
 /* A sign-on identifies the programmer; this separate read-only operation
  * identifies its connected target. AVRDUDE checks the selected part signature
  * before returning success. No -F, -e or memory-write operations are used. */
-int mat_win_check_target(const mat_programmer_device *device,const char *mcu,HANDLE cancel_event,mat_error *error)
+int mat_win_check_target(mat_programmer_device *device,const char *mcu,HANDLE cancel_event,mat_error *error)
 {
     mat_win_request request;mat_win_result *result;int code;
+    device->signature_valid=0;memset(device->signature,0,3);
     if(!mat_find_mcu_profile(mcu)){snprintf(error->message,sizeof(error->message),"Unsupported selected MCU");return -1;}
     result=(mat_win_result*)calloc(1,sizeof(*result));
     if(!result){snprintf(error->message,sizeof(error->message),"Cannot allocate target signature result");return -1;}
@@ -724,6 +732,8 @@ int mat_win_check_target(const mat_programmer_device *device,const char *mcu,HAN
     strcpy(request.config.arduino_variant,device->native_usb?"native_usb":"classic");
     request.operation=MAT_OPERATION_SIGNATURE;request.cancel_event=cancel_event;
     code=mat_win_run(&request,result);
+    device->signature_valid=result->signature_valid;
+    memcpy(device->signature,result->signature,3);
     snprintf(error->message,sizeof(error->message),"%.500s",result->message);free(result);
     return code==MAT_EXIT_OK?1:code==MAT_EXIT_CANCELLED?-1:0;
 }

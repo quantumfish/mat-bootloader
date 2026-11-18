@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-18",
+  "status": "PASS",
+  "scope": "BootTool development build after packaged 0.9.0; MCU discovery/UI only",
+  "exe_sha256": "d5b4ee586dc642c34760df9cc55e757d1f5bd203bdbfe2b7110d6634e2cc968d",
+  "offline": {
+    "cli_cases": 351,
+    "commands": 410,
+    "all_passed": true,
+    "report_sha256": "6400ce903944fcf371f6ef8bdc92b474e89ab030d1b787c5e311e6bdfc57183b"
+  },
+  "physical": {
+    "programmer": "USBasp",
+    "port": "usb:002:006",
+    "target": "ATmega328P Pro Mini",
+    "observed_signature": "1E 95 0F",
+    "selected_wrong_mcu": "atmega8l",
+    "different_mcu_visible": true,
+    "program_verify_disabled_on_mismatch": true,
+    "matching_selection_enables_buttons": true,
+    "stop_search_returns_find_programmer": true,
+    "memory_writes_during_discovery": false
+  },
+  "limits": [
+    "Multiple-programmer and unknown-signature cases tested with production code and simulated endpoints, not multiple physical targets.",
+    "Quick search reports only endpoints it checked before its first matching target.",
+    "This report does not qualify low-voltage operation or all 1 MHz hardware profiles."
+  ]
+}
