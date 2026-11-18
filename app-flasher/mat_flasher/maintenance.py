@@ -7,7 +7,8 @@ import time
 
 from .engine import Session, discover, ProtocolError
 from .profile import ProfileInspector
-from .protocol import device, load_image, validate_baud, resolve_clock
+from .protocol import device, load_image, baud_candidates, resolve_clock
+from .baud_search import detect_baud
 from .transport import HardwareLease, SerialTransport
 from .workflow import prepare_transport, transport_label, job_root, validate_entry_mode, validate_break_mode
 
@@ -57,6 +58,7 @@ class Connection:
         self.device=device(); self.cpu_hz=None
         self.transport='serial'
         self.break_mode='auto'
+        self.baud_cache={}
 
     @property
     def connected(self):
@@ -65,9 +67,10 @@ class Connection:
     def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto'):
         validate_break_mode(transport,break_mode)
         validate_entry_mode(transport,entry,reset_dtr)
-        target=device(mcu);cpu_hz=resolve_clock(cpu_hz,baud,target);validate_baud(baud,target,cpu_hz)
+        target=device(mcu);cpu_hz=resolve_clock(cpu_hz,baud,target)
+        rates=baud_candidates(baud,target,cpu_hz,self.baud_cache.get((port,target.name,cpu_hz)))
         if self.connected:
-            if baud!=self.baud or target!=self.device or cpu_hz!=resolve_clock(self.cpu_hz,self.baud,self.device) or transport!=self.transport or break_mode!=self.break_mode or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
+            if (baud!='auto' and baud!=self.baud) or target!=self.device or cpu_hz!=resolve_clock(self.cpu_hz,self.baud,self.device) or transport!=self.transport or break_mode!=self.break_mode or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
                 raise RuntimeError('Сначала запустите приложение/освободите соединение для смены MCU, частоты, адаптера, скорости или режима BREAK.')
             return
         adapter,_=prepare_transport(transport,port,uid,break_mode=break_mode)
@@ -75,7 +78,7 @@ class Connection:
         stack=ExitStack()
         try:
             stack.enter_context(HardwareLease())
-            io=stack.enter_context(SerialTransport(adapter['port'],baud,self.cancel,break_mode=break_mode))
+            io=stack.enter_context(SerialTransport(adapter['port'],rates[0],self.cancel,break_mode=break_mode))
             # Confirm the selected driver's BREAK support before publishing a live connection.
             io.set_break(True)
             if entry or reset_dtr:
@@ -83,9 +86,9 @@ class Connection:
                 else:entry()
                 io.pause(1.0 if io.break_mode=='slow-zero' else .100)
                 # Discovery/SELECT will release this held BREAK without a human gap.
-            self.stack=stack; self.io=io; self.adapter=adapter; self.baud=baud; self.inspect=inspect; self.device=target
+            self.stack=stack; self.io=io; self.adapter=adapter; self.baud=rates[0]; self.inspect=inspect; self.device=target
             self.transport=transport; self.cpu_hz=cpu_hz; self.break_mode=break_mode
-            self.blinker=Blinker(io,baud,inspect,mcu=target)
+            self.blinker=Blinker(io,self.baud,inspect,mcu=target)
             self.log(f"{target.label}, частота {cpu_hz/1000000:g} MHz; {transport_label(adapter)}, {baud} бод; соединение удерживается")
             self.notify('connection',True)
         except BaseException:
@@ -150,9 +153,19 @@ class Connection:
                 return self.select(identity)
             if operation=='find':
                 self.nodes={}; self.boots={}
+                if baud=='auto' and getattr(self.io,'break_qualification',None) is None:
+                    rates=baud_candidates(baud,target,self.cpu_hz,
+                        self.baud_cache.get((self.adapter['port'],target.name,self.cpu_hz)))
+                    found=detect_baud(self.io,rates,self.progress)
+                    self.baud=self.io.baud
+                    self.blinker=Blinker(self.io,self.baud,self.inspect,mcu=target)
+                    if found is None:return []
                 for value in discover(self.io,progress=self.progress):
-                    info,flash=Session(self.io,value,self.baud,self.inspect,mcu=self.device,log=self.log).probe(self.progress)
-                    self.nodes[value]=info; self.boots[value]=flash[self.device.app_size:]
+                    info,boot=Session(self.io,value,self.baud,self.inspect,mcu=self.device,log=self.log).probe_boot(self.progress)
+                    self.nodes[value]=info; self.boots[value]=boot
+                if self.nodes:
+                    self.baud_cache[(self.adapter['port'],target.name,self.cpu_hz)]=self.baud
+                    self.log(f'UART: {self.baud} baud. Boot section matched; application has not been read.')
                 self.log(f'Найдено плат: {len(self.nodes)}. Загрузчики остаются активны.')
                 return list(self.nodes.values())
             if identity not in self.nodes:

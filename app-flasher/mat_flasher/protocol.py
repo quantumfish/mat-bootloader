@@ -72,6 +72,20 @@ def validate_baud(baud,mcu='atmega8l',cpu_hz=None):
     if baud not in allowed_bauds(hz):raise ValueError(f'{baud} baud exceeds the 2% normal-UART divider error limit at {hz/1000000:g} MHz')
     return baud
 
+def parse_baud(value):
+    if str(value).lower()=='auto':return 'auto'
+    try:rate=int(value)
+    except (ValueError,TypeError):raise ValueError('UART baud must be Auto or a supported number') from None
+    if rate not in BAUDS:raise ValueError('Unsupported boot baud')
+    return rate
+
+def baud_candidates(baud,mcu='atmega8l',cpu_hz=None,preferred=None):
+    baud=parse_baud(baud)
+    hz=resolve_clock(cpu_hz,baud,mcu)
+    if baud!='auto':return (validate_baud(baud,mcu,hz),)
+    rates=allowed_bauds(hz)
+    return tuple(dict.fromkeys(b for b in (preferred,115200,250000,*rates) if b in rates))
+
 def crc8(data):
     value=0
     for byte in data:

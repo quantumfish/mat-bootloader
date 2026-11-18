@@ -12,6 +12,7 @@ from . import cntr_hid as H
 from .slow_break import SlowZeroHold
 
 class Cancelled(RuntimeError):pass
+class BaudProbeNoise(RuntimeError):pass
 _quarantined=[]  # Retain handles/owners after a driver refuses cancellation.
 
 def validate_port(port):
@@ -175,10 +176,51 @@ class SerialTransport:
         if self.dtr_asserted is not None:dcb.fDtrControl=1 if self.dtr_asserted else 0
         dcb.fRtsControl=self._rts_control
         if not S.SetCommState(self.handle,C.byref(dcb)):raise C.WinError(C.get_last_error())
+    @exclusive_operation
+    def set_probe_baud(self,baud):
+        """Change a provisional search rate with the COM handle/reset lines kept.
+
+        While the slow worker holds the line at 600, change only its eventual
+        restore rate. Its normal stop/drain barrier applies before Discovery.
+        A failed transition poisons the connection; never retry driver errors.
+        """
+        from .protocol import BAUDS
+        if baud not in BAUDS:raise ValueError('Unsupported boot baud')
+        self.check_cancel()
+        if baud==self.baud:return
+        if self.break_held is not True:raise RuntimeError('Baud search requires held BREAK')
+        if self._break_qualification is not None:raise RuntimeError('Release the confirmed session before changing baud')
+        try:
+            holder=self._holder
+            if holder is self._slow_controller and holder is not None and holder.thread is not None:
+                # The worker reads baud only on exit. No DCB or reset-line
+                # operation and no interruption of the 600-baud hold here.
+                with holder.lock:
+                    if holder.error or not holder.held or holder.stopping.is_set():
+                        raise RuntimeError('BREAK worker is stopping; baud change refused')
+                    holder.baud=baud
+                    self.baud=baud
+                self.check_cancel()
+                return
+            started=time.monotonic()
+            self.set_break(False)
+            if self._holder and (self._holder.thread is not None or not self._holder.restored):
+                raise RuntimeError('BREAK worker did not restore the UART')
+            self._change_baud(baud)
+            self.baud=baud
+            if self._slow_controller:self._slow_controller.baud=baud
+            if time.monotonic()-started>.200:raise TimeoutError('Baud change exceeded the held-session time budget')
+            self.set_break(True)
+            if time.monotonic()-started>.200:raise TimeoutError('Baud change exceeded the held-session time budget')
+        except BaseException as error:
+            self._mode_error=error
+            raise
     def _status(self):
         errors=W.DWORD();stat=S.COMSTAT()
         if not self.clear(self.handle,C.byref(errors),C.byref(stat)):raise C.WinError(C.get_last_error())
-        if errors.value:raise RuntimeError(f'Ошибка линии UART: 0x{errors.value:08X}')
+        if errors.value:
+            error=BaudProbeNoise if not errors.value&~0x18 else RuntimeError
+            raise error(f'Ошибка линии UART: 0x{errors.value:08X}')
         return stat
     def _send_zero(self):
         if self._slow_status().cbOutQue:raise RuntimeError('Предыдущая пара нулей BREAK ещё находится в очереди COM.')
@@ -229,7 +271,7 @@ class SerialTransport:
     @exclusive_operation
     def check_clean(self,allow_input=False):
         self._regular_io();stat=self._status()
-        if stat.cbInQue and not allow_input:raise RuntimeError(f'Лишние/запоздалые входные байты: {stat.cbInQue}')
+        if stat.cbInQue and not allow_input:raise BaudProbeNoise(f'Лишние/запоздалые входные байты: {stat.cbInQue}')
     @exclusive_operation
     def drain_output(self,timeout=.05):
         """Bounded driver queue drain; callers also allow the final UART frame."""

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "operation": "program",
+  "exe_sha256": "306bd4eb5a09b430314dd337237b75fdaf93859833cfe96d76f619df7733b507",
+  "args": [
+    "<repository>\\app-flasher\\build\\windows\\MAT_AppFlasher_x64.exe",
+    "program",
+    "--mcu",
+    "atmega328p",
+    "--clock",
+    "1000000",
+    "--baud",
+    "auto",
+    "--port",
+    "COM12",
+    "--break-mode",
+    "auto",
+    "--id",
+    "0122E0",
+    "--file",
+    "<workspace>\\programming\\LOWCLOCK_2026-11-18\\app-service\\fixture.hex",
+    "--yes-write"
+  ],
+  "gui_automated": false,
+  "memory_write_requested": true,
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 22948
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 2,
+    "uptime_ms": 22953
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 225.252,
+  "pages_verified": 8,
+  "job": "<user-home>\\AppData\\Local\\MAT\\AppFlasher\\jobs\\8ad4195a-24f0-46cb-a8d6-d25819934753",
+  "boot_unchanged": true,
+  "flash_sha256": "419246e2162a90b2edbacd47a89ab49b0086d9b0a4f7abeb4c6f8b1f8044fa96",
+  "prior_auto_probes_preserved_entire_flash": true
+}

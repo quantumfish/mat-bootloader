@@ -42,11 +42,13 @@ class ClockProfiles(unittest.TestCase):
                                 path=FIXTURES/f'{name}_{hz}_{baud}_{de}_{led}.bin'
                                 self.assertTrue(path.is_file(),'Run tools/build_windows.ps1 to generate offline clock fixtures')
                                 flash=path.read_bytes();profile=inspect(flash,baud,0x123456)
+                                self.assertEqual(inspect.boot(flash[DEVICES[name].app_size:],baud,0x123456),profile)
                                 self.assertEqual((profile['selected_mcu'],profile['cpu_hz'],profile['baud']),(name,hz,baud))
                                 self.assertEqual((profile['de_enabled'],profile['led_enabled']),(bool(de),bool(led)))
                                 self.assertFalse(profile['clock_measured']);self.assertFalse(profile['silicon_identified'])
                                 corrupted=bytearray(flash);corrupted[-1]^=1
                                 with self.assertRaises(ValueError):inspect(corrupted,baud,0x123456)
+                                with self.assertRaises(ValueError):inspect.boot(corrupted[DEVICES[name].app_size:],baud,0x123456)
         self.assertGreater(expected,700)
 
     def test_normal_uart_rounding_examples_and_u2x_only_pairs(self):

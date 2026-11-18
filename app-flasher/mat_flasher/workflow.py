@@ -3,7 +3,8 @@ from pathlib import Path
 import threading
 from .engine import Session,discover
 from .profile import ProfileInspector
-from .protocol import load_image,device,validate_baud,resolve_clock
+from .protocol import load_image,device,baud_candidates,resolve_clock
+from .baud_search import detect_baud
 from .transport import HardwareLease,SerialTransport,cntr_devices,validate_port
 
 def job_root():return Path(os.environ['LOCALAPPDATA'])/'MAT/AppFlasher/jobs'
@@ -42,11 +43,12 @@ def validate_entry_mode(transport,entry,reset_dtr):
 def run(operation,identity=None,image_path=None,baud=115200,uid=None,cancel=None,progress=lambda *args:None,log=lambda message:None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto'):
     validate_break_mode(transport,break_mode)
     validate_entry_mode(transport,entry,reset_dtr)
-    target=device(mcu);cpu_hz=resolve_clock(cpu_hz,baud,target);validate_baud(baud,target,cpu_hz)
+    target=device(mcu);cpu_hz=resolve_clock(cpu_hz,baud,target)
+    rates=baud_candidates(baud,target,cpu_hz)
     cancel=cancel or threading.Event();image=load_image(image_path,target) if operation in ('program','verify') else None
     adapter,_=prepare_transport(transport,port,uid,break_mode=break_mode)
     inspect=ProfileInspector(target,cpu_hz);log(f"{target.label}, частота {cpu_hz/1000000:g} MHz; {transport_label(adapter)}, {baud} бод")
-    with HardwareLease(),SerialTransport(adapter['port'],baud,cancel,break_mode=break_mode) as io:
+    with HardwareLease(),SerialTransport(adapter['port'],rates[0],cancel,break_mode=break_mode) as io:
         if entry or reset_dtr:
             io.set_break(True)
             try:
@@ -60,10 +62,15 @@ def run(operation,identity=None,image_path=None,baud=115200,uid=None,cancel=None
                 raise
             else:io.set_break(False)
             io.pause(.005)
+        if baud=='auto':
+            baud=detect_baud(io,rates,progress)
+            if baud is None:
+                if operation=='find':return []
+                raise RuntimeError('No compatible bootloader answered at the supported UART rates.')
         if operation=='find':
             identities=discover(io,progress=progress);result=[]
             for value in identities:
-                session=Session(io,value,baud,inspect,mcu=target,log=log);info,_=session.probe(progress);result.append(info)
+                session=Session(io,value,baud,inspect,mcu=target,log=log);info,_=session.probe_boot(progress);result.append(info)
             log(f'Найдено плат: {len(result)}');return result
         if identity is None:raise ValueError('Сначала выберите ID платы')
         session=Session(io,identity,baud,inspect,mcu=target,log=log)

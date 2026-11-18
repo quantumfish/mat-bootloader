@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "date": "2026-11-18",
+  "app_exe_sha256": "306bd4eb5a09b430314dd337237b75fdaf93859833cfe96d76f619df7733b507",
+  "mcu": "atmega328p",
+  "cpu_hz": 1000000,
+  "clock_source": "internal RC 8 MHz /8",
+  "supply_mv": 3300,
+  "adapter": "CP210x",
+  "baud": 4800,
+  "id": "0122E0",
+  "led": "PB5",
+  "de_enabled": false,
+  "entry": "existing diagnostic application mailbox/WDT request",
+  "find_seconds": 11.861,
+  "wrong_rates_physically_rejected": [
+    115200,
+    250000
+  ],
+  "discovery_application_reads": false,
+  "boot_bytes": 512,
+  "complete_flash_unchanged_after_rate_probes": true,
+  "program_pages_verified": 8,
+  "program_mandatory_full_verify": true,
+  "separate_full_verify_bytes": 32768,
+  "boot_unchanged": true,
+  "program_seconds": 225.252,
+  "verify_seconds": 75.927,
+  "flash_after_sha256": "419246e2162a90b2edbacd47a89ab49b0086d9b0a4f7abeb4c6f8b1f8044fa96",
+  "offline_tests": 205,
+  "clock_profile_cases": 1768,
+  "gui_automated": false,
+  "published": false,
+  "final_application": "app-service diagnostic fixture: LED PB5, software watchdog enabled by application",
+  "limits": [
+    "One physical MCU and working UART rate; no mixed-rate bus test",
+    "No new power-cycle or DTR-entry test",
+    "The AVRDUDE-style console was rebuilt and tested offline, not physically reflashed in this revision"
+  ],
+  "reports": [
+    "source-probe.json",
+    "exe-find.json",
+    "exe-program.json",
+    "exe-verify.json",
+    "previous-transition-failure.json"
+  ]
+}

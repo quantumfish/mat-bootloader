@@ -16,11 +16,11 @@ def main():
         try:return gui()
         finally:lease.release()
     parser=argparse.ArgumentParser(description='MAT application flasher '+__version__+' (RS-485 / COM with BREAK)')
-    from mat_flasher.protocol import DEVICES,parse_clock
+    from mat_flasher.protocol import DEVICES,parse_clock,parse_baud,baud_candidates
     parser.add_argument('--mcu',choices=DEVICES,default='atmega8l',help='Selected target MCU (default: atmega8l)')
     parser.add_argument('--clock',type=parse_clock,help='Selected clock in Hz (default: 7372800; 16000000 at 250000 baud)')
     parser.add_argument('command',choices=['find','probe','program','verify','validate'])
-    parser.add_argument('--id',type=lambda x:int(x,16));parser.add_argument('--file',type=Path);parser.add_argument('--baud',type=int,default=115200)
+    parser.add_argument('--id',type=lambda x:int(x,16));parser.add_argument('--file',type=Path);parser.add_argument('--baud',type=parse_baud,default='auto',help='Auto (default) or a fixed UART baud rate')
     parser.add_argument('--reset-prompt',action='store_true');parser.add_argument('--uid',help=argparse.SUPPRESS);parser.add_argument('--yes-write',action='store_true');parser.add_argument('--output',type=Path)
     parser.add_argument('--transport',choices=('cntr440','serial'),default='serial',help=argparse.SUPPRESS)
     parser.add_argument('--port',help='Selected COM port, e.g. COM3')
@@ -29,7 +29,7 @@ def main():
     if args.break_mode and len(args.break_mode)!=1:parser.error('--break-mode may be specified only once')
     args.break_mode=(args.break_mode or ['auto'])[0]
     from mat_flasher.protocol import load_image,validate_baud
-    try:validate_baud(args.baud,args.mcu,args.clock)
+    try:baud_candidates(args.baud,args.mcu,args.clock)
     except ValueError as exc:parser.error(str(exc))
     if args.command in ('program','verify','validate') and not args.file:parser.error('--file is required')
     if args.command in ('program','verify','probe') and not args.id:parser.error('--id is required')

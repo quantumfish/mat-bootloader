@@ -42,17 +42,16 @@ static int decode_pin(unsigned instruction,int ddr,const char *mcu,
     return 0;
 }
 
-__declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned char *flash,unsigned length,
+__declspec(dllexport) int inspect_boot_profile(const char *mcu,const unsigned char *boot,unsigned length,
     unsigned baud,unsigned cpu_hz,unsigned selected_id,char *out,unsigned capacity)
 {
     mat_config config;mat_error error;mat_image image;mat_boot_layout layout;uint32_t id;
     const mat_mcu_profile *target=mat_find_mcu_profile(mcu);
-    const unsigned char *boot;
     unsigned enabled,on,off,ddr;int de_enabled,written;char de_json[16];
     uint8_t low,high,extended;
     if(!out||!capacity)return 0;
-    if(!target||!flash||length!=target->flash_bytes||capacity<512u) {
-        snprintf(out,capacity,"Complete Flash and a supported MCU profile are required.");return 0;
+    if(!target||!boot||length!=target->boot_bytes||capacity<512u) {
+        snprintf(out,capacity,"Complete boot section and a supported MCU profile are required.");return 0;
     }
     mat_config_defaults(&config);
     if(!mat_config_set_mcu(&config,mcu,&error)) {
@@ -71,7 +70,7 @@ __declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned c
     if(!mat_config_set_clock(&config,cpu_hz,&error)) {
         snprintf(out,capacity,"%s",error.message);return 0;
     }
-    config.rs485_baud=baud;boot=flash+target->boot_start;
+    config.rs485_baud=baud;id=selected_id;
     if(!mat_baud_allowed(cpu_hz,baud)) {
         snprintf(out,capacity,"Selected clock/baud exceeds the 2 percent normal-UART divider error limit.");return 0;
     }
@@ -97,7 +96,8 @@ __declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned c
             config.led_active_level=(off&0x0200u)?0u:1u;
             if(on!=(off^0x0200u)||ddr!=(0x9a00u|(layout.gpio_ddr_io[config.led.port-'A']<<3)|config.led.bit))continue;
         }
-        if(!mat_read_image_id(&config,flash,length,&id,&error)||id!=selected_id)continue;
+        /* Regeneration includes the selected ID and its CRC; comparing every
+         * boot byte below proves both without reading application memory. */
         if(!mat_generate_image(&config,id,&image,&error))continue;
         if(memcmp(boot,image.flash+target->boot_start,target->boot_bytes))continue;
         if(de_enabled)snprintf(de_json,sizeof(de_json),"\"P%c%u\"",config.de.port,config.de.bit);
@@ -122,6 +122,18 @@ __declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned c
         return 1;
     }
     snprintf(out,capacity,"Exact boot profile/MCU/ID/CRC/clock/baud did not match. No writes permitted.");return 0;
+}
+
+__declspec(dllexport) int inspect_flash_profile(const char *mcu,const unsigned char *flash,unsigned length,
+    unsigned baud,unsigned cpu_hz,unsigned selected_id,char *out,unsigned capacity)
+{
+    const mat_mcu_profile *target=mat_find_mcu_profile(mcu);
+    if(!out||!capacity)return 0;
+    if(!target||!flash||length!=target->flash_bytes) {
+        snprintf(out,capacity,"Complete Flash and a supported MCU profile are required.");return 0;
+    }
+    return inspect_boot_profile(mcu,flash+target->boot_start,target->boot_bytes,
+                                baud,cpu_hz,selected_id,out,capacity);
 }
 
 /* Preserve existing native callers' explicitly documented default profiles. */

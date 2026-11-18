@@ -1,0 +1,306 @@
+{
+  "status": "PASS",
+  "memory_writes": false,
+  "port": "COM12",
+  "cpu_hz": 1000000,
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 58161
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 2,
+    "uptime_ms": 58166
+  },
+  "search_seconds": 11.469,
+  "info": {
+    "id": "0122E0",
+    "address": 1,
+    "profile": {
+      "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+      "mcu": "ATmega328P",
+      "id": "0122E0",
+      "baud": 4800,
+      "cpu_hz": 1000000,
+      "selected_mcu": "atmega328p",
+      "silicon_identified": false,
+      "clock_measured": false,
+      "flash_bytes": 32768,
+      "boot_start": 32256,
+      "boot_bytes": 512,
+      "code_bytes": 250,
+      "page_bytes": 128,
+      "info_address": 32768,
+      "boot_layout": "contiguous",
+      "power_entry_supported": true,
+      "entry_zero_baud": 600,
+      "watchdog_on_in_boot": true,
+      "watchdog_on_at_application": false,
+      "watchdog_fuse_checked": false,
+      "wdton_must_be_unprogrammed": true,
+      "de_enabled": false,
+      "de": null,
+      "led_enabled": true,
+      "led": "PB5",
+      "led_active_level": 1
+    },
+    "baud": 4800,
+    "discovery_read": "boot_only",
+    "break": {
+      "break_mode_requested": "auto",
+      "break_mode": "native",
+      "break_mode_effective": "native",
+      "break_qualification": {
+        "method": "sync-zero-park-select-v1",
+        "status": "confirmed",
+        "native_response": "silent",
+        "resolved_mode": "native",
+        "id": "0122E0",
+        "boot_sha256": "ca7bf8f718c4e7def6b5977d877850a57e99aa2dc0b3af60b5ed7e1158aecda9",
+        "proof_elapsed_ms": 220.609,
+        "proof_limit_ms": 500,
+        "native_phase_elapsed_ms": 162.417,
+        "total_elapsed_ms": 220.609,
+        "guard_zero_sent": true,
+        "boot_rechecked": true
+      },
+      "slow_zero_baud": 600,
+      "slow_zero_burst_bytes": 2,
+      "physical_drain_measured": false,
+      "slow_zero_rx_hex": "",
+      "slow_zero_rx_errors": []
+    }
+  },
+  "boot_sha256": "ca7bf8f718c4e7def6b5977d877850a57e99aa2dc0b3af60b5ed7e1158aecda9",
+  "no_application_reads": true,
+  "held_session_reselected": true,
+  "wire": [
+    {
+      "baud": 115200,
+      "request": "fffffff700000000f801"
+    },
+    {
+      "baud": 250000,
+      "request": "fffffff700000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "fffffff700000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "fffffff700000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "fffffff700000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff7f7e00000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff3fb900000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff1f5900000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff0f2900000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff071100000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff030d00000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff010300000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ffff000400000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff7f01b500000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff3f01ee00000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff1f014000000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff2f01b900000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff27011100000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff23014500000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff21016f00000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ff22015000000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "7f22015b00000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "bf2201d600000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "df22011300000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "ef2201f200000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "e72201a300000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "e322010800000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "e12201de00000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "e02201b500000000f801"
+    },
+    {
+      "baud": 4800,
+      "request": "fffffff700e02201b501"
+    },
+    {
+      "baud": 4800,
+      "request": "e022014d3020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007f8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807f8020"
+    },
+    {
+      "baud": 4800,
+      "request": "e022014d3020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007f8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807f8020"
+    },
+    {
+      "baud": 4800,
+      "request": "3020"
+    },
+    {
+      "baud": 4800,
+      "request": "00"
+    },
+    {
+      "baud": 4800,
+      "request": "e022014d3020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007f8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807f8020"
+    },
+    {
+      "baud": 4800,
+      "request": "e022014d3020"
+    },
+    {
+      "baud": 4800,
+      "request": "0300800120"
+    },
+    {
+      "baud": 4800,
+      "request": "e022014d3020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807e8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03007f8020"
+    },
+    {
+      "baud": 4800,
+      "request": "03807f8020"
+    }
+  ]
+}

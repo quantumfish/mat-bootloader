@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "operation": "find",
+  "exe_sha256": "306bd4eb5a09b430314dd337237b75fdaf93859833cfe96d76f619df7733b507",
+  "args": [
+    "<repository>\\app-flasher\\build\\windows\\MAT_AppFlasher_x64.exe",
+    "find",
+    "--mcu",
+    "atmega328p",
+    "--clock",
+    "1000000",
+    "--baud",
+    "auto",
+    "--port",
+    "COM12",
+    "--break-mode",
+    "auto"
+  ],
+  "gui_automated": false,
+  "memory_write_requested": false,
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 101992
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 2,
+    "uptime_ms": 101997
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 11.861,
+  "found": [
+    {
+      "id": "0122E0",
+      "address": 1,
+      "profile": {
+        "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+        "mcu": "ATmega328P",
+        "id": "0122E0",
+        "baud": 4800,
+        "cpu_hz": 1000000,
+        "selected_mcu": "atmega328p",
+        "silicon_identified": false,
+        "clock_measured": false,
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "code_bytes": 250,
+        "page_bytes": 128,
+        "info_address": 32768,
+        "boot_layout": "contiguous",
+        "power_entry_supported": true,
+        "entry_zero_baud": 600,
+        "watchdog_on_in_boot": true,
+        "watchdog_on_at_application": false,
+        "watchdog_fuse_checked": false,
+        "wdton_must_be_unprogrammed": true,
+        "de_enabled": false,
+        "de": null,
+        "led_enabled": true,
+        "led": "PB5",
+        "led_active_level": 1
+      },
+      "baud": 4800,
+      "discovery_read": "boot_only",
+      "break": {
+        "break_mode_requested": "auto",
+        "break_mode": "native",
+        "break_mode_effective": "native",
+        "break_qualification": {
+          "method": "sync-zero-park-select-v1",
+          "status": "confirmed",
+          "native_response": "silent",
+          "resolved_mode": "native",
+          "id": "0122E0",
+          "boot_sha256": "ca7bf8f718c4e7def6b5977d877850a57e99aa2dc0b3af60b5ed7e1158aecda9",
+          "proof_elapsed_ms": 223.815,
+          "proof_limit_ms": 500,
+          "native_phase_elapsed_ms": 158.766,
+          "total_elapsed_ms": 223.815,
+          "guard_zero_sent": true,
+          "boot_rechecked": true
+        },
+        "slow_zero_baud": 600,
+        "slow_zero_burst_bytes": 2,
+        "physical_drain_measured": false,
+        "slow_zero_rx_hex": "",
+        "slow_zero_rx_errors": []
+      }
+    }
+  ]
+}

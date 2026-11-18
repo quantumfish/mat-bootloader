@@ -1,0 +1,33 @@
+{
+  "status": "FAIL",
+  "memory_writes": false,
+  "port": "COM12",
+  "cpu_hz": 1000000,
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 1402231
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 2,
+    "uptime_ms": 1402235
+  },
+  "error": "TimeoutError('Baud change exceeded the held-session time budget')",
+  "wire": [
+    {
+      "baud": 115200,
+      "request": "fffffff700000000f801"
+    }
+  ]
+}

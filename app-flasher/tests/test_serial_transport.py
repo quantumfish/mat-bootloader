@@ -14,6 +14,53 @@ from mat_flasher.maintenance import Connection
 
 
 class SerialDriverTests(unittest.TestCase):
+    def test_live_slow_hold_changes_only_restore_rate_without_stopping_worker(self):
+        io=self.driver(break_mode='auto');controller=io._slow_controller
+        controller.thread=MagicMock();controller.held=True;io.break_held=True
+        with patch.object(io,'set_break') as hold,patch.object(io,'_change_baud') as change:
+            io.set_probe_baud(4800)
+            hold.assert_not_called();change.assert_not_called()
+        self.assertEqual(controller.baud,4800);self.assertEqual(io.baud,4800)
+        controller.thread=None;controller.held=False;io.close()
+
+    def test_probe_baud_preserves_port_lines_and_slow_restore_rate(self):
+        io=self.driver(inherited_rts=1,break_mode='auto')
+        events=[]
+        def hold(value):io.break_held=value;events.append(('break',value))
+        io.break_held=True
+        with patch.object(io,'set_break',side_effect=hold),patch.object(io,'_change_baud',wraps=io._change_baud) as change:
+            io.set_probe_baud(4800)
+            self.assertEqual(events,[('break',False),('break',True)])
+            change.assert_called_once_with(4800)
+        self.assertEqual(io.baud,4800);self.assertEqual(io._slow_controller.baud,4800)
+        self.assertEqual(self.dcb['fDtrControl'],0);self.assertEqual(self.dcb['fRtsControl'],1)
+        self.create.assert_called_once();self.close.assert_not_called()
+        io.confirm_break_mode({'boot':'matched'})
+        with self.assertRaisesRegex(RuntimeError,'confirmed session'):io.set_probe_baud(9600)
+        io.close()
+
+    def test_probe_baud_driver_and_worker_faults_never_restart_or_retry(self):
+        for mode in ('stop','restore','driver','delay'):
+            io=self.driver(break_mode='auto');io.break_held=True
+            with patch.object(io,'set_break') as hold,patch.object(io,'_change_baud') as change:
+                if mode=='stop':hold.side_effect=RuntimeError('stop failed')
+                if mode=='restore':io._slow.restored=False
+                if mode=='driver':change.side_effect=OSError('driver failed')
+                with patch.object(T.time,'monotonic',side_effect=[0,.201]):
+                    with self.assertRaises((RuntimeError,OSError,TimeoutError)):io.set_probe_baud(4800)
+                self.assertEqual(hold.call_args_list, [unittest.mock.call(False)])
+                with self.assertRaises(RuntimeError):io.write(b'\x30\x20')
+            self.calls['WriteFile'].assert_not_called();io.close(suppress_errors=True)
+
+    def test_probe_baud_requires_break_and_cancel_prevents_change(self):
+        io=self.driver();io.break_held=False
+        with self.assertRaisesRegex(RuntimeError,'held BREAK'):io.set_probe_baud(4800)
+        io.cancel.set()
+        with patch.object(io,'_change_baud') as change:
+            with self.assertRaises(T.Cancelled):io.set_probe_baud(4800)
+            change.assert_not_called()
+        io.close()
+
     def driver(self,termination=None,*,inherited_rts=2,break_mode='native'):
         stack=ExitStack();self.addCleanup(stack.close)
         self.calls={name:MagicMock(return_value=True) for name in ('ReadFile','WriteFile','ClearCommError','SetCommBreak','ClearCommBreak')}

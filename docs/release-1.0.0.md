@@ -30,6 +30,35 @@ Factory Program still replaces Flash and EEPROM and performs mandatory Verify.
 The existing development build was checked visually for mismatched ATmega328P
 detection and Stop search; final 1.0 UI acceptance belongs to the user.
 
+## Automatic UART baud and faster discovery
+
+Local UI revision 3 adds **Auto** UART baud selection to App Flasher (GUI and
+its `--baud auto` CLI, now the default). The selected CPU clock filters the
+supported rates. The GUI tries its last confirmed rate for this port/MCU/clock
+first within the current application run, then other rates. Manual selection
+remains available. The AVRDUDE-compatible console keeps its numeric `-b` option.
+
+Rate search sends short read-only Discovery range queries separated by BREAK.
+A candidate is accepted only after ID discovery, SELECT and exact generated
+boot comparison. Discovery reads the complete 256- or 512-byte boot section,
+including unused tail bytes, instead of reading the application's Flash.
+Automatic BREAK qualification also rechecks boot bytes. The detected rate is
+shown with the board's ID. Program and Verify retain their full Flash reads,
+preflight checks, backups and mandatory readback verification.
+
+One connected bus is searched at its first confirmed rate; other nodes on
+that bus are then discovered at the same rate. This does not claim discovery
+of mixed-rate buses, measurement of CPU frequency or silicon identification.
+No loader bytes, fuses, initial 600-baud entry or watchdog rules are changed.
+
+The packaged App Flasher found the Pro Mini at 4800 baud in **11.861 s**,
+programmed and verified 8 changed pages, then passed a fresh **32768-byte
+Verify**. The preflight backup matched the original Flash, confirming that
+the preceding wrong-rate probes did not change it. All 205 offline tests and
+1768 exact full/boot-only profile cases passed. The EXE was exercised through
+its normal CLI; GUI acceptance remains with the user. Exact hashes and the
+retained source-level wire trace are in [the bench evidence](../hardware/auto-baud/README.md).
+
 ## 4800-baud timeout correction
 
 The automatic BREAK proof performs two pulses, SYNC, a guard zero, and SELECT.

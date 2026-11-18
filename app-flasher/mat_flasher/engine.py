@@ -8,6 +8,7 @@ import uuid
 from .protocol import device,token,range_packet,read_packet,write_packet,info_packet,validate_image
 
 class ProtocolError(RuntimeError):pass
+class DiscoveryReplyError(ProtocolError):pass
 
 def break_metadata(transport):
     """Current selection evidence; protocol-only test transports may omit it."""
@@ -173,6 +174,16 @@ class Session:
             result.extend(self.read_range(address,256));progress(stage,address+256,self.device.flash_size)
         return bytes(result)
     def info(self):return self.exchange(info_packet(self.device),3)[0]
+    def probe_boot(self,progress=lambda *args:None):
+        """Identify a node without reading or claiming to verify its application."""
+        self.select();boot=self.read_boot();self.hold()
+        profile=self.inspect.boot(boot,self.baud,self.identity)
+        self.qualify_break(boot,progress)
+        self.select();address=self.info();self.hold()
+        metadata=break_metadata(self.io)
+        return {'id':f'{self.identity:06X}','address':address,'profile':profile,
+                'baud':self.baud,'discovery_read':'boot_only',
+                **({'break':metadata} if metadata else {})},boot
     def probe(self,progress=lambda *args:None):
         self.select();flash=self.read_flash(progress)
         # Profile matching may take arbitrary desktop time. Hold r2 BREAK.
@@ -234,23 +245,29 @@ class Session:
             except OSError:pass
             raise
 
+def presence(transport,lower=0,upper=0xFFFFFF):
+    transport.check_cancel();transport.set_break(True);transport.pause(.025)
+    transport.set_break(False);transport.pause(.005);transport.purge()
+    transport.write(range_packet(lower,upper))
+    # WriteFile may return before the ten request bytes have left USB/UART.
+    reply=transport.read(1,.050+110/getattr(transport,'baud',4800))
+    transport.check_clean()
+    if reply not in (b'',b'\1'):raise DiscoveryReplyError('Unexpected Discovery01 reply')
+    return reply==b'\1'
+
 def discover(transport,max_nodes=16,progress=lambda *args:None):
-    def presence(lower,upper):
-        transport.check_cancel();transport.set_break(True);transport.pause(.025)
-        transport.set_break(False);transport.pause(.005);transport.purge()
-        transport.write(range_packet(lower,upper));reply=transport.read(1,.035)
-        transport.check_clean()
-        if reply not in (b'',b'\1'):raise ProtocolError('Неожиданный ответ Discovery01')
-        return reply==b'\1'
     identities=[];lower=0
-    while presence(lower,0xFFFFFF):
-        lo,hi=lower,0xFFFFFF
-        while hi-lo>1:
-            mid=(lo+hi)//2
-            if presence(lower,mid):hi=mid
-            else:lo=mid
-            progress('Поиск ID',24-(hi-lo).bit_length(),24)
-        if hi in (0,0xFFFFFF):raise ProtocolError('Недопустимый ID обнаружен')
-        identities.append(hi);lower=hi
-        if len(identities)>=max_nodes:raise ProtocolError('Слишком много плат; ограничьте обслуживаемый сегмент')
-    return identities
+    try:
+        while presence(transport,lower,0xFFFFFF):
+            lo,hi=lower,0xFFFFFF
+            while hi-lo>1:
+                mid=(lo+hi)//2
+                if presence(transport,lower,mid):hi=mid
+                else:lo=mid
+                progress('Поиск ID',24-(hi-lo).bit_length(),24)
+            if hi in (0,0xFFFFFF):raise ProtocolError('Недопустимый ID обнаружен')
+            identities.append(hi);lower=hi
+            if len(identities)>=max_nodes:raise ProtocolError('Слишком много плат; ограничьте обслуживаемый сегмент')
+        return identities
+    finally:
+        transport.set_break(True)

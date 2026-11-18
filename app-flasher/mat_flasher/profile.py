@@ -16,11 +16,19 @@ class ProfileInspector:
         self.inspect=self.dll.inspect_flash_profile
         self.inspect.argtypes=[C.c_char_p,C.c_void_p,C.c_uint,C.c_uint,C.c_uint,C.c_uint,C.c_void_p,C.c_uint]
         self.inspect.restype=C.c_int
+        self.inspect_boot=self.dll.inspect_boot_profile
+        self.inspect_boot.argtypes=self.inspect.argtypes
+        self.inspect_boot.restype=C.c_int
     def __call__(self,flash,baud,identity):
-        hz=resolve_clock(self.cpu_hz,baud,self.device);validate_baud(baud,self.device,hz)
         if len(flash)!=self.device.flash_size:raise ValueError(f'Full {self.device.flash_size}-byte Flash read required')
+        return self._inspect(flash,baud,identity,self.inspect)
+    def boot(self,boot,baud,identity):
+        if len(boot)!=self.device.boot_bytes:raise ValueError('Complete boot section required')
+        return self._inspect(boot,baud,identity,self.inspect_boot)
+    def _inspect(self,flash,baud,identity,inspect):
+        hz=resolve_clock(self.cpu_hz,baud,self.device);validate_baud(baud,self.device,hz)
         data=C.create_string_buffer(bytes(flash),len(flash));out=C.create_string_buffer(1024)
-        if not self.inspect(self.device.name.encode('ascii'),data,len(flash),baud,hz,identity,out,len(out)):
+        if not inspect(self.device.name.encode('ascii'),data,len(flash),baud,hz,identity,out,len(out)):
             raise ValueError(out.value.decode('utf-8','replace'))
         result=json.loads(out.value)
         if result.get('power_entry_supported') is not True or result.get('entry_zero_baud')!=600:

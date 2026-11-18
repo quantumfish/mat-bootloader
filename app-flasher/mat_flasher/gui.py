@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
 from . import __version__
-from .protocol import DEVICES, CLOCK_LABELS, allowed_clocks, allowed_bauds, load_image, validate_baud
+from .protocol import DEVICES, CLOCK_LABELS, allowed_clocks, allowed_bauds, load_image, parse_baud, baud_candidates
 from .maintenance import Service
 from .transport import serial_ports, validate_port
 from .workflow import validate_break_mode
@@ -21,7 +21,7 @@ class App:
         self.root=root; self.events=queue.Queue(); self.worker=None; self.service=None
         self.cancel=threading.Event(); self.entry_ready=threading.Event()
         self.nodes=[]; self.operation=None; self.busy=False; self.connected=False; self.closing=False
-        self.file=tk.StringVar(); self.baud=tk.StringVar(value='115200')
+        self.file=tk.StringVar(); self.baud=tk.StringVar(value='Auto')
         self.mcu=tk.StringVar(value=DEVICES['atmega8l'].label)
         self.clock=tk.StringVar(value=CLOCK_LABELS[7372800])
         self.port=tk.StringVar(); self.port_names={}
@@ -56,7 +56,7 @@ class App:
         self.refresh.grid(row=3,column=2)
         ttk.Label(outer,text='Скорость загрузчика').grid(row=4,column=0,sticky='w',pady=6)
         speed_controls=ttk.Frame(outer); speed_controls.grid(row=4,column=1,sticky='w',padx=10)
-        self.speed=ttk.Combobox(speed_controls,textvariable=self.baud,values=allowed_bauds(7372800),state='readonly',width=14)
+        self.speed=ttk.Combobox(speed_controls,textvariable=self.baud,values=('Auto',*allowed_bauds(7372800)),state='readonly',width=14)
         self.speed.pack(side='left')
         self.advanced=ttk.Button(speed_controls,text='Дополнительно…',command=self.toggle_advanced)
         self.advanced.pack(side='left',padx=(16,0))
@@ -191,9 +191,9 @@ class App:
         raise ValueError('Выберите допустимую частоту тактирования')
 
     def change_clock(self,event=None):
-        rates=allowed_bauds(self.chosen_clock());self.speed['values']=rates
-        if self.baud.get() not in tuple(map(str,rates)):
-            self.baud.set(str(115200 if 115200 in rates else rates[0]))
+        rates=allowed_bauds(self.chosen_clock());self.speed['values']=('Auto',*rates)
+        if self.baud.get() not in ('Auto',*map(str,rates)):
+            self.baud.set('Auto')
         self.file.set('');self.result.set('')
         self.status.set('Частота выбрана вручную; приложение должно быть собрано для той же частоты.')
         if self.chosen_mcu()=='atmega328pb' and self.chosen_clock()==20000000:
@@ -222,7 +222,8 @@ class App:
         try:
             port=self.chosen_port()
             break_mode=self.chosen_break_mode();validate_break_mode('serial',break_mode)
-            cpu_hz=self.chosen_clock();validate_baud(int(self.baud.get()),self.chosen_mcu(),cpu_hz)
+            cpu_hz=self.chosen_clock();baud=parse_baud(self.baud.get())
+            baud_candidates(baud,self.chosen_mcu(),cpu_hz)
         except ValueError as exc:
             messagebox.showerror('Подключение',str(exc),parent=self.root); return
         if operation in ('program','verify','select'):
@@ -240,7 +241,7 @@ class App:
         self.controls()
         if self.service is None:
             self.service=Service(self.events,self.cancel); self.worker=self.service.thread
-        self.service.submit(operation,identity=identity,image_path=self.file.get(),baud=int(self.baud.get()),
+        self.service.submit(operation,identity=identity,image_path=self.file.get(),baud=baud,
             entry=self.wait_for_reset if self.entry.get() in (ENTRY_MANUAL,ENTRY_RESET) else None,mcu=self.chosen_mcu(),transport='serial',port=port,
             reset_dtr=self.entry.get()==ENTRY_DTR,cpu_hz=cpu_hz,break_mode=break_mode)
 
@@ -287,7 +288,7 @@ class App:
             self.log_line(error); messagebox.showerror('MAT App Flasher',error,parent=self.root); return
         if operation=='find':
             self.nodes=result
-            self.targets['values']=[f"ID {x['id']}  •  EEPROM[0]: {x['address']}  •  {x['profile']['mcu']}" for x in result]
+            self.targets['values']=[f"ID {x['id']}  •  {x['baud']} baud  •  EEPROM[0]: {x['address']}  •  {x['profile']['mcu']}" for x in result]
             self.controls()
             if result:
                 self.targets.current(0); self.select_target()
@@ -296,7 +297,7 @@ class App:
                 self.log_line('Соединение сохраняется. Если ISP тоже питает плату, выключения одного источника недостаточно для сброса.')
         elif operation=='select':
             suffix='LED мигает' if result['profile']['led_enabled'] else 'LED отключён в профиле'
-            self.status.set(f"ID {result['id']} выбран; {suffix}. Загрузчик ожидает.")
+            self.status.set(f"ID {result['id']} выбран; {result['profile'].get('baud','')} baud; {suffix}. Загрузчик ожидает.")
         elif operation=='release':
             self.nodes=[]; self.targets['values']=[]; self.targets.set(''); self.controls()
             self.status.set('Соединение освобождено. Приложение запускается с выключенным watchdog.')
