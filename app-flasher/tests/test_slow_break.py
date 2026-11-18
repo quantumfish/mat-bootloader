@@ -70,7 +70,7 @@ class SlowBreakDriverTests(unittest.TestCase):
             C.cast(written,C.POINTER(W.DWORD)).contents.value=1
             return True
         io.writefile=partial
-        with self.assertRaisesRegex(RuntimeError,'Неполная передача'):io.set_break(True)
+        with self.assertRaisesRegex(RuntimeError,'Partial'):io.set_break(True)
         self.assertEqual([e for e in driver.events if e[0]=='partial'],[('partial',b'\0\0')])
         self.assertEqual(driver.dcb.BaudRate,115200)
         with self.assertRaises(RuntimeError):io.write(b'SELECT')
@@ -93,10 +93,10 @@ class SlowBreakDriverTests(unittest.TestCase):
         worker.start();io._slow.thread=worker;io._slow.JOIN_TIMEOUT=.001
         io._slow.cancel_io=lambda native_id:None
         try:
-            with self.assertRaisesRegex(RuntimeError,'изолирован'):io.close()
+            with self.assertRaisesRegex(RuntimeError,'quarantined'):io.close()
             self.assertEqual(io.handle,7)
             self.assertNotIn(('close',7),driver.events)
-            with self.assertRaisesRegex(RuntimeError,'перезапустите'):T.HardwareLease().__enter__()
+            with self.assertRaisesRegex(RuntimeError,'restart'):T.HardwareLease().__enter__()
         finally:
             driver.unblock.set();worker.join(2)
             T._quarantined.clear()
@@ -112,7 +112,7 @@ class SlowBreakDriverTests(unittest.TestCase):
         hold.held=True;hold.started=now[0]
         with patch('mat_flasher.slow_break.time.sleep',side_effect=wait):hold.work()
         self.assertEqual(len(sent),2)
-        with self.assertRaisesRegex(RuntimeError,'Передача нуля'):hold.check()
+        with self.assertRaisesRegex(RuntimeError,'BREAK zero transmission'):hold.check()
         self.assertEqual(bauds,[600,115200]);self.assertTrue(hold.restored)
 
     def test_delayed_start_never_reports_held_or_sends_late_zero(self):
@@ -123,7 +123,7 @@ class SlowBreakDriverTests(unittest.TestCase):
             set_baud(baud)
             if baud==600:offset[0]+=2
         io._slow.set_baud=delayed
-        with self.assertRaisesRegex(RuntimeError,'Начало BREAK'):io.set_break(True)
+        with self.assertRaisesRegex(RuntimeError,'BREAK start'):io.set_break(True)
         self.assertEqual(driver.zero_count,0)
         self.assertIsNone(io._slow.thread);self.assertTrue(io._slow.restored)
         self.assertEqual(driver.dcb.BaudRate,115200)
@@ -135,7 +135,7 @@ class SlowBreakDriverTests(unittest.TestCase):
         io.set_break(True)
         def oversleep(duration):offset[0]+=2
         with patch('mat_flasher.slow_break.time.sleep',side_effect=oversleep):
-            with self.assertRaisesRegex(RuntimeError,'Снятие BREAK'):io.set_break(False)
+            with self.assertRaisesRegex(RuntimeError,'BREAK release'):io.set_break(False)
         self.assertIsNone(io._slow.thread);self.assertTrue(io._slow.restored)
         self.assertEqual(driver.dcb.BaudRate,115200)
         with self.assertRaises(RuntimeError):io.write(b'SELECT')
@@ -182,7 +182,7 @@ class SlowBreakDriverTests(unittest.TestCase):
         self.assertIsNotNone(io._slow.error)
         for operation in (lambda:io.write(b'WRITE'),lambda:io.read(1),io.purge,io.check_clean,
                           io.check_cancel,lambda:io.pause(0),lambda:io.set_break(True),io.reset_dtr):
-            with self.assertRaisesRegex(RuntimeError,'недействительно'):operation()
+            with self.assertRaisesRegex(RuntimeError,'invalid'):operation()
         with self.assertRaises(RuntimeError):io.set_break(False)
         with self.assertRaises(RuntimeError):io.close()
         self.assertEqual(driver.zero_count,3);self.assertIsNone(io.handle)
@@ -192,7 +192,7 @@ class SlowBreakDriverTests(unittest.TestCase):
     def test_scheduling_gap_latches_error_before_any_normal_io(self):
         driver=Driver(self);io=driver.io;io.set_break(True)
         io._slow.clock=lambda:io._slow.last_sent+.501
-        with self.assertRaisesRegex(RuntimeError,'200 мс'):io.write(b'WRITE')
+        with self.assertRaisesRegex(RuntimeError,'200 ms'):io.write(b'WRITE')
         with self.assertRaises(RuntimeError):io.set_break(False)
         self.assertEqual(driver.dcb.BaudRate,115200)
         self.assertFalse(any(event[:2]==('write',b'WRITE') for event in driver.events))

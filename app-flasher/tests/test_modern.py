@@ -134,7 +134,7 @@ class ModernTests(unittest.TestCase):
         io=ModernIO('atmega328');io.mutate_before_write=0x7f20
         self.assertEqual(io.flash[0x7f20],0xff)
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(ProtocolError,'до первой WRITE'):
+            with self.assertRaisesRegex(ProtocolError,'before the first WRITE'):
                 self.session(io).flash(application(io.target),folder)
         self.assertFalse(io.writes)
         self.assertIn(b'\x03\x00\x7e\x00\x20',io.wire)
@@ -163,7 +163,7 @@ class ModernTests(unittest.TestCase):
         for _ in range(100):io.now+=.015;blink.tick()
         blink.stop();self.assertTrue(io.held);self.assertFalse(io.writes)
         blink.target(0x123456,bytes(io.flash[io.target.app_size:]));io.flash[0x7f20]^=1
-        with self.assertRaisesRegex(ProtocolError,'изменился'):blink.tick()
+        with self.assertRaisesRegex(ProtocolError,'changed'):blink.tick()
         self.assertFalse(io.writes)
 
     def test_verify_repeats_with_bound_mcu_and_retains_connection(self):

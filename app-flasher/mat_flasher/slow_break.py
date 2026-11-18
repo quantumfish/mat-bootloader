@@ -36,22 +36,22 @@ class SlowZeroHold:
             error=self.error; last=self.last_sent; held=self.held
         if error is None and held and last is not None and not self.stopping.is_set():
             if self.clock()-last>self.MAX_GAP:
-                self.fail(RuntimeError('BREAK slow-zero прерван: превышен интервал 200 мс; соединение недействительно.'))
+                self.fail(RuntimeError('Slow-zero BREAK interrupted: interval exceeded 200 ms; connection invalid.'))
                 error=self.error
         if error is not None:
-            raise RuntimeError('Ошибка удержания BREAK slow-zero; соединение недействительно: '+str(error)) from error
+            raise RuntimeError('Slow-zero BREAK hold failed; connection invalid: '+str(error)) from error
 
     def start(self):
         self.check()
         if self.thread is not None:
-            if not self.held:raise RuntimeError('BREAK slow-zero уже завершён; освободите соединение.')
+            if not self.held:raise RuntimeError('Slow-zero BREAK already stopped; release the connection.')
             return
         self.stopping.clear(); self.ready.clear(); self.last_sent=None
         self.started=self.clock(); self.held=True; self.restored=False
         self.thread=threading.Thread(target=self.work,name='MAT slow-zero BREAK',daemon=False)
         self.thread.start()
         if not self.ready.wait(self.START_TIMEOUT):
-            self.fail(TimeoutError('Не началась передача BREAK slow-zero.'))
+            self.fail(TimeoutError('Slow-zero BREAK did not start.'))
         try:self.check()
         except BaseException:
             self.stop(check=False)
@@ -61,7 +61,7 @@ class SlowZeroHold:
         try:
             self.set_baud(self.BAUD)
             if self.clock()-self.started>self.MAX_GAP:
-                raise TimeoutError('Начало BREAK задержалось более чем на 200 мс.')
+                raise TimeoutError('BREAK start delayed by more than 200 ms.')
             while not self.stopping.is_set() and not self.cancel.is_set():
                 self.check()
                 started=self.clock()
@@ -73,12 +73,12 @@ class SlowZeroHold:
                 if remaining>0:time.sleep(remaining)
                 completed=self.clock()
                 if completed-started>self.MAX_GAP:
-                    raise TimeoutError('Передача нуля BREAK заняла более 200 мс.')
+                    raise TimeoutError('BREAK zero transmission exceeded 200 ms.')
                 with self.lock:previous=self.last_sent
                 if previous is None and completed-self.started>self.MAX_GAP:
-                    raise TimeoutError('Первый ноль BREAK не завершился за 200 мс.')
+                    raise TimeoutError('First BREAK zero did not complete within 200 ms.')
                 if previous is not None and completed-previous>self.MAX_GAP:
-                    raise TimeoutError('Между передачами BREAK прошло более 200 мс.')
+                    raise TimeoutError('BREAK transmission interval exceeded 200 ms.')
                 with self.lock:self.last_sent=completed
                 self.ready.set()
         except BaseException as error:self.fail(error)
@@ -106,15 +106,15 @@ class SlowZeroHold:
             self.stopping.set()
             thread.join(self.JOIN_TIMEOUT)
             if thread.is_alive():
-                self.fail(TimeoutError('Поток BREAK не завершился в срок.'))
+                self.fail(TimeoutError('BREAK worker did not stop in time.'))
                 self.cancel_io(thread.native_id)
                 thread.join(self.JOIN_TIMEOUT)
             if thread.is_alive():
-                raise RuntimeError('Драйвер COM не завершил отменённый BREAK; восстановление скорости не подтверждено.')
+                raise RuntimeError('COM driver did not finish cancelled BREAK; baud restoration unconfirmed.')
             self.thread=None
             # join(timeout) alone is not a deadline: a suspended process can
             # resume after the worker finished and observe a successful join.
             # Keep the last LOW's deadline even after held/stopping changed.
             if self.last_sent is not None and self.clock()-self.last_sent>self.MAX_GAP:
-                self.fail(TimeoutError('Снятие BREAK задержалось более чем на 200 мс после последнего нуля.'))
+                self.fail(TimeoutError('BREAK release delayed by more than 200 ms after the last zero.'))
         if check:self.check()

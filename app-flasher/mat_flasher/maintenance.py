@@ -46,7 +46,7 @@ class Blinker:
             self.session.select()
             # A stale list entry must not silently identify a changed boot image.
             if self.session.read_boot()!=self.boot:
-                raise ProtocolError('Загрузчик выбранной платы изменился; повторите поиск.')
+                raise ProtocolError('The selected bootloader changed; repeat discovery.')
             self.phase='on'; self.off_at=self.clock()+.24
             self.deadline=self.clock()+.075
 
@@ -65,14 +65,14 @@ class Connection:
     def connected(self):
         return self.io is not None
 
-    def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto'):
+    def open(self,baud,uid=None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto',entry_guarded=False):
         validate_break_mode(transport,break_mode)
         validate_entry_mode(transport,entry,reset_dtr)
         target=device(mcu);cpu_hz=resolve_clock(cpu_hz,baud,target)
         rates=baud_candidates(baud,target,cpu_hz,self.baud_cache.get((port,target.name,cpu_hz)))
         if self.connected:
             if (baud!='auto' and baud!=self.baud) or target!=self.device or cpu_hz!=resolve_clock(self.cpu_hz,self.baud,self.device) or transport!=self.transport or break_mode!=self.break_mode or (uid and uid!=self.adapter['uid']) or (port and port!=self.adapter['port']):
-                raise RuntimeError('Сначала запустите приложение/освободите соединение для смены MCU, частоты, адаптера, скорости или режима BREAK.')
+                raise RuntimeError('Disconnect before changing MCU, CPU frequency, baud, COM port or BREAK settings.')
             return
         adapter,_=prepare_transport(transport,port,uid,break_mode=break_mode)
         inspect=ProfileInspector(target,cpu_hz)
@@ -84,13 +84,14 @@ class Connection:
             io.set_break(True)
             if entry or reset_dtr:
                 if reset_dtr:io.reset_dtr()
+                elif entry_guarded:entry(io.check_cancel)
                 else:entry()
                 io.pause(1.0 if io.break_mode=='slow-zero' else .100)
                 # Discovery/SELECT will release this held BREAK without a human gap.
             self.stack=stack; self.io=io; self.adapter=adapter; self.baud=rates[0]; self.inspect=inspect; self.device=target
             self.transport=transport; self.cpu_hz=cpu_hz; self.break_mode=break_mode
             self.blinker=Blinker(io,self.baud,inspect,mcu=target)
-            self.log(f"{target.label}, частота {cpu_hz/1000000:g} MHz; {transport_label(adapter)}, {baud} бод; соединение удерживается")
+            self.log(f"{transport_label(adapter)} opened. Searching for boards; baud {'Auto' if baud=='auto' else str(baud)+' baud'}. BREAK is held.")
             self.notify('connection',True)
         except BaseException:
             error=sys.exc_info()
@@ -123,7 +124,7 @@ class Connection:
 
     def select(self,identity,mcu=None,cpu_hz=None):
         if identity not in self.nodes:
-            raise RuntimeError('Плата отсутствует в текущем сеансе; повторите поиск.')
+            raise RuntimeError('Board is not in this session; repeat discovery.')
         node=self.nodes[identity]
         if 'compatible_profiles' in node:
             chosen=select_profile(node,mcu or self.device,cpu_hz or self.cpu_hz)
@@ -140,14 +141,14 @@ class Connection:
             self.hold()
         return node
 
-    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto'):
+    def execute(self,operation,identity=None,image_path=None,baud=115200,uid=None,entry=None,mcu='atmega8l',transport='serial',port=None,*,reset_dtr=False,cpu_hz=None,break_mode='auto',entry_guarded=False):
         validate_break_mode(transport,break_mode)
         validate_entry_mode(transport,entry,reset_dtr)
         if operation=='release':
             self.release()
             return None
         if self.connected and break_mode!=self.break_mode:
-            raise RuntimeError('Сначала освободите соединение для смены режима BREAK.')
+            raise RuntimeError('Release the connection before changing BREAK mode.')
         target=device(mcu)
         if operation=='select' and self.connected:
             if port and port!=self.adapter['port']:raise RuntimeError('Select a board on the connected COM port')
@@ -157,13 +158,13 @@ class Connection:
                 except Exception as cleanup:self.log('Could not hold board after selection failure: '+str(cleanup))
                 raise
         if self.connected and target!=self.device:
-            raise RuntimeError('Сначала освободите соединение для смены MCU.')
+            raise RuntimeError('Release the connection before changing MCU.')
         if self.connected and (transport!=self.transport or (port and port!=self.adapter['port'])):
-            raise RuntimeError('Сначала освободите соединение для смены транспорта или COM-порта.')
+            raise RuntimeError('Release the connection before changing transport or COM port.')
         try:
             if self.connected:self.hold()
             image=load_image(image_path,target) if operation in ('program','verify') else None
-            self.open(baud,uid,entry,target,transport,port,reset_dtr=reset_dtr,cpu_hz=cpu_hz,break_mode=break_mode)
+            self.open(baud,uid,entry,target,transport,port,reset_dtr=reset_dtr,cpu_hz=cpu_hz,break_mode=break_mode,entry_guarded=entry_guarded)
             self.hold()
             if operation=='select':
                 return self.select(identity)
@@ -184,10 +185,10 @@ class Connection:
                 if any(node['compatible_profiles'] for node in self.nodes.values()):
                     self.baud_cache[(self.adapter['port'],target.name,self.cpu_hz)]=self.baud
                     self.log(f'UART: {self.baud} baud. Boot matched; only candidate boot sections inspected.')
-                self.log(f'Найдено плат: {len(self.nodes)}. Загрузчики остаются активны.')
+                self.log(f'Boards found: {len(self.nodes)}. Bootloaders remain active.')
                 return list(self.nodes.values())
             if identity not in self.nodes:
-                raise RuntimeError('Сначала найдите и выберите плату в этом сеансе.')
+                raise RuntimeError('Find and select a board in this session first.')
             node=self.nodes[identity]
             if 'compatible_profiles' in node and select_profile(node,target,self.cpu_hz) is None:
                 raise ValueError('Selected settings do not match this board: '+profile_choices(node))
@@ -195,17 +196,17 @@ class Connection:
             if operation=='program':
                 job,report=session.flash(image,job_root(),str(image_path),self.progress,keep_boot=True,
                                          transport_metadata={**self.adapter,'transport':self.transport,'baud':self.baud,'cpu_hz':self.cpu_hz,'break_mode':self.break_mode})
-                self.log(f'Приложение записано и проверено. ID {identity:06X}; загрузчик ожидает.')
-                self.log(f'Резервная копия и журнал: {job}')
+                self.log(f'Application programmed and verified. ID {identity:06X}; bootloader is held.')
+                self.log(f'Backup and log: {job}')
                 result={'job':str(job),**report}
             elif operation=='verify':
                 info,flash=session.probe(self.progress)
                 if flash[:self.device.app_size]!=image:
-                    raise ProtocolError('Область приложения не совпадает с выбранным образом')
+                    raise ProtocolError('Application does not match the selected image')
                 self.nodes[identity]={**node,**info}; self.boots[identity]=flash[self.device.app_size:]
                 result={'info':info}
             else:
-                raise ValueError('Неизвестная операция')
+                raise ValueError('Unknown operation')
             self.hold()
             self.select(identity)
             return result
@@ -214,10 +215,10 @@ class Connection:
                 # A failed candidate cannot safely hold the bus for later GUI
                 # operations. Closing also joins any provisional slow worker.
                 try:self.release()
-                except Exception as cleanup:self.log('Ошибка закрытия COM после неподтверждённого BREAK: '+str(cleanup))
+                except Exception as cleanup:self.log('COM cleanup after unconfirmed BREAK failed: '+str(cleanup))
                 raise
             try:self.hold()
-            except Exception as cleanup:self.log('Не удалось удержать BREAK после ошибки: '+str(cleanup))
+            except Exception as cleanup:self.log('Could not hold BREAK after an error: '+str(cleanup))
             raise
 
 
@@ -235,7 +236,7 @@ class Service:
 
     def submit(self,operation,**arguments):
         if self.stopping.is_set():
-            raise RuntimeError('Сеанс закрывается')
+            raise RuntimeError('Session is closing')
         self.cancel.clear()
         self.requests.put((operation,arguments))
 
@@ -259,7 +260,7 @@ class Service:
                             try:connection.hold()
                             except Exception:
                                 try:connection.release()
-                                except Exception as cleanup:self.events.put(('log','Ошибка закрытия COM после сбоя индикации: '+str(cleanup)))
+                                except Exception as cleanup:self.events.put(('log','COM cleanup after indication failure: '+str(cleanup)))
                             self.events.put(('fault',str(exc)))
                     continue
                 if operation=='close':
@@ -271,5 +272,5 @@ class Service:
                     self.events.put(('done',(operation,None,str(exc))))
         finally:
             try:connection.release()
-            except Exception as cleanup:self.events.put(('fault','Ошибка освобождения COM: '+str(cleanup)))
+            except Exception as cleanup:self.events.put(('fault','COM release failed: '+str(cleanup)))
             finally:self.closed.set()

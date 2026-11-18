@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "version": "1.0.0",
+  "hardware_access": false,
+  "cases": [
+    {
+      "name": "console-version",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "--version"
+      ]
+    },
+    {
+      "name": "console-help",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "--help"
+      ]
+    },
+    {
+      "name": "app-help-all-twelve-mcus",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_AppFlasher_x64.exe",
+      "arguments": [
+        "--help"
+      ]
+    },
+    {
+      "name": "app-console-no-args-help",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_AppFlasher_CLI_x64.exe",
+      "arguments": []
+    },
+    {
+      "name": "app-console-help",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_AppFlasher_CLI_x64.exe",
+      "arguments": [
+        "--help"
+      ]
+    },
+    {
+      "name": "batch-clock-required",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_AppFlasher_CLI_x64.exe",
+      "arguments": [
+        "program",
+        "--file",
+        "missing.hex",
+        "--port",
+        "auto",
+        "--all-matching"
+      ]
+    },
+    {
+      "name": "batch-write-authorization-required",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_AppFlasher_CLI_x64.exe",
+      "arguments": [
+        "program",
+        "--file",
+        "missing.hex",
+        "--port",
+        "auto",
+        "--all-matching",
+        "--clock",
+        "1000000"
+      ]
+    },
+    {
+      "name": "single-auto-port-ambiguous",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_AppFlasher_CLI_x64.exe",
+      "arguments": [
+        "probe",
+        "--port",
+        "auto",
+        "--id",
+        "123456"
+      ]
+    },
+    {
+      "name": "eeprom-r-rejected-before-open",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm328pb",
+        "-PCOM99999",
+        "-Ueeprom:r:-:r"
+      ]
+    },
+    {
+      "name": "eeprom-w-rejected-before-open",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm328pb",
+        "-PCOM99999",
+        "-Ueeprom:w:-:r"
+      ]
+    },
+    {
+      "name": "eeprom-v-rejected-before-open",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm328pb",
+        "-PCOM99999",
+        "-Ueeprom:v:-:r"
+      ]
+    },
+    {
+      "name": "console-invalid-port-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm8l",
+        "-Punknown",
+        "-xbreak=slow-zero"
+      ]
+    },
+    {
+      "name": "console-unknown-break-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm8l",
+        "-PCOM99999",
+        "-xbreak=automatic"
+      ]
+    },
+    {
+      "name": "app-missing-port-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_AppFlasher_x64.exe",
+      "arguments": [
+        "find",
+        "--break-mode",
+        "slow-zero"
+      ]
+    },
+    {
+      "name": "app-duplicate-break-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_AppFlasher_x64.exe",
+      "arguments": [
+        "find",
+        "--break-mode",
+        "native",
+        "--break-mode",
+        "slow-zero"
+      ]
+    }
+  ],
+  "console_sha256": "2b0023e6d878caeedbf01cc1af79be06b980ecf0602e38ef57cb5d90073eebce",
+  "app_sha256": "42f28eefe83085c28ae43d8a782c8a3ae0510aa3e491949e1bbc784ecb9fc949",
+  "app_console_sha256": "5311b1fc76989eeb964559b8189e468b1469fb145e052aae578205cbb19d36de"
+}

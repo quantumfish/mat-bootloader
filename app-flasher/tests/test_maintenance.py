@@ -49,7 +49,7 @@ class MaintenanceTests(unittest.TestCase):
     def test_changed_boot_stops_identification_without_writing(self):
         io=BlinkIO(); blink=Blinker(io,115200,None,lambda:io.now)
         blink.target(0x123456,b'X'*256)
-        with self.assertRaisesRegex(ProtocolError,'изменился'): blink.tick()
+        with self.assertRaisesRegex(ProtocolError,'changed'): blink.tick()
         blink.stop(); self.assertTrue(io.held); self.assertFalse(io.writes)
 
     def test_windows_pause_does_not_send_stale_keepalive(self):
@@ -85,7 +85,7 @@ class MaintenanceTests(unittest.TestCase):
         conn,io=self.connection()
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'app.bin'; data=bytearray(image()); data[256]^=1; path.write_bytes(data)
-            with self.assertRaisesRegex(ProtocolError,'не совпадает'):
+            with self.assertRaisesRegex(ProtocolError,'does not match'):
                 conn.execute('verify',0x123456,path)
         self.assertTrue(conn.connected); self.assertTrue(io.held)
         self.assertIsNone(conn.blinker.identity); conn.stack.close.assert_not_called()

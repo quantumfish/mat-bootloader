@@ -2,7 +2,8 @@
 param(
  [string]$Compiler='gcc',
  [string]$Python='python',
- [switch]$VerifyOnly
+ [switch]$VerifyOnly,
+ [string]$DistDir='build/windows'
 )
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -39,16 +40,20 @@ try {
  if($LASTEXITCODE){throw 'Tests failed'}
  if($VerifyOnly){return}
  $profileDll=Join-Path $projectRoot 'build/mat_profile.dll'
- & $Python -m PyInstaller --noconfirm --onefile --console --noupx --name MAT_AppFlasher_x64 --distpath build/windows --workpath build/pyinstaller --specpath build --add-binary "$profileDll;." main.py
+ & $Python -m PyInstaller --noconfirm --onefile --console --noupx --name MAT_AppFlasher_x64 --distpath $DistDir --workpath build/pyinstaller --specpath build --add-binary "$profileDll;." main.py
  if($LASTEXITCODE){throw 'Windows packaging failed'}
- & $Python -m PyInstaller --noconfirm --onefile --console --noupx --name MAT_Guard24_avrdude_x64 --distpath build/windows --workpath build/pyinstaller-avrdude --specpath build --add-binary "$profileDll;." guard24_avrdude.py
+ & $Python -m PyInstaller --noconfirm --onefile --console --noupx --name MAT_Guard24_avrdude_x64 --distpath $DistDir --workpath build/pyinstaller-avrdude --specpath build --add-binary "$profileDll;." guard24_avrdude.py
  if($LASTEXITCODE){throw 'Guard24 console packaging failed'}
+ & $Python -m PyInstaller --noconfirm --onefile --console --noupx --name MAT_AppFlasher_CLI_x64 --distpath $DistDir --workpath build/pyinstaller-cli --specpath build --add-binary "$profileDll;." app_flasher_cli.py
+ if($LASTEXITCODE){throw 'App Flasher console packaging failed'}
  $appVersion=(& $Python -c 'from mat_flasher import __version__; print(__version__)').Trim()
  $validation=Get-Content -LiteralPath build/release-validation.json -Raw | ConvertFrom-Json
  $receipt=[ordered]@{
   version=$appVersion
-  exe_sha256=(Get-FileHash -LiteralPath build/windows/MAT_AppFlasher_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-  guard24_console_sha256=(Get-FileHash -LiteralPath build/windows/MAT_Guard24_avrdude_x64.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+  executable_directory=[IO.Path]::GetFullPath((Join-Path $projectRoot $DistDir))
+  exe_sha256=(Get-FileHash -LiteralPath (Join-Path $DistDir 'MAT_AppFlasher_x64.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+  guard24_console_sha256=(Get-FileHash -LiteralPath (Join-Path $DistDir 'MAT_Guard24_avrdude_x64.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+  app_console_sha256=(Get-FileHash -LiteralPath (Join-Path $DistDir 'MAT_AppFlasher_CLI_x64.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
   profile_dll_sha256=(Get-FileHash -LiteralPath build/mat_profile.dll -Algorithm SHA256).Hash.ToLowerInvariant()
   compiler=(& $Compiler --version | Select-Object -First 1)
   tests_passed=($validation.status -eq 'PASS')

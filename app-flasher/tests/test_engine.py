@@ -55,12 +55,12 @@ class EngineTests(unittest.TestCase):
     def test_wrong_page_readback_stops(self):
         io=FakeIO();io.bad_readback=True
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(ProtocolError,'страницы'):self.session(io).flash(image(),folder)
+            with self.assertRaisesRegex(ProtocolError,'Page'):self.session(io).flash(image(),folder)
         self.assertEqual(io.writes,[64])
     def test_different_two_reads_forbids_write(self):
         io=FakeIO();io.unstable=True
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(ProtocolError,'Два полных'):self.session(io).flash(image(),folder)
+            with self.assertRaisesRegex(ProtocolError,'Two complete Flash reads'):self.session(io).flash(image(),folder)
         self.assertFalse(io.writes)
     def test_wrong_profile_forbids_write(self):
         io=FakeIO()

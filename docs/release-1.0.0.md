@@ -4,6 +4,33 @@ The Windows programs are built as 1.0.0. **GitHub publication is on hold at
 the user's request until the UI is reviewed.** No tag or public release is
 created by the packaging process.
 
+## Local UI revision 6: English App Flasher and batch jobs
+
+App Flasher controls, prompts, progress and application diagnostics are now
+in English. The idle **Disconnect** button stays available after discovery,
+Program and Verify, and releases the boards to run their applications. During
+an operation it becomes **Cancel**. User cancellation does not show an error
+dialog. The LED hint appears only for a confirmed selection whose boot profile
+enables an LED; faults and unconfirmed selections remove that hint.
+
+**Program matching boards...** previews all discovered port/ID pairs compatible
+with the selected MCU and CPU clock. It programs and verifies them sequentially,
+stops on the first failure/cancellation, and retains a batch report and each
+board's backup/results. The image is frozen before the first board. Other boards
+remain held. GUI success retains the loaders until Disconnect.
+
+The bundle adds a console-only `MAT_AppFlasher_CLI_x64.exe`, including automatic
+baud, `--port auto`, and `--all-matching`. The AVRDUDE-compatible console is also
+rebuilt. See [console usage](../app-flasher/APP_FLASHER_CLI.md).
+
+The offline suite passes 245 tests and 1768 generated clock/profile cases.
+Batch ordering, target filtering, image freezing, stale-plan rejection and
+first-error/cancel boundaries are covered with simulated connections. The new
+revision has **not** completed a physical batch or final GUI programming/Verify
+test. Computer Use reported an Escape stop during the previous window test;
+no further GUI input was sent. Earlier hardware evidence remains associated
+with its own source/executable revision, not this new EXE.
+
 ## BootTool
 
 The English form opens a new configuration rather than a fixed JSON file.
@@ -90,6 +117,14 @@ Verify evidence. See [revision 4 evidence](../hardware/discovery-fix/README.md).
 This does not claim a visual GUI acceptance test.
 
 ## Earlier 4800-baud transaction timeout correction
+
+Local UI revision 5 fixes a separate SELECT failure during LED maintenance:
+stopping the native BREAK worker could truncate a freshly asserted final LOW.
+That final pulse now completes at least 25 ms before the line is released.
+The opening log describes the COM connection rather than claiming the selected
+MCU is present. Background indication faults preserve discovered boards but
+invalidate write readiness. Returning to matching settings and successfully
+reselecting restores Program/Verify. See [revision 5 evidence](../hardware/selection-fix/README.md).
 
 The automatic BREAK proof performs two pulses, SYNC, a guard zero, and SELECT.
 Its former 200-ms limit incorrectly treated this whole transaction as idle

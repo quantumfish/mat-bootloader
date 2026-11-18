@@ -1,0 +1,19 @@
+{
+  "status": "PASS_OFFLINE_FINAL_GUI_AND_HARDWARE_PENDING",
+  "date": "2026-11-18",
+  "ui_revision": 6,
+  "published": false,
+  "app_exe_sha256": "42f28eefe83085c28ae43d8a782c8a3ae0510aa3e491949e1bbc784ecb9fc949",
+  "app_console_sha256": "5311b1fc76989eeb964559b8189e468b1469fb145e052aae578205cbb19d36de",
+  "guard24_console_sha256": "2b0023e6d878caeedbf01cc1af79be06b980ecf0602e38ef57cb5d90073eebce",
+  "app_tests": 245,
+  "clock_profile_cases": 1768,
+  "packaged_smoke_cases": 15,
+  "earlier_source_service_selection_round_trips_pass": true,
+  "reported_200ms_after_OK_failure_reproduced": false,
+  "new_exe_gui_test_completed": false,
+  "new_exe_hardware_test_completed": false,
+  "physical_batch_test_completed": false,
+  "ui_test_interruption": "Computer Use reported Escape stop; no further GUI input sent.",
+  "firmware_changed": false
+}

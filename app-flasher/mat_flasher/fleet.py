@@ -37,6 +37,9 @@ class Connections:
             raise
     def _execute(self,operation,**args):
         if operation=='release':return self.release()
+        if operation in ('program_all','verify_all'):
+            from .batch import execute_batch
+            return execute_batch(self,operation,args)
         port=args.pop('board_port',None) or args.get('port')
         if operation=='find' and args.get('port')=='auto':
             if args.get('reset_dtr'):raise ValueError('Choose a specific COM port for DTR reset')
@@ -60,7 +63,11 @@ class Connections:
             # power/reset prompt. No reset is sent to another adapter implicitly.
             if new and args.get('entry'):
                 try:
-                    args['entry']()
+                    if args.get('entry_guarded'):
+                        def check_entry():
+                            for name in ready:self.connections[name].io.check_cancel()
+                        args['entry'](check_entry)
+                    else:args['entry']()
                     for name in ready:self.connections[name].io.pause(1.)
                 except BaseException:
                     self.release();raise

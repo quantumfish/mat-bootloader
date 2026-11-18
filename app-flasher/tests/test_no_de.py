@@ -95,4 +95,4 @@ class NoDETests(unittest.TestCase):
             result=json.loads(next((Path(folder)/'jobs').glob('*/result.json')).read_text())
             self.assertEqual(result['writes_attempted'],1);self.assertFalse(result['automatic_retry'])
             self.assertIn('primary WRITE disconnect',result['error']);self.assertEqual(result['transport']['port'],'COM22')
-            connection.log.assert_called_with('Не удалось удержать BREAK после ошибки: secondary BREAK disconnect')
+            connection.log.assert_called_with('Could not hold BREAK after an error: secondary BREAK disconnect')

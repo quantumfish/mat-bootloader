@@ -69,7 +69,7 @@ class ATmega16Tests(unittest.TestCase):
     def test_upper_half_unstable_backup_forbids_write(self):
         io=IO16();io.unstable=True
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(ProtocolError,'Два полных'):self.session(io).flash(app16(),folder)
+            with self.assertRaisesRegex(ProtocolError,'Two complete Flash reads'):self.session(io).flash(app16(),folder)
         self.assertFalse(io.writes)
     def test_lost_ack_does_not_retry_128_byte_page(self):
         io=IO16();io.drop_ack=True

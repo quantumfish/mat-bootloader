@@ -17,7 +17,7 @@ _quarantined=[]  # Retain handles/owners after a driver refuses cancellation.
 
 def validate_port(port):
     if not isinstance(port,str) or not port.startswith('COM') or not port[3:].isdigit() or not 1<=int(port[3:])<=99999:
-        raise ValueError('Укажите COM-порт, например COM3.')
+        raise ValueError('Specify a COM port, for example COM3.')
     return port
 
 def serial_ports():
@@ -46,7 +46,7 @@ def cntr_state(uid):
 class HardwareLease:
     def __init__(self):self.handle=None
     def __enter__(self):
-        if _quarantined:raise RuntimeError('Драйвер COM не завершил обмен; перезапустите программу перед новым сеансом.')
+        if _quarantined:raise RuntimeError('COM driver did not finish I/O; restart the application before a new session.')
         self.handle=H.api(H.kernel,'OpenMutexW',W.HANDLE,W.DWORD,W.BOOL,W.LPCWSTR)(0x100001,False,'Global\\MATBootTool.Provisioning.v1')
         if not self.handle:
             # The common DACL allows the same serialized workflow as BootTool.
@@ -62,7 +62,7 @@ class HardwareLease:
         if result!=0:
             if result==0x80:H.api(H.kernel,'ReleaseMutex',W.BOOL,W.HANDLE)(self.handle)
             H.close(self.handle);self.handle=None
-            raise RuntimeError('Другой сеанс MAT занят или прерван. Закройте поиск/программирование BootTool и повторите.')
+            raise RuntimeError('Another MAT session is active or interrupted. Close its search/programming session and retry.')
         return self
     def __exit__(self,*args):
         if _quarantined:return False
@@ -77,7 +77,7 @@ def exclusive_operation(method):
 class SerialTransport:
     def __init__(self,port,baud,cancel,termination=None,*,break_mode='native'):
         validate_port(port)
-        if break_mode not in ('auto','native','slow-zero'):raise ValueError('Неизвестный режим BREAK.')
+        if break_mode not in ('auto','native','slow-zero'):raise ValueError('Unknown BREAK mode.')
         self.cancel=cancel;self.handle=None;self.baud=baud
         self._requested_break_mode=break_mode;self._break_qualification=None;self._mode_error=None
         self.break_mode='slow-zero' if break_mode=='auto' else break_mode
@@ -136,17 +136,17 @@ class SerialTransport:
         A failed stop/drain/driver operation invalidates the connection. In
         particular, never hide an uncertain native BREAK by starting slow-zero.
         """
-        if mode not in ('native','slow-zero'):raise ValueError('Неизвестный режим BREAK.')
+        if mode not in ('native','slow-zero'):raise ValueError('Unknown BREAK mode.')
         if self.requested_break_mode!='auto' or self._break_qualification is not None:
-            raise RuntimeError('Режим BREAK уже выбран; откройте новое соединение для изменения.')
+            raise RuntimeError('BREAK mode is already selected; open a new connection to change it.')
         self.check_cancel()
-        if self.handle is None:raise RuntimeError('COM-порт закрыт.')
+        if self.handle is None:raise RuntimeError('COM port is closed.')
         if mode==self.break_mode:return
         try:
             self.set_break(False)
             holder=self._holder
             if holder and (holder.thread is not None or not holder.restored):
-                raise RuntimeError('Смена BREAK запрещена: прежняя скорость COM не восстановлена.')
+                raise RuntimeError('Cannot change BREAK: previous COM baud has not been restored.')
             self.check_clean()
             self.check_cancel()
             self._slow=self._slow_controller if mode=='slow-zero' else None
@@ -158,15 +158,15 @@ class SerialTransport:
     def confirm_break_mode(self,evidence):
         self.check_cancel()
         if self.requested_break_mode!='auto' or self._break_qualification is not None:
-            raise RuntimeError('Режим BREAK уже выбран.')
+            raise RuntimeError('BREAK mode is already selected.')
         if self.handle is None or self.break_held is None:
-            raise RuntimeError('Состояние BREAK не подтверждено.')
+            raise RuntimeError('BREAK state is not confirmed.')
         if not isinstance(evidence,dict) or not evidence:
-            raise ValueError('Нет результата проверки BREAK загрузчиком.')
+            raise ValueError('No bootloader BREAK qualification result.')
         self._break_qualification=deepcopy(evidence)
     def _check_mode(self):
         if self._mode_error is not None:
-            raise RuntimeError('Ошибка смены BREAK; соединение недействительно: '+str(self._mode_error)) from self._mode_error
+            raise RuntimeError('BREAK mode change failed; connection invalid: '+str(self._mode_error)) from self._mode_error
     def _change_baud(self,baud):
         dcb=S.DCB();dcb.DCBlength=C.sizeof(S.DCB)
         if not S.GetCommState(self.handle,C.byref(dcb)):raise C.WinError(C.get_last_error())
@@ -220,13 +220,13 @@ class SerialTransport:
         if not self.clear(self.handle,C.byref(errors),C.byref(stat)):raise C.WinError(C.get_last_error())
         if errors.value:
             error=BaudProbeNoise if not errors.value&~0x18 else RuntimeError
-            raise error(f'Ошибка линии UART: 0x{errors.value:08X}')
+            raise error(f'UART line error: 0x{errors.value:08X}')
         return stat
     def _send_zero(self):
         self._wait_slow_output()
         count=W.DWORD();buffer=C.create_string_buffer(b'\x00\x00')
         if not self.writefile(self.handle,buffer,2,C.byref(count),None):raise C.WinError(C.get_last_error())
-        if count.value!=2:raise RuntimeError('Неполная передача нулей BREAK; автоматического повтора нет.')
+        if count.value!=2:raise RuntimeError('Partial BREAK zero transmission; no automatic retry.')
     def _drain_zero(self):
         self._slow_status()
         if not H.api(H.kernel,'FlushFileBuffers',W.BOOL,W.HANDLE)(self.handle):raise C.WinError(C.get_last_error())
@@ -245,10 +245,10 @@ class SerialTransport:
         if not self.clear(self.handle,C.byref(errors),C.byref(stat)):raise C.WinError(C.get_last_error())
         if errors.value:
             self._slow_rx_errors.append(errors.value)
-            if errors.value&~0x18:raise RuntimeError(f'Ошибка линии UART при BREAK: 0x{errors.value:08X}')
+            if errors.value&~0x18:raise RuntimeError(f'UART line error during BREAK: 0x{errors.value:08X}')
         count=stat.cbInQue
         if count>4096 or len(self._slow_rx)+count>65536 or len(self._slow_rx_errors)>4096:
-            raise RuntimeError('Слишком много входных данных при BREAK; сеанс остановлен.')
+            raise RuntimeError('Excessive input during BREAK; session stopped.')
         if count:
             buffer=C.create_string_buffer(count);received=W.DWORD()
             if not self.readfile(self.handle,buffer,count,C.byref(received),None):raise C.WinError(C.get_last_error())
@@ -268,25 +268,25 @@ class SerialTransport:
         if holder:
             holder.check()
             if holder.thread is not None:
-                raise RuntimeError('READ/WRITE запрещены при удержании BREAK; сначала снимите BREAK.')
+                raise RuntimeError('READ/WRITE blocked while holding BREAK; release BREAK first.')
     def check_cancel(self):
         self._check_mode()
         holder=self._holder
         if holder:holder.check()
         if self.cancel.is_set():
             if holder:holder.stop(check=False)
-            raise Cancelled('Операция отменена; состояние записи смотрите в журнале.')
+            raise Cancelled('Operation cancelled; check the job log for write status.')
     @exclusive_operation
     def check_clean(self,allow_input=False):
         self._regular_io();stat=self._status()
-        if stat.cbInQue and not allow_input:raise BaudProbeNoise(f'Лишние/запоздалые входные байты: {stat.cbInQue}')
+        if stat.cbInQue and not allow_input:raise BaudProbeNoise(f'Unexpected or late input bytes: {stat.cbInQue}')
     @exclusive_operation
     def drain_output(self,timeout=.05):
         """Bounded driver queue drain; callers also allow the final UART frame."""
         self.check_cancel();self._regular_io();end=time.monotonic()+timeout
         while True:
             self.check_cancel();stat=self._status()
-            if time.monotonic()>end:raise TimeoutError('Очередь COM не опустела в срок.')
+            if time.monotonic()>end:raise TimeoutError('COM queue did not drain in time.')
             if not stat.cbOutQue:return
             self.pause(.001)
     @exclusive_operation
@@ -301,7 +301,7 @@ class SerialTransport:
             self.check_cancel();self.check_clean(allow_input=True)
             count=W.DWORD();buffer=C.create_string_buffer(data[offset:])
             if not self.writefile(self.handle,buffer,len(data)-offset,C.byref(count),None):raise C.WinError(C.get_last_error())
-            if not count.value or time.monotonic()>end:raise TimeoutError('Тайм-аут записи COM; передача могла быть частичной')
+            if not count.value or time.monotonic()>end:raise TimeoutError('COM write timed out; transmission may be partial')
             offset+=count.value
     @exclusive_operation
     def read(self,count,timeout=.5):
@@ -318,7 +318,7 @@ class SerialTransport:
         return bytes(data)
     @exclusive_operation
     def set_break(self,enabled):
-        if self.handle is None:raise RuntimeError('COM-порт закрыт.')
+        if self.handle is None:raise RuntimeError('COM port is closed.')
         if enabled:self.check_cancel()
         holder=self._holder
         if holder:
@@ -336,8 +336,8 @@ class SerialTransport:
     def _native_break(self,enabled):
         if not (self.break_on if enabled else self.break_off)(self.handle):
             cause=C.WinError(C.get_last_error())
-            raise RuntimeError('Драйвер COM не выполнил '+('SetCommBreak' if enabled else 'ClearCommBreak')+
-                               '; для загрузчика необходим управляемый BREAK. '+str(cause)) from cause
+            raise RuntimeError('COM driver failed '+('SetCommBreak' if enabled else 'ClearCommBreak')+
+                               '; the bootloader requires controllable BREAK. '+str(cause)) from cause
     @exclusive_operation
     def reset_dtr(self):
         """Arduino auto-reset under an already confirmed BREAK; caller settles 100 ms.
@@ -347,12 +347,12 @@ class SerialTransport:
         """
         self.check_cancel()
         if self.handle is None or self.break_held is not True:
-            raise RuntimeError('DTR reset требует успешно включённого BREAK в открытом COM-порту.')
+            raise RuntimeError('DTR reset requires active BREAK on an open COM port.')
         for command,name in ((S.CLRDTR,'CLRDTR'),(S.SETDTR,'SETDTR')):
             self.check_cancel();self.dtr_asserted=None
             if not S.EscapeCommFunction(self.handle,command):
                 cause=C.WinError(C.get_last_error())
-                raise RuntimeError('Драйвер COM не выполнил '+name+'; сброс DTR не подтверждён. '+str(cause)) from cause
+                raise RuntimeError('COM driver failed '+name+'; DTR reset is not confirmed. '+str(cause)) from cause
             self.dtr_asserted=command==S.SETDTR
             if command==S.CLRDTR:self.pause(.050)
         self.check_cancel()
@@ -367,13 +367,13 @@ class SerialTransport:
             try:
                 if holder:holder.stop()
                 elif self.break_mode=='native' and not self.break_off(self.handle):
-                    failure=RuntimeError('Не удалось снять BREAK при закрытии COM: '+str(C.WinError(C.get_last_error())))
+                    failure=RuntimeError('Could not release BREAK while closing COM: '+str(C.WinError(C.get_last_error())))
             except BaseException as exc:failure=exc
             finally:
                 if holder and holder.thread is not None and holder.thread.is_alive():
                     _quarantined.append((self,holder.thread))
                     self._mode_error=failure or RuntimeError('COM worker still owns the handle')
-                    raise RuntimeError('Драйвер COM не завершил отмену; порт изолирован до перезапуска программы.') from failure
+                    raise RuntimeError('COM driver did not finish cancellation; port quarantined until restart.') from failure
                 try:H.close(self.handle)
                 finally:
                     self.handle=None;self.break_held=None;self.dtr_asserted=None
@@ -383,7 +383,7 @@ class SerialTransport:
                     if holder and holder.thread is not None:
                         thread=holder.thread;thread.join(holder.JOIN_TIMEOUT)
                         if thread.is_alive():
-                            failure=failure or RuntimeError('Поток BREAK не завершился после закрытия COM.')
+                            failure=failure or RuntimeError('BREAK worker did not stop after COM was closed.')
                         else:holder.thread=None
             if failure and not suppress_errors:raise failure
     def __enter__(self):return self

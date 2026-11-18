@@ -157,7 +157,7 @@ class BreakModeTests(unittest.TestCase):
         with patch('sys.argv',command),patch.object(workflow,'run',side_effect=run),patch('builtins.input',return_value='') as prompt,redirect_stdout(io.StringIO()):
             self.assertEqual(app_cli.main(),0)
             self.assertIn('RESET',prompt.call_args.args[0])
-            self.assertIn('питание',prompt.call_args.args[0])
+            self.assertIn('power',prompt.call_args.args[0].lower())
 
 
 if __name__=='__main__':unittest.main()

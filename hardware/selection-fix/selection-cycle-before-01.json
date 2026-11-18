@@ -1,0 +1,6086 @@
+{
+  "status": "FAIL",
+  "memory_writes": false,
+  "steps": [
+    {
+      "operation": "find",
+      "mcu": "atmega8l",
+      "hz": 7372800,
+      "result": [
+        {
+          "id": "0122E0",
+          "address": 1,
+          "baud": 4800,
+          "profile": {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328P",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328p",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          },
+          "compatible_profiles": [
+            {
+              "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+              "mcu": "ATmega328",
+              "id": "0122E0",
+              "baud": 4800,
+              "cpu_hz": 1000000,
+              "selected_mcu": "atmega328",
+              "silicon_identified": false,
+              "clock_measured": false,
+              "flash_bytes": 32768,
+              "boot_start": 32256,
+              "boot_bytes": 512,
+              "code_bytes": 250,
+              "page_bytes": 128,
+              "info_address": 32768,
+              "boot_layout": "contiguous",
+              "power_entry_supported": true,
+              "entry_zero_baud": 600,
+              "watchdog_on_in_boot": true,
+              "watchdog_on_at_application": false,
+              "watchdog_fuse_checked": false,
+              "wdton_must_be_unprogrammed": true,
+              "de_enabled": false,
+              "de": null,
+              "led_enabled": true,
+              "led": "PB5",
+              "led_active_level": 1
+            },
+            {
+              "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+              "mcu": "ATmega328P",
+              "id": "0122E0",
+              "baud": 4800,
+              "cpu_hz": 1000000,
+              "selected_mcu": "atmega328p",
+              "silicon_identified": false,
+              "clock_measured": false,
+              "flash_bytes": 32768,
+              "boot_start": 32256,
+              "boot_bytes": 512,
+              "code_bytes": 250,
+              "page_bytes": 128,
+              "info_address": 32768,
+              "boot_layout": "contiguous",
+              "power_entry_supported": true,
+              "entry_zero_baud": 600,
+              "watchdog_on_in_boot": true,
+              "watchdog_on_at_application": false,
+              "watchdog_fuse_checked": false,
+              "wdton_must_be_unprogrammed": true,
+              "de_enabled": false,
+              "de": null,
+              "led_enabled": true,
+              "led": "PB5",
+              "led_active_level": 1
+            },
+            {
+              "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+              "mcu": "ATmega328PB",
+              "id": "0122E0",
+              "baud": 4800,
+              "cpu_hz": 1000000,
+              "selected_mcu": "atmega328pb",
+              "silicon_identified": false,
+              "clock_measured": false,
+              "flash_bytes": 32768,
+              "boot_start": 32256,
+              "boot_bytes": 512,
+              "code_bytes": 250,
+              "page_bytes": 128,
+              "info_address": 32768,
+              "boot_layout": "contiguous",
+              "power_entry_supported": true,
+              "entry_zero_baud": 600,
+              "watchdog_on_in_boot": true,
+              "watchdog_on_at_application": false,
+              "watchdog_fuse_checked": false,
+              "wdton_must_be_unprogrammed": true,
+              "de_enabled": false,
+              "de": null,
+              "led_enabled": true,
+              "led": "PB5",
+              "led_active_level": 1
+            }
+          ],
+          "selection_matches": true,
+          "silicon_identified": false,
+          "discovery_read": "candidate_boot_sections",
+          "port": "COM12"
+        }
+      ]
+    },
+    {
+      "operation": "select",
+      "mcu": "atmega328p",
+      "hz": 1000000,
+      "result": {
+        "id": "0122E0",
+        "address": 1,
+        "baud": 4800,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+          "mcu": "ATmega328P",
+          "id": "0122E0",
+          "baud": 4800,
+          "cpu_hz": 1000000,
+          "selected_mcu": "atmega328p",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 32768,
+          "boot_start": 32256,
+          "boot_bytes": 512,
+          "code_bytes": 250,
+          "page_bytes": 128,
+          "info_address": 32768,
+          "boot_layout": "contiguous",
+          "power_entry_supported": true,
+          "entry_zero_baud": 600,
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": false,
+          "de": null,
+          "led_enabled": true,
+          "led": "PB5",
+          "led_active_level": 1
+        },
+        "compatible_profiles": [
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          },
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328P",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328p",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          },
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328PB",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328pb",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          }
+        ],
+        "selection_matches": true,
+        "silicon_identified": false,
+        "discovery_read": "candidate_boot_sections",
+        "port": "COM12"
+      }
+    },
+    {
+      "operation": "select",
+      "mcu": "atmega328p",
+      "hz": 4000000,
+      "result": {
+        "id": "0122E0",
+        "address": 1,
+        "baud": 4800,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+          "mcu": "ATmega328P",
+          "id": "0122E0",
+          "baud": 4800,
+          "cpu_hz": 1000000,
+          "selected_mcu": "atmega328p",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 32768,
+          "boot_start": 32256,
+          "boot_bytes": 512,
+          "code_bytes": 250,
+          "page_bytes": 128,
+          "info_address": 32768,
+          "boot_layout": "contiguous",
+          "power_entry_supported": true,
+          "entry_zero_baud": 600,
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": false,
+          "de": null,
+          "led_enabled": true,
+          "led": "PB5",
+          "led_active_level": 1
+        },
+        "compatible_profiles": [
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          },
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328P",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328p",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          },
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328PB",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328pb",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          }
+        ],
+        "selection_matches": true,
+        "silicon_identified": false,
+        "discovery_read": "candidate_boot_sections",
+        "port": "COM12"
+      }
+    },
+    {
+      "operation": "select",
+      "mcu": "atmega328p",
+      "hz": 1000000,
+      "result": {
+        "id": "0122E0",
+        "address": 1,
+        "baud": 4800,
+        "profile": {
+          "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+          "mcu": "ATmega328P",
+          "id": "0122E0",
+          "baud": 4800,
+          "cpu_hz": 1000000,
+          "selected_mcu": "atmega328p",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 32768,
+          "boot_start": 32256,
+          "boot_bytes": 512,
+          "code_bytes": 250,
+          "page_bytes": 128,
+          "info_address": 32768,
+          "boot_layout": "contiguous",
+          "power_entry_supported": true,
+          "entry_zero_baud": 600,
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": false,
+          "de": null,
+          "led_enabled": true,
+          "led": "PB5",
+          "led_active_level": 1
+        },
+        "compatible_profiles": [
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          },
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328P",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328p",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          },
+          {
+            "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+            "mcu": "ATmega328PB",
+            "id": "0122E0",
+            "baud": 4800,
+            "cpu_hz": 1000000,
+            "selected_mcu": "atmega328pb",
+            "silicon_identified": false,
+            "clock_measured": false,
+            "flash_bytes": 32768,
+            "boot_start": 32256,
+            "boot_bytes": 512,
+            "code_bytes": 250,
+            "page_bytes": 128,
+            "info_address": 32768,
+            "boot_layout": "contiguous",
+            "power_entry_supported": true,
+            "entry_zero_baud": 600,
+            "watchdog_on_in_boot": true,
+            "watchdog_on_at_application": false,
+            "watchdog_fuse_checked": false,
+            "wdton_must_be_unprogrammed": true,
+            "de_enabled": false,
+            "de": null,
+            "led_enabled": true,
+            "led": "PB5",
+            "led_active_level": 1
+          }
+        ],
+        "selection_matches": true,
+        "silicon_identified": false,
+        "discovery_read": "candidate_boot_sections",
+        "port": "COM12"
+      }
+    }
+  ],
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 1,
+    "uptime_ms": 47458
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 2,
+    "uptime_ms": 47463
+  },
+  "boot_before_bytes": 512,
+  "error": "RuntimeError('Background fault: SELECT ID 0122E0 at 4800 baud: received 0/2 bytes in 500 ms. Check the connection and repeat discovery.')",
+  "traceback": "Traceback (most recent call last):\n  File \"<workspace>\\programming\\LOWCLOCK_2026-11-18\\trace_selection_cycle.py\", line 62, in <module>\n    wait_idle(15)\n    ~~~~~~~~~^^^^\n  File \"<workspace>\\programming\\LOWCLOCK_2026-11-18\\trace_selection_cycle.py\", line 36, in wait_idle\n    while clock()<until:receive(min(.1,max(0,until-clock())))\n                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<workspace>\\programming\\LOWCLOCK_2026-11-18\\trace_selection_cycle.py\", line 32, in receive\n    if event[0]=='fault':raise RuntimeError('Background fault: '+str(event[1]))\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Background fault: SELECT ID 0122E0 at 4800 baud: received 0/2 bytes in 500 ms. Check the connection and repeat discovery.\n",
+  "closed": true,
+  "trace": [
+    {
+      "kind": "event",
+      "at": 16996.7775623,
+      "event": [
+        "log",
+        "ATmega8L, \u0447\u0430\u0441\u0442\u043e\u0442\u0430 7.3728 MHz; COM12, auto \u0431\u043e\u0434; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f"
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 16996.7775736,
+      "event": [
+        "connection",
+        true
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 16996.7775782,
+      "event": [
+        "progress",
+        [
+          "UART 115200 baud",
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16996.9560569,
+      "seconds": 0.0001790000023902394,
+      "packet": "fffffff700000000f801",
+      "baud": 115200
+    },
+    {
+      "kind": "read",
+      "at": 16996.9562562,
+      "seconds": 0.10228289999940898,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 16997.2570496,
+      "seconds": 0.000121900000522146,
+      "packet": "fffffff700000000f801",
+      "baud": 115200
+    },
+    {
+      "kind": "read",
+      "at": 16997.257178,
+      "seconds": 0.10185629999978119,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 16997.4112836,
+      "event": [
+        "progress",
+        [
+          "UART 4800 baud",
+          2,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16997.5872887,
+      "seconds": 0.00021519999791053124,
+      "packet": "fffffff700000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16997.5875178,
+      "seconds": 0.023764600002323277,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "write",
+      "at": 16997.8220136,
+      "seconds": 0.00010259999908157624,
+      "packet": "fffffff700000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16997.8221205,
+      "seconds": 0.023803699998097727,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "write",
+      "at": 16998.0580904,
+      "seconds": 0.0001626999983272981,
+      "packet": "fffffff700000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16998.0582591,
+      "seconds": 0.024058000002696645,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "write",
+      "at": 16998.2810893,
+      "seconds": 0.0001717000013741199,
+      "packet": "ffff7f7e00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16998.2812695,
+      "seconds": 0.02314029999979539,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 16998.3048205,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          1,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16998.5050549,
+      "seconds": 0.00016169999798876233,
+      "packet": "ffff3fb900000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16998.5052225,
+      "seconds": 0.023450699998647906,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 16998.5289194,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          2,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16998.7351125,
+      "seconds": 0.00013640000179293565,
+      "packet": "ffff1f5900000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16998.7352569,
+      "seconds": 0.023906000002170913,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 16998.759353,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          3,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16998.9720495,
+      "seconds": 0.0001598999988345895,
+      "packet": "ffff0f2900000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16998.9722145,
+      "seconds": 0.023625799996807473,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 16998.996097,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          4,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16999.2090842,
+      "seconds": 0.00012100000094505958,
+      "packet": "ffff071100000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16999.2092096,
+      "seconds": 0.02421879999747034,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 16999.2338476,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          5,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16999.4300304,
+      "seconds": 0.00015999999959603883,
+      "packet": "ffff030d00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16999.4301984,
+      "seconds": 0.02382699999725446,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 16999.4543729,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          6,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16999.6830776,
+      "seconds": 0.00011870000162161887,
+      "packet": "ffff010300000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16999.6832032,
+      "seconds": 0.023842100003093947,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 16999.7071898,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          7,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 16999.9183481,
+      "seconds": 0.00026979999893228523,
+      "packet": "ffff000400000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 16999.9186426,
+      "seconds": 0.12406449999980396,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17000.2339943,
+      "seconds": 0.00011860000086016953,
+      "packet": "ffff000400000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17000.2341196,
+      "seconds": 0.12334939999709604,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 17000.3576009,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          7,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17000.5491761,
+      "seconds": 0.0002716999988479074,
+      "packet": "ff7f01b500000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17000.5494617,
+      "seconds": 0.023855499999626772,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17000.5735207,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          8,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17000.7700443,
+      "seconds": 0.00012620000052265823,
+      "packet": "ff3f01ee00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17000.7701782,
+      "seconds": 0.02364609999858658,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17000.7940088,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          9,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17001.0061536,
+      "seconds": 0.00021689999994123355,
+      "packet": "ff1f014000000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17001.0063784,
+      "seconds": 0.12334479999844916,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17001.3211316,
+      "seconds": 0.00028729999758070335,
+      "packet": "ff1f014000000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17001.3214444,
+      "seconds": 0.12432070000068052,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 17001.4459449,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          10,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17001.6521538,
+      "seconds": 0.00031489999673794955,
+      "packet": "ff2f01b900000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17001.6524984,
+      "seconds": 0.023097400000551715,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17001.6757837,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          11,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17001.9070711,
+      "seconds": 0.0001987000032386277,
+      "packet": "ff27011100000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17001.9072843,
+      "seconds": 0.023804799999197712,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17001.9312768,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          12,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17002.1620243,
+      "seconds": 0.00012599999899975955,
+      "packet": "ff23014500000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17002.1621547,
+      "seconds": 0.02341100000194274,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17002.185903,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          13,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17002.3809559,
+      "seconds": 0.00011309999899822287,
+      "packet": "ff21016f00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17002.3810729,
+      "seconds": 0.12339979999887873,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17002.7320011,
+      "seconds": 0.00018869999985327013,
+      "packet": "ff21016f00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17002.7321962,
+      "seconds": 0.12426980000236654,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 17002.8568041,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          14,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17003.0529906,
+      "seconds": 0.00012259999857633375,
+      "packet": "ff22015000000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17003.0531204,
+      "seconds": 0.02322460000141291,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17003.0766363,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          15,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17003.2741302,
+      "seconds": 0.00017830000069807284,
+      "packet": "7f22015b00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17003.2743175,
+      "seconds": 0.12363819999882253,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17003.5980525,
+      "seconds": 0.00021149999884073623,
+      "packet": "7f22015b00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17003.5982709,
+      "seconds": 0.12421749999703025,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 17003.7228369,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          16,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17003.9180186,
+      "seconds": 0.00017250000018975697,
+      "packet": "bf2201d600000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17003.9182,
+      "seconds": 0.12445939999815891,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17004.2441133,
+      "seconds": 0.0002234999992651865,
+      "packet": "bf2201d600000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17004.2443441,
+      "seconds": 0.12357759999940754,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 17004.3681865,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          17,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17004.57423,
+      "seconds": 0.00026190000062342733,
+      "packet": "df22011300000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17004.5745122,
+      "seconds": 0.12449399999968591,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17004.9231107,
+      "seconds": 0.00025289999757660553,
+      "packet": "df22011300000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17004.9233833,
+      "seconds": 0.12381939999977476,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 17005.0473942,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          18,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17005.2390062,
+      "seconds": 0.00013529999705497175,
+      "packet": "ef2201f200000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17005.2391487,
+      "seconds": 0.02451180000207387,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17005.2637936,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          19,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17005.4591059,
+      "seconds": 0.0002684999999473803,
+      "packet": "e72201a300000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17005.4593828,
+      "seconds": 0.023631799998838687,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17005.4831376,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          20,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17005.694981,
+      "seconds": 0.000243499998759944,
+      "packet": "e322010800000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17005.6952295,
+      "seconds": 0.023697699998592725,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17005.7192046,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          21,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17005.9159915,
+      "seconds": 0.00017840000145952217,
+      "packet": "e12201de00000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17005.9161789,
+      "seconds": 0.023852599999372615,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17005.9405924,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          22,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17006.1689567,
+      "seconds": 0.00022710000121151097,
+      "packet": "e02201b500000000f801",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17006.1691934,
+      "seconds": 0.024099599999317434,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "event",
+      "at": 17006.1937322,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          23,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17006.3899637,
+      "seconds": 0.00022539999918080866,
+      "packet": "e02201b500df22011301",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17006.3902146,
+      "seconds": 0.023431199999322416,
+      "count": 1,
+      "received": 1,
+      "reply": "01"
+    },
+    {
+      "kind": "write",
+      "at": 17006.6251477,
+      "seconds": 0.0002486000012140721,
+      "packet": "fffffff700e02201b501",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17006.6254218,
+      "seconds": 0.12387930000113556,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17006.9569534,
+      "seconds": 0.00012539999806904234,
+      "packet": "fffffff700e02201b501",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17006.9570856,
+      "seconds": 0.12350190000142902,
+      "count": 1,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "event",
+      "at": 17007.1299782,
+      "event": [
+        "progress",
+        [
+          "Identify bootloader",
+          7936,
+          32768
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17007.2710968,
+      "seconds": 0.00022480000188807026,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17007.2713268,
+      "seconds": 0.017533499998535262,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17007.2889374,
+      "seconds": 0.00014490000103251077,
+      "packet": "03001f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17007.2890852,
+      "seconds": 0.28107920000184095,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17007.5702236,
+      "seconds": 0.0001419000000169035,
+      "packet": "03801f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17007.5703688,
+      "seconds": 0.2806946999990032,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "event",
+      "at": 17007.9051449,
+      "event": [
+        "progress",
+        [
+          "Identify bootloader",
+          16128,
+          32768
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17008.0531264,
+      "seconds": 0.00021300000298651867,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17008.0533452,
+      "seconds": 0.017552499997691484,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17008.0710132,
+      "seconds": 0.00018150000323657878,
+      "packet": "03003f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17008.0711985,
+      "seconds": 0.2800128999988374,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17008.3512425,
+      "seconds": 0.00010159999874304049,
+      "packet": "03803f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17008.3513455,
+      "seconds": 0.2800537000002805,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "event",
+      "at": 17008.6890361,
+      "event": [
+        "progress",
+        [
+          "Identify bootloader",
+          32256,
+          32768
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17008.8349804,
+      "seconds": 0.00019720000273082405,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17008.8351818,
+      "seconds": 0.01749070000005304,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17008.8527346,
+      "seconds": 0.000207199998840224,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17008.8529458,
+      "seconds": 0.2810767999981181,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17009.134081,
+      "seconds": 0.00012879999849246815,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17009.1342144,
+      "seconds": 0.2805788000005123,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17009.4148736,
+      "seconds": 0.00015870000061113387,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17009.4150356,
+      "seconds": 0.2797668999992311,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17009.6949145,
+      "seconds": 0.00023409999994328246,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17009.6951551,
+      "seconds": 0.28069220000179484,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "event",
+      "at": 17010.0352509,
+      "event": [
+        "progress",
+        [
+          "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 BREAK",
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17010.2110953,
+      "seconds": 0.00028729999758070335,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17010.2114024,
+      "seconds": 0.01732310000079451,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17010.2289058,
+      "seconds": 0.0002268999996886123,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17010.229139,
+      "seconds": 0.27986370000144234,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17010.5091114,
+      "seconds": 0.00018810000256053172,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17010.509305,
+      "seconds": 0.28065430000060587,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17010.7900572,
+      "seconds": 0.0001816000003600493,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17010.7902414,
+      "seconds": 0.28070110000044224,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17011.0709868,
+      "seconds": 0.00013689999832422473,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17011.0711262,
+      "seconds": 0.2812464999988151,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17011.3526478,
+      "seconds": 0.012262200001714518
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17011.3815405,
+      "seconds": 0.0013250000010884833
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17011.4129957,
+      "seconds": 0.0008492999986629002
+    },
+    {
+      "kind": "write",
+      "at": 17011.428956,
+      "seconds": 0.00027739999859477393,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17011.429262,
+      "seconds": 0.058918099999573315,
+      "count": 2,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "write",
+      "at": 17011.4882108,
+      "seconds": 0.00013130000297678635,
+      "packet": "00",
+      "baud": 4800
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17011.508362,
+      "seconds": 0.0004741000011563301
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17011.523764,
+      "seconds": 0.0011056999974243809
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17011.5542158,
+      "seconds": 0.0006396999997377861
+    },
+    {
+      "kind": "write",
+      "at": 17011.5692712,
+      "seconds": 0.0001762000028975308,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17011.5694597,
+      "seconds": 0.01782159999856958,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17011.5873301,
+      "seconds": 9.409999984200113e-05,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17011.5874256,
+      "seconds": 0.2800459000027331,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17011.8675398,
+      "seconds": 0.00012819999756175093,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17011.8676707,
+      "seconds": 0.2810059999974328,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17012.1488269,
+      "seconds": 0.00022220000028028153,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17012.1490537,
+      "seconds": 0.27979559999948833,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17012.4288914,
+      "seconds": 0.00012040000001434237,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17012.4290144,
+      "seconds": 0.27997289999984787,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17012.709335,
+      "seconds": 0.00046640000073239207
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17012.7154944,
+      "seconds": 0.0004293999991205055
+    },
+    {
+      "kind": "event",
+      "at": 17012.7163192,
+      "event": [
+        "log",
+        "BREAK \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438: \u043e\u0431\u044b\u0447\u043d\u044b\u0439 BREAK."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 17012.7163279,
+      "event": [
+        "progress",
+        [
+          "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 BREAK",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17012.7478055,
+      "seconds": 0.0010509000021556858
+    },
+    {
+      "kind": "write",
+      "at": 17012.7699048,
+      "seconds": 0.0001494999996793922,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17012.7700589,
+      "seconds": 0.017210399997566128,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17012.7873228,
+      "seconds": 0.0001343000003544148,
+      "packet": "0300800120",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17012.7874596,
+      "seconds": 0.01768670000092243,
+      "count": 3,
+      "received": 3,
+      "reply": "20012e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17012.8054947,
+      "seconds": 0.00030760000299778767
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17012.8112411,
+      "seconds": 0.0005788999987998977
+    },
+    {
+      "kind": "event",
+      "at": 17012.8120034,
+      "event": [
+        "log",
+        "ID 0122E0, 4800 baud: ATmega328 / 1 MHz, ATmega328P / 1 MHz, ATmega328PB / 1 MHz. Choose matching MCU/CPU settings before programming."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 17012.8120081,
+      "event": [
+        "log",
+        "UART: 4800 baud. Boot matched; only candidate boot sections inspected."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 17012.8120094,
+      "event": [
+        "log",
+        "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u043f\u043b\u0430\u0442: 1. \u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0438 \u043e\u0441\u0442\u0430\u044e\u0442\u0441\u044f \u0430\u043a\u0442\u0438\u0432\u043d\u044b."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 17012.8120144,
+      "event": [
+        "done",
+        [
+          "find",
+          [
+            {
+              "id": "0122E0",
+              "address": 1,
+              "baud": 4800,
+              "profile": {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328P",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328p",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              "compatible_profiles": [
+                {
+                  "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                  "mcu": "ATmega328",
+                  "id": "0122E0",
+                  "baud": 4800,
+                  "cpu_hz": 1000000,
+                  "selected_mcu": "atmega328",
+                  "silicon_identified": false,
+                  "clock_measured": false,
+                  "flash_bytes": 32768,
+                  "boot_start": 32256,
+                  "boot_bytes": 512,
+                  "code_bytes": 250,
+                  "page_bytes": 128,
+                  "info_address": 32768,
+                  "boot_layout": "contiguous",
+                  "power_entry_supported": true,
+                  "entry_zero_baud": 600,
+                  "watchdog_on_in_boot": true,
+                  "watchdog_on_at_application": false,
+                  "watchdog_fuse_checked": false,
+                  "wdton_must_be_unprogrammed": true,
+                  "de_enabled": false,
+                  "de": null,
+                  "led_enabled": true,
+                  "led": "PB5",
+                  "led_active_level": 1
+                },
+                {
+                  "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                  "mcu": "ATmega328P",
+                  "id": "0122E0",
+                  "baud": 4800,
+                  "cpu_hz": 1000000,
+                  "selected_mcu": "atmega328p",
+                  "silicon_identified": false,
+                  "clock_measured": false,
+                  "flash_bytes": 32768,
+                  "boot_start": 32256,
+                  "boot_bytes": 512,
+                  "code_bytes": 250,
+                  "page_bytes": 128,
+                  "info_address": 32768,
+                  "boot_layout": "contiguous",
+                  "power_entry_supported": true,
+                  "entry_zero_baud": 600,
+                  "watchdog_on_in_boot": true,
+                  "watchdog_on_at_application": false,
+                  "watchdog_fuse_checked": false,
+                  "wdton_must_be_unprogrammed": true,
+                  "de_enabled": false,
+                  "de": null,
+                  "led_enabled": true,
+                  "led": "PB5",
+                  "led_active_level": 1
+                },
+                {
+                  "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                  "mcu": "ATmega328PB",
+                  "id": "0122E0",
+                  "baud": 4800,
+                  "cpu_hz": 1000000,
+                  "selected_mcu": "atmega328pb",
+                  "silicon_identified": false,
+                  "clock_measured": false,
+                  "flash_bytes": 32768,
+                  "boot_start": 32256,
+                  "boot_bytes": 512,
+                  "code_bytes": 250,
+                  "page_bytes": 128,
+                  "info_address": 32768,
+                  "boot_layout": "contiguous",
+                  "power_entry_supported": true,
+                  "entry_zero_baud": 600,
+                  "watchdog_on_in_boot": true,
+                  "watchdog_on_at_application": false,
+                  "watchdog_fuse_checked": false,
+                  "wdton_must_be_unprogrammed": true,
+                  "de_enabled": false,
+                  "de": null,
+                  "led_enabled": true,
+                  "led": "PB5",
+                  "led_active_level": 1
+                }
+              ],
+              "selection_matches": true,
+              "silicon_identified": false,
+              "discovery_read": "candidate_boot_sections",
+              "port": "COM12"
+            }
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17012.8913261,
+      "seconds": 0.0004883999972662423
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17012.9073409,
+      "seconds": 0.00047139999878709204
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.0012961,
+      "seconds": 0.0005369999998947605
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.0168033,
+      "seconds": 0.0010204999998677522
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.1113507,
+      "seconds": 0.0004802999974344857
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.1272828,
+      "seconds": 0.0005348000013327692
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.2216042,
+      "seconds": 0.001211999999213731
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.2370496,
+      "seconds": 0.006759799998690141
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.332313,
+      "seconds": 0.006484500001533888
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.347962,
+      "seconds": 0.00084209999840823
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.4434945,
+      "seconds": 0.00045560000216937624
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.459474,
+      "seconds": 0.0003328000020701438
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.5530841,
+      "seconds": 0.0007303999991563614
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.5690109,
+      "seconds": 0.0007915999995020684
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.6647055,
+      "seconds": 0.0010866000011446886
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.6805761,
+      "seconds": 0.0012425999993865844
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.7758555,
+      "seconds": 0.0009927999999490567
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.790933,
+      "seconds": 0.0009018999990075827
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.8853004,
+      "seconds": 0.0005485000001499429
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17013.9013174,
+      "seconds": 0.006516000001283828
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17013.9967635,
+      "seconds": 0.0070340999991458375
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.0127965,
+      "seconds": 0.0009826999994402286
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.10698,
+      "seconds": 0.0008200000011129305
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.1222639,
+      "seconds": 0.000545299997611437
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.2168352,
+      "seconds": 0.0009503000001132023
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.2322373,
+      "seconds": 0.0005832000024383888
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.3123374,
+      "seconds": 0.0005120000023453031
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.3278103,
+      "seconds": 0.001011699998343829
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.4224048,
+      "seconds": 0.00040409999928670004
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.4383629,
+      "seconds": 0.00042779999785125256
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.5340215,
+      "seconds": 0.0008414000003540423
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.5498856,
+      "seconds": 0.0009685999975772575
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.6454458,
+      "seconds": 0.0006929999981366564
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.6614027,
+      "seconds": 0.006454000002122484
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.7534363,
+      "seconds": 0.006355499997880543
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.7694276,
+      "seconds": 0.00037850000080652535
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.8649914,
+      "seconds": 0.0008328999974764884
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.8809416,
+      "seconds": 0.0008682000006956514
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17014.9764992,
+      "seconds": 0.00042360000225016847
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17014.992514,
+      "seconds": 0.00041879999844240956
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.0870956,
+      "seconds": 0.0007229000002553221
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.1031258,
+      "seconds": 0.000667199998133583
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.1985534,
+      "seconds": 0.0003617999973357655
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.2135429,
+      "seconds": 0.001247799998964183
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.3084296,
+      "seconds": 0.000360099998943042
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.3239143,
+      "seconds": 0.0068799000000581145
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.4191021,
+      "seconds": 0.006678499998088228
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.4344406,
+      "seconds": 0.00035490000300342217
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.5144955,
+      "seconds": 0.006283999999141088
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.5298325,
+      "seconds": 0.0009772999983397312
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.6252578,
+      "seconds": 0.0005221999999776017
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.6413125,
+      "seconds": 0.0005023000012442935
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.7364055,
+      "seconds": 0.0004245999989507254
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.7523928,
+      "seconds": 0.0004072999981872272
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.8467712,
+      "seconds": 0.0010329000033379998
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.8627907,
+      "seconds": 0.0010425000000395812
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17015.9584003,
+      "seconds": 0.00043109999751322903
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17015.974298,
+      "seconds": 0.00046999999904073775
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.0688706,
+      "seconds": 0.0009475000006204937
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.0849188,
+      "seconds": 0.0068481000016618054
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.1803857,
+      "seconds": 0.006441399997129338
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.196347,
+      "seconds": 0.0004879000007349532
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.2915064,
+      "seconds": 0.00038979999953880906
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.3074601,
+      "seconds": 0.00033179999809362926
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.4026859,
+      "seconds": 0.0011143999981868546
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.4174974,
+      "seconds": 0.0012536999965959694
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.5115646,
+      "seconds": 0.0012349999997240957
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.5269935,
+      "seconds": 0.0008779999989201315
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.6216047,
+      "seconds": 0.0013045999985479284
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.6373139,
+      "seconds": 0.0005488999995577615
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.7316042,
+      "seconds": 0.0011672000000544358
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.747574,
+      "seconds": 0.0062446999982057605
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.842129,
+      "seconds": 0.0066516999977466185
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.8580542,
+      "seconds": 0.0006983999992371537
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17016.951716,
+      "seconds": 0.0010787999999593012
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17016.9676833,
+      "seconds": 0.0011281999977654777
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.0629028,
+      "seconds": 0.0008606000010331627
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.0789722,
+      "seconds": 0.0007829999995010439
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.1730968,
+      "seconds": 0.0006723000005877111
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.1890308,
+      "seconds": 0.0007497000005969312
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.2692013,
+      "seconds": 0.0005936999987170566
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.285207,
+      "seconds": 0.0005825000007462222
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.3794405,
+      "seconds": 0.00037309999970602803
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.3956627,
+      "seconds": 0.0011028999979316723
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.4903206,
+      "seconds": 0.000445699999545468
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.5063517,
+      "seconds": 0.006402499999239808
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.6009289,
+      "seconds": 0.00682049999886658
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.6168376,
+      "seconds": 0.0009276000018871855
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.7109024,
+      "seconds": 0.0008770000022195745
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.7269617,
+      "seconds": 0.0007975000007718336
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.8195196,
+      "seconds": 0.0012747000000672415
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.8346262,
+      "seconds": 0.0011927999985346105
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17017.9297102,
+      "seconds": 0.0010461000019859057
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17017.9452056,
+      "seconds": 0.0005473999990499578
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.0398216,
+      "seconds": 0.0009439999994356185
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.0557781,
+      "seconds": 0.0009850999995251186
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.1498178,
+      "seconds": 0.0009839999984251335
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.1657884,
+      "seconds": 0.006974099997023586
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.2593037,
+      "seconds": 0.006450099997891812
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.2751415,
+      "seconds": 0.0006094000018492807
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.3687838,
+      "seconds": 0.001026499998260988
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.3836599,
+      "seconds": 0.0011077000017394312
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.4786553,
+      "seconds": 0.001124599999457132
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.4938074,
+      "seconds": 0.0009495000012975652
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.5892551,
+      "seconds": 0.0005067999991297256
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.6041334,
+      "seconds": 0.000630899998213863
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.6992775,
+      "seconds": 0.0005004000013286714
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.7153011,
+      "seconds": 0.00047500000073341653
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.8099926,
+      "seconds": 0.0007442999994964339
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.8259872,
+      "seconds": 0.0067505999977584
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17018.9216604,
+      "seconds": 0.006078900001739385
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17018.9370471,
+      "seconds": 0.000736099998903228
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.0323663,
+      "seconds": 0.00036919999911333434
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.0476952,
+      "seconds": 0.00105230000190204
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.1417296,
+      "seconds": 0.0010087000009662006
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.1577931,
+      "seconds": 0.0009377999995194841
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.2536968,
+      "seconds": 0.0010969000031764153
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.2684635,
+      "seconds": 0.00028250000104890205
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.3610874,
+      "seconds": 0.0006546000004163943
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.3760039,
+      "seconds": 0.000725499998225132
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.4717569,
+      "seconds": 0.0010116000012203585
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.4876442,
+      "seconds": 0.006092499999795109
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.5820731,
+      "seconds": 0.006691900001897011
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.5980096,
+      "seconds": 0.0007253000003402121
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.6925958,
+      "seconds": 0.0011336000025039539
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.7085829,
+      "seconds": 0.0011516000013216399
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.803174,
+      "seconds": 0.0005866999999852851
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.819049,
+      "seconds": 0.0006624999987252522
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17019.8992677,
+      "seconds": 0.0005191000018385239
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17019.9151177,
+      "seconds": 0.0006673000025330111
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.0106783,
+      "seconds": 0.0010489999986020848
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.0256541,
+      "seconds": 0.0011137999972561374
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.1213695,
+      "seconds": 0.0014110000010987278
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.1372418,
+      "seconds": 0.0005175000005692709
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.231829,
+      "seconds": 0.0009018999990075827
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.2473302,
+      "seconds": 0.006413700000848621
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.3408668,
+      "seconds": 0.006854799998109229
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.3567088,
+      "seconds": 0.001015899997582892
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.4524052,
+      "seconds": 0.0003426000002946239
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.4683557,
+      "seconds": 0.00039169999945443124
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.5633879,
+      "seconds": 0.00041899999996530823
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.5794114,
+      "seconds": 0.00031210000088321976
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.6739573,
+      "seconds": 0.0007934999994176906
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.6899159,
+      "seconds": 0.0008048000017879531
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.7840483,
+      "seconds": 0.0007136999993235804
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.7999054,
+      "seconds": 0.0008214000008592848
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17020.8950957,
+      "seconds": 0.0006240000002435409
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17020.9100292,
+      "seconds": 0.006680300000880379
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.0063748,
+      "seconds": 0.0063365000023623
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.0224779,
+      "seconds": 0.001293400000577094
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.1167007,
+      "seconds": 0.0010154999981750734
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.1326739,
+      "seconds": 0.0010588000004645437
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.2272,
+      "seconds": 0.0005132000005687587
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.2427518,
+      "seconds": 0.000956600000790786
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.3389313,
+      "seconds": 0.0008548000005248468
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.3543348,
+      "seconds": 0.0003797000026679598
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.4478426,
+      "seconds": 0.0008717000018805265
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.4638264,
+      "seconds": 0.0008785000027273782
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.5570351,
+      "seconds": 0.0007232000025396701
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.5729803,
+      "seconds": 0.006732099998771446
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.667244,
+      "seconds": 0.00651790000119945
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.6831603,
+      "seconds": 0.0005473999990499578
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.7783174,
+      "seconds": 0.00039110000216169283
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.794269,
+      "seconds": 0.00044039999920642003
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.8884947,
+      "seconds": 0.0012432000003173016
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17021.9044262,
+      "seconds": 0.0004275999999663327
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17021.9987405,
+      "seconds": 0.0009988000019802712
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.0146628,
+      "seconds": 0.001040799998008879
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.1092472,
+      "seconds": 0.0006188000006659422
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.1251814,
+      "seconds": 0.0005320000018400606
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.2206812,
+      "seconds": 0.0010390999996161554
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.2367632,
+      "seconds": 0.006996899999649031
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.3322768,
+      "seconds": 0.006413300001440803
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.3477648,
+      "seconds": 0.0009696999986772425
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.4433429,
+      "seconds": 0.00049820000276668
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.4592407,
+      "seconds": 0.0005295000009937212
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.5391154,
+      "seconds": 0.0005674000021826942
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.5544734,
+      "seconds": 0.00033940000139409676
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.6491625,
+      "seconds": 0.0005303999969328288
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.665073,
+      "seconds": 0.0006270000012591481
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.7602914,
+      "seconds": 0.0005241999970166944
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.7760346,
+      "seconds": 0.0006974999996600673
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.8692709,
+      "seconds": 0.0004282000008970499
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.8846844,
+      "seconds": 0.0010494999987713527
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17022.9803151,
+      "seconds": 0.00037659999725292437
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17022.9961646,
+      "seconds": 0.006519599999592174
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.0925047,
+      "seconds": 0.006186800001160009
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.1084253,
+      "seconds": 0.0012916999985463917
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.2036959,
+      "seconds": 0.00101600000198232
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.2195806,
+      "seconds": 0.0011420999981055502
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.3132003,
+      "seconds": 0.0004845000003115274
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.3290762,
+      "seconds": 0.0006052999997336883
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.4248736,
+      "seconds": 0.0009160000008705538
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.4407383,
+      "seconds": 0.0010040999986813404
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.5340152,
+      "seconds": 0.0006893999998283107
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.5499139,
+      "seconds": 0.0007822000006854068
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.6300819,
+      "seconds": 0.0005995000028633513
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.6447511,
+      "seconds": 0.0009196999999403488
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.7393625,
+      "seconds": 0.0003099999994446989
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.7548254,
+      "seconds": 0.006938499998796033
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.8513318,
+      "seconds": 0.006365599998389371
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.8667564,
+      "seconds": 0.000960600002144929
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17023.9610911,
+      "seconds": 0.0006384999978763517
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17023.9768884,
+      "seconds": 0.0008483999990858138
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.0722904,
+      "seconds": 0.00041310000233352184
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17024.0882927,
+      "seconds": 0.0004227999997965526
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.1828915,
+      "seconds": 0.000793100000009872
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17024.198819,
+      "seconds": 0.0008622999994258862
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.2930754,
+      "seconds": 0.0006847000004199799
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17024.3090807,
+      "seconds": 0.0006290999990596902
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.402469,
+      "seconds": 0.0012329999990470242
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17024.4183863,
+      "seconds": 0.0063420000005862676
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.5129514,
+      "seconds": 0.006757700000889599
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17024.5289352,
+      "seconds": 0.0007575000017823186
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.6244011,
+      "seconds": 0.00039399999877787195
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17024.6404199,
+      "seconds": 0.0004302000015741214
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.7359389,
+      "seconds": 0.0007721000001765788
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17024.7520079,
+      "seconds": 0.0006990000001678709
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.8474666,
+      "seconds": 0.0012177999997220468
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17024.8486901,
+      "seconds": 0.002002500001253793
+    },
+    {
+      "kind": "write",
+      "at": 17024.8639046,
+      "seconds": 0.00034580000283312984,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17024.8642617,
+      "seconds": 0.01775679999991553,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17024.8820813,
+      "seconds": 0.0001436000020476058,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17024.8822275,
+      "seconds": 0.28040970000074594,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17025.1627337,
+      "seconds": 0.00026590000197757035,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17025.1630069,
+      "seconds": 0.27984460000152467,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17025.4429634,
+      "seconds": 0.00012929999866173603,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17025.4431113,
+      "seconds": 0.27921649999916553,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17025.7223748,
+      "seconds": 0.0001517000018793624,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17025.7225288,
+      "seconds": 0.2809722999991209,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "event",
+      "at": 17026.0036234,
+      "event": [
+        "done",
+        [
+          "select",
+          {
+            "id": "0122E0",
+            "address": 1,
+            "baud": 4800,
+            "profile": {
+              "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+              "mcu": "ATmega328P",
+              "id": "0122E0",
+              "baud": 4800,
+              "cpu_hz": 1000000,
+              "selected_mcu": "atmega328p",
+              "silicon_identified": false,
+              "clock_measured": false,
+              "flash_bytes": 32768,
+              "boot_start": 32256,
+              "boot_bytes": 512,
+              "code_bytes": 250,
+              "page_bytes": 128,
+              "info_address": 32768,
+              "boot_layout": "contiguous",
+              "power_entry_supported": true,
+              "entry_zero_baud": 600,
+              "watchdog_on_in_boot": true,
+              "watchdog_on_at_application": false,
+              "watchdog_fuse_checked": false,
+              "wdton_must_be_unprogrammed": true,
+              "de_enabled": false,
+              "de": null,
+              "led_enabled": true,
+              "led": "PB5",
+              "led_active_level": 1
+            },
+            "compatible_profiles": [
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328P",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328p",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328PB",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328pb",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              }
+            ],
+            "selection_matches": true,
+            "silicon_identified": false,
+            "discovery_read": "candidate_boot_sections",
+            "port": "COM12"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17026.0907445,
+      "seconds": 0.0002721999990171753,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17026.0910291,
+      "seconds": 0.009720300000481075,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17026.1775036,
+      "seconds": 0.0002496999986760784,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17026.1777606,
+      "seconds": 0.00932720000128029,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17026.2553367,
+      "seconds": 0.00032419999843114056
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17026.2706246,
+      "seconds": 0.007058299997879658
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17026.3635941,
+      "seconds": 0.007103700001607649
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17026.3790534,
+      "seconds": 0.0006093000010878313
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17026.4725045,
+      "seconds": 0.001140199998189928
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17026.4883933,
+      "seconds": 0.00037060000249766745
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17026.5684656,
+      "seconds": 0.001180199997179443
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17026.5839208,
+      "seconds": 0.0007623999990755692
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17026.6629554,
+      "seconds": 0.0006928000002517365
+    },
+    {
+      "kind": "write",
+      "at": 17026.6789274,
+      "seconds": 0.0003088999983447138,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17026.6792542,
+      "seconds": 0.018090900000970578,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17026.6975087,
+      "seconds": 0.0002413000001979526,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17026.6977533,
+      "seconds": 0.27923849999933736,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17026.9770439,
+      "seconds": 9.990000035031699e-05,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17026.9771467,
+      "seconds": 0.28029030000107014,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17027.2575169,
+      "seconds": 0.00013760000001639128,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17027.2576576,
+      "seconds": 0.2797434999993129,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17027.5374443,
+      "seconds": 0.0001940000001923181,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17027.5376409,
+      "seconds": 0.2802320000009786,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17027.8932502,
+      "seconds": 0.00017120000120485201,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17027.893428,
+      "seconds": 0.009719100002257619,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17027.9865325,
+      "seconds": 0.00016619999951217324,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17027.986703,
+      "seconds": 0.009025400002428796,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17028.0661042,
+      "seconds": 0.00652040000204579
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17028.0817539,
+      "seconds": 0.0008911999975680374
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17028.1761983,
+      "seconds": 0.00043279999954393134
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17028.1923608,
+      "seconds": 0.00040499999886378646
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17028.2872353,
+      "seconds": 0.00039450000258511864
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17028.3032706,
+      "seconds": 0.0003521999969962053
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17028.3988302,
+      "seconds": 0.0008056000006035902
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17028.414812,
+      "seconds": 0.0008120999991660938
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17028.4778438,
+      "seconds": 0.000777699999161996
+    },
+    {
+      "kind": "write",
+      "at": 17028.4936965,
+      "seconds": 0.00010629999815137126,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17028.4938089,
+      "seconds": 0.01837540000269655,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17028.5122676,
+      "seconds": 0.00012770000103046186,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17028.5124006,
+      "seconds": 0.27945919999910984,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17028.7919208,
+      "seconds": 0.0001523000028100796,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17028.7920812,
+      "seconds": 0.27909319999889703,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17029.0712233,
+      "seconds": 9.849999696598388e-05,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17029.0713238,
+      "seconds": 0.2804044000004069,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17029.3518011,
+      "seconds": 0.00014149999697110616,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17029.3519478,
+      "seconds": 0.2803271999982826,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17029.7118872,
+      "seconds": 0.00023069999951985665,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17029.7121267,
+      "seconds": 0.009774900001502829,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17029.8049035,
+      "seconds": 0.0002113999980792869,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17029.8051211,
+      "seconds": 0.009325600000011036,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17029.883642,
+      "seconds": 0.00105489999987185
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17029.8985478,
+      "seconds": 0.0011563000007299706
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17029.9917936,
+      "seconds": 0.000812700000096811
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17030.0069445,
+      "seconds": 0.000663499999063788
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17030.100854,
+      "seconds": 0.0007814999989932403
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17030.1168124,
+      "seconds": 0.0008443000006082002
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17030.2089922,
+      "seconds": 0.0006108999987191055
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17030.2247938,
+      "seconds": 0.0008501999982399866
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17030.2862545,
+      "seconds": 0.0003685000010591466
+    },
+    {
+      "kind": "write",
+      "at": 17030.3026874,
+      "seconds": 9.820000195759349e-05,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17030.30279,
+      "seconds": 0.01704309999695397,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17030.3198761,
+      "seconds": 9.820000195759349e-05,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17030.3199761,
+      "seconds": 0.2811068000009982,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17030.6011997,
+      "seconds": 0.0002889000024879351,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17030.6014955,
+      "seconds": 0.28050680000160355,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17030.882185,
+      "seconds": 0.000253100002737483,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17030.8824476,
+      "seconds": 0.27993900000001304,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17031.1624608,
+      "seconds": 0.00018650000129127875,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17031.1626533,
+      "seconds": 0.280085099999269,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17031.5259001,
+      "seconds": 0.0002454999994370155,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17031.526151,
+      "seconds": 0.00933160000204225,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17031.6197899,
+      "seconds": 0.0002520000016374979,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17031.6200507,
+      "seconds": 0.009583099999872502,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17031.6985986,
+      "seconds": 0.0010121000013896264
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17031.7133109,
+      "seconds": 0.0013682999997399747
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17031.8073634,
+      "seconds": 0.0015469999998458661
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17031.8229865,
+      "seconds": 0.0006094000018492807
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17031.917578,
+      "seconds": 0.0010825999997905456
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17031.9333748,
+      "seconds": 0.00627370000074734
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17032.02589,
+      "seconds": 0.006714399998600129
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17032.0414083,
+      "seconds": 0.0011932999987038784
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17032.1188829,
+      "seconds": 0.006756599999789614
+    },
+    {
+      "kind": "write",
+      "at": 17032.1358197,
+      "seconds": 0.00028449999808799475,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17032.1361167,
+      "seconds": 0.016948899999988498,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17032.1532209,
+      "seconds": 0.00023470000087399967,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17032.1534582,
+      "seconds": 0.28013730000020587,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17032.4337151,
+      "seconds": 0.00024190000112866983,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17032.4339801,
+      "seconds": 0.2805456000023696,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17032.7146097,
+      "seconds": 0.0001049999991664663,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17032.714717,
+      "seconds": 0.2809847000025911,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17032.9957491,
+      "seconds": 0.00011110000195913017,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17032.9958624,
+      "seconds": 0.28051419999974314,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17033.3605824,
+      "seconds": 0.0001860999982454814,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17033.3607724,
+      "seconds": 0.009275000000343425,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17033.4547387,
+      "seconds": 0.0002782000010483898,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17033.4550243,
+      "seconds": 0.009028099997522077,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17033.5184602,
+      "seconds": 0.0011814999998023268
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17033.5329324,
+      "seconds": 0.006697900000290247
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17033.6266663,
+      "seconds": 0.0069154000011621974
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17033.6422442,
+      "seconds": 0.0003623999982664827
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17033.7364234,
+      "seconds": 0.0013246999988041352
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17033.7521737,
+      "seconds": 0.0003868000021611806
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17033.84766,
+      "seconds": 0.0009282999999413732
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17033.8626613,
+      "seconds": 0.0009061999990080949
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17033.9253413,
+      "seconds": 0.001226299998961622
+    },
+    {
+      "kind": "write",
+      "at": 17033.9416922,
+      "seconds": 0.00013020000187680125,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17033.9418263,
+      "seconds": 0.017429200001060963,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17033.959294,
+      "seconds": 0.00011140000060549937,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17033.9594089,
+      "seconds": 0.28018210000300314,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17034.2396246,
+      "seconds": 0.0001416000013705343,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17034.239768,
+      "seconds": 0.28064780000204337,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17034.5205857,
+      "seconds": 0.0002491999985068105,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17034.5208413,
+      "seconds": 0.28079129999969155,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17034.8016777,
+      "seconds": 0.00011169999925186858,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17034.8017916,
+      "seconds": 0.28013430000282824,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17035.1701512,
+      "seconds": 0.00014830000145593658,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17035.1703598,
+      "seconds": 0.009526600002573105,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17035.2688319,
+      "seconds": 0.00015609999900334515,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17035.2689913,
+      "seconds": 0.009562600000208477,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17035.3323129,
+      "seconds": 0.0005524000007426366
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17035.3380987,
+      "seconds": 0.0005361000003176741
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17035.4331629,
+      "seconds": 0.00045479999971576035
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17035.4488691,
+      "seconds": 0.0007483999979740474
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17035.5430305,
+      "seconds": 0.0005306999992171768
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17035.558985,
+      "seconds": 0.006617999999434687
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17035.6487403,
+      "seconds": 0.006967500001337612
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17035.6646186,
+      "seconds": 0.0010762000019894913
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17035.7325054,
+      "seconds": 0.0011100000010628719
+    },
+    {
+      "kind": "write",
+      "at": 17035.7550591,
+      "seconds": 0.00023969999892869964,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17035.755306,
+      "seconds": 0.0177058000008401,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17035.7731105,
+      "seconds": 0.00019380000230739824,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17035.7733064,
+      "seconds": 0.28000690000044415,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17036.0533451,
+      "seconds": 9.560000034980476e-05,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17036.0534433,
+      "seconds": 0.2804238999997324,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17036.3339425,
+      "seconds": 0.0002029999996011611,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17036.3341476,
+      "seconds": 0.2796778000010818,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17036.6138753,
+      "seconds": 0.000139899999339832,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17036.6140169,
+      "seconds": 0.2809314000005543,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17036.9837981,
+      "seconds": 0.00022060000264900737,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17036.9840237,
+      "seconds": 0.008870600002410356,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17037.0776401,
+      "seconds": 0.00014799999917158857,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17037.0777912,
+      "seconds": 0.009432399998331675,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17037.1403248,
+      "seconds": 0.0012423000007402152
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17037.1549973,
+      "seconds": 0.006582999998499872
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17037.2485921,
+      "seconds": 0.006957999998121522
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17037.2645967,
+      "seconds": 0.0009652000007918105
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17037.3567189,
+      "seconds": 0.0008569000019633677
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17037.3719933,
+      "seconds": 0.0005383999996411148
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17037.4540462,
+      "seconds": 0.000565999998798361
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17037.4740875,
+      "seconds": 0.0006644999994023237
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17037.5522244,
+      "seconds": 0.0005060000003140885
+    },
+    {
+      "kind": "write",
+      "at": 17037.5688459,
+      "seconds": 0.00023009999858913943,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17037.5690831,
+      "seconds": 0.016973800000414485,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17037.5861304,
+      "seconds": 0.0001785000022209715,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17037.5863109,
+      "seconds": 0.2800115999998525,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17037.8663725,
+      "seconds": 0.00014039999950909987,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17037.866515,
+      "seconds": 0.27955349999683676,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17038.1461368,
+      "seconds": 0.0001405000002705492,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17038.1462794,
+      "seconds": 0.2794313000013062,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17038.4257683,
+      "seconds": 0.00018379999892204069,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17038.4259534,
+      "seconds": 0.2799328000000969,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17038.7946159,
+      "seconds": 0.00025350000214530155,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17038.794877,
+      "seconds": 0.00875860000087414,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17038.8822545,
+      "seconds": 0.00019299999985378236,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17038.882452,
+      "seconds": 0.009719499998027459,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17038.9602599,
+      "seconds": 0.0013017000019317493
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17038.9746988,
+      "seconds": 0.006859699999040458
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17039.0654633,
+      "seconds": 0.007060899999487447
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17039.0806199,
+      "seconds": 0.0009147000018856488
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17039.1756959,
+      "seconds": 0.000861699998495169
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17039.187591,
+      "seconds": 0.0009601999990991317
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17039.2684615,
+      "seconds": 0.0011463000009825919
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17039.2836702,
+      "seconds": 0.0008857000029820483
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17039.3771691,
+      "seconds": 0.0005525999986275565
+    },
+    {
+      "kind": "write",
+      "at": 17039.388602,
+      "seconds": 0.00013270000272314064,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17039.3887393,
+      "seconds": 0.016903600000659935,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17039.4056947,
+      "seconds": 0.00013129999933880754,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17039.4058283,
+      "seconds": 0.2806912999985798,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17039.6865479,
+      "seconds": 8.5299998318078e-05,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17039.6866344,
+      "seconds": 0.28111619999981485,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17039.9678129,
+      "seconds": 0.00012680000145337544,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17039.9679418,
+      "seconds": 0.2803959999982908,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17040.2483912,
+      "seconds": 0.0001405000002705492,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17040.2485339,
+      "seconds": 0.28033829999912996,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17040.6222354,
+      "seconds": 0.00039939999987836927,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17040.622643,
+      "seconds": 0.009241300002031494,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17040.7170711,
+      "seconds": 0.00016490000052726828,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17040.7172395,
+      "seconds": 0.009876099997200072,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17040.7704054,
+      "seconds": 0.0014314000000013039
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17040.7864525,
+      "seconds": 0.001770099999703234
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17040.8836824,
+      "seconds": 0.0019271000019216444
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17040.9055773,
+      "seconds": 0.0009675000001152512
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.0009449,
+      "seconds": 0.0005504000000655651
+    },
+    {
+      "kind": "event",
+      "at": 17041.006533,
+      "event": [
+        "done",
+        [
+          "select",
+          {
+            "id": "0122E0",
+            "address": 1,
+            "baud": 4800,
+            "profile": {
+              "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+              "mcu": "ATmega328P",
+              "id": "0122E0",
+              "baud": 4800,
+              "cpu_hz": 1000000,
+              "selected_mcu": "atmega328p",
+              "silicon_identified": false,
+              "clock_measured": false,
+              "flash_bytes": 32768,
+              "boot_start": 32256,
+              "boot_bytes": 512,
+              "code_bytes": 250,
+              "page_bytes": 128,
+              "info_address": 32768,
+              "boot_layout": "contiguous",
+              "power_entry_supported": true,
+              "entry_zero_baud": 600,
+              "watchdog_on_in_boot": true,
+              "watchdog_on_at_application": false,
+              "watchdog_fuse_checked": false,
+              "wdton_must_be_unprogrammed": true,
+              "de_enabled": false,
+              "de": null,
+              "led_enabled": true,
+              "led": "PB5",
+              "led_active_level": 1
+            },
+            "compatible_profiles": [
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328P",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328p",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328PB",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328pb",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              }
+            ],
+            "selection_matches": true,
+            "silicon_identified": false,
+            "discovery_read": "candidate_boot_sections",
+            "port": "COM12"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.006356,
+      "seconds": 0.006152299996756483
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.1050269,
+      "seconds": 0.006466599999839673
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.1177847,
+      "seconds": 0.0007039000010991003
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.2116813,
+      "seconds": 0.0007867999993322883
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.2276531,
+      "seconds": 0.000865699999849312
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.323162,
+      "seconds": 0.00034279999817954376
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.3393309,
+      "seconds": 0.0012036000007356051
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.420593,
+      "seconds": 0.0009490000011282973
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.4358988,
+      "seconds": 0.0006441000004997477
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.5254695,
+      "seconds": 0.0010254999979224522
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.5397042,
+      "seconds": 0.0008386000008613337
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.6272694,
+      "seconds": 0.0012561000003188383
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.6428148,
+      "seconds": 0.0006837000000814442
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.7246251,
+      "seconds": 0.0008946999987529125
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.7406097,
+      "seconds": 0.0009380000010423828
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.8262906,
+      "seconds": 0.0012126999972679187
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.8424999,
+      "seconds": 0.007085399996867636
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17041.938913,
+      "seconds": 0.006669899998087203
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17041.9571102,
+      "seconds": 0.0004583000009006355
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.0409396,
+      "seconds": 0.0005244000021775719
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.0564595,
+      "seconds": 0.0010274999985995237
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.1401392,
+      "seconds": 0.0005424999981187284
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.1555081,
+      "seconds": 0.0014052999977138825
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.239129,
+      "seconds": 0.0005284999970172066
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.2573972,
+      "seconds": 0.0011341999997966923
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.3448711,
+      "seconds": 0.0006686000015179161
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.3585287,
+      "seconds": 0.007017300002189586
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.439029,
+      "seconds": 0.006519899998238543
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.4592086,
+      "seconds": 0.0003966999975091312
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.5418866,
+      "seconds": 0.0006393000003299676
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.5573867,
+      "seconds": 0.0011266000001342036
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.6414837,
+      "seconds": 0.0009898999996948987
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.6568313,
+      "seconds": 0.0006966000000829808
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.740036,
+      "seconds": 0.0006514000015158672
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.7577279,
+      "seconds": 0.0008005000017874409
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.8411411,
+      "seconds": 0.0005946999990555923
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.856898,
+      "seconds": 0.0007269000016094651
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17042.9420576,
+      "seconds": 0.00045899999895482324
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17042.9582112,
+      "seconds": 0.006743100002495339
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.0561276,
+      "seconds": 0.006380700000590878
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.0715697,
+      "seconds": 0.0009696999986772425
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.1563926,
+      "seconds": 0.0014041999966138974
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.1745561,
+      "seconds": 0.0009858000012172852
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.2583871,
+      "seconds": 0.0011578000012377743
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.2735645,
+      "seconds": 0.000966899999184534
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.3620726,
+      "seconds": 0.0005974999985483009
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.3754745,
+      "seconds": 0.0010383000008005183
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.4584929,
+      "seconds": 0.0010022999995271675
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.4744557,
+      "seconds": 0.0011363999983586837
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.5698119,
+      "seconds": 0.0007097999987308867
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.5852682,
+      "seconds": 0.006227300000318792
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.6788539,
+      "seconds": 0.006614599999011261
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.694033,
+      "seconds": 0.0004899999985354953
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.7875568,
+      "seconds": 0.0010242999996989965
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.8027416,
+      "seconds": 0.0009386999990965705
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.8885993,
+      "seconds": 0.000913399999262765
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17043.9043885,
+      "seconds": 0.0011818000020866748
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17043.9996712,
+      "seconds": 0.0008325000017066486
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.0085213,
+      "seconds": 0.0010109000031661708
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.1033235,
+      "seconds": 0.001160899999376852
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.1246535,
+      "seconds": 0.0008639000006951392
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.2169834,
+      "seconds": 0.0006166999992274214
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.2329346,
+      "seconds": 0.006795299999794224
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.3289652,
+      "seconds": 0.006492300002719276
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.3436477,
+      "seconds": 0.0008443000006082002
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.4246626,
+      "seconds": 0.007258900001033908
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.4406494,
+      "seconds": 0.0013218000021879561
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.5361414,
+      "seconds": 0.0006046999988029711
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.5517273,
+      "seconds": 0.0007385999997495674
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.6378451,
+      "seconds": 0.0006356000012601726
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.6539211,
+      "seconds": 0.000807099997473415
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.7392951,
+      "seconds": 0.001281500000914093
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.7546645,
+      "seconds": 0.0010617000007187016
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.8489224,
+      "seconds": 0.0006310999997367617
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.8594955,
+      "seconds": 0.0010175999996135943
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17044.9424375,
+      "seconds": 0.0010440999976708554
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17044.9580775,
+      "seconds": 0.00042949999988195486
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17045.0415106,
+      "seconds": 0.0009527000001980923
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17045.0424815,
+      "seconds": 0.001966399999218993
+    },
+    {
+      "kind": "write",
+      "at": 17045.060626,
+      "seconds": 0.00025740000273799524,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17045.060892,
+      "seconds": 0.01765969999905792,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17045.0786023,
+      "seconds": 0.00016590000086580403,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17045.0787718,
+      "seconds": 0.2800247000013769,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17045.3588453,
+      "seconds": 0.00020519999816315249,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17045.3590527,
+      "seconds": 0.281188299999485,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17045.6403036,
+      "seconds": 0.0002153999994334299,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17045.640521,
+      "seconds": 0.2806313000000955,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17045.9212,
+      "seconds": 0.00012439999773050658,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17045.9213263,
+      "seconds": 0.2798776000017824,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "event",
+      "at": 17046.2012774,
+      "event": [
+        "done",
+        [
+          "select",
+          {
+            "id": "0122E0",
+            "address": 1,
+            "baud": 4800,
+            "profile": {
+              "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+              "mcu": "ATmega328P",
+              "id": "0122E0",
+              "baud": 4800,
+              "cpu_hz": 1000000,
+              "selected_mcu": "atmega328p",
+              "silicon_identified": false,
+              "clock_measured": false,
+              "flash_bytes": 32768,
+              "boot_start": 32256,
+              "boot_bytes": 512,
+              "code_bytes": 250,
+              "page_bytes": 128,
+              "info_address": 32768,
+              "boot_layout": "contiguous",
+              "power_entry_supported": true,
+              "entry_zero_baud": 600,
+              "watchdog_on_in_boot": true,
+              "watchdog_on_at_application": false,
+              "watchdog_fuse_checked": false,
+              "wdton_must_be_unprogrammed": true,
+              "de_enabled": false,
+              "de": null,
+              "led_enabled": true,
+              "led": "PB5",
+              "led_active_level": 1
+            },
+            "compatible_profiles": [
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328P",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328p",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328PB",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328pb",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              }
+            ],
+            "selection_matches": true,
+            "silicon_identified": false,
+            "discovery_read": "candidate_boot_sections",
+            "port": "COM12"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 17046.2933072,
+      "seconds": 0.0002485999975760933,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17046.2935625,
+      "seconds": 0.009453999999095686,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17046.3858503,
+      "seconds": 0.00025009999808389693,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17046.3861037,
+      "seconds": 0.008859200002916623,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17046.4479926,
+      "seconds": 0.00044070000149076805
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17046.4630454,
+      "seconds": 0.006427000000257976
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17046.5617461,
+      "seconds": 0.006713300001138123
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17046.5790898,
+      "seconds": 0.0003628999984357506
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17046.6615768,
+      "seconds": 0.0009164999974018428
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17046.6770048,
+      "seconds": 0.00047930000073392875
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17046.7603569,
+      "seconds": 0.002236700001958525
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17046.7763871,
+      "seconds": 0.0011043000013160054
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17046.8604304,
+      "seconds": 0.0010277000001224224
+    },
+    {
+      "kind": "write",
+      "at": 17046.8786644,
+      "seconds": 0.00026250000155414455,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17046.8789344,
+      "seconds": 0.017452200001571327,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17046.8964413,
+      "seconds": 0.00013920000128564425,
+      "packet": "03007e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17046.8965827,
+      "seconds": 0.28132499999992433,
+      "count": 130,
+      "received": 130,
+      "reply": "20589a38e1c8e224"
+    },
+    {
+      "kind": "write",
+      "at": 17047.1779597,
+      "seconds": 0.00015490000077988952,
+      "packet": "03807e8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17047.1781184,
+      "seconds": 0.2808537000018987,
+      "count": 130,
+      "received": 130,
+      "reply": "2008ad07fbeef7a8"
+    },
+    {
+      "kind": "write",
+      "at": 17047.4590358,
+      "seconds": 0.00014379999993252568,
+      "packet": "03007f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17047.4591818,
+      "seconds": 0.28009929999825545,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17047.7393347,
+      "seconds": 0.00020500000027823262,
+      "packet": "03807f8020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17047.739543,
+      "seconds": 0.27993849999984377,
+      "count": 130,
+      "received": 130,
+      "reply": "20ffffffffffffff"
+    },
+    {
+      "kind": "write",
+      "at": 17048.1015225,
+      "seconds": 0.0002974999988509808,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17048.1018303,
+      "seconds": 0.009495100002823165,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "write",
+      "at": 17048.1947368,
+      "seconds": 0.00020759999824804254,
+      "packet": "3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17048.194951,
+      "seconds": 0.009517099999357015,
+      "count": 2,
+      "received": 2,
+      "reply": "202e"
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17048.2627553,
+      "seconds": 0.0007245000015245751
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17048.2776424,
+      "seconds": 0.0009831999996094964
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17048.3616153,
+      "seconds": 0.0012760999998135958
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17048.3798486,
+      "seconds": 0.0006081999999878462
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17048.4632892,
+      "seconds": 0.0011505999973451253
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17048.479166,
+      "seconds": 0.0012677999984589405
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17048.5616145,
+      "seconds": 0.006845900003099814
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17048.5778182,
+      "seconds": 0.0006850999998277985
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17048.6633557,
+      "seconds": 0.0011292000017419923
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17048.6788717,
+      "seconds": 0.0012404999979480635
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17048.6801348,
+      "seconds": 0.0012843000004068017
+    },
+    {
+      "kind": "write",
+      "at": 17048.6955033,
+      "seconds": 0.00018730000010691583,
+      "packet": "e022014d3020",
+      "baud": 4800
+    },
+    {
+      "kind": "read",
+      "at": 17048.6956945,
+      "seconds": 0.5001260000026377,
+      "count": 2,
+      "received": 0,
+      "reply": ""
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17049.1963588,
+      "seconds": 0.0030692000000271946
+    },
+    {
+      "kind": "native_break",
+      "enabled": true,
+      "at": 17049.2130732,
+      "seconds": 0.0033660000008239876
+    },
+    {
+      "kind": "event",
+      "at": 17049.2165652,
+      "event": [
+        "fault",
+        "SELECT ID 0122E0 at 4800 baud: received 0/2 bytes in 500 ms. Check the connection and repeat discovery."
+      ]
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17049.2178519,
+      "seconds": 0.000583999997616047
+    },
+    {
+      "kind": "native_break",
+      "enabled": false,
+      "at": 17049.2188184,
+      "seconds": 0.0016025000004447065
+    }
+  ],
+  "_original_sha256": "c3885f998514d1cf08495f9703a62500e1a45c139b60d45c0a48bb1212397009"
+}

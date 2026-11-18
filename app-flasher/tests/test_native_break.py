@@ -8,6 +8,24 @@ from mat_flasher.native_break import NativePulseHold
 
 
 class NativeBreakTests(unittest.TestCase):
+    def test_stop_immediately_after_assertion_finishes_last_low_pulse(self):
+        hold,events=self.controller();hold.start();hold.stop()
+        last_on=next(event for event in reversed(events) if event[0])
+        self.assertGreaterEqual(events[-1][2]-last_on[2],hold.MIN_LOW)
+        self.assertTrue(hold.restored);self.assertIsNone(hold.error)
+
+    def test_stop_racing_next_assertion_finishes_that_pulse_too(self):
+        hold,events=self.controller()
+        original=hold.assert_break
+        def send():
+            original()
+            if sum(item[0] for item in events)==2:hold.stopping.set()
+        hold.assert_break=send;hold.start();hold.thread.join(1);hold.stop()
+        self.assertEqual(sum(item[0] for item in events),2)
+        last_on=next(event for event in reversed(events) if event[0])
+        self.assertGreaterEqual(events[-1][2]-last_on[2],hold.MIN_LOW)
+        self.assertTrue(hold.restored);self.assertIsNone(hold.error)
+
     def controller(self,assert_break=None,clear_break=None,cancel_io=None,clock=time.monotonic):
         events=[]
         def record(value):events.append((value,threading.get_ident(),clock()))
@@ -54,7 +72,7 @@ class NativeBreakTests(unittest.TestCase):
         self.assertIsNone(hold.thread)
         before=len(calls)
         for action in (hold.check,hold.start):
-            with self.assertRaisesRegex(RuntimeError,'недействительно'):action()
+            with self.assertRaisesRegex(RuntimeError,'invalid'):action()
         self.assertEqual(len(calls),before)
 
     def test_clear_failure_never_reports_restored(self):
@@ -70,7 +88,7 @@ class NativeBreakTests(unittest.TestCase):
         now=[0.0];assertions=[]
         def delayed_clear():now[0]+=2
         hold,_=self.controller(assert_break=lambda:assertions.append(True),clear_break=delayed_clear,clock=lambda:now[0])
-        with self.assertRaisesRegex(RuntimeError,'Начало BREAK'):hold.start()
+        with self.assertRaisesRegex(RuntimeError,'BREAK start'):hold.start()
         self.assertFalse(assertions);self.assertTrue(hold.restored)
         self.assertIsNone(hold.thread)
 
@@ -82,13 +100,13 @@ class NativeBreakTests(unittest.TestCase):
         hold.started=now[0];hold.held=True;hold.restored=False
         with patch.object(hold.stopping,'wait',side_effect=wait):hold.work()
         self.assertEqual(len(assertions),2)
-        with self.assertRaisesRegex(RuntimeError,'Между включениями'):hold.check()
+        with self.assertRaisesRegex(RuntimeError,'assertion interval'):hold.check()
         self.assertTrue(hold.restored)
 
     def test_scheduling_stall_is_detected_before_restart_or_normal_io_guard(self):
         hold,events=self.controller();hold.start()
         hold.clock=lambda:hold.last_sent+.501
-        with self.assertRaisesRegex(RuntimeError,'200 мс'):hold.check()
+        with self.assertRaisesRegex(RuntimeError,'200 ms'):hold.check()
         with self.assertRaises(RuntimeError):hold.stop()
         self.assertTrue(hold.restored);self.assertIsNone(hold.thread)
         before=len(events)
@@ -103,16 +121,16 @@ class NativeBreakTests(unittest.TestCase):
             clear()
             if hold.stopping.is_set():offset[0]+=2
         hold.clear_break=delayed_clear
-        with self.assertRaisesRegex(RuntimeError,'Снятие BREAK'):hold.stop()
+        with self.assertRaisesRegex(RuntimeError,'BREAK release'):hold.stop()
         self.assertTrue(hold.restored);self.assertIsNone(hold.thread)
 
     def test_stop_without_worker_also_checks_clear_duration(self):
         now=[0.0]
         def clear():now[0]+=2
         hold,_=self.controller(clear_break=clear,clock=lambda:now[0])
-        with self.assertRaisesRegex(RuntimeError,'Снятие BREAK'):hold.stop()
+        with self.assertRaisesRegex(RuntimeError,'BREAK release'):hold.stop()
         self.assertTrue(hold.restored)
-        with self.assertRaisesRegex(RuntimeError,'недействительно'):hold.start()
+        with self.assertRaisesRegex(RuntimeError,'invalid'):hold.start()
 
     def test_blocked_driver_is_cancelled_joined_and_cleared(self):
         blocked=threading.Event();unblock=threading.Event();calls=[];aborted=[]
@@ -123,7 +141,7 @@ class NativeBreakTests(unittest.TestCase):
         hold,_=self.controller(assert_break=send,clear_break=lambda:calls.append(False),cancel_io=cancel_io)
         hold.JOIN_TIMEOUT=.03;hold.start();thread=hold.thread
         self.assertTrue(blocked.wait(1))
-        with self.assertRaisesRegex(RuntimeError,'не завершился'):hold.stop()
+        with self.assertRaisesRegex(RuntimeError,'did not stop'):hold.stop()
         self.assertEqual(aborted,[thread.native_id]);self.assertFalse(thread.is_alive())
         self.assertIsNone(hold.thread);self.assertTrue(hold.restored);self.assertFalse(calls[-1])
 

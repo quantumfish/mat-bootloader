@@ -38,14 +38,14 @@ class Session:
         self.poisoned=False;self.last=self.clock()
         self.exchange(token(self.identity)+b'\x30\x20',2)
     def exchange(self,request,count,writing=False):
-        if self.poisoned:raise ProtocolError('Сеанс недействителен. Автоматических повторов записи нет.')
+        if self.poisoned:raise ProtocolError('Session invalid. Writes are not retried automatically.')
         try:
             if writing and self.auto_break_pending():
-                raise ProtocolError('Автоматический режим BREAK ещё не подтверждён; WRITE запрещена.')
+                raise ProtocolError('Automatic BREAK is not yet confirmed; WRITE is blocked.')
             self.io.check_cancel();now=self.clock()
-            if self.last is None or now-self.last>.2:raise ProtocolError('Пауза сеанса больше 200 мс; запись не начата/не продолжена.')
+            if self.last is None or now-self.last>.2:raise ProtocolError('Session idle exceeded 200 ms; writing was not started or continued.')
             self.io.check_clean()
-            if self.clock()-now>.2:raise ProtocolError('Задержка драйвера перед командой')
+            if self.clock()-now>.2:raise ProtocolError('Driver delay before command')
             start=self.clock()
             if writing:self.write_attempts+=1
             self.io.write(request)
@@ -57,10 +57,10 @@ class Session:
                          'WRITE' if writing else 'UART command')
                 raise ProtocolError(f'{command} at {self.baud} baud: received {len(reply)}/{count} bytes '
                                     f'in {(received_at-start)*1000:.0f} ms. Check the connection and repeat discovery.')
-            if received_at-start>.5:raise ProtocolError('Команда превысила предел 500 мс')
-            if len(reply)!=count or reply[:1]!=b'\x20' or reply[-1:]!=b'\x2e':raise ProtocolError(f'Неполный/неверный ответ: {reply[:20].hex()} ({len(reply)}/{count})')
+            if received_at-start>.5:raise ProtocolError('Command exceeded 500 ms')
+            if len(reply)!=count or reply[:1]!=b'\x20' or reply[-1:]!=b'\x2e':raise ProtocolError(f'Incomplete or invalid reply: {reply[:20].hex()} ({len(reply)}/{count})')
             self.io.check_clean()
-            if self.clock()-start>.5:raise ProtocolError('Команда превысила предел 500 мс')
+            if self.clock()-start>.5:raise ProtocolError('Command exceeded 500 ms')
             self.last=received_at;return reply[1:-1]
         except BaseException:
             self.poisoned=True;raise
@@ -76,14 +76,14 @@ class Session:
         if not self.auto_break_pending():return
         try:
             if self.io.break_mode!='slow-zero':
-                raise ProtocolError('Автоматическая проверка требует исходного удержания slow-zero.')
-            progress('Автоматическая проверка BREAK',0,1)
+                raise ProtocolError('Automatic qualification requires initial slow-zero hold.')
+            progress('Checking BREAK',0,1)
             self.select()
             if self.read_boot()!=known_boot:
-                raise ProtocolError('Загрузчик изменился перед проверкой BREAK.')
+                raise ProtocolError('Bootloader changed before BREAK qualification.')
             started=self.last
             if self.clock()-started>.200:
-                raise ProtocolError('Пауза перед проверкой BREAK больше 200 мс; WRITE запрещена.')
+                raise ProtocolError('Idle before BREAK qualification exceeded 200 ms; WRITE is blocked.')
             # This is a complete read-only transaction (two BREAKs, guard byte
             # and SELECT), not an inter-command idle gap. Use the same 500-ms
             # ceiling as exchange(), including Windows/USB scheduling time.
@@ -93,7 +93,7 @@ class Session:
                 self.io.check_cancel()
                 value=.500-(self.clock()-started)
                 if value<=0:
-                    raise ProtocolError('Проверка BREAK превысила 500 мс; результат не подтверждён, WRITE запрещена.')
+                    raise ProtocolError('BREAK qualification exceeded 500 ms; WRITE is blocked.')
                 return value
             def reply_timeout(request_bytes):
                 # WriteFile may return before the request leaves the adapter.
@@ -110,7 +110,7 @@ class Session:
             reply=self.io.read(2,reply_timeout(2));remaining()
             self.io.check_clean();remaining()
             if reply not in (b'',b'\x20\x2e'):
-                raise ProtocolError('Неожиданный ответ при проверке BREAK: '+reply.hex())
+                raise ProtocolError('Unexpected reply during BREAK qualification: '+reply.hex())
             native=not reply
             # Ignored native + lost ACK: zero is bad_command -> PARK. Genuine
             # native: SYNC consumed two ID bytes; zero is only the third byte.
@@ -137,12 +137,12 @@ class Session:
             selected=self.io.read(2,reply_timeout(6));received_at=self.clock();remaining()
             self.io.check_clean();remaining()
             if selected!=b'\x20\x2e':
-                raise ProtocolError('BREAK не подтверждён: повторный SELECT после защитного нуля не выполнен.')
+                raise ProtocolError('BREAK unconfirmed: SELECT after the guard zero failed.')
             proof_elapsed=self.clock()-started;self.last=received_at
             # At 4800 baud a full 512-byte boot read exceeds 500 ms. Ordinary
             # bounded READ chunks independently refresh the active session.
             if self.read_boot()!=known_boot:
-                raise ProtocolError('Загрузчик не совпал после проверки BREAK; WRITE запрещена.')
+                raise ProtocolError('Bootloader mismatch after BREAK qualification; WRITE is blocked.')
             self.hold()
             evidence={'method':'sync-zero-park-select-v1','status':'confirmed',
                       'native_response':'silent' if native else '202e',
@@ -154,8 +154,8 @@ class Session:
                       'total_elapsed_ms':round((proof_elapsed+(0 if native else first_phase_elapsed))*1000,3),
                       'guard_zero_sent':True,'boot_rechecked':True}
             self.io.confirm_break_mode(evidence)
-            self.log('BREAK определён автоматически: '+('обычный BREAK.' if native else 'совместимый режим (00 на 600 бод).'))
-            progress('Автоматическая проверка BREAK',1,1)
+            self.log('BREAK detected: '+('native BREAK.' if native else '600-baud zero stream.'))
+            progress('Checking BREAK',1,1)
         except BaseException:
             self.poisoned=True
             raise
@@ -174,7 +174,7 @@ class Session:
         # Each READ completes independently, refreshing the active session.
         return b''.join(self.read_range(address,min(256,self.device.flash_size-address))
                         for address in range(self.device.app_size,self.device.flash_size,256))
-    def read_flash(self,progress=lambda *args:None,stage='Чтение Flash'):
+    def read_flash(self,progress=lambda *args:None,stage='Reading Flash'):
         result=bytearray()
         for address in range(0,self.device.flash_size,256):
             result.extend(self.read_range(address,256));progress(stage,address+256,self.device.flash_size)
@@ -215,8 +215,8 @@ class Session:
         persist('request.json',report)
         try:
             info,before=self.probe(progress)
-            self.select();second=self.read_flash(progress,'Повторное чтение резервной копии')
-            if before!=second:raise ProtocolError('Два полных чтения Flash не совпали. Запись запрещена.')
+            self.select();second=self.read_flash(progress,'Checking backup again')
+            if before!=second:raise ProtocolError('Two complete Flash reads differ. Writing is blocked.')
             address=self.info();self.hold()
             if retain_backup:durable_write(job/'before.flash.bin',before)
             durable_write(job/'application.bin',image)
@@ -225,16 +225,16 @@ class Session:
             changed=[at for at in range(0,app_size,page_size) if before[at:at+page_size]!=image[at:at+page_size]]
             changed.sort(key=lambda at:(at==0,at))
             self.select()
-            if self.read_boot()!=before[app_size:]:raise ProtocolError('Загрузчик изменился до первой WRITE')
-            if self.info()!=address:raise ProtocolError('Адрес EEPROM изменился до WRITE')
+            if self.read_boot()!=before[app_size:]:raise ProtocolError('Bootloader changed before the first WRITE')
+            if self.info()!=address:raise ProtocolError('EEPROM address changed before WRITE')
             for index,at in enumerate(changed):
                 page=image[at:at+page_size];self.exchange(write_packet(at,page,self.device),2,writing=True)
-                if self.read_range(at,page_size)!=page:raise ProtocolError(f'Проверка страницы {at:04X} не совпала')
-                self.pages_written+=1;progress('Запись и проверка страниц',index+1,len(changed))
-            actual=self.read_flash(progress,'Итоговая проверка всей Flash')
-            if actual[:app_size]!=image:raise ProtocolError('Итоговая проверка приложения не совпала')
-            if actual[app_size:]!=before[app_size:]:report['boot_changed']=True;raise ProtocolError('Проверка загрузчика не совпала')
-            if self.info()!=address:raise ProtocolError('Проверка адреса EEPROM не совпала')
+                if self.read_range(at,page_size)!=page:raise ProtocolError(f'Page {at:04X} verification failed')
+                self.pages_written+=1;progress('Programming and verifying pages',index+1,len(changed))
+            actual=self.read_flash(progress,'Final full Flash verification')
+            if actual[:app_size]!=image:raise ProtocolError('Final application verification failed')
+            if actual[app_size:]!=before[app_size:]:report['boot_changed']=True;raise ProtocolError('Bootloader verification failed')
+            if self.info()!=address:raise ProtocolError('EEPROM address verification failed')
             self.hold()
             if retain_backup:durable_write(job/'after.flash.bin',actual)
             report.update(status='programmed_and_verified',writes_attempted=self.write_attempts,pages_verified=self.pages_written,
@@ -276,14 +276,14 @@ def discover(transport,max_nodes=16,progress=lambda *args:None):
                     mid=(lo+hi)//2
                     if presence(transport,lower,mid):hi=mid
                     else:lo=mid
-                    progress('Поиск ID',24-(hi-lo).bit_length(),24)
+                    progress('Finding IDs',24-(hi-lo).bit_length(),24)
                 # Reject a fictitious ID produced by missed range replies
                 # before ever issuing SELECT. Memory writes are never retried.
                 if presence(transport,hi-1,hi):break
             else:raise DiscoveryReplyError('Discovery replies are inconsistent; no board ID confirmed. Check the UART connection.')
-            if hi in (0,0xFFFFFF):raise ProtocolError('Недопустимый ID обнаружен')
+            if hi in (0,0xFFFFFF):raise ProtocolError('Invalid ID found')
             identities.append(hi);lower=hi
-            if len(identities)>=max_nodes:raise ProtocolError('Слишком много плат; ограничьте обслуживаемый сегмент')
+            if len(identities)>=max_nodes:raise ProtocolError('Too many boards; use a smaller bus segment')
         return identities
     finally:
         transport.set_break(True)

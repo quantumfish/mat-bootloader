@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "executable_directory": "<repository>\\app-flasher\\build\\windows-ui6",
+  "exe_sha256": "42f28eefe83085c28ae43d8a782c8a3ae0510aa3e491949e1bbc784ecb9fc949",
+  "guard24_console_sha256": "2b0023e6d878caeedbf01cc1af79be06b980ecf0602e38ef57cb5d90073eebce",
+  "app_console_sha256": "5311b1fc76989eeb964559b8189e468b1469fb145e052aae578205cbb19d36de",
+  "profile_dll_sha256": "3ed2389d097fc9ba124fa2b296b509f10c5e89d3b855f0311dd9ba4403a436dc",
+  "compiler": "gcc.exe (GCC) 16.2.0",
+  "tests_passed": true,
+  "tests_run": 245,
+  "clock_profile_cases": 1768,
+  "validation_sha256": "a7f6b94208192c5c22c039eb8b293783784a77e704fc10d64e7db6f04f734a09",
+  "physical_programming_tested": false
+}

@@ -126,9 +126,9 @@ class SerialDriverTests(unittest.TestCase):
         self.calls['ClearCommBreak'].return_value=False
         with self.assertRaisesRegex(RuntimeError,'ClearCommBreak'):io.configure_break_mode('slow-zero')
         self.assertEqual(io.break_mode,'native');self.assertIsNone(io.break_qualification)
-        with self.assertRaisesRegex(RuntimeError,'соединение недействительно'):io.write(b'\x30\x20')
+        with self.assertRaisesRegex(RuntimeError,'connection invalid'):io.write(b'\x30\x20')
         self.calls['WriteFile'].assert_not_called()
-        with self.assertRaisesRegex(RuntimeError,'соединение недействительно'):io.set_break(True)
+        with self.assertRaisesRegex(RuntimeError,'connection invalid'):io.set_break(True)
         self.calls['SetCommBreak'].assert_not_called()
         with self.assertRaises(RuntimeError):io.confirm_break_mode({'invalid':True})
         io.close(suppress_errors=True)
@@ -201,7 +201,7 @@ class SerialDriverTests(unittest.TestCase):
             with io:raise ValueError('primary')
         self.close.assert_called_once_with(7);self.assertIsNone(io.handle)
         io=self.driver();self.calls['ClearCommBreak'].return_value=False
-        with self.assertRaisesRegex(RuntimeError,'снять BREAK'):io.close()
+        with self.assertRaisesRegex(RuntimeError,'release BREAK'):io.close()
         self.close.assert_called_once_with(7);self.assertIsNone(io.handle)
 
     def test_timeout_returns_partial_frame_and_cancel_interrupts_following_read(self):

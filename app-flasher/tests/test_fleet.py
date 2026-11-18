@@ -15,7 +15,7 @@ class FleetTests(unittest.TestCase):
             def __init__(self,*args):
                 self.connected=False;self.port=None;self.device=SimpleNamespace(name='atmega8l');self.cpu_hz=7372800
                 self.blinker=SimpleNamespace(tick=lambda:outer.calls.append(('tick',self.port)))
-                self.io=SimpleNamespace(pause=lambda delay:None)
+                self.io=SimpleNamespace(pause=lambda delay:None,check_cancel=lambda:outer.calls.append(('check',self.port)))
             def open(self,baud,**args):
                 self.port=args['port'];outer.calls.append(('open',self.port));self.connected=True
             def hold(self):outer.calls.append(('hold',self.port))
@@ -51,6 +51,16 @@ class FleetTests(unittest.TestCase):
         owner=self.make();self.failures['COM14']=Cancelled('cancelled')
         with self.assertRaises(Cancelled):owner.execute('find',port='auto')
         self.assertFalse(owner.connected);self.assertIn(('release','COM12'),self.calls)
+
+    def test_guarded_entry_checks_every_open_adapter_before_search(self):
+        owner=self.make()
+        def entry(check):
+            check()
+            self.assertEqual(self.calls[-2:],[('check','COM12'),('check','COM14')])
+            raise RuntimeError('entry BREAK failed')
+        with self.assertRaisesRegex(RuntimeError,'entry BREAK failed'):
+            owner.execute('find',port='auto',entry=entry,entry_guarded=True)
+        self.assertFalse(owner.connected);self.assertNotIn(('find','COM12'),self.calls)
     def test_cleanup_failure_does_not_hide_other_board(self):
         owner=self.make();self.failures['COM12']=OSError('unplugged')
         c=owner._get('COM12')

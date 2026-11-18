@@ -11,6 +11,7 @@ import time
 class NativePulseHold:
     PERIOD = .080
     HIGH_TIME = .005
+    MIN_LOW = .025
     MAX_GAP = .200
     START_TIMEOUT = .600
     JOIN_TIMEOUT = .600
@@ -34,22 +35,22 @@ class NativePulseHold:
             error=self.error; last=self.last_sent; held=self.held
         if error is None and held and last is not None and not self.stopping.is_set():
             if self.clock()-last>self.MAX_GAP:
-                self.fail(RuntimeError('BREAK native прерван: превышен интервал 200 мс; соединение недействительно.'))
+                self.fail(RuntimeError('Native BREAK interrupted: interval exceeded 200 ms; connection invalid.'))
                 error=self.error
         if error is not None:
-            raise RuntimeError('Ошибка удержания BREAK native; соединение недействительно: '+str(error)) from error
+            raise RuntimeError('Native BREAK hold failed; connection invalid: '+str(error)) from error
 
     def start(self):
         self.check()
         if self.thread is not None:
-            if not self.held:raise RuntimeError('BREAK native уже завершён; освободите соединение.')
+            if not self.held:raise RuntimeError('Native BREAK already stopped; release the connection.')
             return
         self.stopping.clear(); self.ready.clear(); self.last_sent=None
         self.started=self.clock(); self.held=True; self.restored=False
         self.thread=threading.Thread(target=self.work,name='MAT native BREAK',daemon=False)
         self.thread.start()
         if not self.ready.wait(self.START_TIMEOUT):
-            self.fail(TimeoutError('Не началось удержание BREAK native.'))
+            self.fail(TimeoutError('Native BREAK hold did not start.'))
         try:self.check()
         except BaseException:
             self.stop(check=False)
@@ -59,8 +60,8 @@ class NativePulseHold:
         with self.lock:last=self.last_sent
         if now is None:now=self.clock()
         if now-(self.started if last is None else last)>self.MAX_GAP:
-            raise TimeoutError('Начало BREAK native задержалось более чем на 200 мс.' if last is None else
-                               'Между включениями BREAK native прошло более 200 мс.')
+            raise TimeoutError('Native BREAK start delayed by more than 200 ms.' if last is None else
+                               'Native BREAK assertion interval exceeded 200 ms.')
 
     def work(self):
         try:
@@ -79,6 +80,12 @@ class NativePulseHold:
         except BaseException as error:self.fail(error)
         finally:
             try:
+                # Stop may race a new assertion. A truncated last LOW can
+                # produce UART framing error without reaching PARK's BREAK
+                # threshold, so the following SELECT would be discarded.
+                # Finish that pulse before releasing the line to normal I/O.
+                if self.error is None and not self.cancel.is_set() and self.last_sent is not None:
+                    self.cancel.wait(max(0,self.MIN_LOW-(self.clock()-self.last_sent)))
                 self.clear_break()
                 self.restored=True
             except BaseException as error:self.fail(error)
@@ -95,16 +102,16 @@ class NativePulseHold:
             self.stopping.set()
             thread.join(self.JOIN_TIMEOUT)
             if thread.is_alive():
-                self.fail(TimeoutError('Поток BREAK native не завершился в срок.'))
+                self.fail(TimeoutError('Native BREAK worker did not stop in time.'))
                 self.cancel_io(thread.native_id)
                 thread.join(self.JOIN_TIMEOUT)
             if thread.is_alive():
-                raise RuntimeError('Драйвер COM не завершил отменённый BREAK native; снятие BREAK не подтверждено.')
+                raise RuntimeError('COM driver did not finish cancelled native BREAK; release unconfirmed.')
             self.thread=None
             # A suspended caller can resume after a successful join. Keep the
             # final assertion deadline even after held/stopping changed.
             if self.last_sent is not None and self.clock()-self.last_sent>self.MAX_GAP:
-                self.fail(TimeoutError('Снятие BREAK native задержалось более чем на 200 мс после последнего включения.'))
+                self.fail(TimeoutError('Native BREAK release delayed by more than 200 ms after the last assertion.'))
         else:
             self.restored=False
             started=self.clock()
@@ -112,6 +119,6 @@ class NativePulseHold:
                 self.clear_break()
                 self.restored=True
                 if self.clock()-started>self.MAX_GAP:
-                    raise TimeoutError('Снятие BREAK native заняло более 200 мс.')
+                    raise TimeoutError('Native BREAK release exceeded 200 ms.')
             except BaseException as error:self.fail(error)
         if check:self.check()

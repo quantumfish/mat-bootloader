@@ -128,7 +128,7 @@ class AutoBreakTests(unittest.TestCase):
 
     def test_lost_ack_with_windows_latency_never_qualifies_ignored_native(self):
         io=WindowsLatencyIO(False,baud=4800,fault='lost-ack')
-        with self.assertRaisesRegex(ProtocolError,'повторный SELECT'):self.session(io).probe()
+        with self.assertRaisesRegex(ProtocolError,'SELECT after the guard zero'):self.session(io).probe()
         self.assertEqual(io.state,'park');self.assertFalse(io.writes)
         self.assertIsNone(io.break_qualification)
 
@@ -138,7 +138,7 @@ class AutoBreakTests(unittest.TestCase):
             set_break(enabled)
             if enabled and io.break_mode=='native' and io.native_pulses==2:io.now+=.501
         io.set_break=stalled_break
-        with self.assertRaisesRegex(ProtocolError,'500 мс'):self.session(io).probe()
+        with self.assertRaisesRegex(ProtocolError,'500 ms'):self.session(io).probe()
         self.assertIsNone(io.break_qualification);self.assertFalse(io.writes)
 
     def test_qualification_final_clean_does_not_hide_stale_select_ack(self):
@@ -148,7 +148,7 @@ class AutoBreakTests(unittest.TestCase):
             if io.oracle and io.guard and io.state=='selected' and not io.deadline_injected:
                 io.now+=.201;io.deadline_injected=True
         io.check_clean=delayed_clean
-        with self.assertRaisesRegex(ProtocolError,'200 мс'):self.session(io).probe()
+        with self.assertRaisesRegex(ProtocolError,'200 ms'):self.session(io).probe()
         self.assertIsNone(io.break_qualification);self.assertFalse(io.writes)
 
     def test_native_and_ignored_native_are_qualified_by_positive_reselect_and_boot(self):
@@ -166,7 +166,7 @@ class AutoBreakTests(unittest.TestCase):
 
     def test_lost_negative_ack_does_not_falsely_qualify_ignored_native(self):
         io=AutoIO(False,fault='lost-ack');before=bytes(io.flash)
-        with self.assertRaisesRegex(ProtocolError,'повторный SELECT'):self.session(io).probe()
+        with self.assertRaisesRegex(ProtocolError,'SELECT after the guard zero'):self.session(io).probe()
         self.assertEqual(io.state,'park');self.assertTrue(io.guard)
         self.assertIsNone(io.break_qualification);self.assertFalse(io.writes)
         self.assertEqual(bytes(io.flash),before)
@@ -194,7 +194,7 @@ class AutoBreakTests(unittest.TestCase):
     def test_slow_progress_callback_precedes_fresh_selected_baseline(self):
         io=AutoIO(True)
         def progress(stage,*args):
-            if stage=='Автоматическая проверка BREAK':
+            if stage=='Checking BREAK':
                 self.assertTrue(io.held);io.now+=2
         self.session(io).probe(progress)
         self.assertEqual(io.break_mode,'native');self.assertEqual(io.confirmed,1)
@@ -204,7 +204,7 @@ class AutoBreakTests(unittest.TestCase):
         def delayed_read():
             result=read_boot();io.now+=2;return result
         session.read_boot=delayed_read
-        with self.assertRaisesRegex(ProtocolError,'200 мс'):session.probe()
+        with self.assertRaisesRegex(ProtocolError,'200 ms'):session.probe()
         self.assertFalse(io.oracle);self.assertIsNone(io.break_qualification)
         self.assertFalse(io.writes)
 
@@ -220,16 +220,16 @@ class AutoBreakTests(unittest.TestCase):
                 session.select();before=io.now
                 io.check_clean=delayed_clean
                 if delay>1:
-                    with self.assertRaisesRegex(ProtocolError,'500 мс'):session.exchange(b'\x30\x20',2)
+                    with self.assertRaisesRegex(ProtocolError,'500 ms'):session.exchange(b'\x30\x20',2)
                 else:
                     session.exchange(b'\x30\x20',2)
                     self.assertLess(session.last-before,.010)
-                    with self.assertRaisesRegex(ProtocolError,'200 мс'):session.exchange(b'\x30\x20',2)
+                    with self.assertRaisesRegex(ProtocolError,'200 ms'):session.exchange(b'\x30\x20',2)
                 self.assertFalse(io.writes)
 
     def test_write_guard_rejects_unqualified_auto_even_with_selected_node(self):
         io=AutoIO(True);session=self.session(io);session.select()
-        with self.assertRaisesRegex(ProtocolError,'ещё не подтверждён'):
+        with self.assertRaisesRegex(ProtocolError,'not yet confirmed'):
             session.exchange(write_packet(0,b'X'*io.target.page_size,io.target),2,writing=True)
         self.assertFalse(io.writes);self.assertEqual(session.write_attempts,0)
 
@@ -311,7 +311,7 @@ class AutoBreakTests(unittest.TestCase):
                     self.assertEqual(constructor.call_args.kwargs,{'break_mode':'auto'})
                     self.assertEqual(io.confirmed,1);self.assertTrue(io.closed)
                     self.assertEqual(bool(io.writes),not no_write)
-                    self.assertIn('BREAK определён автоматически',stderr.getvalue())
+                    self.assertIn('BREAK detected',stderr.getvalue())
                     if no_write:self.assertFalse((Path(folder)/'jobs').exists())
 
 

@@ -247,7 +247,7 @@ class ConsoleTests(unittest.TestCase):
         serial.write=unstable
         with tempfile.TemporaryDirectory() as folder:
             source=self.input(folder);self.environment(serial,folder)
-            with self.assertRaisesRegex(ProtocolError,'Два полных'):
+            with self.assertRaisesRegex(ProtocolError,'Two complete Flash reads'):
                 cli.execute(cli.prepare(self.args(['-xbackup=none',f'-Uflash:w:{source}:r'])),io.BytesIO(),io.StringIO())
         self.assertFalse(serial.writes)
 

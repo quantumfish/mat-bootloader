@@ -81,7 +81,7 @@ class ClockProfiles(unittest.TestCase):
         self.assertFalse(io_target.writes)
         conn=maintenance.Connection(threading.Event(),lambda *a:None,lambda *a:None)
         conn.io=io_target;conn.device=io_target.target;conn.baud=250000;conn.cpu_hz=16000000
-        with self.assertRaisesRegex(RuntimeError,'частоты'):conn.open(250000,mcu='atmega328p',cpu_hz=8000000)
+        with self.assertRaisesRegex(RuntimeError,'frequency'):conn.open(250000,mcu='atmega328p',cpu_hz=8000000)
 
     def test_equal_divisor_images_report_explicit_choice_not_measured_frequency(self):
         a=(FIXTURES/'atmega328p_16000000_250000_0_1.bin').read_bytes()
