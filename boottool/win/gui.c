@@ -178,6 +178,27 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wparam, LP
     }
     if (!g) return DefWindowProcW(window, message, wparam, lparam);
     switch (message) {
+    case WM_CTLCOLOREDIT:
+    case WM_CTLCOLORSTATIC: {
+        HWND control=(HWND)lparam;HDC dc=(HDC)wparam;size_t i;
+        for(i=0;i<FIELD_COUNT;++i)if(g->field_invalid[i]) {
+            if(control==g->edits[i]) {
+                COLORREF background=RGB(255,240,240);
+                SetTextColor(dc,GetSysColor(COLOR_WINDOWTEXT));
+                SetBkColor(dc,background);SetDCBrushColor(dc,background);
+                return (LRESULT)GetStockObject(DC_BRUSH);
+            }
+            if(control==g->labels[i]) {
+                SetTextColor(dc,RGB(140,45,45));SetBkColor(dc,GetSysColor(COLOR_BTNFACE));
+                return (LRESULT)GetSysColorBrush(COLOR_BTNFACE);
+            }
+        }
+        if(control==g->settings_status&&!g->settings_valid) {
+            SetTextColor(dc,RGB(140,45,45));SetBkColor(dc,GetSysColor(COLOR_BTNFACE));
+            return (LRESULT)GetSysColorBrush(COLOR_BTNFACE);
+        }
+        break;
+    }
     case WM_CREATE: {
         static const wchar_t *const button_labels[] = { L"Load JSON", L"Save JSON", L"Program + Verify", L"Verify" };
         size_t i;

@@ -39,6 +39,9 @@ static int fake_get_text(HWND h,LPWSTR text,int count) {
 }
 static BOOL fake_enable(HWND h,BOOL enabled) {control(h)->enabled=enabled;return TRUE;}
 static HWND fake_focus(HWND h) {return h;}
+static BOOL fake_invalidate(HWND h,const RECT *rect,BOOL erase) {
+    (void)control(h);assert(!rect&&erase);return TRUE;
+}
 static unsigned killed_timers;
 static BOOL fake_kill_timer(HWND window,UINT_PTR id) {(void)window;assert(id==1);++killed_timers;return TRUE;}
 static int modal_answer=IDNO,modal_count;
@@ -54,6 +57,7 @@ static int fake_modal(HWND window,LPCWSTR text,LPCWSTR title,UINT flags) {
 #define EnableWindow fake_enable
 #define SetFocus fake_focus
 #define KillTimer fake_kill_timer
+#define InvalidateRect fake_invalidate
 #include "../gui_fields.h"
 #include "../gui_form.h"
 #include "../gui_auto.h"
@@ -312,7 +316,7 @@ int main(void) {
         select_key(CTRL(&g,mcu),(LPARAM)m);assert(change_mcu(&g,&error));
         assert(collect_config(&g,&c,&error)&&c.cpu_hz==((m==0||m==3)?7372800u:16000000u)&&c.rs485_baud==((m==0||m==3)?115200u:250000u));
         assert(!c.de_enabled&&c.led.port=='D'&&c.led.bit==5&&c.supply_mv==5000u);
-        assert(control(CTRL(&g,cpu_hz))->keys[control(CTRL(&g,cpu_hz))->selected]==((m==0||m==3)?2:5));
+        assert(frequency_choices[control(CTRL(&g,cpu_hz))->keys[control(CTRL(&g,cpu_hz))->selected]].value==c.cpu_hz);
      }
     }
     /* Every visible clock and UART rate is filtered for the selected MCU/source. */
@@ -333,11 +337,11 @@ int main(void) {
         }
     }
     mat_config_defaults(&g.config);assert(mat_config_set_mcu(&g.config,"atmega328p",&error));display_config(&g);
-    select_key(CTRL(&g,cpu_hz),5);assert(!change_clock(&g,&error));
+    select_key(CTRL(&g,cpu_hz),6);assert(!change_clock(&g,&error));
     assert(g.config.cpu_hz==7372800&&g.config.supply_mv==3300);
-    select_key(CTRL(&g,supply_mv),3);select_key(CTRL(&g,cpu_hz),5);assert(change_clock(&g,&error));
+    select_key(CTRL(&g,supply_mv),3);select_key(CTRL(&g,cpu_hz),6);assert(change_clock(&g,&error));
     assert(g.config.cpu_hz==16000000);
-    assert(COUNT(frequency_choices)==7&&has_key(CTRL(&g,cpu_hz),6));
+    assert(COUNT(frequency_choices)==7&&has_key(CTRL(&g,cpu_hz),0));
     /* The complete form remains usable while discovery holds its own MCU snapshot. */
     g.worker=(HANDLE)1;g.discovering=1;
     select_key(CTRL(&g,mcu),11);assert(change_mcu(&g,&error));
@@ -360,14 +364,14 @@ int main(void) {
     }
     /* 1.8 V modern profile: 4 MHz low-power crystal, BOD off; 8 MHz refused. */
     mat_config_defaults(&g.config);assert(mat_config_set_mcu(&g.config,"atmega328pb",&error));display_config(&g);
-    select_key(CTRL(&g,cpu_hz),1);assert(change_clock(&g,&error));
+    select_key(CTRL(&g,cpu_hz),2);assert(change_clock(&g,&error));
     select_key(CTRL(&g,supply_mv),0);refresh_dependencies(&g);
     assert(collect_config(&g,&c,&error)&&c.supply_mv==1800&&c.bod_mv==0&&c.cpu_hz==4000000);
     assert(!c.crystal_full_swing&&c.lfuse==0xfd);
     select_key(CTRL(&g,clock_type),2);assert(change_clock(&g,&error));
     assert(collect_config(&g,&c,&error)&&c.cpu_hz==1000000&&c.clock_divider==8&&c.lfuse==0x62&&c.rs485_baud==4800);
     select_key(CTRL(&g,supply_mv),1);refresh_dependencies(&g);
-    select_key(CTRL(&g,cpu_hz),3);
+    select_key(CTRL(&g,cpu_hz),4);
     select_key(CTRL(&g,clock_type),2);assert(change_clock(&g,&error));
     assert(collect_config(&g,&c,&error)&&c.supply_mv==2700&&c.cpu_hz==8000000&&c.bod_mv==0);
     assert(!CTRL(&g,profile_name));
@@ -375,7 +379,7 @@ int main(void) {
     c.cpu_hz=20000000;assert(!gui_config_supported(&c,&error));
     c.cpu_hz=8000000;c.supply_mv=2900;assert(!gui_config_supported(&c,&error));
     /* 8 MHz crystal / 8 and a direct 1 MHz source use different fuse bytes. */
-    select_key(CTRL(&g,cpu_hz),6);assert(change_clock(&g,&error));
+    select_key(CTRL(&g,cpu_hz),0);assert(change_clock(&g,&error));
     select_key(CTRL(&g,clock_type),0);assert(change_clock(&g,&error));
     assert(collect_config(&g,&c,&error)&&c.cpu_hz==1000000&&c.clock_divider==8&&c.lfuse==0x7f);
     assert(control(CTRL(&g,clock_divider))->enabled);

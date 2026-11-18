@@ -4,6 +4,25 @@ static HWND form_control(gui_state *g, size_t offset) {
     return NULL;
 }
 #define CTRL(g,member) form_control((g),offsetof(mat_config,member))
+static void set_field_invalid(gui_state *g,size_t index,int invalid) {
+    if(g->field_invalid[index]==(unsigned char)invalid)return;
+    g->field_invalid[index]=(unsigned char)invalid;
+    if(g->edits[index])InvalidateRect(g->edits[index],NULL,TRUE);
+    if(g->labels[index])InvalidateRect(g->labels[index],NULL,TRUE);
+}
+static void mark_config_input_errors(gui_state *g,const mat_config *config) {
+    size_t i;
+    int conflict=config->de_enabled&&config->led_enabled&&
+        config->de.port==config->led.port&&config->de.bit==config->led.bit;
+    for(i=0;i<FIELD_COUNT;++i) {
+        size_t offset=fields[i].offset;
+        if(offset==offsetof(mat_config,bus_address))set_field_invalid(g,i,config->bus_address>255u);
+        else if(offset==offsetof(mat_config,de))
+            set_field_invalid(g,i,config->de_enabled&&(!mat_pin_allowed(config->mcu,config->de)||conflict));
+        else if(offset==offsetof(mat_config,led))
+            set_field_invalid(g,i,!mat_pin_allowed(config->mcu,config->led)||conflict);
+    }
+}
 static int choice_allowed(const field_spec *f, const gui_choice *choice, const mat_config *config) {
     if(f->offset==offsetof(mat_config,supply_mv))
         return choice->value>=mat_find_mcu_profile(config->mcu)->minimum_supply_mv;
@@ -45,6 +64,7 @@ static void populate_choice(gui_state *g,size_t index,const mat_config *config) 
 }
 static int read_form(gui_state *g,mat_config *config,mat_error *error,int focus_error) {
     size_t i; *config=g->config;
+    for(i=0;i<FIELD_COUNT;++i)set_field_invalid(g,i,0);
     for(i=0;i<FIELD_COUNT;++i) {
         const field_spec *f=&fields[i]; char *data=(char*)config+f->offset; wchar_t text[512];
         if(f->readonly) continue;
@@ -87,6 +107,7 @@ static int read_form(gui_state *g,mat_config *config,mat_error *error,int focus_
         }
         continue;
 invalid:
+        set_field_invalid(g,i,1);
         {char label[192];
          if(!mat_win_wide_to_utf8(f->label,label,sizeof(label))) strcpy(label,"input");
          snprintf(error->message,sizeof(error->message),"Invalid value in %s. Pins use Latin A/B/C/D followed by a digit; numbers are decimal.",label);}
@@ -138,6 +159,7 @@ static void restore_isp_selection(gui_state *g) {
 }
 static int prepare_form_config(gui_state *g,mat_config *config,mat_error *error) {
     uint8_t low,high,extended;
+    mark_config_input_errors(g,config);
     if(!mat_derive_fuses(config,&low,&high,error)||!mat_derive_efuse(config,&extended,error))return 0;
     config->lfuse=low;config->hfuse=high;config->efuse=extended;
     config->board_confirmed=0;

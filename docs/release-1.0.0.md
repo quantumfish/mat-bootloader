@@ -13,6 +13,11 @@ validate when edited or loaded. The CPU list includes 1 MHz; modern AVRs can
 use an 8 MHz source divided by eight, with CKDIV8 programmed by the ISP job.
 Classic ATmega8/16 use their direct internal 1 MHz RC setting instead.
 
+Local UI revision 1 orders CPU frequencies increasingly, starting with 1 MHz.
+Invalid address/pin fields use a pale pink background and a dark red label
+beside the existing explanation. A LED/DE pin conflict marks both fields;
+correcting the value removes the highlight.
+
 `Find programmer` becomes `Stop search` during discovery. There is no separate
 Cancel or Validate/Plan button in the GUI. Other detected MCUs, their signatures
 and programmers appear in the right column, including when a matching board

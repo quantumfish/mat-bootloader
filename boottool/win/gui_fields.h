@@ -23,9 +23,10 @@ static const gui_choice clock_choices[] = {
     {L"Crystal", "external_crystal", 0}, {L"External clock", "external_clock", 0},
     {L"Internal RC", "internal_rc", 0}};
 static const gui_choice frequency_choices[] = {
+    {L"1 MHz",NULL,1000000u},
     {L"3.6864 MHz",NULL,3686400u}, {L"4 MHz",NULL,4000000u},
     {L"7.3728 MHz",NULL,7372800u}, {L"8 MHz",NULL,8000000u},
-    {L"12 MHz",NULL,12000000u}, {L"16 MHz",NULL,16000000u}, {L"1 MHz",NULL,1000000u}};
+    {L"12 MHz",NULL,12000000u}, {L"16 MHz",NULL,16000000u}};
 static const gui_choice divider_choices[] = {
     {L"1 (source = CPU)",NULL,1u}, {L"8 (8 MHz -> 1 MHz)",NULL,8u}};
 static const gui_choice supply_choices[] = {
@@ -72,6 +73,7 @@ typedef struct {
     HWND buttons[4], probe_button, fuse_summary;
     HWND progress_bar, boot_tip, programmer_summary, programmed_id, settings_status;
     int settings_valid;
+    unsigned char field_invalid[FIELD_COUNT];
     HFONT font;
     HANDLE worker, cancel_event;
     mat_config config;
