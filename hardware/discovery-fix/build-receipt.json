@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "exe_sha256": "c08dc65b3e40e0f140eb1d8bc1ef54fdec46feba617b2374a8f4d935340d1b2c",
+  "guard24_console_sha256": "e03901b30771e82be7693a285aed2500224429d509accb5c96d6bbf3a1049514",
+  "profile_dll_sha256": "3ed2389d097fc9ba124fa2b296b509f10c5e89d3b855f0311dd9ba4403a436dc",
+  "compiler": "gcc.exe (GCC) 16.2.0",
+  "tests_passed": true,
+  "tests_run": 221,
+  "clock_profile_cases": 1768,
+  "validation_sha256": "03a831f2088794fe2f21c30c28c82f5399cc515e2a0222973b45e8ddfed2d20b",
+  "physical_programming_tested": false
+}

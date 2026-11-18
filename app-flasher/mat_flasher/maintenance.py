@@ -9,6 +9,7 @@ from .engine import Session, discover, ProtocolError
 from .profile import ProfileInspector
 from .protocol import device, load_image, baud_candidates, resolve_clock
 from .baud_search import detect_baud
+from .identify import identify_node,select_profile,profile_choices
 from .transport import HardwareLease, SerialTransport
 from .workflow import prepare_transport, transport_label, job_root, validate_entry_mode, validate_break_mode
 
@@ -120,10 +121,18 @@ class Connection:
             self.stack=None; self.io=None; self.blinker=None
             self.nodes={}; self.boots={}; self.notify('connection',False)
 
-    def select(self,identity):
+    def select(self,identity,mcu=None,cpu_hz=None):
         if identity not in self.nodes:
             raise RuntimeError('Плата отсутствует в текущем сеансе; повторите поиск.')
         node=self.nodes[identity]
+        if 'compatible_profiles' in node:
+            chosen=select_profile(node,mcu or self.device,cpu_hz or self.cpu_hz)
+            self.hold();node['selection_matches']=chosen is not None
+            if chosen is None:return node
+            node['profile']=chosen
+            self.device=device(chosen['selected_mcu']);self.cpu_hz=chosen['cpu_hz']
+            self.inspect=ProfileInspector(self.device,self.cpu_hz)
+            self.blinker=Blinker(self.io,self.baud,self.inspect,mcu=self.device)
         if node['profile']['led_enabled']:
             self.blinker.target(identity,self.boots[identity])
             self.blinker.tick()
@@ -140,6 +149,13 @@ class Connection:
         if self.connected and break_mode!=self.break_mode:
             raise RuntimeError('Сначала освободите соединение для смены режима BREAK.')
         target=device(mcu)
+        if operation=='select' and self.connected:
+            if port and port!=self.adapter['port']:raise RuntimeError('Select a board on the connected COM port')
+            try:return self.select(identity,target,resolve_clock(cpu_hz,baud,target))
+            except BaseException:
+                try:self.hold()
+                except Exception as cleanup:self.log('Could not hold board after selection failure: '+str(cleanup))
+                raise
         if self.connected and target!=self.device:
             raise RuntimeError('Сначала освободите соединение для смены MCU.')
         if self.connected and (transport!=self.transport or (port and port!=self.adapter['port'])):
@@ -161,15 +177,20 @@ class Connection:
                     self.blinker=Blinker(self.io,self.baud,self.inspect,mcu=target)
                     if found is None:return []
                 for value in discover(self.io,progress=self.progress):
-                    info,boot=Session(self.io,value,self.baud,self.inspect,mcu=self.device,log=self.log).probe_boot(self.progress)
+                    info,boot=identify_node(self.io,value,self.baud,self.device,self.cpu_hz,self.progress,self.log)
                     self.nodes[value]=info; self.boots[value]=boot
-                if self.nodes:
+                    if not info['selection_matches']:
+                        self.log(f"ID {info['id']}, {self.baud} baud: {profile_choices(info)}. Choose matching MCU/CPU settings before programming.")
+                if any(node['compatible_profiles'] for node in self.nodes.values()):
                     self.baud_cache[(self.adapter['port'],target.name,self.cpu_hz)]=self.baud
-                    self.log(f'UART: {self.baud} baud. Boot section matched; application has not been read.')
+                    self.log(f'UART: {self.baud} baud. Boot matched; only candidate boot sections inspected.')
                 self.log(f'Найдено плат: {len(self.nodes)}. Загрузчики остаются активны.')
                 return list(self.nodes.values())
             if identity not in self.nodes:
                 raise RuntimeError('Сначала найдите и выберите плату в этом сеансе.')
+            node=self.nodes[identity]
+            if 'compatible_profiles' in node and select_profile(node,target,self.cpu_hz) is None:
+                raise ValueError('Selected settings do not match this board: '+profile_choices(node))
             session=Session(self.io,identity,self.baud,self.inspect,mcu=self.device,log=self.log)
             if operation=='program':
                 job,report=session.flash(image,job_root(),str(image_path),self.progress,keep_boot=True,
@@ -181,7 +202,7 @@ class Connection:
                 info,flash=session.probe(self.progress)
                 if flash[:self.device.app_size]!=image:
                     raise ProtocolError('Область приложения не совпадает с выбранным образом')
-                self.nodes[identity]=info; self.boots[identity]=flash[self.device.app_size:]
+                self.nodes[identity]={**node,**info}; self.boots[identity]=flash[self.device.app_size:]
                 result={'info':info}
             else:
                 raise ValueError('Неизвестная операция')
@@ -202,7 +223,10 @@ class Connection:
 
 class Service:
     """FIFO operations and LED keepalives share one hardware-owning thread."""
-    def __init__(self,events,cancel,connection_factory=Connection):
+    def __init__(self,events,cancel,connection_factory=None):
+        if connection_factory is None:
+            from .fleet import Connections
+            connection_factory=Connections
         self.events=events; self.cancel=cancel; self.requests=queue.Queue()
         self.stopping=threading.Event(); self.closed=threading.Event()
         self.connection_factory=connection_factory

@@ -8,12 +8,14 @@ from .protocol import DEVICES, CLOCK_LABELS, allowed_clocks, allowed_bauds, load
 from .maintenance import Service
 from .transport import serial_ports, validate_port
 from .workflow import validate_break_mode
+from .identify import select_profile,profile_choices
 
 BREAK_MODES={"auto":"Автоматически","native":"Обычный BREAK","slow-zero":"BREAK через 00 на 600 бод"}
 ENTRY_ACTIVE="Загрузчик уже активен"
 ENTRY_MANUAL="RESET / питание с BREAK"
 ENTRY_RESET="Аппаратный RESET с BREAK"
 ENTRY_DTR="Arduino USB: DTR + BREAK"
+ALL_USB_PORTS='All USB-COM adapters'
 
 
 class App:
@@ -105,17 +107,26 @@ class App:
         for widget in (self.open,self.find):
             widget.configure(state='normal' if idle else 'disabled')
         for widget in (self.program,self.verify):
-            widget.configure(state='normal' if idle and self.connected and self.nodes else 'disabled')
+            widget.configure(state='normal' if idle and self.connected and self.selection_valid() else 'disabled')
         self.release.configure(state='normal' if idle and self.connected else 'disabled')
         self.targets.configure(state='readonly' if idle and self.connected and self.nodes else 'disabled')
-        for widget in (self.speed,self.entry_choice,self.mcu_choice,self.clock_choice):
+        for widget in (self.speed,self.entry_choice):
             widget.configure(state='readonly' if idle and not self.connected else 'disabled')
+        for widget in (self.mcu_choice,self.clock_choice):
+            widget.configure(state='readonly' if idle else 'disabled')
         ports_enabled=idle and not self.connected
         self.port_choice.configure(state='readonly' if ports_enabled else 'disabled')
         self.refresh.configure(state='normal' if ports_enabled else 'disabled')
         self.break_choice.configure(state='readonly' if ports_enabled else 'disabled')
         self.advanced.configure(state='disabled' if self.closing else 'normal')
         self.stop.configure(state='normal' if self.busy and not self.closing else 'disabled')
+
+    def selection_valid(self):
+        index=self.targets.current()
+        if not 0<=index<len(self.nodes):return False
+        node=self.nodes[index]
+        return ('compatible_profiles' not in node or
+                select_profile(node,self.chosen_mcu(),self.chosen_clock()) is not None)
 
     def toggle_advanced(self):
         self.advanced_visible=not self.advanced_visible
@@ -126,7 +137,7 @@ class App:
     def chosen_port(self):
         port=self.port_names.get(self.port.get())
         if port is None:raise ValueError('Выберите COM-порт из списка.')
-        return validate_port(port)
+        return port if port=='auto' else validate_port(port)
 
     def chosen_break_mode(self):
         for name,label in BREAK_MODES.items():
@@ -144,10 +155,11 @@ class App:
                 label=f'{port} — {description}' if description and description!=port else port
                 ports[label]=port
                 if item.get('usb') is True:usb_ports.append(label)
+            if usb_ports:ports={ALL_USB_PORTS:'auto',**ports}
             self.port_names=ports
             self.port_choice['values']=list(ports)
             current=next((label for label,port in ports.items() if port==selected),'')
-            automatic=usb_ports[0] if len(usb_ports)==1 else (next(iter(ports)) if len(ports)==1 else '')
+            automatic=usb_ports[0] if len(usb_ports)==1 else ALL_USB_PORTS if usb_ports else (next(iter(ports)) if len(ports)==1 else '')
             self.port.set(current or automatic)
             if self.port.get():self.status.set(f'Выбран {self.port.get()}. Нажмите «Найти платы».')
             elif ports:self.status.set('Найдено несколько COM-портов. Выберите порт по описанию и нажмите «Найти платы».')
@@ -198,6 +210,8 @@ class App:
         self.status.set('Частота выбрана вручную; приложение должно быть собрано для той же частоты.')
         if self.chosen_mcu()=='atmega328pb' and self.chosen_clock()==20000000:
             self.status.set('ATmega328PB: 20 MHz требует внешнего тактового сигнала, не кварца. Источник по UART не измеряется.')
+        if self.connected and self.nodes:self.select_target()
+        else:self.controls()
 
     def open_file(self):
         path=filedialog.askopenfilename(title='Приложение '+self.mcu.get(),filetypes=[('AVR firmware','*.hex *.bin'),('Все файлы','*.*')])
@@ -218,7 +232,7 @@ class App:
 
     def start(self,operation):
         if self.busy or self.closing: return
-        identity=None
+        identity=None;board_port=None
         try:
             port=self.chosen_port()
             break_mode=self.chosen_break_mode();validate_break_mode('serial',break_mode)
@@ -233,6 +247,9 @@ class App:
             if operation!='select' and not self.file.get():
                 messagebox.showinfo('Приложение','Откройте HEX/BIN приложения.',parent=self.root); return
             identity=int(self.nodes[selected]['id'],16)
+            board_port=self.nodes[selected].get('port',port)
+            if operation in ('program','verify') and not self.selection_valid():
+                messagebox.showerror('Board settings','Choose settings matching the detected board: '+profile_choices(self.nodes[selected]),parent=self.root);return
         if operation=='find':
             self.nodes=[]; self.targets['values']=[]; self.targets.set('')
         self.busy=True; self.operation=operation
@@ -243,7 +260,7 @@ class App:
             self.service=Service(self.events,self.cancel); self.worker=self.service.thread
         self.service.submit(operation,identity=identity,image_path=self.file.get(),baud=baud,
             entry=self.wait_for_reset if self.entry.get() in (ENTRY_MANUAL,ENTRY_RESET) else None,mcu=self.chosen_mcu(),transport='serial',port=port,
-            reset_dtr=self.entry.get()==ENTRY_DTR,cpu_hz=cpu_hz,break_mode=break_mode)
+            reset_dtr=self.entry.get()==ENTRY_DTR,cpu_hz=cpu_hz,break_mode=break_mode,board_port=board_port)
 
     def poll(self):
         try:
@@ -288,7 +305,7 @@ class App:
             self.log_line(error); messagebox.showerror('MAT App Flasher',error,parent=self.root); return
         if operation=='find':
             self.nodes=result
-            self.targets['values']=[f"ID {x['id']}  •  {x['baud']} baud  •  EEPROM[0]: {x['address']}  •  {x['profile']['mcu']}" for x in result]
+            self.targets['values']=[f"{x.get('port','')}  •  ID {x['id']}  •  {x['baud']} baud  •  {profile_choices(x)}" for x in result]
             self.controls()
             if result:
                 self.targets.current(0); self.select_target()
@@ -296,6 +313,12 @@ class App:
                 self.status.set('Платы не найдены. BREAK удерживается: перезапустите плату и повторите поиск.')
                 self.log_line('Соединение сохраняется. Если ISP тоже питает плату, выключения одного источника недостаточно для сброса.')
         elif operation=='select':
+            selected=self.targets.current()
+            if 0<=selected<len(self.nodes):self.nodes[selected]=result
+            self.controls()
+            if result.get('selection_matches') is False:
+                self.status.set(f"ID {result['id']} found at {result['baud']} baud. Compatible profiles: {profile_choices(result)}. Choose matching MCU and CPU frequency; loader is held.")
+                return
             suffix='LED мигает' if result['profile']['led_enabled'] else 'LED отключён в профиле'
             self.status.set(f"ID {result['id']} выбран; {result['profile'].get('baud','')} baud; {suffix}. Загрузчик ожидает.")
         elif operation=='release':

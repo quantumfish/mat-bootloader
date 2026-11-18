@@ -84,7 +84,10 @@ def baud_candidates(baud,mcu='atmega8l',cpu_hz=None,preferred=None):
     hz=resolve_clock(cpu_hz,baud,mcu)
     if baud!='auto':return (validate_baud(baud,mcu,hz),)
     rates=allowed_bauds(hz)
-    return tuple(dict.fromkeys(b for b in (preferred,115200,250000,*rates) if b in rates))
+    # The selected clock is a priority hint during discovery, not evidence of
+    # the installed loader. A mistaken choice must not hide a valid board.
+    likely=tuple(b for b in (preferred,115200,250000,*rates) if b in rates)
+    return tuple(dict.fromkeys((*likely,*BAUDS)))
 
 def crc8(data):
     value=0

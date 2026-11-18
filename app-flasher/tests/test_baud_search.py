@@ -103,8 +103,8 @@ class BaudSearchTests(unittest.TestCase):
         self.assertTrue(io.held);self.assertFalse(io.writes)
 
     def test_cached_rate_first_and_clock_filters(self):
-        self.assertEqual(baud_candidates('Auto','atmega328p',1000000),(4800,))
-        self.assertEqual(baud_candidates('auto','atmega328p',8000000,38400),(38400,250000,4800,9600,19200))
+        self.assertEqual(baud_candidates('Auto','atmega328p',1000000),BAUDS)
+        self.assertEqual(baud_candidates('auto','atmega328p',8000000,38400),(38400,250000,4800,9600,19200,57600,115200,230400,460800))
         self.assertEqual(baud_candidates(9600,'atmega328p',8000000),(9600,))
         with self.assertRaises(ValueError):baud_candidates(115200,'atmega328p',8000000)
 

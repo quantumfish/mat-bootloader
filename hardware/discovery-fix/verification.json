@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "date": "2026-11-18",
+  "ui_revision": 4,
+  "published": false,
+  "app_exe_sha256": "c08dc65b3e40e0f140eb1d8bc1ef54fdec46feba617b2374a8f4d935340d1b2c",
+  "console_exe_sha256": "e03901b30771e82be7693a285aed2500224429d509accb5c96d6bbf3a1049514",
+  "app_tests": 221,
+  "clock_profile_cases": 1768,
+  "hardware": {
+    "mcu": "atmega328p",
+    "cpu_hz": 1000000,
+    "baud": 4800,
+    "supply_mv": 3300,
+    "clock": "internal RC 8 MHz /8",
+    "port": "COM12",
+    "adapter": "CP210x",
+    "id": "0122E0"
+  },
+  "reproduced_correct_profile_timeout": true,
+  "original_failure_traces_retained": true,
+  "gui_service_find_select_led_and_profile_correction": true,
+  "gui_visual_automated": false,
+  "multiple_physical_adapters_tested": false,
+  "multi_port_routing_and_failures_tested_offline": true,
+  "packaged_exe_find_correct_and_wrong_selection": true,
+  "packaged_exe_complete_verify": true,
+  "flash_bytes": 32768,
+  "flash_sha256": "419246e2162a90b2edbacd47a89ab49b0086d9b0a4f7abeb4c6f8b1f8044fa96",
+  "boot_unchanged": true,
+  "memory_writes_requested": false,
+  "firmware_changed": false,
+  "timings_seconds": {
+    "packaged-discovery-fixed-01": 15.029,
+    "packaged-discovery-wrong-fixed-01": 17.102,
+    "packaged-discovery-verify-fixed-01": 76.123
+  },
+  "results": {
+    "gui-timeout-correct-profile-01": "FAIL",
+    "gui-timeout-correct-profile-03": "FAIL",
+    "gui-timeout-correct-profile-04": "PASS",
+    "gui-timeout-wrong-profile-03": "PASS",
+    "gui-timeout-all-usb-corrected-01": "PASS",
+    "packaged-discovery-fixed-01": "PASS",
+    "packaged-discovery-wrong-fixed-01": "PASS",
+    "packaged-discovery-verify-fixed-01": "PASS"
+  },
+  "limits": [
+    "One available physical USB-COM adapter; multiple adapters covered offline.",
+    "Within one bus only the first responding baud is enumerated.",
+    "Compatible boot profiles do not uniquely identify silicon or measure clock.",
+    "Full Program cycle belongs to prior UI3 evidence; this fix performs read-only bench verification."
+  ]
+}

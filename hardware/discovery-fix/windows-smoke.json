@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "version": "1.0.0",
+  "hardware_access": false,
+  "cases": [
+    {
+      "name": "console-version",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "--version"
+      ]
+    },
+    {
+      "name": "console-help",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "--help"
+      ]
+    },
+    {
+      "name": "app-help-all-twelve-mcus",
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "MAT_AppFlasher_x64.exe",
+      "arguments": [
+        "--help"
+      ]
+    },
+    {
+      "name": "eeprom-r-rejected-before-open",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm328pb",
+        "-PCOM99999",
+        "-Ueeprom:r:-:r"
+      ]
+    },
+    {
+      "name": "eeprom-w-rejected-before-open",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm328pb",
+        "-PCOM99999",
+        "-Ueeprom:w:-:r"
+      ]
+    },
+    {
+      "name": "eeprom-v-rejected-before-open",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm328pb",
+        "-PCOM99999",
+        "-Ueeprom:v:-:r"
+      ]
+    },
+    {
+      "name": "console-invalid-port-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm8l",
+        "-Punknown",
+        "-xbreak=slow-zero"
+      ]
+    },
+    {
+      "name": "console-unknown-break-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_Guard24_avrdude_x64.exe",
+      "arguments": [
+        "-pm8l",
+        "-PCOM99999",
+        "-xbreak=automatic"
+      ]
+    },
+    {
+      "name": "app-missing-port-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_AppFlasher_x64.exe",
+      "arguments": [
+        "find",
+        "--break-mode",
+        "slow-zero"
+      ]
+    },
+    {
+      "name": "app-duplicate-break-preflight",
+      "status": "PASS",
+      "exit_code": 2,
+      "executable": "MAT_AppFlasher_x64.exe",
+      "arguments": [
+        "find",
+        "--break-mode",
+        "native",
+        "--break-mode",
+        "slow-zero"
+      ]
+    }
+  ],
+  "console_sha256": "e03901b30771e82be7693a285aed2500224429d509accb5c96d6bbf3a1049514",
+  "app_sha256": "c08dc65b3e40e0f140eb1d8bc1ef54fdec46feba617b2374a8f4d935340d1b2c"
+}

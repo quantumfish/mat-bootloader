@@ -14,6 +14,16 @@ from mat_flasher.maintenance import Connection
 
 
 class SerialDriverTests(unittest.TestCase):
+    def test_transient_slow_queue_is_drained_without_resubmitting_bytes(self):
+        io=self.driver()
+        with patch.object(io,'_slow_status',side_effect=[SimpleNamespace(cbOutQue=2),SimpleNamespace(cbOutQue=0)]),patch.object(T.time,'sleep') as sleep:
+            io._wait_slow_output();sleep.assert_called_once_with(.001)
+        self.calls['WriteFile'].assert_not_called();io.close()
+    def test_stuck_slow_queue_is_bounded_and_never_adds_more_bytes(self):
+        io=self.driver()
+        with patch.object(io,'_slow_status',return_value=SimpleNamespace(cbOutQue=2)),patch.object(T.time,'monotonic',side_effect=[0,.151]):
+            with self.assertRaisesRegex(TimeoutError,'did not drain'):io._wait_slow_output()
+        self.calls['WriteFile'].assert_not_called();io.close()
     def test_live_slow_hold_changes_only_restore_rate_without_stopping_worker(self):
         io=self.driver(break_mode='auto');controller=io._slow_controller
         controller.thread=MagicMock();controller.held=True;io.break_held=True

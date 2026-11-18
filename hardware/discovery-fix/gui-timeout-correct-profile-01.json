@@ -1,0 +1,867 @@
+{
+  "status": "FAIL",
+  "mcu": "atmega328p",
+  "cpu_hz": 1000000,
+  "requested_baud": "auto",
+  "memory_writes": false,
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 1,
+    "uptime_ms": 79592
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 2,
+    "uptime_ms": 79596
+  },
+  "boot_bytes_before": 512,
+  "operation": "find",
+  "result": null,
+  "error": "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0430 \u043f\u0440\u0435\u0434\u0435\u043b 500 \u043c\u0441",
+  "elapsed": 7.644077299999481,
+  "exception": "RuntimeError('\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0430 \u043f\u0440\u0435\u0434\u0435\u043b 500 \u043c\u0441')",
+  "traceback": "Traceback (most recent call last):\n  File \"<workspace>\\programming\\LOWCLOCK_2026-11-18\\trace_gui_search.py\", line 46, in <module>\n    if error:raise RuntimeError(error)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: \u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0430 \u043f\u0440\u0435\u0434\u0435\u043b 500 \u043c\u0441\n",
+  "worker_closed": true,
+  "trace": [
+    {
+      "kind": "event",
+      "at": 14977.1871238,
+      "event": [
+        "log",
+        "ATmega328P, \u0447\u0430\u0441\u0442\u043e\u0442\u0430 1 MHz; COM12, auto \u0431\u043e\u0434; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f"
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 14977.1871301,
+      "event": [
+        "connection",
+        true
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 14977.1871323,
+      "event": [
+        "progress",
+        [
+          "UART 4800 baud",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14977.3420796,
+      "seconds": 0.00021530000049096998,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14977.3423168,
+      "seconds": 0.024480899999616668,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 14977.5630429,
+      "seconds": 0.0001799000001483364,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14977.56323,
+      "seconds": 0.023322000000916887,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 14977.7830184,
+      "seconds": 0.00020870000116701704,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14977.783236,
+      "seconds": 0.024422800001048017,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 14978.0170483,
+      "seconds": 0.00020600000061676838,
+      "baud": 4800,
+      "packet": "ffff7f7e00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14978.0172618,
+      "seconds": 0.023751200000333483,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14978.0413556,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          1,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14978.2369561,
+      "seconds": 0.00014030000056663994,
+      "baud": 4800,
+      "packet": "ffff3fb900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14978.2371045,
+      "seconds": 0.023094700000001467,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14978.2603744,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          2,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14978.4681351,
+      "seconds": 0.00025570000070729293,
+      "baud": 4800,
+      "packet": "ffff1f5900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14978.4684023,
+      "seconds": 0.07446629999867582,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 14978.5430967,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          2,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14978.7530945,
+      "seconds": 0.00020709999989776406,
+      "baud": 4800,
+      "packet": "ffff2fc900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14978.7533118,
+      "seconds": 0.024297500000102445,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14978.7778063,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          3,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14978.9850396,
+      "seconds": 0.00024900000062189065,
+      "baud": 4800,
+      "packet": "ffff27f100000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14978.9852996,
+      "seconds": 0.07369689999904949,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 14979.0592466,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          4,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14979.2530671,
+      "seconds": 0.00020359999871288892,
+      "baud": 4800,
+      "packet": "ffff2bd500000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14979.2532817,
+      "seconds": 0.023250600001119892,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14979.2766986,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          5,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14979.5182147,
+      "seconds": 0.00027120000049762893,
+      "baud": 4800,
+      "packet": "ffff29db00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14979.5184953,
+      "seconds": 0.023327399998379406,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14979.5420121,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          6,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14979.7750415,
+      "seconds": 0.0002241000001959037,
+      "baud": 4800,
+      "packet": "ffff28dc00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14979.7752735,
+      "seconds": 0.02354840000043623,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14979.7990534,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          7,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14979.9941112,
+      "seconds": 0.00018040000031760428,
+      "baud": 4800,
+      "packet": "ff7f286a00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14979.9943,
+      "seconds": 0.023358799999186886,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14980.0179166,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          8,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14980.2430315,
+      "seconds": 0.00021039999955974054,
+      "baud": 4800,
+      "packet": "ff3f283100000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14980.2432489,
+      "seconds": 0.024444700000458397,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14980.2678942,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          9,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14980.47107,
+      "seconds": 0.0001990000000660075,
+      "baud": 4800,
+      "packet": "ff1f289f00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14980.4712737,
+      "seconds": 0.023434599999745842,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14980.4949337,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          10,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14980.6969828,
+      "seconds": 0.00015490000077988952,
+      "baud": 4800,
+      "packet": "ff0f28c800000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14980.6971451,
+      "seconds": 0.02457259999937378,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14980.7219092,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          11,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14980.9180469,
+      "seconds": 0.000225499999942258,
+      "baud": 4800,
+      "packet": "ff07286000000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14980.9182788,
+      "seconds": 0.02452180000000226,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14980.9430458,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          12,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14981.1720522,
+      "seconds": 0.00015940000048431102,
+      "baud": 4800,
+      "packet": "ff03283400000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14981.1722189,
+      "seconds": 0.02388770000106888,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14981.1962862,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          13,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14981.3970209,
+      "seconds": 0.00020770000082848128,
+      "baud": 4800,
+      "packet": "ff01281e00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14981.3972354,
+      "seconds": 0.023803600000974257,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14981.4213006,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          14,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14981.6220361,
+      "seconds": 0.00016700000014679972,
+      "baud": 4800,
+      "packet": "ff00280b00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14981.622208,
+      "seconds": 0.024389199999859557,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14981.6468469,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          15,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14981.8550626,
+      "seconds": 0.00026170000091951806,
+      "baud": 4800,
+      "packet": "7f00280000000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14981.8553311,
+      "seconds": 0.02446570000029169,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14981.8799978,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          16,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14982.1060639,
+      "seconds": 0.0002660999998624902,
+      "baud": 4800,
+      "packet": "3f00288600000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14982.1063398,
+      "seconds": 0.023542999999335734,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14982.1301336,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          17,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14982.3390463,
+      "seconds": 0.00024300000040966552,
+      "baud": 4800,
+      "packet": "1f0028c500000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14982.3392964,
+      "seconds": 0.023278900000150315,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14982.3627433,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          18,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14982.5660489,
+      "seconds": 0.00023890000011306256,
+      "baud": 4800,
+      "packet": "0f00286700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14982.5662973,
+      "seconds": 0.023584200000186684,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14982.5900927,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          19,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14982.7899711,
+      "seconds": 0.000198500001715729,
+      "baud": 4800,
+      "packet": "0700283600000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14982.7901782,
+      "seconds": 0.0234467999998742,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14982.8138626,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          20,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14983.0180665,
+      "seconds": 0.00028079999901819974,
+      "baud": 4800,
+      "packet": "0300289d00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14983.0183568,
+      "seconds": 0.023973000001205946,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14983.0425395,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          21,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14983.2409652,
+      "seconds": 0.0001885999990918208,
+      "baud": 4800,
+      "packet": "0100284b00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14983.2411614,
+      "seconds": 0.024660799999765004,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14983.2660726,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          22,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14983.4909564,
+      "seconds": 0.00021719999858760275,
+      "baud": 4800,
+      "packet": "0000282000000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 14983.4911842,
+      "seconds": 0.0234734000005119,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 14983.5149144,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          23,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 14983.7400547,
+      "seconds": 0.00029990000075486023,
+      "baud": 4800,
+      "packet": "fffffff7000000282001"
+    },
+    {
+      "kind": "read",
+      "at": 14983.7403645,
+      "seconds": 0.07388330000139831,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.07291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 14984.0400674,
+      "seconds": 0.00022080000053392723,
+      "baud": 4800,
+      "packet": "000028d83020"
+    },
+    {
+      "kind": "read",
+      "at": 14984.0403008,
+      "seconds": 0.5010176000014326,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 14984.7372484,
+      "event": [
+        "connection",
+        false
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 14984.7372545,
+      "event": [
+        "done",
+        [
+          "find",
+          null,
+          "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0430 \u043f\u0440\u0435\u0434\u0435\u043b 500 \u043c\u0441"
+        ]
+      ]
+    }
+  ],
+  "_original_sha256": "c4ff0453cb7e0cf15297946062d09240a5e21426ffb381858a47dcb33c6ad81a"
+}

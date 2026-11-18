@@ -1,0 +1,2467 @@
+{
+  "status": "PASS",
+  "mcu": "atmega8l",
+  "cpu_hz": 7372800,
+  "requested_baud": "auto",
+  "memory_writes": false,
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 1,
+    "uptime_ms": 58898
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 2,
+    "uptime_ms": 58902
+  },
+  "boot_bytes_before": 512,
+  "operation": "select",
+  "result": {
+    "id": "0122E0",
+    "address": 1,
+    "baud": 4800,
+    "profile": {
+      "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+      "mcu": "ATmega328P",
+      "id": "0122E0",
+      "baud": 4800,
+      "cpu_hz": 1000000,
+      "selected_mcu": "atmega328p",
+      "silicon_identified": false,
+      "clock_measured": false,
+      "flash_bytes": 32768,
+      "boot_start": 32256,
+      "boot_bytes": 512,
+      "code_bytes": 250,
+      "page_bytes": 128,
+      "info_address": 32768,
+      "boot_layout": "contiguous",
+      "power_entry_supported": true,
+      "entry_zero_baud": 600,
+      "watchdog_on_in_boot": true,
+      "watchdog_on_at_application": false,
+      "watchdog_fuse_checked": false,
+      "wdton_must_be_unprogrammed": true,
+      "de_enabled": false,
+      "de": null,
+      "led_enabled": true,
+      "led": "PB5",
+      "led_active_level": 1
+    },
+    "compatible_profiles": [
+      {
+        "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+        "mcu": "ATmega328",
+        "id": "0122E0",
+        "baud": 4800,
+        "cpu_hz": 1000000,
+        "selected_mcu": "atmega328",
+        "silicon_identified": false,
+        "clock_measured": false,
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "code_bytes": 250,
+        "page_bytes": 128,
+        "info_address": 32768,
+        "boot_layout": "contiguous",
+        "power_entry_supported": true,
+        "entry_zero_baud": 600,
+        "watchdog_on_in_boot": true,
+        "watchdog_on_at_application": false,
+        "watchdog_fuse_checked": false,
+        "wdton_must_be_unprogrammed": true,
+        "de_enabled": false,
+        "de": null,
+        "led_enabled": true,
+        "led": "PB5",
+        "led_active_level": 1
+      },
+      {
+        "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+        "mcu": "ATmega328P",
+        "id": "0122E0",
+        "baud": 4800,
+        "cpu_hz": 1000000,
+        "selected_mcu": "atmega328p",
+        "silicon_identified": false,
+        "clock_measured": false,
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "code_bytes": 250,
+        "page_bytes": 128,
+        "info_address": 32768,
+        "boot_layout": "contiguous",
+        "power_entry_supported": true,
+        "entry_zero_baud": 600,
+        "watchdog_on_in_boot": true,
+        "watchdog_on_at_application": false,
+        "watchdog_fuse_checked": false,
+        "wdton_must_be_unprogrammed": true,
+        "de_enabled": false,
+        "de": null,
+        "led_enabled": true,
+        "led": "PB5",
+        "led_active_level": 1
+      },
+      {
+        "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+        "mcu": "ATmega328PB",
+        "id": "0122E0",
+        "baud": 4800,
+        "cpu_hz": 1000000,
+        "selected_mcu": "atmega328pb",
+        "silicon_identified": false,
+        "clock_measured": false,
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "code_bytes": 250,
+        "page_bytes": 128,
+        "info_address": 32768,
+        "boot_layout": "contiguous",
+        "power_entry_supported": true,
+        "entry_zero_baud": 600,
+        "watchdog_on_in_boot": true,
+        "watchdog_on_at_application": false,
+        "watchdog_fuse_checked": false,
+        "wdton_must_be_unprogrammed": true,
+        "de_enabled": false,
+        "de": null,
+        "led_enabled": true,
+        "led": "PB5",
+        "led_active_level": 1
+      }
+    ],
+    "selection_matches": true,
+    "silicon_identified": false,
+    "discovery_read": "candidate_boot_sections",
+    "port": "COM12"
+  },
+  "error": null,
+  "elapsed": 17.72464619999846,
+  "found": [
+    {
+      "id": "0122E0",
+      "address": 1,
+      "baud": 4800,
+      "profile": {
+        "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+        "mcu": "ATmega328P",
+        "id": "0122E0",
+        "baud": 4800,
+        "cpu_hz": 1000000,
+        "selected_mcu": "atmega328p",
+        "silicon_identified": false,
+        "clock_measured": false,
+        "flash_bytes": 32768,
+        "boot_start": 32256,
+        "boot_bytes": 512,
+        "code_bytes": 250,
+        "page_bytes": 128,
+        "info_address": 32768,
+        "boot_layout": "contiguous",
+        "power_entry_supported": true,
+        "entry_zero_baud": 600,
+        "watchdog_on_in_boot": true,
+        "watchdog_on_at_application": false,
+        "watchdog_fuse_checked": false,
+        "wdton_must_be_unprogrammed": true,
+        "de_enabled": false,
+        "de": null,
+        "led_enabled": true,
+        "led": "PB5",
+        "led_active_level": 1
+      },
+      "compatible_profiles": [
+        {
+          "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+          "mcu": "ATmega328",
+          "id": "0122E0",
+          "baud": 4800,
+          "cpu_hz": 1000000,
+          "selected_mcu": "atmega328",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 32768,
+          "boot_start": 32256,
+          "boot_bytes": 512,
+          "code_bytes": 250,
+          "page_bytes": 128,
+          "info_address": 32768,
+          "boot_layout": "contiguous",
+          "power_entry_supported": true,
+          "entry_zero_baud": 600,
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": false,
+          "de": null,
+          "led_enabled": true,
+          "led": "PB5",
+          "led_active_level": 1
+        },
+        {
+          "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+          "mcu": "ATmega328P",
+          "id": "0122E0",
+          "baud": 4800,
+          "cpu_hz": 1000000,
+          "selected_mcu": "atmega328p",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 32768,
+          "boot_start": 32256,
+          "boot_bytes": 512,
+          "code_bytes": 250,
+          "page_bytes": 128,
+          "info_address": 32768,
+          "boot_layout": "contiguous",
+          "power_entry_supported": true,
+          "entry_zero_baud": 600,
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": false,
+          "de": null,
+          "led_enabled": true,
+          "led": "PB5",
+          "led_active_level": 1
+        },
+        {
+          "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+          "mcu": "ATmega328PB",
+          "id": "0122E0",
+          "baud": 4800,
+          "cpu_hz": 1000000,
+          "selected_mcu": "atmega328pb",
+          "silicon_identified": false,
+          "clock_measured": false,
+          "flash_bytes": 32768,
+          "boot_start": 32256,
+          "boot_bytes": 512,
+          "code_bytes": 250,
+          "page_bytes": 128,
+          "info_address": 32768,
+          "boot_layout": "contiguous",
+          "power_entry_supported": true,
+          "entry_zero_baud": 600,
+          "watchdog_on_in_boot": true,
+          "watchdog_on_at_application": false,
+          "watchdog_fuse_checked": false,
+          "wdton_must_be_unprogrammed": true,
+          "de_enabled": false,
+          "de": null,
+          "led_enabled": true,
+          "led": "PB5",
+          "led_active_level": 1
+        }
+      ],
+      "selection_matches": true,
+      "silicon_identified": false,
+      "discovery_read": "candidate_boot_sections",
+      "port": "COM12"
+    }
+  ],
+  "worker_closed": true,
+  "trace": [
+    {
+      "kind": "event",
+      "at": 15809.2866828,
+      "event": [
+        "log",
+        "ATmega8L, \u0447\u0430\u0441\u0442\u043e\u0442\u0430 7.3728 MHz; COM12, auto \u0431\u043e\u0434; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f"
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15809.2866874,
+      "event": [
+        "connection",
+        true
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15809.2866892,
+      "event": [
+        "progress",
+        [
+          "UART 115200 baud",
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15809.46066,
+      "seconds": 0.0002632999985507922,
+      "baud": 115200,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15809.4609509,
+      "seconds": 0.10132010000052105,
+      "baud": 115200,
+      "count": 1,
+      "timeout": 0.10095486111111111,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15809.7636111,
+      "seconds": 0.000194500000361586,
+      "baud": 115200,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15809.7638316,
+      "seconds": 0.10259460000088438,
+      "baud": 115200,
+      "count": 1,
+      "timeout": 0.10095486111111111,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15809.9153346,
+      "event": [
+        "progress",
+        [
+          "UART 4800 baud",
+          2,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15810.1057326,
+      "seconds": 0.0003634000004240079,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15810.1061022,
+      "seconds": 0.0232733000011649,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 15810.3346838,
+      "seconds": 0.00020709999989776406,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15810.3348984,
+      "seconds": 0.024309799999173265,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 15810.5568701,
+      "seconds": 0.00020770000082848128,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15810.5570869,
+      "seconds": 0.02334320000045409,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 15810.8136071,
+      "seconds": 0.00022139999964565504,
+      "baud": 4800,
+      "packet": "ffff7f7e00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15810.813836,
+      "seconds": 0.023303200001464575,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15810.8374983,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          1,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15811.065728,
+      "seconds": 0.000374700000975281,
+      "baud": 4800,
+      "packet": "ffff3fb900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15811.0661154,
+      "seconds": 0.023392499999317806,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15811.0899038,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          2,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15811.2989555,
+      "seconds": 0.00028360000032989774,
+      "baud": 4800,
+      "packet": "ffff1f5900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15811.2992496,
+      "seconds": 0.024575599998570397,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15811.3239946,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          3,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15811.5216335,
+      "seconds": 0.00013310000031196978,
+      "baud": 4800,
+      "packet": "ffff0f2900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15811.5217726,
+      "seconds": 0.02464490000056685,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15811.5466347,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          4,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15811.7444861,
+      "seconds": 0.00019599999905040022,
+      "baud": 4800,
+      "packet": "ffff071100000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15811.7446863,
+      "seconds": 0.024247499999546562,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15811.7692389,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          5,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15811.9756076,
+      "seconds": 0.0002906000008806586,
+      "baud": 4800,
+      "packet": "ffff030d00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15811.9759218,
+      "seconds": 0.023883100000603008,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15812.0000747,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          6,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15812.1956704,
+      "seconds": 0.00023630000032426324,
+      "baud": 4800,
+      "packet": "ffff010300000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15812.195916,
+      "seconds": 0.023451499999282532,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15812.2198287,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          7,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15812.4306647,
+      "seconds": 0.00017410000145900995,
+      "baud": 4800,
+      "packet": "ffff000400000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15812.4308438,
+      "seconds": 0.12319239999851561,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15812.7576275,
+      "seconds": 0.00020590000167430844,
+      "baud": 4800,
+      "packet": "ffff000400000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15812.7578406,
+      "seconds": 0.12363830000140297,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15812.8817031,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          7,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15813.0835657,
+      "seconds": 0.00011449999874457717,
+      "baud": 4800,
+      "packet": "ff7f01b500000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15813.0836917,
+      "seconds": 0.023739000000205124,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15813.1077386,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          8,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15813.3097304,
+      "seconds": 0.000299299999824143,
+      "baud": 4800,
+      "packet": "ff3f01ee00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15813.3100379,
+      "seconds": 0.023516299999755574,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15813.3337994,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          9,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15813.5606284,
+      "seconds": 0.0002091999995172955,
+      "baud": 4800,
+      "packet": "ff1f014000000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15813.5608475,
+      "seconds": 0.1230028999998467,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15813.9275613,
+      "seconds": 0.00020339999900897965,
+      "baud": 4800,
+      "packet": "ff1f014000000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15813.9277745,
+      "seconds": 0.12402660000043397,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15814.0521086,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          10,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15814.2786447,
+      "seconds": 0.00013760000001639128,
+      "baud": 4800,
+      "packet": "ff2f01b900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15814.2787871,
+      "seconds": 0.024016800000026706,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15814.3031275,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          11,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15814.5277863,
+      "seconds": 0.0002280000007885974,
+      "baud": 4800,
+      "packet": "ff27011100000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15814.5280235,
+      "seconds": 0.024551400001655566,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15814.5527456,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          12,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15814.7947999,
+      "seconds": 0.0002639999984239694,
+      "baud": 4800,
+      "packet": "ff23014500000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15814.7950741,
+      "seconds": 0.02415130000008503,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15814.8194352,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          13,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15815.0616416,
+      "seconds": 0.00025120000100287143,
+      "baud": 4800,
+      "packet": "ff21016f00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15815.0618999,
+      "seconds": 0.12337529999967956,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15815.4236307,
+      "seconds": 0.00026760000037029386,
+      "baud": 4800,
+      "packet": "ff21016f00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15815.4239081,
+      "seconds": 0.12398620000021765,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15815.548093,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          14,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15815.7407703,
+      "seconds": 0.000358899998900597,
+      "baud": 4800,
+      "packet": "ff22015000000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15815.7411412,
+      "seconds": 0.023668499999985215,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15815.7649472,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          15,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15815.9739035,
+      "seconds": 0.00035149999894201756,
+      "baud": 4800,
+      "packet": "7f22015b00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15815.9742659,
+      "seconds": 0.12308829999892623,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15816.3061392,
+      "seconds": 0.0003957999997510342,
+      "baud": 4800,
+      "packet": "7f22015b00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15816.3065516,
+      "seconds": 0.12404590000005555,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15816.4308575,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          16,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15816.6255389,
+      "seconds": 0.00018839999938791152,
+      "baud": 4800,
+      "packet": "bf2201d600000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15816.6257356,
+      "seconds": 0.12347880000015721,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15816.9630885,
+      "seconds": 0.0001326000001427019,
+      "baud": 4800,
+      "packet": "bf2201d600000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15816.9632286,
+      "seconds": 0.12296059999971476,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15817.0863353,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          17,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15817.320675,
+      "seconds": 0.00022959999841987155,
+      "baud": 4800,
+      "packet": "df22011300000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15817.320912,
+      "seconds": 0.12400359999992361,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15817.6706312,
+      "seconds": 0.00017389999993611127,
+      "baud": 4800,
+      "packet": "df22011300000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15817.6708114,
+      "seconds": 0.1233901000014157,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15817.7943688,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          18,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15818.0025459,
+      "seconds": 0.00022499999977299012,
+      "baud": 4800,
+      "packet": "ef2201f200000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15818.0027786,
+      "seconds": 0.023799900000085472,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15818.0267739,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          19,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15818.2305174,
+      "seconds": 0.0003010000000358559,
+      "baud": 4800,
+      "packet": "e72201a300000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15818.2308257,
+      "seconds": 0.02392409999993106,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15818.2548885,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          20,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15818.4655874,
+      "seconds": 0.00017560000014782418,
+      "baud": 4800,
+      "packet": "e322010800000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15818.4657699,
+      "seconds": 0.023763499999404303,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15818.4898124,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          21,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15818.7305205,
+      "seconds": 0.0002300000014656689,
+      "baud": 4800,
+      "packet": "e12201de00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15818.7307661,
+      "seconds": 0.02327300000069954,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15818.7542813,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          22,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15818.98157,
+      "seconds": 0.00029720000020461157,
+      "baud": 4800,
+      "packet": "e02201b500000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15818.981878,
+      "seconds": 0.023223899999720743,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15819.0053436,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          23,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15819.1996234,
+      "seconds": 0.00024789999952190556,
+      "baud": 4800,
+      "packet": "e02201b500df22011301"
+    },
+    {
+      "kind": "read",
+      "at": 15819.1998801,
+      "seconds": 0.023198699998829397,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 15819.4674796,
+      "seconds": 0.0001596000001882203,
+      "baud": 4800,
+      "packet": "fffffff700e02201b501"
+    },
+    {
+      "kind": "read",
+      "at": 15819.4676469,
+      "seconds": 0.12420659999952477,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15819.8344657,
+      "seconds": 0.0001224999996338738,
+      "baud": 4800,
+      "packet": "fffffff700e02201b501"
+    },
+    {
+      "kind": "read",
+      "at": 15819.8345933,
+      "seconds": 0.12307099999998172,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "event",
+      "at": 15820.0128799,
+      "event": [
+        "progress",
+        [
+          "Identify bootloader",
+          7936,
+          32768
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15820.2008482,
+      "seconds": 0.0003684999992401572,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15820.2012317,
+      "seconds": 0.01735949999965669,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15820.2186381,
+      "seconds": 0.00019220000103814527,
+      "baud": 4800,
+      "packet": "03001f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15820.2188344,
+      "seconds": 0.28087909999885596,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15820.4998382,
+      "seconds": 0.0003187000002071727,
+      "baud": 4800,
+      "packet": "03801f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15820.5001619,
+      "seconds": 0.28085749999991094,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "event",
+      "at": 15820.8376215,
+      "event": [
+        "progress",
+        [
+          "Identify bootloader",
+          16128,
+          32768
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15820.977833,
+      "seconds": 0.0004589000000123633,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15820.9783026,
+      "seconds": 0.017879199998787954,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15820.9962636,
+      "seconds": 0.00025459999960730784,
+      "baud": 4800,
+      "packet": "03003f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15820.9965217,
+      "seconds": 0.2810965999997279,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15821.2777061,
+      "seconds": 0.0002686000007088296,
+      "baud": 4800,
+      "packet": "03803f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15821.2779784,
+      "seconds": 0.28048149999995076,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "event",
+      "at": 15821.6177968,
+      "event": [
+        "progress",
+        [
+          "Identify bootloader",
+          32256,
+          32768
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15821.7616003,
+      "seconds": 0.0003219999998691492,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15821.7619299,
+      "seconds": 0.017752499999915017,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15821.7797504,
+      "seconds": 0.00012290000086068176,
+      "baud": 4800,
+      "packet": "03007e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15821.7798747,
+      "seconds": 0.2802520999994158,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20589a38e1c8e224b6eeeff8e0a191b0",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15822.060184,
+      "seconds": 0.00016479999976581894,
+      "baud": 4800,
+      "packet": "03807e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15822.0603515,
+      "seconds": 0.2809598999992886,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "2008ad07fbeef7a895892f9ead04ff08",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15822.3413742,
+      "seconds": 0.00021070000002509914,
+      "baud": 4800,
+      "packet": "03007f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15822.3415874,
+      "seconds": 0.28003390000048967,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15822.6216705,
+      "seconds": 0.00013140000010025688,
+      "baud": 4800,
+      "packet": "03807f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15822.6218044,
+      "seconds": 0.2806574999995064,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "event",
+      "at": 15822.9616889,
+      "event": [
+        "progress",
+        [
+          "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 BREAK",
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15823.1389053,
+      "seconds": 0.00021489999926416203,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15823.1391239,
+      "seconds": 0.0182740999989619,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15823.1574559,
+      "seconds": 0.00025880000066536013,
+      "baud": 4800,
+      "packet": "03007e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15823.157717,
+      "seconds": 0.2802224999995815,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20589a38e1c8e224b6eeeff8e0a191b0",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15823.4379817,
+      "seconds": 0.0001626999983272981,
+      "baud": 4800,
+      "packet": "03807e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15823.4381468,
+      "seconds": 0.279070500000671,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "2008ad07fbeef7a895892f9ead04ff08",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15823.7172854,
+      "seconds": 0.00011649999942164868,
+      "baud": 4800,
+      "packet": "03007f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15823.7174044,
+      "seconds": 0.27852030000030936,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15823.9960068,
+      "seconds": 0.0002652000002854038,
+      "baud": 4800,
+      "packet": "03807f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15823.996276,
+      "seconds": 0.28028420000009646,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15824.3380137,
+      "seconds": 0.00036779999936698005,
+      "baud": 4800,
+      "packet": "3020"
+    },
+    {
+      "kind": "read",
+      "at": 15824.3384141,
+      "seconds": 0.05957999999918684,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.058333333333333334,
+      "reply": "",
+      "received": 0
+    },
+    {
+      "kind": "write",
+      "at": 15824.398022,
+      "seconds": 0.00020770000082848128,
+      "baud": 4800,
+      "packet": "00"
+    },
+    {
+      "kind": "write",
+      "at": 15824.4710349,
+      "seconds": 0.0003006000006280374,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15824.4713578,
+      "seconds": 0.017881100000522565,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.06666666666666667,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15824.4892874,
+      "seconds": 0.0001596000001882203,
+      "baud": 4800,
+      "packet": "03007e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15824.4894537,
+      "seconds": 0.2809704999999667,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20589a38e1c8e224b6eeeff8e0a191b0",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15824.7704888,
+      "seconds": 0.00023229999897012021,
+      "baud": 4800,
+      "packet": "03807e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15824.7707239,
+      "seconds": 0.2800444000004063,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "2008ad07fbeef7a895892f9ead04ff08",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15825.0508737,
+      "seconds": 0.00022729999909643084,
+      "baud": 4800,
+      "packet": "03007f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15825.0511037,
+      "seconds": 0.28058860000055574,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15825.3317501,
+      "seconds": 0.0002175999998144107,
+      "baud": 4800,
+      "packet": "03807f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15825.3319705,
+      "seconds": 0.2795960000003106,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "event",
+      "at": 15825.6326711,
+      "event": [
+        "log",
+        "BREAK \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438: \u043e\u0431\u044b\u0447\u043d\u044b\u0439 BREAK."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15825.6326755,
+      "event": [
+        "progress",
+        [
+          "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 BREAK",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15825.6826726,
+      "seconds": 0.00017719999959808774,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15825.6828537,
+      "seconds": 0.018046099999992293,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15825.7009502,
+      "seconds": 0.00020120000044698827,
+      "baud": 4800,
+      "packet": "0300800120"
+    },
+    {
+      "kind": "read",
+      "at": 15825.7011537,
+      "seconds": 0.017561099999511498,
+      "baud": 4800,
+      "count": 3,
+      "timeout": 0.5,
+      "reply": "20012e",
+      "received": 3
+    },
+    {
+      "kind": "event",
+      "at": 15825.7276227,
+      "event": [
+        "log",
+        "ID 0122E0, 4800 baud: ATmega328 / 1 MHz, ATmega328P / 1 MHz, ATmega328PB / 1 MHz. Choose matching MCU/CPU settings before programming."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15825.7276306,
+      "event": [
+        "log",
+        "UART: 4800 baud. Boot section matched; application has not been read."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15825.7276333,
+      "event": [
+        "log",
+        "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u043f\u043b\u0430\u0442: 1. \u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0438 \u043e\u0441\u0442\u0430\u044e\u0442\u0441\u044f \u0430\u043a\u0442\u0438\u0432\u043d\u044b."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15825.7276358,
+      "event": [
+        "connection",
+        true
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15825.7276381,
+      "event": [
+        "done",
+        [
+          "find",
+          [
+            {
+              "id": "0122E0",
+              "address": 1,
+              "baud": 4800,
+              "profile": {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328P",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328p",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              "compatible_profiles": [
+                {
+                  "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                  "mcu": "ATmega328",
+                  "id": "0122E0",
+                  "baud": 4800,
+                  "cpu_hz": 1000000,
+                  "selected_mcu": "atmega328",
+                  "silicon_identified": false,
+                  "clock_measured": false,
+                  "flash_bytes": 32768,
+                  "boot_start": 32256,
+                  "boot_bytes": 512,
+                  "code_bytes": 250,
+                  "page_bytes": 128,
+                  "info_address": 32768,
+                  "boot_layout": "contiguous",
+                  "power_entry_supported": true,
+                  "entry_zero_baud": 600,
+                  "watchdog_on_in_boot": true,
+                  "watchdog_on_at_application": false,
+                  "watchdog_fuse_checked": false,
+                  "wdton_must_be_unprogrammed": true,
+                  "de_enabled": false,
+                  "de": null,
+                  "led_enabled": true,
+                  "led": "PB5",
+                  "led_active_level": 1
+                },
+                {
+                  "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                  "mcu": "ATmega328P",
+                  "id": "0122E0",
+                  "baud": 4800,
+                  "cpu_hz": 1000000,
+                  "selected_mcu": "atmega328p",
+                  "silicon_identified": false,
+                  "clock_measured": false,
+                  "flash_bytes": 32768,
+                  "boot_start": 32256,
+                  "boot_bytes": 512,
+                  "code_bytes": 250,
+                  "page_bytes": 128,
+                  "info_address": 32768,
+                  "boot_layout": "contiguous",
+                  "power_entry_supported": true,
+                  "entry_zero_baud": 600,
+                  "watchdog_on_in_boot": true,
+                  "watchdog_on_at_application": false,
+                  "watchdog_fuse_checked": false,
+                  "wdton_must_be_unprogrammed": true,
+                  "de_enabled": false,
+                  "de": null,
+                  "led_enabled": true,
+                  "led": "PB5",
+                  "led_active_level": 1
+                },
+                {
+                  "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                  "mcu": "ATmega328PB",
+                  "id": "0122E0",
+                  "baud": 4800,
+                  "cpu_hz": 1000000,
+                  "selected_mcu": "atmega328pb",
+                  "silicon_identified": false,
+                  "clock_measured": false,
+                  "flash_bytes": 32768,
+                  "boot_start": 32256,
+                  "boot_bytes": 512,
+                  "code_bytes": 250,
+                  "page_bytes": 128,
+                  "info_address": 32768,
+                  "boot_layout": "contiguous",
+                  "power_entry_supported": true,
+                  "entry_zero_baud": 600,
+                  "watchdog_on_in_boot": true,
+                  "watchdog_on_at_application": false,
+                  "watchdog_fuse_checked": false,
+                  "wdton_must_be_unprogrammed": true,
+                  "de_enabled": false,
+                  "de": null,
+                  "led_enabled": true,
+                  "led": "PB5",
+                  "led_active_level": 1
+                }
+              ],
+              "selection_matches": true,
+              "silicon_identified": false,
+              "discovery_read": "candidate_boot_sections",
+              "port": "COM12"
+            }
+          ],
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15825.7715365,
+      "seconds": 0.00020559999938996043,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15825.7717484,
+      "seconds": 0.01737630000025092,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15825.7892241,
+      "seconds": 0.00015499999972234946,
+      "baud": 4800,
+      "packet": "03007e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15825.7893821,
+      "seconds": 0.28078740000091784,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20589a38e1c8e224b6eeeff8e0a191b0",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15826.0702338,
+      "seconds": 0.0002223999999841908,
+      "baud": 4800,
+      "packet": "03807e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15826.0704598,
+      "seconds": 0.2798175000007177,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "2008ad07fbeef7a895892f9ead04ff08",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15826.3503551,
+      "seconds": 0.00020910000057483558,
+      "baud": 4800,
+      "packet": "03007f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15826.3505665,
+      "seconds": 0.2793028000014601,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15826.6299315,
+      "seconds": 0.00021910000032221433,
+      "baud": 4800,
+      "packet": "03807f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15826.6301624,
+      "seconds": 0.2791148999986035,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "event",
+      "at": 15826.9093908,
+      "event": [
+        "done",
+        [
+          "select",
+          {
+            "id": "0122E0",
+            "address": 1,
+            "baud": 4800,
+            "profile": {
+              "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+              "mcu": "ATmega328P",
+              "id": "0122E0",
+              "baud": 4800,
+              "cpu_hz": 1000000,
+              "selected_mcu": "atmega328p",
+              "silicon_identified": false,
+              "clock_measured": false,
+              "flash_bytes": 32768,
+              "boot_start": 32256,
+              "boot_bytes": 512,
+              "code_bytes": 250,
+              "page_bytes": 128,
+              "info_address": 32768,
+              "boot_layout": "contiguous",
+              "power_entry_supported": true,
+              "entry_zero_baud": 600,
+              "watchdog_on_in_boot": true,
+              "watchdog_on_at_application": false,
+              "watchdog_fuse_checked": false,
+              "wdton_must_be_unprogrammed": true,
+              "de_enabled": false,
+              "de": null,
+              "led_enabled": true,
+              "led": "PB5",
+              "led_active_level": 1
+            },
+            "compatible_profiles": [
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328P",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328p",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              },
+              {
+                "profile": "mat-guard24-discovery01-id24-256-r7-power-wdt-off-modern-node",
+                "mcu": "ATmega328PB",
+                "id": "0122E0",
+                "baud": 4800,
+                "cpu_hz": 1000000,
+                "selected_mcu": "atmega328pb",
+                "silicon_identified": false,
+                "clock_measured": false,
+                "flash_bytes": 32768,
+                "boot_start": 32256,
+                "boot_bytes": 512,
+                "code_bytes": 250,
+                "page_bytes": 128,
+                "info_address": 32768,
+                "boot_layout": "contiguous",
+                "power_entry_supported": true,
+                "entry_zero_baud": 600,
+                "watchdog_on_in_boot": true,
+                "watchdog_on_at_application": false,
+                "watchdog_fuse_checked": false,
+                "wdton_must_be_unprogrammed": true,
+                "de_enabled": false,
+                "de": null,
+                "led_enabled": true,
+                "led": "PB5",
+                "led_active_level": 1
+              }
+            ],
+            "selection_matches": true,
+            "silicon_identified": false,
+            "discovery_read": "candidate_boot_sections",
+            "port": "COM12"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15826.9910367,
+      "seconds": 0.0002984000002470566,
+      "baud": 4800,
+      "packet": "3020"
+    },
+    {
+      "kind": "read",
+      "at": 15826.9913405,
+      "seconds": 0.00896419999844511,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15827.0851625,
+      "seconds": 0.0002691000008780975,
+      "baud": 4800,
+      "packet": "3020"
+    },
+    {
+      "kind": "read",
+      "at": 15827.085439,
+      "seconds": 0.008679099999426398,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15827.5803513,
+      "seconds": 0.0001277999999729218,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15827.5804826,
+      "seconds": 0.018427499999233987,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15827.5989885,
+      "seconds": 0.00024330000087502412,
+      "baud": 4800,
+      "packet": "03007e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15827.5992358,
+      "seconds": 0.2800816999988456,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20589a38e1c8e224b6eeeff8e0a191b0",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15827.879378,
+      "seconds": 0.00022220000028028153,
+      "baud": 4800,
+      "packet": "03807e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15827.8796025,
+      "seconds": 0.2792775000016263,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "2008ad07fbeef7a895892f9ead04ff08",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15828.1589594,
+      "seconds": 0.00021569999989878852,
+      "baud": 4800,
+      "packet": "03007f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15828.1591776,
+      "seconds": 0.28030629999921075,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15828.4395803,
+      "seconds": 0.0002184999993914971,
+      "baud": 4800,
+      "packet": "03807f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15828.4398025,
+      "seconds": 0.2806659000016225,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15828.8088475,
+      "seconds": 0.00032389999978477135,
+      "baud": 4800,
+      "packet": "3020"
+    },
+    {
+      "kind": "read",
+      "at": 15828.8091796,
+      "seconds": 0.009819599999900674,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15828.9085181,
+      "seconds": 0.0003280000000813743,
+      "baud": 4800,
+      "packet": "3020"
+    },
+    {
+      "kind": "read",
+      "at": 15828.9088535,
+      "seconds": 0.009156400001302245,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15829.4123403,
+      "seconds": 0.00015180000082182232,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15829.4124983,
+      "seconds": 0.01710350000030303,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15829.4296581,
+      "seconds": 0.0002074999993055826,
+      "baud": 4800,
+      "packet": "03007e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15829.4298687,
+      "seconds": 0.27958510000098613,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20589a38e1c8e224b6eeeff8e0a191b0",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15829.7095359,
+      "seconds": 0.00021630000082950573,
+      "baud": 4800,
+      "packet": "03807e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15829.7097546,
+      "seconds": 0.2808447999996133,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "2008ad07fbeef7a895892f9ead04ff08",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15829.9906619,
+      "seconds": 0.0002069000001938548,
+      "baud": 4800,
+      "packet": "03007f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15829.990871,
+      "seconds": 0.28083390000028885,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15830.2717885,
+      "seconds": 0.00022820000049250666,
+      "baud": 4800,
+      "packet": "03807f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15830.2720197,
+      "seconds": 0.28055549999953655,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20ffffffffffffffffffffffffffffff",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15830.6287192,
+      "seconds": 0.00015279999934136868,
+      "baud": 4800,
+      "packet": "3020"
+    },
+    {
+      "kind": "read",
+      "at": 15830.6288776,
+      "seconds": 0.008935800000472227,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15830.7231065,
+      "seconds": 0.0003615000005083857,
+      "baud": 4800,
+      "packet": "3020"
+    },
+    {
+      "kind": "read",
+      "at": 15830.723477,
+      "seconds": 0.009722800001327414,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15831.2417083,
+      "seconds": 0.00018590000036056153,
+      "baud": 4800,
+      "packet": "e022014d3020"
+    },
+    {
+      "kind": "read",
+      "at": 15831.2419004,
+      "seconds": 0.018344000000070082,
+      "baud": 4800,
+      "count": 2,
+      "timeout": 0.5,
+      "reply": "202e",
+      "received": 2
+    },
+    {
+      "kind": "write",
+      "at": 15831.2603608,
+      "seconds": 0.00031820000003790483,
+      "baud": 4800,
+      "packet": "03007e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15831.2606912,
+      "seconds": 0.2805649000001722,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "20589a38e1c8e224b6eeeff8e0a191b0",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15831.541344,
+      "seconds": 0.00022870000066177454,
+      "baud": 4800,
+      "packet": "03807e8020"
+    },
+    {
+      "kind": "read",
+      "at": 15831.5415761,
+      "seconds": 0.27986799999962386,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "2008ad07fbeef7a895892f9ead04ff08",
+      "received": 130
+    },
+    {
+      "kind": "write",
+      "at": 15831.8215289,
+      "seconds": 0.00022019999960321002,
+      "baud": 4800,
+      "packet": "03007f8020"
+    },
+    {
+      "kind": "read",
+      "at": 15831.8217523,
+      "seconds": 0.08952639999915846,
+      "baud": 4800,
+      "count": 130,
+      "timeout": 0.5,
+      "reply": "",
+      "received": 0
+    }
+  ],
+  "_original_sha256": "ab033bd3eebcdad322022dec491472a4bb7cc44ead66871ca2ee0cd3e65d176c"
+}

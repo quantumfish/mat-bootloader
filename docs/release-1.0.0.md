@@ -33,15 +33,17 @@ detection and Stop search; final 1.0 UI acceptance belongs to the user.
 ## Automatic UART baud and faster discovery
 
 Local UI revision 3 adds **Auto** UART baud selection to App Flasher (GUI and
-its `--baud auto` CLI, now the default). The selected CPU clock filters the
-supported rates. The GUI tries its last confirmed rate for this port/MCU/clock
-first within the current application run, then other rates. Manual selection
+its `--baud auto` CLI, now the default). In revision 4 the selected CPU clock
+prioritizes rates without excluding the other supported rates. The GUI tries
+its last confirmed rate for this port/MCU/clock first within the current run.
+Manual selection
 remains available. The AVRDUDE-compatible console keeps its numeric `-b` option.
 
 Rate search sends short read-only Discovery range queries separated by BREAK.
 A candidate is accepted only after ID discovery, SELECT and exact generated
-boot comparison. Discovery reads the complete 256- or 512-byte boot section,
-including unused tail bytes, instead of reading the application's Flash.
+boot comparison. Discovery reads the known candidate boot locations, including
+unused tail bytes (at most 1024 bytes before matching), rather than full Flash.
+With incorrect MCU settings a candidate location may lie in application Flash.
 Automatic BREAK qualification also rechecks boot bytes. The detected rate is
 shown with the board's ID. Program and Verify retain their full Flash reads,
 preflight checks, backups and mandatory readback verification.
@@ -59,7 +61,35 @@ the preceding wrong-rate probes did not change it. All 205 offline tests and
 its normal CLI; GUI acceptance remains with the user. Exact hashes and the
 retained source-level wire trace are in [the bench evidence](../hardware/auto-baud/README.md).
 
-## 4800-baud timeout correction
+## Revision 4: discovery timeout and mistaken selections
+
+The GUI backend reproduced the reported 500-ms timeout even with the correct
+MCU/clock: missing range replies produced a false ID, followed by a SELECT
+that could not answer. Silent discovery ranges now receive one bounded retry
+and every candidate needs an independent singleton confirmation before SELECT.
+An inconsistent binary walk is restarted at most three times. A briefly busy
+CP210x TX queue is allowed to drain before the next 600-baud zero pair. The
+500-ms command and 200-ms idle/hold limits remain enforced; writes are never
+retried automatically.
+
+Discovery lists compatible MCU/clock profiles even when the chosen settings
+are wrong. Program/Verify remain disabled until the selection matches. The
+user can correct MCU/clock while retaining the connection. Identical boot
+code on several MCU variants is shown as several compatible choices; the
+UART protocol does not expose an ISP signature.
+
+The GUI's explicit `All USB-COM adapters` choice lists boards across adapters,
+including each port and ID. ISP programmers remain in BootTool. DTR reset
+requires a particular port. Multiple-port routing and duplicate IDs are
+covered offline; the physical all-adapter check used the one available CP210x.
+
+Revision 4 passes 221 offline tests and 1768 profile cases. The production GUI
+worker was exercised at 4800 baud with correct/wrong settings, selection and
+LED maintenance. The packaged EXE has separate discovery and complete Flash
+Verify evidence. See [revision 4 evidence](../hardware/discovery-fix/README.md).
+This does not claim a visual GUI acceptance test.
+
+## Earlier 4800-baud transaction timeout correction
 
 The automatic BREAK proof performs two pulses, SYNC, a guard zero, and SELECT.
 Its former 200-ms limit incorrectly treated this whole transaction as idle

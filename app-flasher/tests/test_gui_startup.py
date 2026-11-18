@@ -5,6 +5,24 @@ from mat_flasher.gui import App,BREAK_MODES,ENTRY_MANUAL
 from mat_flasher.protocol import DEVICES,CLOCK_LABELS,allowed_clocks,allowed_bauds
 
 class GUIStartup(unittest.TestCase):
+    def test_wrong_profile_blocks_program_but_settings_can_be_corrected(self):
+        root=tk.Tk();root.withdraw()
+        try:
+            app=App(root);app.connected=True;app.service=MagicMock();app.file.set('fixture.hex')
+            node={'id':'123456','port':'COM12','baud':4800,'selection_matches':False,
+                  'profile':{'mcu':'ATmega328P','led_enabled':True},
+                  'compatible_profiles':[{'mcu':'ATmega328P','selected_mcu':'atmega328p','cpu_hz':1000000}]}
+            app.nodes=[node];app.targets['values']=['COM12 ID 123456'];app.targets.current(0);app.controls()
+            self.assertEqual(str(app.program.cget('state')),'disabled')
+            self.assertEqual(str(app.mcu_choice.cget('state')),'readonly')
+            self.assertEqual(str(app.clock_choice.cget('state')),'readonly')
+            with patch('mat_flasher.gui.messagebox.showerror') as error:
+                app.start('program');app.service.submit.assert_not_called()
+            app.mcu.set('ATmega328P');app.clock.set(CLOCK_LABELS[1000000]);app.controls()
+            self.assertTrue(app.selection_valid());self.assertEqual(str(app.program.cget('state')),'normal')
+            app.start('select')
+            self.assertEqual(app.service.submit.call_args.kwargs['board_port'],'COM12')
+        finally:root.destroy()
     def setUp(self):
         ports=patch('mat_flasher.gui.serial_ports',return_value=[{'port':'COM22','description':'USB Serial Port'}])
         self.ports=ports.start();self.addCleanup(ports.stop)
@@ -39,7 +57,7 @@ class GUIStartup(unittest.TestCase):
             self.assertEqual(app.chosen_mcu(),'atmega16')
             self.assertFalse(app.file.get())
             app.connected=True;app.controls()
-            self.assertEqual(str(app.mcu_choice.cget('state')),'disabled')
+            self.assertEqual(str(app.mcu_choice.cget('state')),'readonly')
             with patch('mat_flasher.gui.Service') as factory:
                 app.start('find')
                 self.assertEqual(factory.return_value.submit.call_args.kwargs['mcu'],'atmega16')
@@ -80,7 +98,7 @@ class GUIStartup(unittest.TestCase):
             app.mcu.set('ATmega16L');app.change_mcu()
             self.assertEqual(app.chosen_clock(),7372800)
             app.connected=True;app.controls()
-            self.assertEqual(str(app.clock_choice.cget('state')),'disabled')
+            self.assertEqual(str(app.clock_choice.cget('state')),'readonly')
         finally:root.destroy()
 
     def test_serial_port_choice_refresh_and_connection_lock(self):
@@ -140,8 +158,7 @@ class GUIStartup(unittest.TestCase):
             self.ports.return_value.append({'port':'COM27','description':'Arduino Nano','usb':True})
             app.refresh_ports();self.assertEqual(app.chosen_port(),'COM14')
             app.port.set('');app.refresh_ports()
-            self.assertFalse(app.port.get())
-            self.assertIn('несколько COM-портов',app.status.get())
+            self.assertEqual(app.chosen_port(),'auto')
             app.port.set('COM1 — Communications Port')
             self.ports.return_value.pop();app.refresh_ports()
             self.assertEqual(app.chosen_port(),'COM1')

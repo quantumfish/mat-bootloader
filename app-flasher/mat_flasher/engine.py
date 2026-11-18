@@ -51,6 +51,12 @@ class Session:
             self.io.write(request)
             reply=self.io.read(count,.5)
             received_at=self.clock()
+            if len(reply)!=count:
+                command=(f'SELECT ID {self.identity:06X}' if len(request)==6 else
+                         f'READ 0x{int.from_bytes(request[1:3],"little"):04X}' if request[:1]==b'\x03' else
+                         'WRITE' if writing else 'UART command')
+                raise ProtocolError(f'{command} at {self.baud} baud: received {len(reply)}/{count} bytes '
+                                    f'in {(received_at-start)*1000:.0f} ms. Check the connection and repeat discovery.')
             if received_at-start>.5:raise ProtocolError('Команда превысила предел 500 мс')
             if len(reply)!=count or reply[:1]!=b'\x20' or reply[-1:]!=b'\x2e':raise ProtocolError(f'Неполный/неверный ответ: {reply[:20].hex()} ({len(reply)}/{count})')
             self.io.check_clean()
@@ -245,26 +251,36 @@ class Session:
             except OSError:pass
             raise
 
-def presence(transport,lower=0,upper=0xFFFFFF):
+def _presence_once(transport,lower,upper):
     transport.check_cancel();transport.set_break(True);transport.pause(.025)
     transport.set_break(False);transport.pause(.005);transport.purge()
     transport.write(range_packet(lower,upper))
     # WriteFile may return before the ten request bytes have left USB/UART.
-    reply=transport.read(1,.050+110/getattr(transport,'baud',4800))
+    reply=transport.read(1,.100+110/getattr(transport,'baud',4800))
     transport.check_clean()
     if reply not in (b'',b'\1'):raise DiscoveryReplyError('Unexpected Discovery01 reply')
     return reply==b'\1'
+
+def presence(transport,lower=0,upper=0xFFFFFF):
+    # A lost one-byte answer must not move the binary-search boundary past a
+    # real ID. Confirm silence with a fresh BREAK and one read-only retry.
+    return _presence_once(transport,lower,upper) or _presence_once(transport,lower,upper)
 
 def discover(transport,max_nodes=16,progress=lambda *args:None):
     identities=[];lower=0
     try:
         while presence(transport,lower,0xFFFFFF):
-            lo,hi=lower,0xFFFFFF
-            while hi-lo>1:
-                mid=(lo+hi)//2
-                if presence(transport,lower,mid):hi=mid
-                else:lo=mid
-                progress('Поиск ID',24-(hi-lo).bit_length(),24)
+            for attempt in range(3):
+                lo,hi=lower,0xFFFFFF
+                while hi-lo>1:
+                    mid=(lo+hi)//2
+                    if presence(transport,lower,mid):hi=mid
+                    else:lo=mid
+                    progress('Поиск ID',24-(hi-lo).bit_length(),24)
+                # Reject a fictitious ID produced by missed range replies
+                # before ever issuing SELECT. Memory writes are never retried.
+                if presence(transport,hi-1,hi):break
+            else:raise DiscoveryReplyError('Discovery replies are inconsistent; no board ID confirmed. Check the UART connection.')
             if hi in (0,0xFFFFFF):raise ProtocolError('Недопустимый ID обнаружен')
             identities.append(hi);lower=hi
             if len(identities)>=max_nodes:raise ProtocolError('Слишком много плат; ограничьте обслуживаемый сегмент')

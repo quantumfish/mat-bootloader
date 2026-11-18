@@ -1,0 +1,319 @@
+{
+  "status": "FAIL",
+  "mcu": "atmega328p",
+  "cpu_hz": 1000000,
+  "requested_baud": "auto",
+  "memory_writes": false,
+  "application_before": {
+    "command": "p",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 1,
+    "uptime_ms": 308741
+  },
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 14,
+    "service_wdt": true,
+    "request_counter": 2,
+    "uptime_ms": 308746
+  },
+  "boot_bytes_before": 512,
+  "operation": "find",
+  "result": null,
+  "error": "\u041e\u0448\u0438\u0431\u043a\u0430 \u0443\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u044f BREAK slow-zero; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u043d\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u044c\u043d\u043e: \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u043f\u0430\u0440\u0430 \u043d\u0443\u043b\u0435\u0439 BREAK \u0435\u0449\u0451 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u043e\u0447\u0435\u0440\u0435\u0434\u0438 COM.",
+  "elapsed": 2.408998700000666,
+  "exception": "RuntimeError('\u041e\u0448\u0438\u0431\u043a\u0430 \u0443\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u044f BREAK slow-zero; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u043d\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u044c\u043d\u043e: \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u043f\u0430\u0440\u0430 \u043d\u0443\u043b\u0435\u0439 BREAK \u0435\u0449\u0451 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u043e\u0447\u0435\u0440\u0435\u0434\u0438 COM.')",
+  "traceback": "Traceback (most recent call last):\n  File \"<workspace>\\programming\\LOWCLOCK_2026-11-18\\trace_gui_search.py\", line 46, in <module>\n    if error:raise RuntimeError(error)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: \u041e\u0448\u0438\u0431\u043a\u0430 \u0443\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u044f BREAK slow-zero; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u043d\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u044c\u043d\u043e: \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u043f\u0430\u0440\u0430 \u043d\u0443\u043b\u0435\u0439 BREAK \u0435\u0449\u0451 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u043e\u0447\u0435\u0440\u0435\u0434\u0438 COM.\n",
+  "worker_closed": true,
+  "trace": [
+    {
+      "kind": "event",
+      "at": 15647.9361613,
+      "event": [
+        "log",
+        "ATmega328P, \u0447\u0430\u0441\u0442\u043e\u0442\u0430 1 MHz; COM12, auto \u0431\u043e\u0434; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f"
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15647.9361731,
+      "event": [
+        "connection",
+        true
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15647.9361785,
+      "event": [
+        "progress",
+        [
+          "UART 4800 baud",
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15648.1144373,
+      "seconds": 0.00017320000006293412,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15648.114625,
+      "seconds": 0.023343799999565817,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 15648.3624213,
+      "seconds": 0.00021609999930660706,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15648.3626543,
+      "seconds": 0.02344010000160779,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 15648.6144915,
+      "seconds": 0.0002580999989731936,
+      "baud": 4800,
+      "packet": "fffffff700000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15648.6147615,
+      "seconds": 0.023375899998427485,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "write",
+      "at": 15648.8674581,
+      "seconds": 0.0002975999996124301,
+      "baud": 4800,
+      "packet": "ffff7f7e00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15648.8677624,
+      "seconds": 0.023167200000898447,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15648.8910407,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          1,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15649.1183256,
+      "seconds": 9.700000009615906e-05,
+      "baud": 4800,
+      "packet": "ffff3fb900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15649.1184285,
+      "seconds": 0.023929799999677925,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15649.1426726,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          2,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15649.3494901,
+      "seconds": 0.0001571000011608703,
+      "baud": 4800,
+      "packet": "ffff1f5900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15649.3496556,
+      "seconds": 0.024484300000040093,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15649.3744207,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          3,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15649.6024489,
+      "seconds": 0.00017280000065511558,
+      "baud": 4800,
+      "packet": "ffff0f2900000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15649.6026264,
+      "seconds": 0.023395300000629504,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15649.6263876,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          4,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15649.8646134,
+      "seconds": 0.0002573000001575565,
+      "baud": 4800,
+      "packet": "ffff071100000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15649.8648794,
+      "seconds": 0.02424289999908069,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15649.8893809,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          5,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "at": 15650.0914444,
+      "seconds": 0.00014910000027157366,
+      "baud": 4800,
+      "packet": "ffff030d00000000f801"
+    },
+    {
+      "kind": "read",
+      "at": 15650.0915998,
+      "seconds": 0.023927500000354485,
+      "baud": 4800,
+      "count": 1,
+      "timeout": 0.12291666666666667,
+      "reply": "01",
+      "received": 1
+    },
+    {
+      "kind": "event",
+      "at": 15650.1158136,
+      "event": [
+        "progress",
+        [
+          "\u041f\u043e\u0438\u0441\u043a ID",
+          6,
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15650.2426514,
+      "event": [
+        "connection",
+        false
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15650.2426558,
+      "event": [
+        "log",
+        "\u041e\u0448\u0438\u0431\u043a\u0430 \u0437\u0430\u043a\u0440\u044b\u0442\u0438\u044f COM \u043f\u043e\u0441\u043b\u0435 \u043d\u0435\u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u043e\u0433\u043e BREAK: \u041e\u0448\u0438\u0431\u043a\u0430 \u0443\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u044f BREAK slow-zero; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u043d\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u044c\u043d\u043e: \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u043f\u0430\u0440\u0430 \u043d\u0443\u043b\u0435\u0439 BREAK \u0435\u0449\u0451 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u043e\u0447\u0435\u0440\u0435\u0434\u0438 COM."
+      ]
+    },
+    {
+      "kind": "event",
+      "at": 15650.2426574,
+      "event": [
+        "done",
+        [
+          "find",
+          null,
+          "\u041e\u0448\u0438\u0431\u043a\u0430 \u0443\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u044f BREAK slow-zero; \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u043d\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u044c\u043d\u043e: \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u043f\u0430\u0440\u0430 \u043d\u0443\u043b\u0435\u0439 BREAK \u0435\u0449\u0451 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u0432 \u043e\u0447\u0435\u0440\u0435\u0434\u0438 COM."
+        ]
+      ]
+    }
+  ],
+  "_original_sha256": "5229b220b1422ca7832994e5ef670ae4b7fd6bc3e9744d3f4d424b79ab08d593"
+}

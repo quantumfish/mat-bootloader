@@ -5,6 +5,7 @@ from .engine import Session,discover
 from .profile import ProfileInspector
 from .protocol import load_image,device,baud_candidates,resolve_clock
 from .baud_search import detect_baud
+from .identify import identify_node
 from .transport import HardwareLease,SerialTransport,cntr_devices,validate_port
 
 def job_root():return Path(os.environ['LOCALAPPDATA'])/'MAT/AppFlasher/jobs'
@@ -70,7 +71,7 @@ def run(operation,identity=None,image_path=None,baud=115200,uid=None,cancel=None
         if operation=='find':
             identities=discover(io,progress=progress);result=[]
             for value in identities:
-                session=Session(io,value,baud,inspect,mcu=target,log=log);info,_=session.probe_boot(progress);result.append(info)
+                info,_=identify_node(io,value,baud,target,cpu_hz,progress,log);result.append(info)
             log(f'Найдено плат: {len(result)}');return result
         if identity is None:raise ValueError('Сначала выберите ID платы')
         session=Session(io,identity,baud,inspect,mcu=target,log=log)

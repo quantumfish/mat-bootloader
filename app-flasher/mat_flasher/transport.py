@@ -223,14 +223,22 @@ class SerialTransport:
             raise error(f'Ошибка линии UART: 0x{errors.value:08X}')
         return stat
     def _send_zero(self):
-        if self._slow_status().cbOutQue:raise RuntimeError('Предыдущая пара нулей BREAK ещё находится в очереди COM.')
+        self._wait_slow_output()
         count=W.DWORD();buffer=C.create_string_buffer(b'\x00\x00')
         if not self.writefile(self.handle,buffer,2,C.byref(count),None):raise C.WinError(C.get_last_error())
         if count.value!=2:raise RuntimeError('Неполная передача нулей BREAK; автоматического повтора нет.')
     def _drain_zero(self):
         self._slow_status()
         if not H.api(H.kernel,'FlushFileBuffers',W.BOOL,W.HANDLE)(self.handle):raise C.WinError(C.get_last_error())
-        if self._slow_status().cbOutQue:raise RuntimeError('Очередь BREAK не опустела; следующий SELECT запрещён.')
+        self._wait_slow_output()
+    def _wait_slow_output(self):
+        # Some USB drivers report a transient nonempty queue after Flush or
+        # at the next pair boundary. Wait without adding bytes to that queue.
+        # The worker still enforces its independent 200-ms inter-pair limit.
+        end=time.monotonic()+.150
+        while self._slow_status().cbOutQue:
+            if time.monotonic()>=end:raise TimeoutError('BREAK output queue did not drain; next command forbidden')
+            time.sleep(.001)
     def _slow_status(self):
         """Only the slow-stream owner may consume reset noise; retain evidence."""
         errors=W.DWORD();stat=S.COMSTAT()
