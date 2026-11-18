@@ -27,5 +27,5 @@ discovery. The actual `Stop search` button stopped a full search and returned
 to `Find programmer`. Automated tests also cover multiple mismatched devices,
 unknown/shared signatures and a matching target alongside other MCUs.
 
-This is a development change after the archived 0.9.0 package, pending the
-remaining 1 MHz board tests before the planned 1.0 release.
+Included in the local 1.0.0 build. Final UI acceptance and GitHub publication
+remain pending user review; see [release notes](release-1.0.0.md).

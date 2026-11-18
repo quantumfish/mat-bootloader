@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "memory_writes": false,
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 364010
+  },
+  "metadata": {
+    "break_mode_requested": "auto",
+    "break_mode": "native",
+    "break_mode_effective": "native",
+    "break_qualification": {
+      "method": "sync-zero-park-select-v1",
+      "status": "confirmed",
+      "native_response": "silent",
+      "resolved_mode": "native",
+      "id": "0122E0",
+      "boot_sha256": "ca7bf8f718c4e7def6b5977d877850a57e99aa2dc0b3af60b5ed7e1158aecda9",
+      "proof_elapsed_ms": 224.801,
+      "proof_limit_ms": 500,
+      "native_phase_elapsed_ms": 159.94,
+      "total_elapsed_ms": 224.801,
+      "guard_zero_sent": true,
+      "boot_rechecked": true
+    },
+    "slow_zero_baud": 600,
+    "slow_zero_burst_bytes": 2,
+    "physical_drain_measured": false,
+    "slow_zero_rx_hex": "",
+    "slow_zero_rx_errors": []
+  },
+  "_full_trace_sha256": "719a0234004ef0937e81c7c6097bb6e46a7773b962b1e884176ebcc3c678b4d7"
+}

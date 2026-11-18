@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "memory_writes": false,
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 113830
+  },
+  "error": "ProtocolError('\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 BREAK \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0430 200 \u043c\u0441; \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d, WRITE \u0437\u0430\u043f\u0440\u0435\u0449\u0435\u043d\u0430.')",
+  "_full_trace_sha256": "0b64e90035f70a146de95470f0820af1e789bcb47d5365f08934db6869901ed8"
+}

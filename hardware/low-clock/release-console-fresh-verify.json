@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "exe_sha256": "db8ae8ba570917965e67fe9eb806b8fcb0f80b578710e0d578a68ac853f0f302",
+  "args": [
+    "<repository>\\app-flasher\\build\\windows\\MAT_Guard24_avrdude_x64.exe",
+    "-pm328p",
+    "-PCOM12",
+    "-b4800",
+    "-xclock=1000000",
+    "-xid=0122E0",
+    "-xbreak=auto",
+    "-Uflash:v:-:r",
+    "-Uflash:r:<bench>\\console-1.0-verify-fresh\\readback.flash.bin:r"
+  ],
+  "memory_writes": false,
+  "operation": "verify",
+  "gui_automated": false,
+  "mailbox_reply": {
+    "command": "b",
+    "boot_reset_flags": 8,
+    "application_mcusr": 0,
+    "startup_wdtcsr": 6,
+    "current_wdtcsr": 6,
+    "service_wdt": false,
+    "request_counter": 1,
+    "uptime_ms": 47158
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 75.231,
+  "flash_bytes": 32768,
+  "flash_sha256": "9e5ffa368aa2299bb2ae08349f6fe121e8107d5a7626a1a32cc3d04a9dc351e6",
+  "boot_unchanged": true,
+  "_original_sha256": "69d5cc741d0e27e6146bef0c2f197ccf461a787a2fd6b1ea2c2e7726bbe9abe8"
+}

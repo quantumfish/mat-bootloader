@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "lfuse_write_started": true,
+  "before": {
+    "signature": "1e950f",
+    "lfuse": "7f",
+    "hfuse": "de",
+    "efuse": "fd",
+    "lock": "ef",
+    "flash": "9e5ffa368aa2299bb2ae08349f6fe121e8107d5a7626a1a32cc3d04a9dc351e6"
+  },
+  "after": {
+    "signature": "1e950f",
+    "lfuse": "62",
+    "hfuse": "de",
+    "efuse": "fd",
+    "lock": "ef",
+    "flash": "9e5ffa368aa2299bb2ae08349f6fe121e8107d5a7626a1a32cc3d04a9dc351e6"
+  },
+  "_original_sha256": "9db68e7423a0f2765258e3ae4ce12da3334dc37e741796482ff83384ce882bce"
+}

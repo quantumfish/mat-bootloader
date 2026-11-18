@@ -1,0 +1,93 @@
+# 1.0.0 — local build for UI review
+
+The Windows programs are built as 1.0.0. **GitHub publication is on hold at
+the user's request until the UI is reviewed.** No tag or public release is
+created by the packaging process.
+
+## BootTool
+
+The English form opens a new configuration rather than a fixed JSON file.
+It offers all 12 supported MCU names, internal RC, crystal or external clock,
+an effective CPU frequency, and supported supply/BOD combinations. Settings
+validate when edited or loaded. The CPU list includes 1 MHz; modern AVRs can
+use an 8 MHz source divided by eight, with CKDIV8 programmed by the ISP job.
+Classic ATmega8/16 use their direct internal 1 MHz RC setting instead.
+
+`Find programmer` becomes `Stop search` during discovery. There is no separate
+Cancel or Validate/Plan button in the GUI. Other detected MCUs, their signatures
+and programmers appear in the right column, including when a matching board
+is also found. An observed mismatch does not enable programming that target.
+Non-programmer COM-port diagnostics do not fill the window.
+
+Factory Program still replaces Flash and EEPROM and performs mandatory Verify.
+The existing development build was checked visually for mismatched ATmega328P
+detection and Stop search; final 1.0 UI acceptance belongs to the user.
+
+## 4800-baud timeout correction
+
+The automatic BREAK proof performs two pulses, SYNC, a guard zero, and SELECT.
+Its former 200-ms limit incorrectly treated this whole transaction as idle
+time. A physical 4800-baud trace received the correct SELECT acknowledgement
+but failed at about 201.5 ms. The proof now has a 500-ms overall ceiling, the
+same as a normal command. Short-reply deadlines include both request and reply
+wire time plus 50 ms for USB/driver polling.
+
+The 200-ms inter-command idle and continuous-BREAK gap checks remain unchanged.
+Boot reads use separate transaction deadlines. At 4800 baud each READ carries
+at most 128 payload bytes, so it fits within the 500-ms command ceiling.
+Lost/late/partial acknowledgements, noise, stalls and cancellation still block
+WRITE. There are no automatic write retries. The final SELECT receive time is
+preserved so a delayed driver check cannot hide a stale acknowledgement.
+
+## Physical and software evidence
+
+The Pro Mini ATmega328P bench uses 3.3 V, CP210x UART, LED PB5 and no DE output.
+Its effective CPU clock is 1 MHz, UART 4800 baud, UBRR=12 and U2X=0.
+
+- Crystal 8 MHz /8: BootTool factory install and verification, application
+  upload/readback, then a user-confirmed power cycle under 600-baud zeros.
+  All 32768 Flash bytes read back exactly.
+- Internal RC 8 MHz /8: LFUSE changed from 7F to 62 and read back through
+  ISP; all Flash bytes remained identical. UART register observations confirm
+  CLKPR=3 and UBRR=12. Power entry reached the bootloader; the old host then
+  exposed the automatic-BREAK timeout described above.
+- The corrected packaged console writes actual changed pages, performs its
+  mandatory full verification, and then a separate `-Uflash:v` operation
+  freshly reads and verifies all 32768 bytes, including the unchanged boot
+  region. A full raw read is compared independently by the bench harness.
+- Two diagnostic apps check WDT-off handoff: one does not enable/feed WDT;
+  the other enables and services it in application code. Clock registers are
+  observed before runtime initialization and are never changed by the apps.
+
+[Bench evidence and exact executable hashes](../hardware/low-clock/verification.json)
+identify the tested builds. The 1.0 console repeated the actual write and its
+mandatory full verification. An extra Verify in that invocation stopped after
+17920 bytes because the host idle interval exceeded 200 ms. Its failure is
+retained: the source of that host delay was not determined, and the protection
+was not weakened. Fresh read-only Verify sessions with both the 1.0 console
+and App Flasher EXE then confirmed the entire Flash independently, without
+rewriting it. This is not a claim that every attempted invocation succeeded.
+App Flasher was exercised through its CLI; a new physical GUI cycle is not
+claimed. The GUI is provided for user review.
+
+The release checks comprise 192 App Flasher/console tests, 1768 generated
+clock/profile cases, 351 Windows BootTool CLI cases plus native core/form/
+discovery tests and all 30 example JSON files, and packaged EXE smoke checks.
+Previously completed firmware checks remain applicable: 20 independent 1 MHz
+GNU/native comparisons, five instruction/peripheral model geometries, 50 fuse
+cases and 2896 unchanged prior clock images. Firmware source bytes are not
+changed by this release's timeout or version edits.
+
+## Limits
+
+This bench does not qualify 1.8/2.7 V, all RC voltage/temperature variation,
+or 1 MHz on the other MCU families. Earlier MAT ATmega8L and Pro Mini tests
+at their stated clocks remain separate evidence. The tested no-DE loader has
+250 code bytes; full DE/RE plus LED builds remain exactly 256 bytes, as verified
+by independent assembly/model checks. The physical 328P boot reservation is
+512 bytes, and the complete reservation is compared.
+
+Changing clock source/divider requires ISP and a matching loader/application.
+The UART protocol cannot identify the oscillator, voltage or fuse settings.
+See [clock details](clocks.md), [BREAK transport](serial-rs232.md), and
+[programmer target detection](programmer-target-detection.md).

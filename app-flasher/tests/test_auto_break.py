@@ -3,6 +3,7 @@ from contextlib import ExitStack
 from copy import deepcopy
 import io as streams
 import json
+import math
 from pathlib import Path
 import tempfile
 import threading
@@ -18,7 +19,9 @@ from test_modern import ModernIO,application,fixture
 
 class AutoIO(ModernIO):
     def __init__(self,native=True,*,baud=115200,fault=None):
-        super().__init__('atmega328',fixture('atmega328','noled_pb1' if baud==9600 else 'pd5'))
+        before=((Path(__file__).resolve().parents[1]/'build/clock-fixtures/atmega328p_1000000_4800_1_1.bin').read_bytes()
+                if baud==4800 else fixture('atmega328','noled_pb1' if baud==9600 else 'pd5'))
+        super().__init__('atmega328',before)
         self.requested_break_mode='auto';self.break_mode='slow-zero'
         self.break_qualification=None;self.native=native;self.baud=baud;self.fault=fault
         self.state='id';self.partial=b'';self.events=[];self.closed=False
@@ -93,9 +96,60 @@ class AutoIO(ModernIO):
     def __exit__(self,*args):self.set_break(False);self.closed=True
 
 
+class WindowsLatencyIO(AutoIO):
+    """Wire time plus bounded USB/Windows delays observed on the CP210x bench."""
+    tick=.015625
+    def pause(self,delay):
+        super().pause(math.ceil(delay/self.tick)*self.tick)
+    def set_break(self,enabled):
+        super().set_break(enabled)
+        if self.break_mode=='native':self.now+=self.tick if enabled else self.tick/2
+    def read(self,count,timeout):
+        started=self.now
+        reply=super().read(count,timeout)
+        self.now=started+math.ceil((self.now-started+.002)/self.tick)*self.tick
+        return reply
+
+
 class AutoBreakTests(unittest.TestCase):
     def session(self,io):
-        return Session(io,0x123456,io.baud,ProfileInspector(io.target),lambda:io.now,io.target)
+        return Session(io,0x123456,io.baud,ProfileInspector(io.target,1000000 if io.baud==4800 else 7372800),lambda:io.now,io.target)
+
+    def test_windows_latency_and_low_baud_qualify_without_memory_writes(self):
+        for baud in (4800,9600,115200):
+            for native in (True,False):
+                with self.subTest(baud=baud,native=native):
+                    io=WindowsLatencyIO(native,baud=baud);before=bytes(io.flash)
+                    info,_=self.session(io).probe()
+                    self.assertEqual(info['break']['break_mode'],'native' if native else 'slow-zero')
+                    self.assertLess(io.break_qualification['proof_elapsed_ms'],500)
+                    self.assertEqual(bytes(io.flash),before);self.assertFalse(io.writes)
+                    self.assertTrue(io.held);self.assertEqual(io.confirmed,1)
+
+    def test_lost_ack_with_windows_latency_never_qualifies_ignored_native(self):
+        io=WindowsLatencyIO(False,baud=4800,fault='lost-ack')
+        with self.assertRaisesRegex(ProtocolError,'повторный SELECT'):self.session(io).probe()
+        self.assertEqual(io.state,'park');self.assertFalse(io.writes)
+        self.assertIsNone(io.break_qualification)
+
+    def test_qualification_stall_still_blocks_write_at_500_ms(self):
+        io=WindowsLatencyIO(True,baud=4800);set_break=io.set_break
+        def stalled_break(enabled):
+            set_break(enabled)
+            if enabled and io.break_mode=='native' and io.native_pulses==2:io.now+=.501
+        io.set_break=stalled_break
+        with self.assertRaisesRegex(ProtocolError,'500 мс'):self.session(io).probe()
+        self.assertIsNone(io.break_qualification);self.assertFalse(io.writes)
+
+    def test_qualification_final_clean_does_not_hide_stale_select_ack(self):
+        io=WindowsLatencyIO(True,baud=4800);clean=io.check_clean
+        def delayed_clean():
+            clean()
+            if io.oracle and io.guard and io.state=='selected' and not io.deadline_injected:
+                io.now+=.201;io.deadline_injected=True
+        io.check_clean=delayed_clean
+        with self.assertRaisesRegex(ProtocolError,'200 мс'):self.session(io).probe()
+        self.assertIsNone(io.break_qualification);self.assertFalse(io.writes)
 
     def test_native_and_ignored_native_are_qualified_by_positive_reselect_and_boot(self):
         for native in (True,False):

@@ -1,0 +1,23 @@
+{
+  "mcu": "atmega328p",
+  "cpu_hz": 1000000,
+  "uart_baud": 4800,
+  "led": "PB5",
+  "variants": [
+    {
+      "service_wdt": 0,
+      "bytes": 1004,
+      "sha256": "bc276035f96ebf89817089a4315ed6c3aadbad878cf9188a0576996f49a666d6",
+      "clock_writes": 0
+    },
+    {
+      "service_wdt": 1,
+      "bytes": 1030,
+      "sha256": "a34f18a338e2649734a3049c91307fc0f51d26edb20ab68c73ae4b30c1428028",
+      "clock_writes": 0
+    }
+  ],
+  "hardware_access": false,
+  "status": "PASS_BUILT_AND_STATIC_CHECKS",
+  "_original_sha256": "cbab39a4bddb97694830f399735d0e4f77946d341bdc181abcb57fcb44e36f1c"
+}

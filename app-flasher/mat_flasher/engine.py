@@ -75,12 +75,23 @@ class Session:
             if self.read_boot()!=known_boot:
                 raise ProtocolError('Загрузчик изменился перед проверкой BREAK.')
             started=self.last
+            if self.clock()-started>.200:
+                raise ProtocolError('Пауза перед проверкой BREAK больше 200 мс; WRITE запрещена.')
+            # This is a complete read-only transaction (two BREAKs, guard byte
+            # and SELECT), not an inter-command idle gap. Use the same 500-ms
+            # ceiling as exchange(), including Windows/USB scheduling time.
+            # The loader watchdog is configured for 1 s. The 200-ms idle and
+            # continuous-hold gap checks remain independent and unchanged.
             def remaining():
                 self.io.check_cancel()
-                value=.200-(self.clock()-started)
+                value=.500-(self.clock()-started)
                 if value<=0:
-                    raise ProtocolError('Проверка BREAK превысила 200 мс; результат не подтверждён, WRITE запрещена.')
+                    raise ProtocolError('Проверка BREAK превысила 500 мс; результат не подтверждён, WRITE запрещена.')
                 return value
+            def reply_timeout(request_bytes):
+                # WriteFile may return before the request leaves the adapter.
+                # Include both directions at 8N1 plus USB/polling allowance.
+                return min(.050+(request_bytes+2)*10/self.baud,remaining())
             remaining();self.io.configure_break_mode('native');remaining()
             self.io.check_clean();remaining()
             self.io.set_break(True);self.held=True;remaining()
@@ -89,7 +100,7 @@ class Session:
             self.io.pause(.005);remaining()
             self.io.check_clean();remaining()
             self.io.write(b'\x30\x20',timeout=min(.050,remaining()));remaining()
-            reply=self.io.read(2,min(.035,remaining()));remaining()
+            reply=self.io.read(2,reply_timeout(2));remaining()
             self.io.check_clean();remaining()
             if reply not in (b'',b'\x20\x2e'):
                 raise ProtocolError('Неожиданный ответ при проверке BREAK: '+reply.hex())
@@ -116,12 +127,12 @@ class Session:
             # No purge: delayed replies and line noise must remain observable.
             self.io.check_clean();remaining()
             self.io.write(token(self.identity)+b'\x30\x20',timeout=min(.050,remaining()));remaining()
-            selected=self.io.read(2,min(.035,remaining()));remaining()
+            selected=self.io.read(2,reply_timeout(6));received_at=self.clock();remaining()
             self.io.check_clean();remaining()
             if selected!=b'\x20\x2e':
                 raise ProtocolError('BREAK не подтверждён: повторный SELECT после защитного нуля не выполнен.')
-            proof_elapsed=self.clock()-started;self.last=self.clock()
-            # At 9600 baud a full 512-byte boot read exceeds 200 ms. Ordinary
+            proof_elapsed=self.clock()-started;self.last=received_at
+            # At 4800 baud a full 512-byte boot read exceeds 500 ms. Ordinary
             # bounded READ chunks independently refresh the active session.
             if self.read_boot()!=known_boot:
                 raise ProtocolError('Загрузчик не совпал после проверки BREAK; WRITE запрещена.')
@@ -131,6 +142,7 @@ class Session:
                       'resolved_mode':self.io.break_mode,'id':f'{self.identity:06X}',
                       'boot_sha256':hashlib.sha256(known_boot).hexdigest(),
                       'proof_elapsed_ms':round(proof_elapsed*1000,3),
+                      'proof_limit_ms':500,
                       'native_phase_elapsed_ms':round(first_phase_elapsed*1000,3),
                       'total_elapsed_ms':round((proof_elapsed+(0 if native else first_phase_elapsed))*1000,3),
                       'guard_zero_sent':True,'boot_rechecked':True}

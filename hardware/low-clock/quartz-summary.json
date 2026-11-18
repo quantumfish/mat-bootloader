@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "date": "2026-11-18",
+  "board": "Pro Mini ATmega328P, user-confirmed 3.3 V, 8 MHz crystal",
+  "isp_signature": "1E 95 0F",
+  "source": "8 MHz crystal /8",
+  "effective_cpu_hz": 1000000,
+  "uart_baud": 4800,
+  "entry_zero_baud": 600,
+  "fuses": {
+    "lfuse": "7F",
+    "hfuse": "DE",
+    "efuse": "FD",
+    "lock": "EF"
+  },
+  "id": "0122E0",
+  "factory_program_verify": true,
+  "application_program_verify": true,
+  "pages_programmed": 8,
+  "power_cycle": {
+    "isp_disconnected": true,
+    "separate_board_power": true,
+    "usb_uart_kept_powered": true,
+    "reset_button_not_used": true,
+    "user_confirmed": true,
+    "full_uart_read_matches_written_image": true,
+    "read_bytes": 32768
+  },
+  "flash_sha256": "9e5ffa368aa2299bb2ae08349f6fe121e8107d5a7626a1a32cc3d04a9dc351e6",
+  "uart_boot_code_bytes": 250,
+  "de_enabled": false,
+  "led": "PB5",
+  "observed_clkpr": 3,
+  "observed_ubrr": 12,
+  "observed_u2x": 0,
+  "application_wdt_disabled": true,
+  "application_clock_registers_modified": false,
+  "scope_limits": [
+    "1.8/2.7 V supply operation not tested; board remained at 3.3 V.",
+    "No physical qualification of ATmega8L/16/88/168 at 1 MHz in this test.",
+    "RC source is a separate pending hardware test."
+  ],
+  "_original_sha256": "aa06670bff572bed341cd03d64a0a313be9f1ee88f894f02c9f61499729de60a"
+}

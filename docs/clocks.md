@@ -1,6 +1,6 @@
 # CPU clock, UART and fuses
 
-BootTool 0.9.0 offers CPU frequencies **1, 3.6864, 4, 7.3728, 8, 12 and
+BootTool 1.0.0 offers CPU frequencies **1, 3.6864, 4, 7.3728, 8, 12 and
 16 MHz**. CLI profiles also support 20 MHz where the MCU/source permits it.
 The value is the effective CPU frequency after the system divider. Neither
 BootTool nor App Flasher measures the physical oscillator frequency.
@@ -92,5 +92,7 @@ clock source, prescaler or fuses over UART. For a 1 MHz board, for example:
 MAT_Guard24_avrdude_x64.exe -pm328p -P COM12 -b4800 -xclock=1000000 -xreset=prompt -xbreak=slow-zero -Uflash:w:application.hex:i
 ```
 
-New 1 MHz modes have software/model coverage only so far. Existing physical
-results and current limitations are recorded in [0.9.0 verification](release-0.9.0.md).
+The Pro Mini ATmega328P bench at 3.3 V has verified 1 MHz / 4800 baud
+with both an 8 MHz crystal /8 and internal RC /8. Other MCUs, lower supplies
+and RC voltage/temperature variation are not covered by that board test.
+See [1.0 verification and limits](release-1.0.0.md).

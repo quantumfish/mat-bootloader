@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "baud": 4800,
+  "samples": [
+    {
+      "packet": "57434c4b02660800060e0303ffffff0800d30c002018060101000000bb5f0000f7",
+      "host_monotonic": 4750.199184,
+      "reset_flags": 8,
+      "startup_wdtcsr": 6,
+      "wdtcsr": 14,
+      "startup_clkpr": 3,
+      "clkpr": 3,
+      "osccal": 211,
+      "ubrr": 12,
+      "ucsr0a": 32,
+      "service_wdt": true,
+      "request_counter": 1,
+      "uptime_ms": 24507
+    },
+    {
+      "packet": "57434c4b02660800060e0303ffffff0800d30c006018060102000000c1670000f9",
+      "host_monotonic": 4752.273333,
+      "reset_flags": 8,
+      "startup_wdtcsr": 6,
+      "wdtcsr": 14,
+      "startup_clkpr": 3,
+      "clkpr": 3,
+      "osccal": 211,
+      "ubrr": 12,
+      "ucsr0a": 96,
+      "service_wdt": true,
+      "request_counter": 2,
+      "uptime_ms": 26561
+    },
+    {
+      "packet": "57434c4b02660800060e0303ffffff0800d30c006018060103000000c56f0000e3",
+      "host_monotonic": 4754.3471026,
+      "reset_flags": 8,
+      "startup_wdtcsr": 6,
+      "wdtcsr": 14,
+      "startup_clkpr": 3,
+      "clkpr": 3,
+      "osccal": 211,
+      "ubrr": 12,
+      "ucsr0a": 96,
+      "service_wdt": true,
+      "request_counter": 3,
+      "uptime_ms": 28613
+    },
+    {
+      "packet": "57434c4b02660800060e0303ffffff0800d30c006018060104000000ca770000bb",
+      "host_monotonic": 4756.4220121,
+      "reset_flags": 8,
+      "startup_wdtcsr": 6,
+      "wdtcsr": 14,
+      "startup_clkpr": 3,
+      "clkpr": 3,
+      "osccal": 211,
+      "ubrr": 12,
+      "ucsr0a": 96,
+      "service_wdt": true,
+      "request_counter": 4,
+      "uptime_ms": 30666
+    }
+  ],
+  "_original_sha256": "04a84d6accfdcd5afabc8b0d39dafa3ce2a3800ffea96527c9eee5ab051ae9b3"
+}
