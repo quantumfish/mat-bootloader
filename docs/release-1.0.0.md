@@ -17,6 +17,8 @@ Local UI revision 1 orders CPU frequencies increasingly, starting with 1 MHz.
 Invalid address/pin fields use a pale pink background and a dark red label
 beside the existing explanation. A LED/DE pin conflict marks both fields;
 correcting the value removes the highlight.
+Local UI revision 2 also orders UART baud rates increasingly, starting with
+4800; the list still filters out rates unsupported by the selected CPU clock.
 
 `Find programmer` becomes `Stop search` during discovery. There is no separate
 Cancel or Validate/Plan button in the GUI. Other detected MCUs, their signatures

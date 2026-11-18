@@ -38,8 +38,9 @@ static const gui_choice bod_choices[] = {
     {L"Off", NULL, 0}, {L"2.7 V", NULL, 2700}, {L"4.0 V", NULL, 4000},
     {L"4.3 V", NULL, 4300}};
 static const gui_choice baud_choices[] = {
-    {L"9600",NULL,9600}, {L"19200",NULL,19200}, {L"38400",NULL,38400},
-    {L"57600",NULL,57600}, {L"115200",NULL,115200}, {L"230400",NULL,230400}, {L"250000",NULL,250000}, {L"460800",NULL,460800}, {L"4800",NULL,4800}};
+    {L"4800",NULL,4800}, {L"9600",NULL,9600}, {L"19200",NULL,19200},
+    {L"38400",NULL,38400}, {L"57600",NULL,57600}, {L"115200",NULL,115200},
+    {L"230400",NULL,230400}, {L"250000",NULL,250000}, {L"460800",NULL,460800}};
 static const gui_choice level_choices[] = {{L"Low (0)",NULL,0}, {L"High (1)",NULL,1}};
 static const gui_choice de_choices[] = {{L"DE/RE enabled",NULL,1}, {L"DE/RE not used",NULL,0}};
 #define TF(label,member,ro,c,r) {label,FIELD_TEXT,offsetof(mat_config,member),sizeof(((mat_config*)0)->member),ro,c,r,0,NULL,0}
