@@ -1,8 +1,12 @@
-# 1.0.0 — local build for UI review
+# 1.0.0 UI6 — private prerelease for UI review
 
-The Windows programs are built as 1.0.0. **GitHub publication is on hold at
-the user's request until the UI is reviewed.** No tag or public release is
-created by the packaging process.
+The Windows programs are built as 1.0.0. On 2026-11-30, the user authorized
+publication to the private GitHub repository. Tag
+`guard24-1.0.0-ui6-2026-11-30` includes sources and the Windows EXEs built on
+2026-11-18. The executables have not been rebuilt or changed for publication.
+This remains a **prerelease**: final GUI and physical batch validation are
+pending. Historical verification records retain their original build dates
+and local-publication status.
 
 ## Local UI revision 6: English App Flasher and batch jobs
 
